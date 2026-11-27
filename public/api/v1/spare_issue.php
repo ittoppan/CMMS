@@ -128,6 +128,12 @@ requireLogin($pdo);
                     WHERE id = ?');
             $u->execute([$newDone, $newReason, (int)$_SESSION['user_id'], $id]);
 
+            // Audit trail
+            require_once __DIR__ . '/../../../src/helpers/audit.php';
+            audit_log($pdo, 'SPARE_RETURN', 'spare_issue_item', (string)$id,
+                'คืนซาก ' . $qty . ' หน่วย (เบิก ' . $issued . ', คืนแล้ว ' . $newDone . ')',
+                ['qty_returned' => $done], ['qty_returned' => $newDone, 'reason' => $reason], 'info');
+
             // auto status
             $isFull = $newDone >= $issued - 0.0001;
             if ($isFull && $row['request_id']) {

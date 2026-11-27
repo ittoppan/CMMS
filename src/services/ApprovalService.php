@@ -126,6 +126,14 @@ class ApprovalService {
             ];
         }
 
+        // Audit trail
+        try {
+            require_once __DIR__ . '/../helpers/audit.php';
+            audit_log($pdo, 'APPROVAL_' . strtoupper($newStatus), (string)$req['request_type'], (string)$req['target_id'],
+                ($newStatus === 'approved' ? 'อนุมัติ' : 'ปฏิเสธ') . ' ' . ($req['document_no'] ?? ''),
+                ['status' => 'pending'], ['status' => $newStatus, 'reason' => $reason], 'info');
+        } catch (Throwable $e) { error_log('[ApprovalService] audit: ' . $e->getMessage()); }
+
         // Send Notify back to Requester
         $statusMsg = $newStatus === 'approved' ? '✅ อนุมัติเรียบร้อยแล้ว' : '❌ ไม่อนุมัติ (' . ($reason ?: 'ไม่ระบุเหตุผล') . ')';
         NotificationService::sendLineMessage(

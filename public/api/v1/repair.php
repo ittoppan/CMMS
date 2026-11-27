@@ -7,6 +7,7 @@ require_once __DIR__ . '/../../../src/helpers/notification.php';
 require_once __DIR__ . '/../../../src/helpers/assignees.php';
 require_once __DIR__ . '/../../../src/helpers/roles.php';
 require_once __DIR__ . '/../../../src/helpers/idempotency.php';
+require_once __DIR__ . '/../../../src/helpers/audit.php';
 require_once __DIR__ . '/../../../src/services/NotificationCenterService.php';
 require_once __DIR__ . '/../../../src/helpers/workforce.php';
 require_once __DIR__ . '/../../../src/helpers/pii.php';
@@ -738,6 +739,13 @@ try {
             $oldAssignedTo = (int)($qOld->fetchColumn() ?: 0);
             $stmt = $pdo->prepare("UPDATE repair SET " . implode(',', $fields) . " WHERE id = ?");
             $stmt->execute($values);
+
+            // Audit trail: บันทึกเมื่อมีการเปลี่ยนสถานะ (ไม่ซ้ำกับ supervisor flow ที่บันทึก complete/verify/close แยก)
+            if (isset($data['status']) && $newStatus !== $oldStatus) {
+                audit_log($pdo, 'REPAIR_STATUS_CHANGE', 'repair', (string)$id,
+                    'เปลี่ยนสถานะ ' . $oldStatus . ' → ' . $newStatus,
+                    ['status' => $oldStatus], ['status' => $newStatus], 'info');
+            }
 
             // เวลาซ่อมจริง: ประทับอัตโนมัติเมื่อปิดงาน (คำนวณใน helper เดียวกับ supervisor.php)
             if ($completedNow) {

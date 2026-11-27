@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../../../src/config/db.php';
 require_once __DIR__ . '/../../../src/auth.php';
 require_once __DIR__ . '/../../../src/helpers/assignees.php';
+require_once __DIR__ . '/../../../src/helpers/audit.php';
 header('Content-Type: application/json; charset=utf-8');
 session_start();
 
@@ -273,8 +274,14 @@ requireLogin($pdo);
                 }
             }
 
-            // 🆕 Auto next-cycle: เมื่อปิดงาน PM (status=completed) → สร้างรอบถัดไปตามความถี่อัตโนมัติ
+            // Audit trail: บันทึกเมื่อปิดงาน PM
             $newStatus = $data['status'] ?? null;
+            if ($newStatus === 'completed') {
+                audit_log($pdo, 'PM_COMPLETED', 'pm_am', (string)$id,
+                    'ปิดงาน PM #' . $id, ['status' => 'pending/in_progress'], ['status' => 'completed'], 'info');
+            }
+
+            // 🆕 Auto next-cycle: เมื่อปิดงาน PM (status=completed) → สร้างรอบถัดไปตามความถี่อัตโนมัติ
             if ($newStatus === 'completed') {
                 $parentStmt = $pdo->prepare('SELECT * FROM pm_am WHERE id = ?');
                 $parentStmt->execute([$id]);
