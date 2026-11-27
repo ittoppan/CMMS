@@ -111,8 +111,20 @@ class ApprovalService {
             WHERE id = ?
         ")->execute([$newStatus, $reason, $req['id']]);
 
-        // Update target entity status dynamically
-        self::updateTargetEntityStatus($req['request_type'], (int)$req['target_id'], $newStatus, $reason);
+        // Update target entity status dynamically (may throw on stock shortage)
+        try {
+            self::updateTargetEntityStatus($req['request_type'], (int)$req['target_id'], $newStatus, $reason);
+        } catch (Throwable $e) {
+            // revert approval_request to rejected
+            $pdo->prepare("UPDATE approval_requests SET status = 'rejected', rejection_reason = ?, approved_at = NOW() WHERE id = ?")
+                ->execute([$e->getMessage(), $req['id']]);
+            return [
+                'success' => false,
+                'new_status' => 'rejected',
+                'message' => $e->getMessage(),
+                'req' => $req,
+            ];
+        }
 
         // Send Notify back to Requester
         $statusMsg = $newStatus === 'approved' ? '✅ อนุมัติเรียบร้อยแล้ว' : '❌ ไม่อนุมัติ (' . ($reason ?: 'ไม่ระบุเหตุผล') . ')';
@@ -147,24 +159,37 @@ class ApprovalService {
             $targetStatus = ($status === 'approved') ? 'Approved' : 'rejected';
             $pdo->prepare("UPDATE spare_issue_requests SET status = ?, updated_at = NOW() WHERE id = ?")->execute([$targetStatus, $targetId]);
             
-            // If approved, deduct stock for each item
+            // If approved, deduct stock for each item (using unified helper, transactional, with availability check)
             if ($status === 'approved' && $type === 'spare_issue') {
+                require_once __DIR__ . '/../helpers/spare_stock.php';
                 $stmt = $pdo->prepare("SELECT spare_part_id, qty FROM spare_issue_request_items WHERE request_id = ?");
                 $stmt->execute([$targetId]);
                 $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                
-                foreach ($items as $item) {
-                    $partId = (int)$item['spare_part_id'];
-                    $qty = (float)$item['qty'];
-                    
-                    // Deduct stock
-                    $pdo->prepare("UPDATE spare_parts SET stock_qty = stock_qty - ?, updated_at = NOW() WHERE id = ?")->execute([$qty, $partId]);
-                    
-                    // Record transaction
-                    $pdo->prepare("
-                        INSERT INTO spare_part_transactions (spare_part_id, type, quantity, reference_type, reference_no, created_by, created_at)
-                        VALUES (?, 'withdrawal', ?, 'spare_issue_request', ?, ?, NOW())
-                    ")->execute([$partId, $qty, $targetId, $_SESSION['user']['id'] ?? 1]);
+
+                $ownTx = !$pdo->inTransaction();
+                if ($ownTx) $pdo->beginTransaction();
+                $errs = [];
+                try {
+                    foreach ($items as $item) {
+                        $partId = (int)$item['spare_part_id'];
+                        $qty = (float)$item['qty'];
+                        if ($partId <= 0 || $qty <= 0) continue;
+                        $r = spare_stock_deduct($pdo, $partId, $qty, 'issue', 'spare_issue_request', (string)$targetId, (int)($_SESSION['user_id'] ?? $_SESSION['user']['id'] ?? 0) ?: null);
+                        if (!$r['ok']) { $errs[] = $r['error']; }
+                    }
+                    if ($errs) {
+                        if ($ownTx) $pdo->rollBack();
+                        return; // caller continues; status already set? handle below
+                    }
+                    if ($ownTx) $pdo->commit();
+                } catch (Throwable $e) {
+                    if ($ownTx) { try { $pdo->rollBack(); } catch (Throwable $e2) {} }
+                    throw $e;
+                }
+                if ($errs) {
+                    // revert approval status
+                    $pdo->prepare("UPDATE spare_issue_requests SET status = 'rejected', updated_at = NOW() WHERE id = ?")->execute([$targetId]);
+                    throw new RuntimeException('หักสต็อกไม่สำเร็จ: ' . implode('; ', $errs));
                 }
             }
         }

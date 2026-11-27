@@ -87,7 +87,7 @@ requireLogin($pdo);
         if ($qty <= 0) { http_response_code(400); echo json_encode(['error' => 'จำนวนต้องมากกว่า 0']); exit; }
         if ($reason === '') { http_response_code(400); echo json_encode(['error' => 'กรุณาระบุเหตุผลการคืนซาก']); exit; }
 
-        $sel = $pdo->prepare('SELECT qty_issued, qty_returned, return_reason, request_id FROM spare_issue_items WHERE id = ?');
+        $sel = $pdo->prepare('SELECT spare_part_id, qty_issued, qty_returned, return_reason, request_id FROM spare_issue_items WHERE id = ?');
         $sel->execute([$id]);
         $row = $sel->fetch();
         if (!$row) { http_response_code(404); echo json_encode(['error' => 'Not found']); exit; }
@@ -110,17 +110,38 @@ requireLogin($pdo);
         $newReason = $row['return_reason'] ? trim($row['return_reason']) . "; {$reason}" : $reason;
         if (strlen($newReason) > 255) { $newReason = substr($newReason, 0, 255); }
 
-        $u = $pdo->prepare('UPDATE spare_issue_items
-                SET qty_returned = ?, return_reason = ?, returned_at = NOW(), returned_by = ?
-                WHERE id = ?');
-        $u->execute([$newDone, $newReason, (int)$_SESSION['user_id'], $id]);
+        require_once __DIR__ . '/../../../src/helpers/spare_stock.php';
+        $ownTx = !$pdo->inTransaction();
+        if ($ownTx) $pdo->beginTransaction();
+        try {
+            // คืนสต็อก (return) ตามจำนวนที่คืนจริง
+            $spId = (int)$row['spare_part_id'];
+            $r = spare_stock_restore($pdo, $spId, $qty, 'return', 'spare_issue_item', (string)$id, (int)$_SESSION['user_id']);
+            if (!$r['ok']) {
+                if ($ownTx) { try { $pdo->rollBack(); } catch (Throwable $e2) {} }
+                http_response_code(400);
+                echo json_encode(['error' => 'คืนสต็อกไม่สำเร็จ: ' . $r['error']]);
+                exit;
+            }
+            $u = $pdo->prepare('UPDATE spare_issue_items
+                    SET qty_returned = ?, return_reason = ?, returned_at = NOW(), returned_by = ?
+                    WHERE id = ?');
+            $u->execute([$newDone, $newReason, (int)$_SESSION['user_id'], $id]);
 
-        // ขอสถานะอัปเดตให้ auto ตามสัดส่วนคืนซาก (ถ้าคืนครบแล้ว อัปเดตเป็น 'Returned' ถ้ายังไม่เคย)
-        $isFull = $newDone >= $issued - 0.0001;
-        if ($isFull && $row['request_id']) {
-            $q = $pdo->prepare("UPDATE spare_issue_requests SET status = 'Returned' WHERE id = ? AND status = 'Issued'");
-            $q->execute([(int)$row['request_id']]);
+            // auto status
+            $isFull = $newDone >= $issued - 0.0001;
+            if ($isFull && $row['request_id']) {
+                $q = $pdo->prepare("UPDATE spare_issue_requests SET status = 'Returned' WHERE id = ? AND status = 'Issued'");
+                $q->execute([(int)$row['request_id']]);
+            }
+            if ($ownTx) $pdo->commit();
+        } catch (Throwable $e) {
+            if ($ownTx) { try { $pdo->rollBack(); } catch (Throwable $e2) {} }
+            http_response_code(500);
+            echo json_encode(['error' => 'DB error: ' . $e->getMessage()]);
+            exit;
         }
+
 
         echo json_encode([
             'success' => true,
