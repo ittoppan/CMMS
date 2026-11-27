@@ -295,7 +295,7 @@ try {
 
             case 'loto_remove':
                 if ($pointId <= 0) api_fail(400, 'VALIDATION_ERROR', 'ต้องระบุ point_id');
-                $respond(wp_remove_loto_point($pdo, $uid, $pointId));
+                $respond(wp_remove_loto_point($pdo, $uid, $pointId, $data));
                 break;
 
             case 'gas_test':

@@ -721,15 +721,43 @@ function wp_gas_test(PDO $pdo, int $userId, int $permitId, array $in): array {
 }
 
 /** ยกเลิกจุด (หลังงาน) — status removed ต้อง authorize */
-function wp_remove_loto_point(PDO $pdo, int $userId, int $pointId): array {
+function wp_remove_loto_point(PDO $pdo, int $userId, int $pointId, array $in = []): array {
     $p = $pdo->prepare('SELECT * FROM permit_loto_points WHERE id = ?');
     $p->execute([$pointId]);
     $pt = $p->fetch();
     if (!$pt) return ['error' => 'NOT_FOUND'];
+    $lockedBy = (int)($pt['locked_by'] ?? 0);
+
+    // ผู้อนุมัติแยก (ถ้ามี) — ต้องมี safety:approve
+    $authorizedBy = !empty($in['authorized_by']) ? (int)$in['authorized_by'] : null;
+    if ($authorizedBy !== null) {
+        $st = $pdo->prepare('SELECT role_id FROM users WHERE id = ?');
+        $st->execute([$authorizedBy]);
+        $aRole = (int)$st->fetchColumn();
+        if ($aRole === 0) return ['error' => 'AUTHORIZER_NOT_FOUND'];
+        if ($aRole !== 1) {
+            require_once __DIR__ . '/permissions.php';
+            if (!perm_allowed($pdo, $aRole, 'safety', 'approve', $authorizedBy)) {
+                return ['error' => 'AUTHORIZER_NO_APPROVE_PERM'];
+            }
+        }
+    }
+
+    // ถ้าผู้ปลด == ผู้ล็อก ต้องมีผู้อนุมัติแยกคน
+    if ($lockedBy > 0 && $lockedBy === $userId) {
+        if ($authorizedBy === null || $authorizedBy === $userId) {
+            return ['error' => 'SELF_REMOVAL_NOT_ALLOWED', 'detail' => 'ผู้ปลดล็อกต้องไม่ใช่ผู้ล็อกเอง หรือต้องมีผู้อนุมัติแยกคน (authorized_by)'];
+        }
+    }
+    if ($authorizedBy === null) {
+        $authorizedBy = $userId;
+    }
+
     $pdo->prepare('UPDATE permit_loto_points SET status = ?, removed_by = ?, removed_at = NOW(), removal_authorized_by = ? WHERE id = ?')
-        ->execute(['removed', $userId, $userId, $pointId]);
-    wp_activity($pdo, (int)$pt['permit_id'], $userId, 'loto_removed', "ปลดล็อกจุด #{$pt['seq']}");
-    return ['id' => $pointId, 'status' => 'removed'];
+        ->execute(['removed', $userId, $authorizedBy, $pointId]);
+    wp_activity($pdo, (int)$pt['permit_id'], $userId, 'loto_removed',
+        "ปลดล็อกจุด #{$pt['seq']} (authorized_by={$authorizedBy})");
+    return ['id' => $pointId, 'status' => 'removed', 'removed_by' => $userId, 'authorized_by' => $authorizedBy];
 }
 
 /* ════════════════ 7. WORKER / PPE / CHECKLIST ════════════════ */
