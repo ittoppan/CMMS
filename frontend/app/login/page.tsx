@@ -58,6 +58,9 @@ const STATUS = ['ระบบพร้อมใช้งาน', 'ฐานข�
 function friendlyAuthError(raw: string): string {
   const s = (raw || '').trim();
   const lower = s.toLowerCase();
+  if (lower.includes('session_expired') || lower.includes('session expired')) {
+    return 'เซสชันหมดอายุแล้ว กรุณาเข้าสู่ระบบอีกครั้ง';
+  }
   if (lower.includes('invalid_credentials')) return 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
   if (lower.includes('validation_error')) return 'กรุณากรอกชื่อผู้ใช้และรหัสผ่าน';
   if (lower.includes('cancelled')) return 'คุณยกเลิกการเข้าสู่ระบบ';

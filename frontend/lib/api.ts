@@ -2,6 +2,7 @@
 
 import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 import { liffAuthHeaders } from "./liff-session";
+import { loginPathForErrorCode, responseErrorCode } from "./session";
 
 /**
  * lib/api.ts — central API client (Phase 0.7)
@@ -98,13 +99,14 @@ export async function apiFetch(
   // ไม่ส่ง property liff ต่อไปยัง fetch
   const { liff: _liff, ...restInit } = (init ?? {}) as ApiFetchInit;
   const res = await fetch(url, { ...restInit, headers, credentials: "include" });
-  // 401 → พาไปหน้า login (central handling)
+  // 401 → พาไปหน้า login (central handling) — รักษาเหตุผล SESSION_EXPIRED ไว้ให้หน้า login แสดง
   if (res.status === 401 && typeof window !== "undefined" && !window.location.pathname.startsWith("/login")) {
+    const code = await responseErrorCode(res);
     // ล้าง PHP session ก่อน (เหมือนปุ่ม logout) — ใช้ fetch ดิบกัน recursion
     if (!url.includes("logout")) {
       try { await fetch("/logout.php", { credentials: "same-origin", cache: "no-store" }); } catch { /* ignore */ }
     }
-    window.location.href = "/login";
+    window.location.assign(loginPathForErrorCode(code));
   }
   return res;
 }

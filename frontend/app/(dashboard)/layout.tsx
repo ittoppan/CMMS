@@ -49,6 +49,7 @@ import { useUnreadCount } from "../../lib/notifications";
 import { t, useLang, setUserLang, tPage, tSection, applyUserLang } from "../../lib/i18n";
 import { ConnectivityProvider } from "../../lib/offline/connectivity";
 import { ConnectivityStatus } from "../../components/ConnectivityStatus";
+import SessionExpiryGuard from "../../components/SessionExpiryGuard";
 
 // Page title mapping for breadcrumb
 
@@ -296,6 +297,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <ConnectivityProvider>
       <CommandPalette items={paletteItems} />
       <LiffBridge />
+      <SessionExpiryGuard />
 
       {/* Skip link — ให้คีย์บอร์ด/Screen reader ข้าม sidebar+topbar ไปเนื้อหา */}
       <a

@@ -121,6 +121,8 @@ const API_ENDPOINT_PERMISSIONS = [
     // read เปิดให้ผู้ใช้ที่ login ทุกบทบาท (ค่า secret ถูก mask แล้ว; matrix ทั้งหมดยัง admin-only ในไฟล์)
     // write ยังบังคับ settings:manage ตามเดิม
     'settings.php'               => ['read' => null,                      'write' => ['settings', 'manage']],
+    // session.php = สถานะ/keep-alive ของ session ตัวเอง — ไม่มีข้อมูลระบบหรือ PII
+    'session.php'                => ['read' => null,                      'write' => null],
     'master_data.php'            => ['read' => null,                      'write' => ['settings', 'manage']],
     'menu_permissions.php'       => ['read' => null,                      'write' => ['settings', 'manage']],
     // ใช้ตัดสินการแสดงปุ่มใน UI: คืนเฉพาะสิทธิ์ของตัวเอง (ไม่มี PII) จึงเปิดให้ผู้ที่ล็อกอินทุกคน

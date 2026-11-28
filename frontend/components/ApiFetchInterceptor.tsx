@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useToast } from "./ToastProvider";
+import { loginPathForErrorCode, responseErrorCode } from "../lib/session";
 
 const API_PATH_RE = /^\/api\//;
 
@@ -184,9 +185,10 @@ export default function ApiFetchInterceptor() {
           !window.location.pathname.startsWith("/login")
         ) {
           redirecting = true;
+          const code = await responseErrorCode(res);
           // ล้าง PHP session ก่อน (เหมือนปุ่ม logout) — ใช้ originalFetch กัน recursion
           try { await originalFetch("/logout.php", { credentials: "same-origin", cache: "no-store" }); } catch { /* ignore */ }
-          window.location.href = "/login";
+          window.location.assign(loginPathForErrorCode(code));
         }
       }
       return res;

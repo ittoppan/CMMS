@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiFetch } from "./api";
+import { loginPathForErrorCode, responseErrorCode } from "./session";
 
 /**
  * useMenuPermission — สิทธิ์เมนู PWA ตามบทบาท (role-based) + ข้อมูลผู้ใช้
@@ -44,10 +45,11 @@ export function useMenuPermission() {
       url = `/api/v1/menu_permissions.php?role_id=${encodeURIComponent(roleId)}`;
       res = await apiFetch(url);
     }
-    // auth guard: session หมดอายุ (401) -> ล้าง session แล้วกลับเข้า /login
+    // auth guard: session หมดอายุ (401) -> ล้าง session แล้วกลับเข้า /login พร้อมเหตุผล
     if (res.status === 401) {
+      const code = await responseErrorCode(res);
       try { await fetch("/logout.php", { credentials: "same-origin", cache: "no-store" }); } catch { /* ignore */ }
-      router.replace("/login");
+      router.replace(loginPathForErrorCode(code));
       return;
     }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
