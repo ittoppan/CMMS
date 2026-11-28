@@ -137,10 +137,10 @@ export default function UtilityEnergyPage() {
           <table className="min-w-full text-sm">
             <thead className="bg-muted/50 text-left text-xs font-semibold text-muted-foreground">
               <tr>
-                <th className="px-3 py-2">วันที่</th>
-                <th className="px-3 py-2">ประเภท</th>
-                <th className="px-3 py-2">ค่า</th>
-                <th className="px-3 py-2">หน่วย</th>
+                <th scope="col" className="px-3 py-2">วันที่</th>
+                <th scope="col" className="px-3 py-2">ประเภท</th>
+                <th scope="col" className="px-3 py-2">ค่า</th>
+                <th scope="col" className="px-3 py-2">หน่วย</th>
               </tr>
             </thead>
             <tbody>

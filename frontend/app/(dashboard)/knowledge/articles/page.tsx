@@ -258,13 +258,13 @@ function ArticlesInner() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                      <th className="px-4 py-2.5">บทความ</th>
-                      <th className="px-4 py-2.5">หมวดหมู่</th>
-                      <th className="px-4 py-2.5">สถานะ</th>
-                      <th className="px-4 py-2.5">การเข้าถึง</th>
-                      <th className="px-4 py-2.5">เวลา / ความปลอดภัย</th>
-                      <th className="px-4 py-2.5">ทบทวนถัดไป</th>
-                      <th className="px-4 py-2.5 text-right">เปิด</th>
+                      <th scope="col" className="px-4 py-2.5">บทความ</th>
+                      <th scope="col" className="px-4 py-2.5">หมวดหมู่</th>
+                      <th scope="col" className="px-4 py-2.5">สถานะ</th>
+                      <th scope="col" className="px-4 py-2.5">การเข้าถึง</th>
+                      <th scope="col" className="px-4 py-2.5">เวลา / ความปลอดภัย</th>
+                      <th scope="col" className="px-4 py-2.5">ทบทวนถัดไป</th>
+                      <th scope="col" className="px-4 py-2.5 text-right">เปิด</th>
                     </tr>
                   </thead>
                   <tbody>

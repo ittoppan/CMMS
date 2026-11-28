@@ -616,11 +616,11 @@ export default function PMPlanFormPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b text-left text-xs uppercase text-[var(--cmms-text-muted)]" style={{ borderColor: "var(--cmms-border)" }}>
-                      <th className="py-2 pl-3 pr-2 font-semibold">Item Code</th>
-                      <th className="py-2 pr-2 font-semibold">รายการ</th>
-                      <th className="py-2 pr-2 text-right font-semibold">จำนวน</th>
-                      <th className="py-2 pr-2 font-semibold">หน่วย</th>
-                      <th className="py-2 pr-3 text-right font-semibold">ลบ</th>
+                      <th scope="col" className="py-2 pl-3 pr-2 font-semibold">Item Code</th>
+                      <th scope="col" className="py-2 pr-2 font-semibold">รายการ</th>
+                      <th scope="col" className="py-2 pr-2 text-right font-semibold">จำนวน</th>
+                      <th scope="col" className="py-2 pr-2 font-semibold">หน่วย</th>
+                      <th scope="col" className="py-2 pr-3 text-right font-semibold">ลบ</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y" style={{ borderColor: "var(--cmms-border)" }}>

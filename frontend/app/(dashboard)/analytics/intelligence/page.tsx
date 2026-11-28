@@ -149,7 +149,7 @@ function Tbl({ headers, children }: { headers: string[]; children: React.ReactNo
         <thead>
           <tr style={{ background: "var(--cmms-bg-muted)" }}>
             {headers.map((h) => (
-              <th key={h} className="whitespace-nowrap px-3 py-2 text-left text-xs font-semibold "
+              <th scope="col" key={h} className="whitespace-nowrap px-3 py-2 text-left text-xs font-semibold "
                 style={{ color: "var(--cmms-text-secondary)" }}>{h}</th>
             ))}
           </tr>

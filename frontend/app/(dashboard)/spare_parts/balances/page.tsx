@@ -256,15 +256,15 @@ export default function SpareBalancesPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
-                  <th className="py-2 pr-2 font-semibold">รหัส</th>
-                  <th className="py-2 pr-2 font-semibold">รายการอะไหล่</th>
-                  <th className="py-2 pr-2 font-semibold">หมวดหมู่</th>
-                  <th className="py-2 pr-2 font-semibold">สถานที่</th>
-                  <th className="py-2 pr-2 text-right font-semibold">คงเหลือ</th>
-                  <th className="py-2 pr-2 font-semibold">Min/Max</th>
-                  <th className="py-2 pr-2 font-semibold">สถานะ</th>
-                  <th className="py-2 pr-2 text-right font-semibold">ราคา/หน่วย</th>
-                  <th className="py-2 text-right font-semibold">มูลค่า</th>
+                  <th scope="col" className="py-2 pr-2 font-semibold">รหัส</th>
+                  <th scope="col" className="py-2 pr-2 font-semibold">รายการอะไหล่</th>
+                  <th scope="col" className="py-2 pr-2 font-semibold">หมวดหมู่</th>
+                  <th scope="col" className="py-2 pr-2 font-semibold">สถานที่</th>
+                  <th scope="col" className="py-2 pr-2 text-right font-semibold">คงเหลือ</th>
+                  <th scope="col" className="py-2 pr-2 font-semibold">Min/Max</th>
+                  <th scope="col" className="py-2 pr-2 font-semibold">สถานะ</th>
+                  <th scope="col" className="py-2 pr-2 text-right font-semibold">ราคา/หน่วย</th>
+                  <th scope="col" className="py-2 text-right font-semibold">มูลค่า</th>
                 </tr>
               </thead>
               <tbody>
@@ -369,12 +369,12 @@ export default function SpareBalancesPage() {
                       <table className="w-full text-sm">
                         <thead>
                           <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
-                            <th className="py-1 pr-2 font-semibold">ใบแจ้งซ่อม</th>
-                            <th className="py-1 pr-2 font-semibold">งาน</th>
-                            <th className="py-1 pr-2 text-right font-semibold">เบิก</th>
-                            <th className="py-1 pr-2 text-right font-semibold">คืนซาก</th>
-                            <th className="py-1 pr-2 font-semibold">สถานะใบเบิก</th>
-                            <th className="py-1 font-semibold">เหตุผลคืนซาก</th>
+                            <th scope="col" className="py-1 pr-2 font-semibold">ใบแจ้งซ่อม</th>
+                            <th scope="col" className="py-1 pr-2 font-semibold">งาน</th>
+                            <th scope="col" className="py-1 pr-2 text-right font-semibold">เบิก</th>
+                            <th scope="col" className="py-1 pr-2 text-right font-semibold">คืนซาก</th>
+                            <th scope="col" className="py-1 pr-2 font-semibold">สถานะใบเบิก</th>
+                            <th scope="col" className="py-1 font-semibold">เหตุผลคืนซาก</th>
                           </tr>
                         </thead>
                         <tbody>

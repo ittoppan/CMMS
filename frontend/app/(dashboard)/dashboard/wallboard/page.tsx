@@ -1160,10 +1160,10 @@ export default function DashboardPage() {
               </colgroup>
               <thead>
                 <tr>
-                  <th>Item</th>
-                  <th className="text-right">On Hand</th>
-                  <th className="text-right">Min</th>
-                  <th className="text-right">Status</th>
+                  <th scope="col">Item</th>
+                  <th scope="col" className="text-right">On Hand</th>
+                  <th scope="col" className="text-right">Min</th>
+                  <th scope="col" className="text-right">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -1286,11 +1286,11 @@ export default function DashboardPage() {
                   </colgroup>
                   <thead>
                     <tr>
-                      <th>ใบงาน</th>
-                      <th>งาน / อุปกรณ์</th>
-                      <th>สถานะ</th>
-                      <th>ผู้รับผิดชอบ</th>
-                      <th className="tower-num">ค้างมา</th>
+                      <th scope="col">ใบงาน</th>
+                      <th scope="col">งาน / อุปกรณ์</th>
+                      <th scope="col">สถานะ</th>
+                      <th scope="col">ผู้รับผิดชอบ</th>
+                      <th scope="col" className="tower-num">ค้างมา</th>
                     </tr>
                   </thead>
                   <tbody>

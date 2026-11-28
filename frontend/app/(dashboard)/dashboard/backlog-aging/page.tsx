@@ -175,12 +175,12 @@ export default function BacklogAgingPage() {
               <table className="min-w-full text-sm">
                 <thead className="bg-muted/50 text-left text-xs font-semibold text-muted-foreground">
                   <tr>
-                    <th className="px-3 py-2">เลขที่</th>
-                    <th className="px-3 py-2">ชื่องาน</th>
-                    <th className="px-3 py-2">เครื่องจักร</th>
-                    <th className="px-3 py-2">สถานะ</th>
-                    <th className="px-3 py-2">อายุ (วัน)</th>
-                    <th className="px-3 py-2">กำหนดเสร็จ</th>
+                    <th scope="col" className="px-3 py-2">เลขที่</th>
+                    <th scope="col" className="px-3 py-2">ชื่องาน</th>
+                    <th scope="col" className="px-3 py-2">เครื่องจักร</th>
+                    <th scope="col" className="px-3 py-2">สถานะ</th>
+                    <th scope="col" className="px-3 py-2">อายุ (วัน)</th>
+                    <th scope="col" className="px-3 py-2">กำหนดเสร็จ</th>
                   </tr>
                 </thead>
                 <tbody>

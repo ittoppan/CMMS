@@ -381,9 +381,9 @@ function CostTab({ d }: { d: AdvData["cost"] | undefined }) {
              <table className="w-full min-w-[560px] text-sm">
                <thead>
                  <tr style={{ color: "var(--cmms-text-secondary)" }}>
-                   <th className="pb-2 text-left font-medium">แผนก</th>
-                  <th className="pb-2 text-right font-medium">ใบงาน</th>
-                  <th className="pb-2 text-right font-medium">รวม (บาท)</th>
+                   <th scope="col" className="pb-2 text-left font-medium">แผนก</th>
+                  <th scope="col" className="pb-2 text-right font-medium">ใบงาน</th>
+                  <th scope="col" className="pb-2 text-right font-medium">รวม (บาท)</th>
                 </tr>
               </thead>
               <tbody>
@@ -504,11 +504,11 @@ function PmBreakdownTab({ d }: { d: AdvData["pm_breakdown"] | undefined }) {
           <table className="w-full min-w-[520px] text-sm">
             <thead>
               <tr style={{ color: "var(--cmms-text-secondary)" }}>
-                <th className="pb-2 text-left font-medium">เครื่องจักร</th>
-                <th className="pb-2 text-center font-medium">PM</th>
-                <th className="pb-2 text-center font-medium">งานซ่อมรวม</th>
-                <th className="pb-2 text-center font-medium">Breakdown</th>
-                <th className="pb-2 text-center font-medium">สัดส่วน Breakdown</th>
+                <th scope="col" className="pb-2 text-left font-medium">เครื่องจักร</th>
+                <th scope="col" className="pb-2 text-center font-medium">PM</th>
+                <th scope="col" className="pb-2 text-center font-medium">งานซ่อมรวม</th>
+                <th scope="col" className="pb-2 text-center font-medium">Breakdown</th>
+                <th scope="col" className="pb-2 text-center font-medium">สัดส่วน Breakdown</th>
               </tr>
             </thead>
             <tbody>
@@ -557,9 +557,9 @@ function StockTab({ d }: { d: AdvData["stock"] | undefined }) {
              <table className="w-full min-w-[520px] text-sm">
                <thead>
                  <tr style={{ color: "var(--cmms-text-secondary)" }}>
-                   <th className="pb-2 text-left font-medium">ซัพพลายเออร์</th>
-                  <th className="pb-2 text-right font-medium">รายการ</th>
-                  <th className="pb-2 text-right font-medium">มูลค่า (บาท)</th>
+                   <th scope="col" className="pb-2 text-left font-medium">ซัพพลายเออร์</th>
+                  <th scope="col" className="pb-2 text-right font-medium">รายการ</th>
+                  <th scope="col" className="pb-2 text-right font-medium">มูลค่า (บาท)</th>
                 </tr>
               </thead>
               <tbody>
@@ -608,12 +608,12 @@ function StockTab({ d }: { d: AdvData["stock"] | undefined }) {
           <table className="w-full min-w-[560px] text-sm">
             <thead>
               <tr style={{ color: "var(--cmms-text-secondary)" }}>
-                <th className="pb-2 text-left font-medium">รหัส</th>
-                <th className="pb-2 text-left font-medium">รายการ</th>
-                <th className="pb-2 text-left font-medium">หมวด</th>
-                <th className="pb-2 text-right font-medium">คงเหลือ</th>
-                <th className="pb-2 text-right font-medium">ราคา/หน่วย</th>
-                <th className="pb-2 text-right font-medium">สถานะ</th>
+                <th scope="col" className="pb-2 text-left font-medium">รหัส</th>
+                <th scope="col" className="pb-2 text-left font-medium">รายการ</th>
+                <th scope="col" className="pb-2 text-left font-medium">หมวด</th>
+                <th scope="col" className="pb-2 text-right font-medium">คงเหลือ</th>
+                <th scope="col" className="pb-2 text-right font-medium">ราคา/หน่วย</th>
+                <th scope="col" className="pb-2 text-right font-medium">สถานะ</th>
               </tr>
             </thead>
             <tbody>
@@ -666,13 +666,13 @@ function TechTab({ d }: { d: AdvData["tech"] | undefined }) {
           <table className="w-full min-w-[640px] text-sm">
             <thead>
               <tr style={{ color: "var(--cmms-text-secondary)" }}>
-                <th className="pb-2 text-left font-medium">ช่าง</th>
-                <th className="pb-2 text-center font-medium">งานรวม</th>
-                <th className="pb-2 text-center font-medium">เสร็จ</th>
-                <th className="pb-2 text-center font-medium">ค้าง</th>
-                <th className="pb-2 text-right font-medium">เวลาเฉลี่ย/งาน</th>
-                <th className="pb-2 text-right font-medium">downtime</th>
-                <th className="pb-2 text-right font-medium">ค่าใช้จ่าย</th>
+                <th scope="col" className="pb-2 text-left font-medium">ช่าง</th>
+                <th scope="col" className="pb-2 text-center font-medium">งานรวม</th>
+                <th scope="col" className="pb-2 text-center font-medium">เสร็จ</th>
+                <th scope="col" className="pb-2 text-center font-medium">ค้าง</th>
+                <th scope="col" className="pb-2 text-right font-medium">เวลาเฉลี่ย/งาน</th>
+                <th scope="col" className="pb-2 text-right font-medium">downtime</th>
+                <th scope="col" className="pb-2 text-right font-medium">ค่าใช้จ่าย</th>
               </tr>
             </thead>
             <tbody>
@@ -765,11 +765,11 @@ function CalibrationTab({ d }: { d: AdvData["calibration"] | undefined }) {
             <table className="w-full min-w-[540px] text-sm">
               <thead>
                 <tr style={{ color: "var(--cmms-text-secondary)" }}>
-                  <th className="pb-2 text-left font-medium">เครื่องจักร</th>
-                  <th className="pb-2 text-center font-medium">ประเภท</th>
-                  <th className="pb-2 text-right font-medium">ถึงกำหนด</th>
-                  <th className="pb-2 text-right font-medium">สถานะ</th>
-                  <th className="pb-2 text-right font-medium">ค่าใช้จ่าย</th>
+                  <th scope="col" className="pb-2 text-left font-medium">เครื่องจักร</th>
+                  <th scope="col" className="pb-2 text-center font-medium">ประเภท</th>
+                  <th scope="col" className="pb-2 text-right font-medium">ถึงกำหนด</th>
+                  <th scope="col" className="pb-2 text-right font-medium">สถานะ</th>
+                  <th scope="col" className="pb-2 text-right font-medium">ค่าใช้จ่าย</th>
                 </tr>
               </thead>
               <tbody>

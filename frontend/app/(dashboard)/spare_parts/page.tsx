@@ -1374,11 +1374,11 @@ export default function SparePartsPage() {
                 <table className="w-full text-sm">
                   <thead className="sticky top-0 bg-card">
                     <tr className="border-b border-border text-left text-muted-foreground">
-                      <th className="px-3 py-2 font-medium">เวลา</th>
-                      <th className="px-3 py-2 font-medium">ประเภท</th>
-                      <th className="px-3 py-2 font-medium text-right">จำนวน</th>
-                      <th className="px-3 py-2 font-medium text-right">ก่อน→หลัง</th>
-                      <th className="px-3 py-2 font-medium">อ้างอิง/หมายเหตุ</th>
+                      <th scope="col" className="px-3 py-2 font-medium">เวลา</th>
+                      <th scope="col" className="px-3 py-2 font-medium">ประเภท</th>
+                      <th scope="col" className="px-3 py-2 font-medium text-right">จำนวน</th>
+                      <th scope="col" className="px-3 py-2 font-medium text-right">ก่อน→หลัง</th>
+                      <th scope="col" className="px-3 py-2 font-medium">อ้างอิง/หมายเหตุ</th>
                     </tr>
                   </thead>
                   <tbody>

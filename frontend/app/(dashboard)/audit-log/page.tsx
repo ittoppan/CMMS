@@ -354,12 +354,12 @@ export default function AuditLogPage() {
                   <table className="w-full min-w-[720px] text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                      <th className="px-3 py-2 font-semibold">เวลา (GMT+7)</th>
-                      <th className="px-3 py-2 font-semibold">ผู้ใช้</th>
-                      <th className="px-3 py-2 font-semibold">Action</th>
-                      <th className="px-3 py-2 font-semibold">ประเภท / เลขที่</th>
-                      <th className="px-3 py-2 font-semibold">คำอธิบาย</th>
-                      <th className="px-3 py-2 font-semibold">ระดับ</th>
+                      <th scope="col" className="px-3 py-2 font-semibold">เวลา (GMT+7)</th>
+                      <th scope="col" className="px-3 py-2 font-semibold">ผู้ใช้</th>
+                      <th scope="col" className="px-3 py-2 font-semibold">Action</th>
+                      <th scope="col" className="px-3 py-2 font-semibold">ประเภท / เลขที่</th>
+                      <th scope="col" className="px-3 py-2 font-semibold">คำอธิบาย</th>
+                      <th scope="col" className="px-3 py-2 font-semibold">ระดับ</th>
                     </tr>
                   </thead>
                   <tbody>

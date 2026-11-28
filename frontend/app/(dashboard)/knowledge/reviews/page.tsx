@@ -305,11 +305,11 @@ export default function KnowledgeReviewsPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                      <th className="px-4 py-2.5">บทความ</th>
-                      <th className="px-4 py-2.5">สถานะ</th>
-                      <th className="px-4 py-2.5">ครบกำหนด</th>
-                      <th className="px-4 py-2.5">เหลือ</th>
-                      <th className="px-4 py-2.5 text-right">เปิด</th>
+                      <th scope="col" className="px-4 py-2.5">บทความ</th>
+                      <th scope="col" className="px-4 py-2.5">สถานะ</th>
+                      <th scope="col" className="px-4 py-2.5">ครบกำหนด</th>
+                      <th scope="col" className="px-4 py-2.5">เหลือ</th>
+                      <th scope="col" className="px-4 py-2.5 text-right">เปิด</th>
                     </tr>
                   </thead>
                   <tbody>

@@ -118,12 +118,12 @@ export default function SupervisorVerifyPage() {
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b bg-[var(--cmms-bg-muted)] text-xs uppercase text-[var(--cmms-text-muted)]">
-                <th className="px-3 py-2.5">งาน</th>
-                <th className="px-3 py-2.5">เครื่องจักร</th>
-                <th className="px-3 py-2.5">ความสำคัญ</th>
-                <th className="px-3 py-2.5">สถานะ</th>
-                <th className="px-3 py-2.5">กำหนดเสร็จ</th>
-                <th className="px-3 py-2.5">ดำเนินการ</th>
+                <th scope="col" className="px-3 py-2.5">งาน</th>
+                <th scope="col" className="px-3 py-2.5">เครื่องจักร</th>
+                <th scope="col" className="px-3 py-2.5">ความสำคัญ</th>
+                <th scope="col" className="px-3 py-2.5">สถานะ</th>
+                <th scope="col" className="px-3 py-2.5">กำหนดเสร็จ</th>
+                <th scope="col" className="px-3 py-2.5">ดำเนินการ</th>
               </tr>
             </thead>
             <tbody>
@@ -145,12 +145,12 @@ export default function SupervisorVerifyPage() {
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b bg-[var(--cmms-bg-muted)] text-xs uppercase text-[var(--cmms-text-muted)]">
-                <th className="px-3 py-2.5">งาน</th>
-                <th className="px-3 py-2.5">เครื่องจักร</th>
-                <th className="px-3 py-2.5">ความสำคัญ</th>
-                <th className="px-3 py-2.5">สถานะ</th>
-                <th className="px-3 py-2.5">กำหนดเสร็จ</th>
-                <th className="px-3 py-2.5">ดำเนินการ</th>
+                <th scope="col" className="px-3 py-2.5">งาน</th>
+                <th scope="col" className="px-3 py-2.5">เครื่องจักร</th>
+                <th scope="col" className="px-3 py-2.5">ความสำคัญ</th>
+                <th scope="col" className="px-3 py-2.5">สถานะ</th>
+                <th scope="col" className="px-3 py-2.5">กำหนดเสร็จ</th>
+                <th scope="col" className="px-3 py-2.5">ดำเนินการ</th>
               </tr>
             </thead>
             <tbody>

@@ -248,12 +248,12 @@ export default function KnowledgeUsagePage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                      <th className="px-4 py-2.5">บทความ</th>
-                      <th className="px-4 py-2.5">การกระทำ</th>
-                      <th className="px-4 py-2.5">คะแนน</th>
-                      <th className="px-4 py-2.5">ผู้ใช้</th>
-                      <th className="px-4 py-2.5">อุปกรณ์</th>
-                      <th className="px-4 py-2.5">เวลา</th>
+                      <th scope="col" className="px-4 py-2.5">บทความ</th>
+                      <th scope="col" className="px-4 py-2.5">การกระทำ</th>
+                      <th scope="col" className="px-4 py-2.5">คะแนน</th>
+                      <th scope="col" className="px-4 py-2.5">ผู้ใช้</th>
+                      <th scope="col" className="px-4 py-2.5">อุปกรณ์</th>
+                      <th scope="col" className="px-4 py-2.5">เวลา</th>
                     </tr>
                   </thead>
                   <tbody>

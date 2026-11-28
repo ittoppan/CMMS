@@ -204,13 +204,13 @@ export default function SpareReturnsPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
-                      <th className="py-2 pr-2 font-semibold">รหัส / ชื่ออะไหล่</th>
-                      <th className="py-2 pr-2 font-semibold">ใบแจ้งซ่อม</th>
-                      <th className="py-2 pr-2 text-right font-semibold">เบิก</th>
-                      <th className="py-2 pr-2 text-right font-semibold">คืนซาก</th>
-                      <th className="py-2 pr-2 font-semibold">เหตุผล</th>
-                      <th className="py-2 pr-2 font-semibold">ผู้บันทึก</th>
-                      <th className="py-2 font-semibold">วันที่</th>
+                      <th scope="col" className="py-2 pr-2 font-semibold">รหัส / ชื่ออะไหล่</th>
+                      <th scope="col" className="py-2 pr-2 font-semibold">ใบแจ้งซ่อม</th>
+                      <th scope="col" className="py-2 pr-2 text-right font-semibold">เบิก</th>
+                      <th scope="col" className="py-2 pr-2 text-right font-semibold">คืนซาก</th>
+                      <th scope="col" className="py-2 pr-2 font-semibold">เหตุผล</th>
+                      <th scope="col" className="py-2 pr-2 font-semibold">ผู้บันทึก</th>
+                      <th scope="col" className="py-2 font-semibold">วันที่</th>
                     </tr>
                   </thead>
                   <tbody>

@@ -278,13 +278,13 @@ export default function KnowledgeGapsPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                      <th className="px-4 py-2.5">คำค้นที่ไม่เจอ</th>
-                      <th className="px-4 py-2.5">พบครั้ง</th>
-                      <th className="px-4 py-2.5">สถานะ</th>
-                      <th className="px-4 py-2.5">ความสำคัญ</th>
-                      <th className="px-4 py-2.5">เหตุผล / ผู้รับผิดชอบ</th>
-                      <th className="px-4 py-2.5">พบล่าสุด</th>
-                      <th className="px-4 py-2.5 text-right">จัดการ</th>
+                      <th scope="col" className="px-4 py-2.5">คำค้นที่ไม่เจอ</th>
+                      <th scope="col" className="px-4 py-2.5">พบครั้ง</th>
+                      <th scope="col" className="px-4 py-2.5">สถานะ</th>
+                      <th scope="col" className="px-4 py-2.5">ความสำคัญ</th>
+                      <th scope="col" className="px-4 py-2.5">เหตุผล / ผู้รับผิดชอบ</th>
+                      <th scope="col" className="px-4 py-2.5">พบล่าสุด</th>
+                      <th scope="col" className="px-4 py-2.5 text-right">จัดการ</th>
                     </tr>
                   </thead>
                   <tbody>

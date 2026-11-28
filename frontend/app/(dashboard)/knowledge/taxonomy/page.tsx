@@ -244,11 +244,11 @@ export default function KnowledgeTaxonomyPage() {
                     <table className="w-full min-w-[560px] text-sm">
                       <thead>
                         <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                          <th className="px-4 py-2.5">รหัส</th>
-                          <th className="px-4 py-2.5">ชื่อ</th>
-                          <th className="px-4 py-2.5">บทความ</th>
-                          <th className="px-4 py-2.5">สถานะ</th>
-                          <th className="px-4 py-2.5 text-right">แก้ไข</th>
+                          <th scope="col" className="px-4 py-2.5">รหัส</th>
+                          <th scope="col" className="px-4 py-2.5">ชื่อ</th>
+                          <th scope="col" className="px-4 py-2.5">บทความ</th>
+                          <th scope="col" className="px-4 py-2.5">สถานะ</th>
+                          <th scope="col" className="px-4 py-2.5 text-right">แก้ไข</th>
                         </tr>
                       </thead>
                       <tbody>

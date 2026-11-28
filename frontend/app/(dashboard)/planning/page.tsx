@@ -755,21 +755,21 @@ export default function PlanningCenterPage() {
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b text-xs uppercase text-[var(--cmms-text-muted)]">
-                  {canPlan && <th className="w-10 px-3 py-2"><Checkbox aria-label="เลือกทั้งหมด" checked={selectableItems.length > 0 && selectableItems.every((w) => selected.has(w.id))} onCheckedChange={() => {
+                  {canPlan && <th scope="col" className="w-10 px-3 py-2"><Checkbox aria-label="เลือกทั้งหมด" checked={selectableItems.length > 0 && selectableItems.every((w) => selected.has(w.id))} onCheckedChange={() => {
                     const all = new Set(selected);
                     if (selectableItems.every((w) => selected.has(w.id))) selectableItems.forEach((w) => all.delete(w.id));
                     else selectableItems.forEach((w) => all.add(w.id));
                     setSelected(all);
                   }} /></th>}
-                  <th className="px-3 py-2">งาน</th>
-                  <th className="px-3 py-2">เครื่องจักร</th>
-                  <th className="px-3 py-2">กลุ่ม</th>
-                  <th className="px-3 py-2">ความพร้อม</th>
-                  <th className="px-3 py-2">ความสำคัญ</th>
-                  <th className="px-3 py-2">SLA</th>
-                  <th className="px-3 py-2">ระยะเวลา</th>
-                  <th className="px-3 py-2">ทีม/รอบเวลา</th>
-                  <th className="px-3 py-2">ดำเนินการ</th>
+                  <th scope="col" className="px-3 py-2">งาน</th>
+                  <th scope="col" className="px-3 py-2">เครื่องจักร</th>
+                  <th scope="col" className="px-3 py-2">กลุ่ม</th>
+                  <th scope="col" className="px-3 py-2">ความพร้อม</th>
+                  <th scope="col" className="px-3 py-2">ความสำคัญ</th>
+                  <th scope="col" className="px-3 py-2">SLA</th>
+                  <th scope="col" className="px-3 py-2">ระยะเวลา</th>
+                  <th scope="col" className="px-3 py-2">ทีม/รอบเวลา</th>
+                  <th scope="col" className="px-3 py-2">ดำเนินการ</th>
                 </tr>
               </thead>
               <tbody>

@@ -192,14 +192,14 @@ export default function WorkPermitPage() {
               <table className="w-full min-w-[860px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-[var(--cmms-border)] text-xs font-semibold text-[var(--cmms-text-secondary)]">
-                    <th className="px-3 py-2">เลขที่ใบอนุญาต</th>
-                    <th className="px-3 py-2">ประเภท</th>
-                    <th className="px-3 py-2">ระดับเสี่ยง</th>
-                    <th className="px-3 py-2">เครื่องจักร / พื้นที่</th>
-                    <th className="px-3 py-2">ผู้ขอ</th>
-                    <th className="px-3 py-2">เวลาใช้งาน</th>
-                    <th className="px-3 py-2">สถานะ</th>
-                    <th className="px-3 py-2" />
+                    <th scope="col" className="px-3 py-2">เลขที่ใบอนุญาต</th>
+                    <th scope="col" className="px-3 py-2">ประเภท</th>
+                    <th scope="col" className="px-3 py-2">ระดับเสี่ยง</th>
+                    <th scope="col" className="px-3 py-2">เครื่องจักร / พื้นที่</th>
+                    <th scope="col" className="px-3 py-2">ผู้ขอ</th>
+                    <th scope="col" className="px-3 py-2">เวลาใช้งาน</th>
+                    <th scope="col" className="px-3 py-2">สถานะ</th>
+                    <th scope="col" className="px-3 py-2"><span className="sr-only">การกระทำ</span></th>
                   </tr>
                 </thead>
                 <tbody>

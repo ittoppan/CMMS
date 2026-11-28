@@ -306,8 +306,8 @@ export default function PermitDetailPage() {
                   <table className="w-full min-w-[640px] text-left text-sm">
                     <thead>
                       <tr className="border-b border-[var(--cmms-border)] text-xs font-semibold text-[var(--cmms-text-secondary)]">
-                        <th className="px-3 py-2">#</th><th className="px-3 py-2">อันตราย</th><th className="px-3 py-2">สาเหตุ/ผลกระทบ</th>
-                        <th className="px-3 py-2">L</th><th className="px-3 py-2">S</th><th className="px-3 py-2">Score</th><th className="px-3 py-2">ระดับ</th>
+                        <th scope="col" className="px-3 py-2">#</th><th scope="col" className="px-3 py-2">อันตราย</th><th scope="col" className="px-3 py-2">สาเหตุ/ผลกระทบ</th>
+                        <th scope="col" className="px-3 py-2">L</th><th scope="col" className="px-3 py-2">S</th><th scope="col" className="px-3 py-2">Score</th><th scope="col" className="px-3 py-2">ระดับ</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -753,13 +753,13 @@ function Modals({ modal, setModal, p, cfg, opts, run, users, userById, canRunWor
               <table className="w-full min-w-[560px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-[var(--cmms-border)] text-xs uppercase text-[var(--cmms-text-secondary)]">
-                    <th className="px-2 py-1.5">อันตราย *</th>
-                    <th className="px-2 py-1.5">L</th>
-                    <th className="px-2 py-1.5">S</th>
-                    <th className="px-2 py-1.5">สาเหตุ</th>
-                    <th className="px-2 py-1.5">ผลกระทบ</th>
-                    <th className="px-2 py-1.5">Residual L/S</th>
-                    <th className="px-2 py-1.5" />
+                    <th scope="col" className="px-2 py-1.5">อันตราย *</th>
+                    <th scope="col" className="px-2 py-1.5">L</th>
+                    <th scope="col" className="px-2 py-1.5">S</th>
+                    <th scope="col" className="px-2 py-1.5">สาเหตุ</th>
+                    <th scope="col" className="px-2 py-1.5">ผลกระทบ</th>
+                    <th scope="col" className="px-2 py-1.5">Residual L/S</th>
+                    <th scope="col" className="px-2 py-1.5"><span className="sr-only">การกระทำ</span></th>
                   </tr>
                 </thead>
                 <tbody>

@@ -426,11 +426,11 @@ export default function ContractorDetailPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                      <th className="px-4 py-2.5">ประเภท</th>
-                      <th className="px-4 py-2.5">เลขที่เอกสาร</th>
-                      <th className="px-4 py-2.5">ออกเมื่อ</th>
-                      <th className="px-4 py-2.5">หมดอายุ</th>
-                      <th className="px-4 py-2.5">สถานะ</th>
+                      <th scope="col" className="px-4 py-2.5">ประเภท</th>
+                      <th scope="col" className="px-4 py-2.5">เลขที่เอกสาร</th>
+                      <th scope="col" className="px-4 py-2.5">ออกเมื่อ</th>
+                      <th scope="col" className="px-4 py-2.5">หมดอายุ</th>
+                      <th scope="col" className="px-4 py-2.5">สถานะ</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -515,11 +515,11 @@ export default function ContractorDetailPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                      <th className="px-4 py-2.5">สัญญา</th>
-                      <th className="px-4 py-2.5">ประเภท</th>
-                      <th className="px-4 py-2.5">วงเงิน</th>
-                      <th className="px-4 py-2.5">ระยะเวลา</th>
-                      <th className="px-4 py-2.5">สถานะ</th>
+                      <th scope="col" className="px-4 py-2.5">สัญญา</th>
+                      <th scope="col" className="px-4 py-2.5">ประเภท</th>
+                      <th scope="col" className="px-4 py-2.5">วงเงิน</th>
+                      <th scope="col" className="px-4 py-2.5">ระยะเวลา</th>
+                      <th scope="col" className="px-4 py-2.5">สถานะ</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -566,12 +566,12 @@ export default function ContractorDetailPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                      <th className="px-4 py-2.5">เลขที่งาน</th>
-                      <th className="px-4 py-2.5">หัวข้อ</th>
-                      <th className="px-4 py-2.5">หมวด</th>
-                      <th className="px-4 py-2.5">ราคา</th>
-                      <th className="px-4 py-2.5">สถานะ</th>
-                      <th className="px-4 py-2.5">กำหนดแล้วเสร็จ</th>
+                      <th scope="col" className="px-4 py-2.5">เลขที่งาน</th>
+                      <th scope="col" className="px-4 py-2.5">หัวข้อ</th>
+                      <th scope="col" className="px-4 py-2.5">หมวด</th>
+                      <th scope="col" className="px-4 py-2.5">ราคา</th>
+                      <th scope="col" className="px-4 py-2.5">สถานะ</th>
+                      <th scope="col" className="px-4 py-2.5">กำหนดแล้วเสร็จ</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -613,11 +613,11 @@ export default function ContractorDetailPage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                        <th className="px-4 py-2.5">เลขที่</th>
-                        <th className="px-4 py-2.5">ประเภท</th>
-                        <th className="px-4 py-2.5">ระดับเสี่ยง</th>
-                        <th className="px-4 py-2.5">หมดอายุ</th>
-                        <th className="px-4 py-2.5">สถานะ</th>
+                        <th scope="col" className="px-4 py-2.5">เลขที่</th>
+                        <th scope="col" className="px-4 py-2.5">ประเภท</th>
+                        <th scope="col" className="px-4 py-2.5">ระดับเสี่ยง</th>
+                        <th scope="col" className="px-4 py-2.5">หมดอายุ</th>
+                        <th scope="col" className="px-4 py-2.5">สถานะ</th>
                       </tr>
                     </thead>
                     <tbody>

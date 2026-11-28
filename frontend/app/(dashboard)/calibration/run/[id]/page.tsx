@@ -293,13 +293,13 @@ export default function RunDetailPage() {
                 <table className="w-full min-w-[720px] text-sm">
                   <thead>
                     <tr className="border-b bg-muted/50 text-left text-xs text-muted-foreground">
-                      <th className="px-3 py-2">จุดวัด</th>
-                      <th className="px-3 py-2">ค่าอ้างอิง</th>
-                      <th className="px-3 py-2">ค่าที่วัดได้</th>
-                      <th className="px-3 py-2">เกณฑ์ยอมรับ (±)</th>
-                      <th className="px-3 py-2">Error (อัตโนมัติ)</th>
-                      <th className="px-3 py-2">ผล (อัตโนมัติ)</th>
-                      <th className="px-3 py-2">จุดวิกฤต</th>
+                      <th scope="col" className="px-3 py-2">จุดวัด</th>
+                      <th scope="col" className="px-3 py-2">ค่าอ้างอิง</th>
+                      <th scope="col" className="px-3 py-2">ค่าที่วัดได้</th>
+                      <th scope="col" className="px-3 py-2">เกณฑ์ยอมรับ (±)</th>
+                      <th scope="col" className="px-3 py-2">Error (อัตโนมัติ)</th>
+                      <th scope="col" className="px-3 py-2">ผล (อัตโนมัติ)</th>
+                      <th scope="col" className="px-3 py-2">จุดวิกฤต</th>
                     </tr>
                   </thead>
                   <tbody>{points.map(renderPointRow)}</tbody>

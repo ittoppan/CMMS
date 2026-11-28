@@ -1422,11 +1422,11 @@ export default function RepairViewDetailsPage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="bg-muted/60 text-left border-b border-border">
-                        <th className="p-2.5 text-xs font-semibold text-muted-foreground">Item Code</th>
-                        <th className="p-2.5 text-xs font-semibold text-muted-foreground">ชื่อรายการ</th>
-                        <th className="p-2.5 text-xs font-semibold text-muted-foreground">คงเหลือ (Sage 300)</th>
-                        <th className="p-2.5 text-xs font-semibold text-muted-foreground">ราคา/หน่วย</th>
-                        <th className="p-2.5 text-right text-xs font-semibold text-muted-foreground">เพิ่ม</th>
+                        <th scope="col" className="p-2.5 text-xs font-semibold text-muted-foreground">Item Code</th>
+                        <th scope="col" className="p-2.5 text-xs font-semibold text-muted-foreground">ชื่อรายการ</th>
+                        <th scope="col" className="p-2.5 text-xs font-semibold text-muted-foreground">คงเหลือ (Sage 300)</th>
+                        <th scope="col" className="p-2.5 text-xs font-semibold text-muted-foreground">ราคา/หน่วย</th>
+                        <th scope="col" className="p-2.5 text-right text-xs font-semibold text-muted-foreground">เพิ่ม</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border">

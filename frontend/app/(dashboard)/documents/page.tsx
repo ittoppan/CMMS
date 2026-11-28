@@ -469,13 +469,13 @@ export default function DocumentsPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                      <th className="px-4 py-2.5">เลข / ชื่อเอกสาร</th>
-                      <th className="px-4 py-2.5">ประเภท</th>
-                      <th className="px-4 py-2.5">สถานะ</th>
-                      <th className="px-4 py-2.5">ฉบับที่มีผล</th>
-                      <th className="px-4 py-2.5">เจ้าของ</th>
-                      <th className="px-4 py-2.5">ทบทวนครั้งถัดไป</th>
-                      <th className="px-4 py-2.5 text-right">เข้าดู</th>
+                      <th scope="col" className="px-4 py-2.5">เลข / ชื่อเอกสาร</th>
+                      <th scope="col" className="px-4 py-2.5">ประเภท</th>
+                      <th scope="col" className="px-4 py-2.5">สถานะ</th>
+                      <th scope="col" className="px-4 py-2.5">ฉบับที่มีผล</th>
+                      <th scope="col" className="px-4 py-2.5">เจ้าของ</th>
+                      <th scope="col" className="px-4 py-2.5">ทบทวนครั้งถัดไป</th>
+                      <th scope="col" className="px-4 py-2.5 text-right">เข้าดู</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -627,10 +627,10 @@ function MyAcks() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                <th className="px-4 py-2.5">เลข / ชื่อเอกสาร</th>
-                <th className="px-4 py-2.5">ฉบับที่มีผล</th>
-                <th className="px-4 py-2.5">กำหนดรับทราบ</th>
-                <th className="px-4 py-2.5 text-right">ดำเนินการ</th>
+                <th scope="col" className="px-4 py-2.5">เลข / ชื่อเอกสาร</th>
+                <th scope="col" className="px-4 py-2.5">ฉบับที่มีผล</th>
+                <th scope="col" className="px-4 py-2.5">กำหนดรับทราบ</th>
+                <th scope="col" className="px-4 py-2.5 text-right">ดำเนินการ</th>
               </tr>
             </thead>
             <tbody>
@@ -703,10 +703,10 @@ function QrLabelPanel() {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-              <th className="px-3 py-2">เลขเอกสาร</th>
-              <th className="px-3 py-2">ชื่อ</th>
-              <th className="px-3 py-2">payload</th>
-              <th className="px-3 py-2">มีฉบับที่มีผล</th>
+              <th scope="col" className="px-3 py-2">เลขเอกสาร</th>
+              <th scope="col" className="px-3 py-2">ชื่อ</th>
+              <th scope="col" className="px-3 py-2">payload</th>
+              <th scope="col" className="px-3 py-2">มีฉบับที่มีผล</th>
             </tr>
           </thead>
           <tbody>

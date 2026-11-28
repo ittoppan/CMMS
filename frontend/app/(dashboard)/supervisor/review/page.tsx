@@ -198,15 +198,15 @@ export default function SupervisorReviewPage() {
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b bg-[var(--cmms-bg-muted)] text-xs uppercase text-[var(--cmms-text-muted)]">
-                <th className="px-3 py-2.5">เลขที่คำขอ</th>
-                <th className="px-3 py-2.5">เรื่อง</th>
-                <th className="px-3 py-2.5">เครื่องจักร</th>
-                <th className="px-3 py-2.5">ความสำคัญ</th>
-                <th className="px-3 py-2.5">สถานะ</th>
-                <th className="px-3 py-2.5">ผู้แจ้ง</th>
-                <th className="px-3 py-2.5">วันที่</th>
-                <th className="px-3 py-2.5">ใบสั่งงาน</th>
-                <th className="px-3 py-2.5">ดำเนินการ</th>
+                <th scope="col" className="px-3 py-2.5">เลขที่คำขอ</th>
+                <th scope="col" className="px-3 py-2.5">เรื่อง</th>
+                <th scope="col" className="px-3 py-2.5">เครื่องจักร</th>
+                <th scope="col" className="px-3 py-2.5">ความสำคัญ</th>
+                <th scope="col" className="px-3 py-2.5">สถานะ</th>
+                <th scope="col" className="px-3 py-2.5">ผู้แจ้ง</th>
+                <th scope="col" className="px-3 py-2.5">วันที่</th>
+                <th scope="col" className="px-3 py-2.5">ใบสั่งงาน</th>
+                <th scope="col" className="px-3 py-2.5">ดำเนินการ</th>
               </tr>
             </thead>
             <tbody>

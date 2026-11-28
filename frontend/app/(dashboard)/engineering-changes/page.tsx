@@ -248,13 +248,13 @@ export default function EngineeringChangesPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                      <th className="px-4 py-2.5">เลขที่ / เรื่อง</th>
-                      <th className="px-4 py-2.5">ประเภท</th>
-                      <th className="px-4 py-2.5">ความสำคัญ</th>
-                      <th className="px-4 py-2.5">สถานะ</th>
-                      <th className="px-4 py-2.5">ผลกระทบค้าง</th>
-                      <th className="px-4 py-2.5">กำหนดเสร็จ</th>
-                      <th className="px-4 py-2.5 text-right">เข้าดู</th>
+                      <th scope="col" className="px-4 py-2.5">เลขที่ / เรื่อง</th>
+                      <th scope="col" className="px-4 py-2.5">ประเภท</th>
+                      <th scope="col" className="px-4 py-2.5">ความสำคัญ</th>
+                      <th scope="col" className="px-4 py-2.5">สถานะ</th>
+                      <th scope="col" className="px-4 py-2.5">ผลกระทบค้าง</th>
+                      <th scope="col" className="px-4 py-2.5">กำหนดเสร็จ</th>
+                      <th scope="col" className="px-4 py-2.5 text-right">เข้าดู</th>
                     </tr>
                   </thead>
                   <tbody>

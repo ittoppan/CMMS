@@ -196,11 +196,11 @@ export default function SupervisorPlanPage() {
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b text-xs uppercase text-[var(--cmms-text-muted)]">
-                  <th className="px-3 py-2">ช่าง</th>
-                  <th className="px-3 py-2">งานค้าง (open)</th>
-                  <th className="px-3 py-2">งานวันนี้</th>
-                  <th className="px-3 py-2">ชั่วโมงวางแผนวันนี้</th>
-                  <th className="px-3 py-2">เหลือรับงาน (8 ชม.)</th>
+                  <th scope="col" className="px-3 py-2">ช่าง</th>
+                  <th scope="col" className="px-3 py-2">งานค้าง (open)</th>
+                  <th scope="col" className="px-3 py-2">งานวันนี้</th>
+                  <th scope="col" className="px-3 py-2">ชั่วโมงวางแผนวันนี้</th>
+                  <th scope="col" className="px-3 py-2">เหลือรับงาน (8 ชม.)</th>
                 </tr>
               </thead>
               <tbody>
@@ -251,12 +251,12 @@ export default function SupervisorPlanPage() {
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b text-xs uppercase text-[var(--cmms-text-muted)]">
-                  <th className="px-3 py-2">เริ่ม</th>
-                  <th className="px-3 py-2">สิ้นสุด</th>
-                  <th className="px-3 py-2">งาน</th>
-                  <th className="px-3 py-2">เครื่อง</th>
-                  <th className="px-3 py-2">ทีม</th>
-                  <th className="px-3 py-2">สถานะ</th>
+                  <th scope="col" className="px-3 py-2">เริ่ม</th>
+                  <th scope="col" className="px-3 py-2">สิ้นสุด</th>
+                  <th scope="col" className="px-3 py-2">งาน</th>
+                  <th scope="col" className="px-3 py-2">เครื่อง</th>
+                  <th scope="col" className="px-3 py-2">ทีม</th>
+                  <th scope="col" className="px-3 py-2">สถานะ</th>
                 </tr>
               </thead>
               <tbody>
@@ -300,11 +300,11 @@ export default function SupervisorPlanPage() {
               <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b text-xs uppercase text-[var(--cmms-text-muted)]">
-                    <th className="px-3 py-2">งาน</th>
-                    <th className="px-3 py-2">เครื่อง</th>
-                    <th className="px-3 py-2">ความสำคัญ</th>
-                    <th className="px-3 py-2">สถานะ</th>
-                    <th className="px-3 py-2">ดำเนินการ</th>
+                    <th scope="col" className="px-3 py-2">งาน</th>
+                    <th scope="col" className="px-3 py-2">เครื่อง</th>
+                    <th scope="col" className="px-3 py-2">ความสำคัญ</th>
+                    <th scope="col" className="px-3 py-2">สถานะ</th>
+                    <th scope="col" className="px-3 py-2">ดำเนินการ</th>
                   </tr>
                 </thead>
                 <tbody>

@@ -640,11 +640,11 @@ export default function DocumentDetailPage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                        <th className="px-4 py-2.5">ผู้รับทราบ</th>
-                        <th className="px-4 py-2.5">สถานะ</th>
-                        <th className="px-4 py-2.5">วิธีรับทราบ</th>
-                        <th className="px-4 py-2.5">กำหนด</th>
-                        <th className="px-4 py-2.5">รับทราบเมื่อ</th>
+                        <th scope="col" className="px-4 py-2.5">ผู้รับทราบ</th>
+                        <th scope="col" className="px-4 py-2.5">สถานะ</th>
+                        <th scope="col" className="px-4 py-2.5">วิธีรับทราบ</th>
+                        <th scope="col" className="px-4 py-2.5">กำหนด</th>
+                        <th scope="col" className="px-4 py-2.5">รับทราบเมื่อ</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -690,10 +690,10 @@ export default function DocumentDetailPage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                        <th className="px-4 py-2.5">ประเภท</th>
-                        <th className="px-4 py-2.5">ระบบ/เอนทิตี</th>
-                        <th className="px-4 py-2.5">รายละเอียด</th>
-                        <th className="px-4 py-2.5">สถานะ</th>
+                        <th scope="col" className="px-4 py-2.5">ประเภท</th>
+                        <th scope="col" className="px-4 py-2.5">ระบบ/เอนทิตี</th>
+                        <th scope="col" className="px-4 py-2.5">รายละเอียด</th>
+                        <th scope="col" className="px-4 py-2.5">สถานะ</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -730,10 +730,10 @@ export default function DocumentDetailPage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
-                        <th className="px-4 py-2.5">หลักสูตร</th>
-                        <th className="px-4 py-2.5">เกณฑ์ผ่าน</th>
-                        <th className="px-4 py-2.5">ผล</th>
-                        <th className="px-4 py-2.5">กำหนดส่ง</th>
+                        <th scope="col" className="px-4 py-2.5">หลักสูตร</th>
+                        <th scope="col" className="px-4 py-2.5">เกณฑ์ผ่าน</th>
+                        <th scope="col" className="px-4 py-2.5">ผล</th>
+                        <th scope="col" className="px-4 py-2.5">กำหนดส่ง</th>
                       </tr>
                     </thead>
                     <tbody>

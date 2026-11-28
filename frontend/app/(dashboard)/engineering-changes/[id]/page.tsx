@@ -539,11 +539,11 @@ export default function EngineeringChangeDetailPage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold  text-muted-foreground">
-                        <th className="px-4 py-2.5">ขั้นที่</th>
-                        <th className="px-4 py-2.5">ผู้อนุมัติ</th>
-                        <th className="px-4 py-2.5">ผล</th>
-                        <th className="px-4 py-2.5">กำหนด</th>
-                        <th className="px-4 py-2.5">ตัดสินเมื่อ</th>
+                        <th scope="col" className="px-4 py-2.5">ขั้นที่</th>
+                        <th scope="col" className="px-4 py-2.5">ผู้อนุมัติ</th>
+                        <th scope="col" className="px-4 py-2.5">ผล</th>
+                        <th scope="col" className="px-4 py-2.5">กำหนด</th>
+                        <th scope="col" className="px-4 py-2.5">ตัดสินเมื่อ</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -585,11 +585,11 @@ export default function EngineeringChangeDetailPage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold  text-muted-foreground">
-                        <th className="px-4 py-2.5">รอบ</th>
-                        <th className="px-4 py-2.5">ผล</th>
-                        <th className="px-4 py-2.5">วิธีตรวจสอบ</th>
-                        <th className="px-4 py-2.5">หมายเหตุ</th>
-                        <th className="px-4 py-2.5">ผู้ตรวจ</th>
+                        <th scope="col" className="px-4 py-2.5">รอบ</th>
+                        <th scope="col" className="px-4 py-2.5">ผล</th>
+                        <th scope="col" className="px-4 py-2.5">วิธีตรวจสอบ</th>
+                        <th scope="col" className="px-4 py-2.5">หมายเหตุ</th>
+                        <th scope="col" className="px-4 py-2.5">ผู้ตรวจ</th>
                       </tr>
                     </thead>
                     <tbody>

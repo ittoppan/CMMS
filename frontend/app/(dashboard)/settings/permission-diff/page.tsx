@@ -115,10 +115,10 @@ export default function PermissionDiffPage() {
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="border-b">
-                          <th className="text-left p-2">เมนู</th>
-                          <th className="text-left p-2">href key</th>
-                          <th className="text-left p-2">module</th>
-                          <th className="text-left p-2">API view</th>
+                          <th scope="col" className="text-left p-2">เมนู</th>
+                          <th scope="col" className="text-left p-2">href key</th>
+                          <th scope="col" className="text-left p-2">module</th>
+                          <th scope="col" className="text-left p-2">API view</th>
                         </tr>
                       </thead>
                       <tbody>

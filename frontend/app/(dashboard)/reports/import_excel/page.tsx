@@ -474,7 +474,7 @@ export default function ImportExcelPage() {
                 <div className="space-y-2">
                   <div className="overflow-x-auto rounded-xl border border-[var(--cmms-border)]">
                     <table className="w-full min-w-[720px] text-sm">
-                      <thead><tr className="border-b border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] text-left"><th className="px-3 py-2 font-semibold">คอลัมน์ในแม่แบบ</th>{meta.columns.map((c) => (<th key={c} className={"whitespace-nowrap px-3 py-2 font-semibold " + (meta.required.includes(c) ? "text-[var(--cmms-danger)]" : "")}>{c}{meta.required.includes(c) ? <span className="text-destructive" aria-hidden="true"> *</span> : null}</th>))}</tr></thead>
+                      <thead><tr className="border-b border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] text-left"><th scope="col" className="px-3 py-2 font-semibold">คอลัมน์ในแม่แบบ</th>{meta.columns.map((c) => (<th scope="col" key={c} className={"whitespace-nowrap px-3 py-2 font-semibold " + (meta.required.includes(c) ? "text-[var(--cmms-danger)]" : "")}>{c}{meta.required.includes(c) ? " *" : ""}</th>))}</tr></thead>
                       <tbody><tr className="bg-[var(--cmms-bg-card)]"><td className="px-3 py-2 font-semibold text-[var(--cmms-text-secondary)]">ตัวอย่าง</td>{meta.columns.map((c) => (<td key={c} className={"max-w-[180px] truncate px-3 py-2 " + (meta.required.includes(c) ? "font-medium text-[var(--cmms-text-primary)]" : "text-[var(--cmms-text-secondary)]")}>{meta.sample[c] ?? (meta.required.includes(c) ? "ต้องระบุ" : "—")}</td>))}</tr></tbody>
                     </table>
                   </div>
@@ -551,7 +551,7 @@ export default function ImportExcelPage() {
 
             <div className="overflow-x-auto rounded-xl border border-[var(--cmms-border)]">
               <table className="w-full min-w-[720px] text-sm">
-                <thead><tr className="border-b border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] text-left"><th className="px-3 py-2 font-semibold">แถว</th><th className="px-3 py-2 font-semibold">สถานะ</th><th className="px-3 py-2 font-semibold">การดำเนินการ</th>{val.headers.map((h) => (<th key={h.label} className="px-3 py-2 font-semibold">{h.label}{h.required ? <span className="text-destructive" aria-hidden="true"> *</span> : null}</th>))}<th className="px-3 py-2 font-semibold">ข้อผิดพลาด/หมายเหตุ</th></tr></thead>
+                <thead><tr className="border-b border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] text-left"><th scope="col" className="px-3 py-2 font-semibold">แถว</th><th scope="col" className="px-3 py-2 font-semibold">สถานะ</th><th scope="col" className="px-3 py-2 font-semibold">การดำเนินการ</th>{val.headers.map((h) => (<th scope="col" key={h.label} className="px-3 py-2 font-semibold">{h.label}{h.required ? " *" : ""}</th>))}<th scope="col" className="px-3 py-2 font-semibold">ข้อผิดพลาด/หมายเหตุ</th></tr></thead>
                 <tbody>
                   {pageRows.map((r) => (
                     <tr key={r.row} className={"border-b border-[var(--cmms-border)] last:border-0 " + (r.ok ? "bg-[var(--cmms-bg-card)]" : "bg-[var(--cmms-danger-light)]")}>
@@ -591,7 +591,7 @@ export default function ImportExcelPage() {
             {result.failed > 0 && (
               <div>
                 <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--cmms-danger)]"><TriangleAlert size={15} strokeWidth={1.75} aria-hidden="true" />รายการที่ไม่ได้นำเข้า ({result.failed})</div>
-                <div className="overflow-x-auto rounded-xl border border-[var(--cmms-border)]"><table className="w-full min-w-[520px] text-sm"><thead><tr className="border-b border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] text-left"><th className="px-3 py-2 font-semibold">แถว</th><th className="px-3 py-2 font-semibold">สาเหตุ</th></tr></thead><tbody>{result.errors.map((e) => (<tr key={e.row} className="border-b border-[var(--cmms-border)] last:border-0 bg-[var(--cmms-danger-light)]"><td className="px-3 py-2 font-mono text-xs">{e.row}</td><td className="px-3 py-2"><ul className="list-inside list-disc text-xs text-[var(--cmms-danger)]">{e.errors.map((m) => <li key={m}>{m}</li>)}</ul></td></tr>))}</tbody></table></div>
+                <div className="overflow-x-auto rounded-xl border border-[var(--cmms-border)]"><table className="w-full min-w-[520px] text-sm"><thead><tr className="border-b border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] text-left"><th scope="col" className="px-3 py-2 font-semibold">แถว</th><th scope="col" className="px-3 py-2 font-semibold">สาเหตุ</th></tr></thead><tbody>{result.errors.map((e) => (<tr key={e.row} className="border-b border-[var(--cmms-border)] last:border-0 bg-[var(--cmms-danger-light)]"><td className="px-3 py-2 font-mono text-xs">{e.row}</td><td className="px-3 py-2"><ul className="list-inside list-disc text-xs text-[var(--cmms-danger)]">{e.errors.map((m) => <li key={m}>{m}</li>)}</ul></td></tr>))}</tbody></table></div>
               </div>
             )}
           </CardContent>
@@ -604,7 +604,7 @@ export default function ImportExcelPage() {
             <div className="flex items-center gap-2"><div className="cmms-icon-tile h-9 w-9"><History size={16} strokeWidth={1.75} aria-hidden="true" /></div><h3 className="font-bold">ประวัติการนำเข้าล่าสุด</h3></div>
             <div className="overflow-x-auto rounded-xl border border-[var(--cmms-border)]">
               <table className="w-full min-w-[720px] text-sm">
-                <thead><tr className="border-b border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] text-left"><th className="px-3 py-2 font-semibold">ชุดข้อมูล</th><th className="px-3 py-2 font-semibold">ไฟล์</th><th className="px-3 py-2 font-semibold">นำเข้า/สำเร็จ</th><th className="px-3 py-2 font-semibold">ข้าม/ล้มเหลว</th><th className="px-3 py-2 font-semibold">ผู้ทำรายการ</th><th className="px-3 py-2 font-semibold">เวลา</th><th className="px-3 py-2 font-semibold">หมายเหตุ</th></tr></thead>
+                <thead><tr className="border-b border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] text-left"><th scope="col" className="px-3 py-2 font-semibold">ชุดข้อมูล</th><th scope="col" className="px-3 py-2 font-semibold">ไฟล์</th><th scope="col" className="px-3 py-2 font-semibold">นำเข้า/สำเร็จ</th><th scope="col" className="px-3 py-2 font-semibold">ข้าม/ล้มเหลว</th><th scope="col" className="px-3 py-2 font-semibold">ผู้ทำรายการ</th><th scope="col" className="px-3 py-2 font-semibold">เวลา</th><th scope="col" className="px-3 py-2 font-semibold">หมายเหตุ</th></tr></thead>
                 <tbody>
                   {history.map((h) => {
                     const d = DATASETS.find((x) => x.key === h.dataset);

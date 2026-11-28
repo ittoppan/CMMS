@@ -191,11 +191,11 @@ export default function KnowledgeGapDetailPage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold  text-muted-foreground">
-                        <th className="px-4 py-2.5">คำค้น</th>
-                        <th className="px-4 py-2.5">ผลลัพธ์</th>
-                        <th className="px-4 py-2.5">เครื่อง</th>
-                        <th className="px-4 py-2.5">ผู้ค้น</th>
-                        <th className="px-4 py-2.5">เวลา</th>
+                        <th scope="col" className="px-4 py-2.5">คำค้น</th>
+                        <th scope="col" className="px-4 py-2.5">ผลลัพธ์</th>
+                        <th scope="col" className="px-4 py-2.5">เครื่อง</th>
+                        <th scope="col" className="px-4 py-2.5">ผู้ค้น</th>
+                        <th scope="col" className="px-4 py-2.5">เวลา</th>
                       </tr>
                     </thead>
                     <tbody>

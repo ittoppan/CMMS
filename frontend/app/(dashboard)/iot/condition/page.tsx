@@ -297,12 +297,12 @@ export default function IotConditionPage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs  text-muted-foreground">
-                        <th className="px-3 py-2 font-semibold">จุดวัด</th>
-                        <th className="px-3 py-2 font-semibold">ประเภท</th>
-                        <th className="px-3 py-2 font-semibold">ค่าล่าสุด</th>
-                        <th className="px-3 py-2 font-semibold">สถานะข้อมูล</th>
-                        <th className="px-3 py-2 font-semibold">คุณภาพ</th>
-                        <th className="px-3 py-2 font-semibold">อ่านล่าสุด</th>
+                        <th scope="col" className="px-3 py-2 font-semibold">จุดวัด</th>
+                        <th scope="col" className="px-3 py-2 font-semibold">ประเภท</th>
+                        <th scope="col" className="px-3 py-2 font-semibold">ค่าล่าสุด</th>
+                        <th scope="col" className="px-3 py-2 font-semibold">สถานะข้อมูล</th>
+                        <th scope="col" className="px-3 py-2 font-semibold">คุณภาพ</th>
+                        <th scope="col" className="px-3 py-2 font-semibold">อ่านล่าสุด</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -367,12 +367,12 @@ export default function IotConditionPage() {
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs  text-muted-foreground">
-                          <th className="px-3 py-2 font-semibold">พารามิเตอร์</th>
-                          <th className="px-3 py-2 font-semibold">ค่า</th>
-                          <th className="px-3 py-2 font-semibold">หน่วย</th>
-                          <th className="px-3 py-2 font-semibold">วิธีการวัด</th>
-                          <th className="px-3 py-2 font-semibold">เวลาวัด</th>
-                          <th className="px-3 py-2 font-semibold">หมายเหตุ</th>
+                          <th scope="col" className="px-3 py-2 font-semibold">พารามิเตอร์</th>
+                          <th scope="col" className="px-3 py-2 font-semibold">ค่า</th>
+                          <th scope="col" className="px-3 py-2 font-semibold">หน่วย</th>
+                          <th scope="col" className="px-3 py-2 font-semibold">วิธีการวัด</th>
+                          <th scope="col" className="px-3 py-2 font-semibold">เวลาวัด</th>
+                          <th scope="col" className="px-3 py-2 font-semibold">หมายเหตุ</th>
                         </tr>
                       </thead>
                       <tbody>

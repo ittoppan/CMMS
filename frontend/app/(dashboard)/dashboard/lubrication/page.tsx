@@ -129,12 +129,12 @@ export default function LubricationPage() {
           <table className="min-w-full text-sm">
             <thead className="bg-muted/50 text-left text-xs font-semibold text-muted-foreground">
               <tr>
-                <th className="px-3 py-2">จุดหล่อลื่น</th>
-                <th className="px-3 py-2">รอบ (วัน)</th>
-                <th className="px-3 py-2">ทำล่าสุด</th>
-                <th className="px-3 py-2">กำหนดถัดไป</th>
-                <th className="px-3 py-2">สถานะ</th>
-                <th className="px-3 py-2">การกระทำ</th>
+                <th scope="col" className="px-3 py-2">จุดหล่อลื่น</th>
+                <th scope="col" className="px-3 py-2">รอบ (วัน)</th>
+                <th scope="col" className="px-3 py-2">ทำล่าสุด</th>
+                <th scope="col" className="px-3 py-2">กำหนดถัดไป</th>
+                <th scope="col" className="px-3 py-2">สถานะ</th>
+                <th scope="col" className="px-3 py-2">การกระทำ</th>
               </tr>
             </thead>
             <tbody>

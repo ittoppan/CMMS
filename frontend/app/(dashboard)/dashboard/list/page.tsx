@@ -255,11 +255,11 @@ export default function DashboardListPage() {
                 <table className="w-full text-sm min-w-[640px]">
                   <thead>
                     <tr className="border-b border-[var(--cmms-border)] text-left text-xs  text-[var(--cmms-text-muted)]">
-                      <th className="px-4 py-3">รายการ PM</th>
-                      <th className="px-4 py-3">เครื่องจักร</th>
-                      <th className="px-4 py-3">กำหนด</th>
-                      <th className="px-4 py-3">แล้วเสร็จ</th>
-                      <th className="px-4 py-3">สถานะ</th>
+                      <th scope="col" className="px-4 py-3">รายการ PM</th>
+                      <th scope="col" className="px-4 py-3">เครื่องจักร</th>
+                      <th scope="col" className="px-4 py-3">กำหนด</th>
+                      <th scope="col" className="px-4 py-3">แล้วเสร็จ</th>
+                      <th scope="col" className="px-4 py-3">สถานะ</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--cmms-border)]">
@@ -492,12 +492,12 @@ function WoListTable({
               <table className="w-full text-sm min-w-[820px]">
                 <thead>
                   <tr className="border-b border-[var(--cmms-border)] text-left text-xs  text-[var(--cmms-text-muted)]">
-                    <th className="px-4 py-3">ใบสั่งงาน</th>
-                    <th className="px-4 py-3">เครื่องจักร</th>
-                    <th className="px-4 py-3">ผู้รับงาน</th>
-                    <th className="px-4 py-3">สร้างเมื่อ</th>
-                    <th className="px-4 py-3">ความสำคัญ</th>
-                    <th className="px-4 py-3">สถานะ</th>
+                    <th scope="col" className="px-4 py-3">ใบสั่งงาน</th>
+                    <th scope="col" className="px-4 py-3">เครื่องจักร</th>
+                    <th scope="col" className="px-4 py-3">ผู้รับงาน</th>
+                    <th scope="col" className="px-4 py-3">สร้างเมื่อ</th>
+                    <th scope="col" className="px-4 py-3">ความสำคัญ</th>
+                    <th scope="col" className="px-4 py-3">สถานะ</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--cmms-border)]">

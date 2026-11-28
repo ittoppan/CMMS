@@ -141,10 +141,10 @@ export default function RepairPrintPage() {
               <table className="w-full text-sm border border-slate-300">
                 <thead>
                   <tr className="bg-slate-100 text-left">
-                    <th className="border border-slate-300 px-2 py-1.5 w-1/3">รหัส</th>
-                    <th className="border border-slate-300 px-2 py-1.5">ชื่ออะไหล่</th>
-                    <th className="border border-slate-300 px-2 py-1.5 text-center w-24">จำนวน</th>
-                    <th className="border border-slate-300 px-2 py-1.5 w-28">ราคา/หน่วย</th>
+                    <th scope="col" className="border border-slate-300 px-2 py-1.5 w-1/3">รหัส</th>
+                    <th scope="col" className="border border-slate-300 px-2 py-1.5">ชื่ออะไหล่</th>
+                    <th scope="col" className="border border-slate-300 px-2 py-1.5 text-center w-24">จำนวน</th>
+                    <th scope="col" className="border border-slate-300 px-2 py-1.5 w-28">ราคา/หน่วย</th>
                   </tr>
                 </thead>
                 <tbody>

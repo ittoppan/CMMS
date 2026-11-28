@@ -339,7 +339,7 @@ export default function PlanningCalendarPage() {
                 <thead>
                   <tr className="border-b bg-[var(--cmms-bg-muted)]">
                     {gridCells.map((c) => (
-                      <th key={c.key} className={cn("px-2 py-2 text-center text-xs font-semibold uppercase", sameDay(c.date, today) ? "text-[var(--cmms-primary-hover)]" : "text-[var(--cmms-text-muted)]")}>
+                      <th scope="col" key={c.key} className={cn("px-2 py-2 text-center text-xs font-semibold uppercase", sameDay(c.date, today) ? "text-[var(--cmms-primary-hover)]" : "text-[var(--cmms-text-muted)]")}>
                         <span className="block">{DOW_SHORT[c.date.getDay()]}</span>
                         <span className="block font-bold">{c.date.getDate()}</span>
                       </th>

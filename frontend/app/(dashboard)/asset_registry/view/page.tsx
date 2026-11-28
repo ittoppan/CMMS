@@ -1113,11 +1113,11 @@ export default function AssetRegistryViewPage() {
                     <table className="min-w-full text-sm">
                       <thead className="bg-[var(--cmms-bg-muted)] text-left">
                         <tr>
-                          <th className="px-3 py-2 font-medium">เวลา</th>
-                          <th className="px-3 py-2 font-medium">พารามิเตอร์</th>
-                          <th className="px-3 py-2 font-medium">ค่า</th>
-                          <th className="px-3 py-2 font-medium">หน่วย</th>
-                          <th className="px-3 py-2 font-medium">หมายเหตุ</th>
+                          <th scope="col" className="px-3 py-2 font-medium">เวลา</th>
+                          <th scope="col" className="px-3 py-2 font-medium">พารามิเตอร์</th>
+                          <th scope="col" className="px-3 py-2 font-medium">ค่า</th>
+                          <th scope="col" className="px-3 py-2 font-medium">หน่วย</th>
+                          <th scope="col" className="px-3 py-2 font-medium">หมายเหตุ</th>
                         </tr>
                       </thead>
                       <tbody>

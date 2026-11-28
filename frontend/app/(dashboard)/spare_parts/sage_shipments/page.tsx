@@ -353,14 +353,14 @@ export default function SageShipmentsPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
-                  <th className="py-3 px-4 font-semibold w-10"></th>
-                  <th className="py-3 px-4 font-semibold">WO / ใบเบิก</th>
-                  <th className="py-3 px-4 font-semibold">ช่าง / วันที่</th>
-                  <th className="py-3 px-4 font-semibold text-center">สถานะ Sage</th>
-                  <th className="py-3 px-4 font-semibold text-center">Progress</th>
-                  <th className="py-3 px-4 font-semibold">Sage Shipment No.</th>
-                  <th className="py-3 px-4 font-semibold">ตัดโดย / วันที่</th>
-                  <th className="py-3 px-4 font-semibold text-center">Action</th>
+                  <th scope="col" className="py-3 px-4 font-semibold w-10"><span className="sr-only">รายละเอียด</span></th>
+                  <th scope="col" className="py-3 px-4 font-semibold">WO / ใบเบิก</th>
+                  <th scope="col" className="py-3 px-4 font-semibold">ช่าง / วันที่</th>
+                  <th scope="col" className="py-3 px-4 font-semibold text-center">สถานะ Sage</th>
+                  <th scope="col" className="py-3 px-4 font-semibold text-center">Progress</th>
+                  <th scope="col" className="py-3 px-4 font-semibold">Sage Shipment No.</th>
+                  <th scope="col" className="py-3 px-4 font-semibold">ตัดโดย / วันที่</th>
+                  <th scope="col" className="py-3 px-4 font-semibold text-center">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -473,14 +473,14 @@ export default function SageShipmentsPage() {
                               <table className="w-full text-sm">
                                 <thead>
                                   <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
-                                    <th className="py-2 px-3 font-semibold">รหัส / รายการ</th>
-                                    <th className="py-2 px-3 font-semibold text-right">เบิก</th>
-                                    <th className="py-2 px-3 font-semibold text-right">ตัดใน Sage</th>
-                                    <th className="py-2 px-3 font-semibold text-center">สถานะรายการ</th>
-                                    <th className="py-2 px-3 font-semibold">Sage Shipment No.</th>
-                                    <th className="py-2 px-3 font-semibold text-center">บรรทัด Sage</th>
-                                    <th className="py-2 px-3 font-semibold">ตัดโดย / วันที่</th>
-                                    <th className="py-2 px-3 font-semibold text-center">Action</th>
+                                    <th scope="col" className="py-2 px-3 font-semibold">รหัส / รายการ</th>
+                                    <th scope="col" className="py-2 px-3 font-semibold text-right">เบิก</th>
+                                    <th scope="col" className="py-2 px-3 font-semibold text-right">ตัดใน Sage</th>
+                                    <th scope="col" className="py-2 px-3 font-semibold text-center">สถานะรายการ</th>
+                                    <th scope="col" className="py-2 px-3 font-semibold">Sage Shipment No.</th>
+                                    <th scope="col" className="py-2 px-3 font-semibold text-center">บรรทัด Sage</th>
+                                    <th scope="col" className="py-2 px-3 font-semibold">ตัดโดย / วันที่</th>
+                                    <th scope="col" className="py-2 px-3 font-semibold text-center">Action</th>
                                   </tr>
                                 </thead>
                                 <tbody>

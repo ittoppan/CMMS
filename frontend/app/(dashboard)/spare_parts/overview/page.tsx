@@ -262,11 +262,11 @@ export default function SparePartsOverviewPage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
-                        <th className="py-2 pr-2 font-semibold">Item Code</th>
-                        <th className="py-2 pr-2 font-semibold">รายการ</th>
-                        <th className="py-2 pr-2 text-right font-semibold">จำนวน</th>
-                        <th className="py-2 pr-2 text-right font-semibold">มูลค่า</th>
-                        <th className="py-2 font-semibold">ใช้ล่าสุด</th>
+                        <th scope="col" className="py-2 pr-2 font-semibold">Item Code</th>
+                        <th scope="col" className="py-2 pr-2 font-semibold">รายการ</th>
+                        <th scope="col" className="py-2 pr-2 text-right font-semibold">จำนวน</th>
+                        <th scope="col" className="py-2 pr-2 text-right font-semibold">มูลค่า</th>
+                        <th scope="col" className="py-2 font-semibold">ใช้ล่าสุด</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -301,11 +301,11 @@ export default function SparePartsOverviewPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
-                      <th className="py-2 pr-2 font-semibold">รหัส</th>
-                      <th className="py-2 pr-2 font-semibold">รายการ</th>
-                      <th className="py-2 pr-2 text-right font-semibold">คงเหลือ</th>
-                      <th className="py-2 pr-2 text-right font-semibold">Min</th>
-                      <th className="py-2 font-semibold">สถานะ</th>
+                      <th scope="col" className="py-2 pr-2 font-semibold">รหัส</th>
+                      <th scope="col" className="py-2 pr-2 font-semibold">รายการ</th>
+                      <th scope="col" className="py-2 pr-2 text-right font-semibold">คงเหลือ</th>
+                      <th scope="col" className="py-2 pr-2 text-right font-semibold">Min</th>
+                      <th scope="col" className="py-2 font-semibold">สถานะ</th>
                     </tr>
                   </thead>
                   <tbody>
