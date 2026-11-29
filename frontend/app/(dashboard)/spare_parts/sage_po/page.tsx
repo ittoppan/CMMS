@@ -173,14 +173,14 @@ export default function SagePOReceiptPage() {
             type="button"
             disabled={row.original.receivedQty <= 1}
             onClick={() => handleQtyChange(row.original.id, row.original.receivedQty - 1)}
-            aria-label="ลดจำนวน"
+            aria-label={`ลดจำนวน ${row.original.itemCode}`}
             className="h-7 w-7 rounded-lg border border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] text-sm font-bold text-[var(--cmms-text-secondary)] transition hover:bg-[var(--cmms-bg-wash)] disabled:opacity-40"
           >−</button>
           <span className="text-sm font-bold">{row.original.receivedQty}</span>
           <button
             type="button"
             onClick={() => handleQtyChange(row.original.id, row.original.receivedQty + 1)}
-            aria-label="เพิ่มจำนวน"
+            aria-label={`เพิ่มจำนวน ${row.original.itemCode}`}
             className="cmms-btn-primary h-7 w-7 rounded-lg text-sm font-bold text-white transition"
           >+</button>
         </div>

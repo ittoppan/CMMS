@@ -341,7 +341,7 @@ export default function SageIssueCenterPage() {
         <button
           type="button"
           onClick={() => handleRemove(row.original.id)}
-          aria-label={t("action.delete")}
+          aria-label={`${t("action.delete")} ${row.original.code}`}
           className="inline-flex items-center gap-1.5 h-10 px-3 rounded-lg border px-3 py-1.5 text-sm font-semibold transition"
           style={{ color: "var(--cmms-danger)", background: "var(--cmms-danger-light)", borderColor: "color-mix(in srgb, var(--cmms-danger) 25%, transparent)" }}
         >

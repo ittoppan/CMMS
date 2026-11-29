@@ -672,7 +672,7 @@ export default function WorkOrdersPage() {
             size="sm"
             variant="ghost"
             className="text-rose-600 hover:bg-rose-50"
-            aria-label="ลบงานซ่อม"
+            aria-label={`ลบงานซ่อม ${row.original.woNumber}`}
             onClick={async () => {
               const delId = row.original.rawId || row.original.id;
               const confirmed = await swalConfirm({
