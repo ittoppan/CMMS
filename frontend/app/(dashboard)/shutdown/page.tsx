@@ -400,7 +400,7 @@ export default function ShutdownBoardPage() {
           {formError && <Alert variant="danger" title="สร้างไม่สำเร็จ" description={formError} />}
           <div>
             <label htmlFor="f-title" className="text-sm font-medium">
-              ชื่อการหยุดเครื่อง <span className="text-danger">*</span>
+              ชื่อการหยุดเครื่อง <span className="text-danger" aria-hidden="true">*</span>
             </label>
             <Input
               id="f-title"

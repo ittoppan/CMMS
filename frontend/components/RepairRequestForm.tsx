@@ -1886,7 +1886,7 @@ function FieldRow({ label, required, children }: { label: string; required?: boo
   return (
     <div className="cmms-field">
       <p className="cmms-field-label">
-        {label} {required && <span className="cmms-req">*</span>}
+        {label} {required && <span className="cmms-req" aria-hidden="true">*</span>}
       </p>
       {children}
     </div>
@@ -1900,7 +1900,7 @@ function SectionHead({ index, title, hint, required }: { index: string; title: s
       <span className="cmms-form-section-num" aria-hidden="true">{index}</span>
       <div className="min-w-0">
         <p className="cmms-form-section-title">
-          {title} {required && <span className="cmms-req">*</span>}
+          {title} {required && <span className="cmms-req" aria-hidden="true">*</span>}
         </p>
         {hint && <p className="cmms-form-section-hint">{hint}</p>}
       </div>

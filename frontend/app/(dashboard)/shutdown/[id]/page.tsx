@@ -991,7 +991,7 @@ function DialogBody({ dlg, busy, id, opt, opts, scopes, onAct, onClose }: Dialog
         <div className="space-y-3">
           <div>
             <label htmlFor="s-title" className="text-sm font-medium">
-              ชื่องาน <span className="text-danger">*</span>
+              ชื่องาน <span className="text-danger" aria-hidden="true">*</span>
             </label>
             <Input id="s-title" value={scopeForm.title ?? ""} onChange={(e) => setScopeForm({ ...scopeForm, title: e.target.value })} className="mt-1" />
           </div>
@@ -1292,7 +1292,7 @@ function DialogBody({ dlg, busy, id, opt, opts, scopes, onAct, onClose }: Dialog
         <div className="space-y-3">
           <div>
             <label htmlFor="a-asset" className="text-sm font-medium">
-              เครื่องจักร <span className="text-danger">*</span>
+              เครื่องจักร <span className="text-danger" aria-hidden="true">*</span>
             </label>
             <select id="a-asset" value={assetForm.asset_id} onChange={(e) => setAssetForm({ ...assetForm, asset_id: e.target.value })} className={`mt-1 ${INPUT}`}>
               <option value="">— เลือก —</option>
@@ -1371,7 +1371,7 @@ function DialogBody({ dlg, busy, id, opt, opts, scopes, onAct, onClose }: Dialog
         <div className="space-y-3">
           <div>
             <label htmlFor="p-part" className="text-sm font-medium">
-              อะไหล่ <span className="text-danger">*</span>
+              อะไหล่ <span className="text-danger" aria-hidden="true">*</span>
             </label>
             <select id="p-part" value={partForm.spare_part_id} onChange={(e) => setPartForm({ ...partForm, spare_part_id: e.target.value })} className={`mt-1 ${INPUT}`}>
               <option value="">— เลือก —</option>
