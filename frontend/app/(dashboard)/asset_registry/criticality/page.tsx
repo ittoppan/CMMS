@@ -214,7 +214,7 @@ export default function AssetCriticalityPage() {
                     value={selectedMachine}
                     onValueChange={handleSelect}
                   >
-                    <SelectTrigger id="f-asset" aria-label="เลือกเครื่องจักร">
+                    <SelectTrigger aria-required="true" id="f-asset" aria-label="เลือกเครื่องจักร">
                       <SelectValue placeholder="เลือกเครื่องจักร…" />
                     </SelectTrigger>
                     <SelectContent>
@@ -235,7 +235,7 @@ export default function AssetCriticalityPage() {
                         value={scores[factor.key]}
                         onValueChange={(v) => setScores({ ...scores, [factor.key]: String(v) })}
                       >
-                        <SelectTrigger id={`f-${factor.key}`} aria-label={factor.label}>
+                        <SelectTrigger aria-required="true" id={`f-${factor.key}`} aria-label={factor.label}>
                           <SelectValue placeholder="เลือกระดับ" />
                         </SelectTrigger>
                         <SelectContent>

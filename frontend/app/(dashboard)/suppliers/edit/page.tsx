@@ -149,7 +149,7 @@ function EditSupplierContent() {
                   <Label htmlFor="supplier-edit-code">
                     {t("form.reference_code")} <span className="text-destructive" aria-hidden="true">*</span>
                   </Label>
-                  <Input
+                  <Input required
                     id="supplier-edit-code"
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
@@ -159,7 +159,7 @@ function EditSupplierContent() {
                   <Label htmlFor="supplier-edit-name">
                     {t("field.company_name")} <span className="text-destructive" aria-hidden="true">*</span>
                   </Label>
-                  <Input
+                  <Input required
                     id="supplier-edit-name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}

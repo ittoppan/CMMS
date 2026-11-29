@@ -167,7 +167,7 @@ function EditAssetContent() {
               <Grid columns={{ minWidth: 260, max: 2 }} gap={4}>
                 <div className="space-y-1.5">
                   <Label htmlFor="code">รหัสเครื่องจักร <span className="text-destructive" aria-hidden="true">*</span></Label>
-                  <Input
+                  <Input required
                     id="code"
                     label="รหัสเครื่องจักร"
                     isLabelHidden
@@ -178,7 +178,7 @@ function EditAssetContent() {
 
                 <div className="space-y-1.5">
                   <Label htmlFor="name">ชื่อเครื่องจักร / อุปกรณ์ <span className="text-destructive" aria-hidden="true">*</span></Label>
-                  <Input
+                  <Input required
                     id="name"
                     label="ชื่อเครื่องจักร"
                     isLabelHidden

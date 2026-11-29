@@ -114,7 +114,7 @@ export default function SupplierCreatePage() {
               <Label htmlFor="supplier-create-code">
                 {t("form.reference_code")} <span className="text-destructive" aria-hidden="true">*</span>
               </Label>
-              <Input
+              <Input required
                 id="supplier-create-code"
                 placeholder={t("placeholder.supplier_code")}
                 value={code}
@@ -125,7 +125,7 @@ export default function SupplierCreatePage() {
               <Label htmlFor="supplier-create-name">
                 {t("field.company_name")} <span className="text-destructive" aria-hidden="true">*</span>
               </Label>
-              <Input
+              <Input required
                 id="supplier-create-name"
                 placeholder={t("placeholder.company_name")}
                 value={name}

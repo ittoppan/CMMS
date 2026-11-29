@@ -653,7 +653,7 @@ export default function RepairAssignPage() {
             <label htmlFor="assign-due-at" className="block text-sm font-bold">
               เวลาคาดเสร็จ (SLA) <span aria-hidden="true" style={{ color: "var(--cmms-danger)" }}>*</span>
             </label>
-            <input
+            <input aria-required="true"
               id="assign-due-at"
               type="datetime-local"
               value={dueAt}

@@ -402,7 +402,7 @@ export default function ShutdownBoardPage() {
             <label htmlFor="f-title" className="text-sm font-medium">
               ชื่อการหยุดเครื่อง <span className="text-danger" aria-hidden="true">*</span>
             </label>
-            <Input
+            <Input required
               id="f-title"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}

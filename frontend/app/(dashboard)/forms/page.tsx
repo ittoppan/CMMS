@@ -432,7 +432,7 @@ export default function FormsPage() {
               <Label htmlFor="upFile">
                 ไฟล์แบบฟอร์ม <span className="text-destructive" aria-hidden="true">*</span>
               </Label>
-              <Input
+              <Input required
                 id="upFile"
                 type="file"
                 accept=".xls,.xlsx,.xlsm,.pdf,.docx,.ods,.doc,.csv,.pptx"

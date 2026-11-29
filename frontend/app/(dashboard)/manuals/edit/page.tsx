@@ -160,7 +160,7 @@ function EditManualContent() {
                 <Label htmlFor="manual-title">
                   ชื่อเอกสาร <span className="text-destructive" aria-hidden="true">*</span>
                 </Label>
-                <Input
+                <Input required
                   id="manual-title"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}

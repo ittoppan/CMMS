@@ -128,7 +128,7 @@ export default function ProductionHoursCreatePage() {
                 เครื่องจักร/อุปกรณ์ <span className="text-destructive" aria-hidden="true">*</span>
               </Label>
               <Select value={assetId || undefined} onValueChange={(v) => setAssetId(v)}>
-                <SelectTrigger>
+                <SelectTrigger aria-required="true">
                   <SelectValue placeholder="เลือกเครื่องจักร…" />
                 </SelectTrigger>
                 <SelectContent>
@@ -146,7 +146,7 @@ export default function ProductionHoursCreatePage() {
                 <Label htmlFor="ph-date">
                   วันที่ <span className="text-destructive" aria-hidden="true">*</span>
                 </Label>
-                <Input
+                <Input required
                   id="ph-date"
                   type="date"
                   value={recordDate}

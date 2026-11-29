@@ -129,7 +129,7 @@ function EditRoleContent() {
                 <Label htmlFor="role-edit-name">
                   {t("form.role_name")} <span className="text-destructive" aria-hidden="true">*</span>
                 </Label>
-                <Input
+                <Input required
                   id="role-edit-name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}

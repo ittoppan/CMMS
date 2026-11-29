@@ -993,7 +993,7 @@ function DialogBody({ dlg, busy, id, opt, opts, scopes, onAct, onClose }: Dialog
             <label htmlFor="s-title" className="text-sm font-medium">
               ชื่องาน <span className="text-danger" aria-hidden="true">*</span>
             </label>
-            <Input id="s-title" value={scopeForm.title ?? ""} onChange={(e) => setScopeForm({ ...scopeForm, title: e.target.value })} className="mt-1" />
+            <Input required id="s-title" value={scopeForm.title ?? ""} onChange={(e) => setScopeForm({ ...scopeForm, title: e.target.value })} className="mt-1" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
@@ -1294,7 +1294,7 @@ function DialogBody({ dlg, busy, id, opt, opts, scopes, onAct, onClose }: Dialog
             <label htmlFor="a-asset" className="text-sm font-medium">
               เครื่องจักร <span className="text-danger" aria-hidden="true">*</span>
             </label>
-            <select id="a-asset" value={assetForm.asset_id} onChange={(e) => setAssetForm({ ...assetForm, asset_id: e.target.value })} className={`mt-1 ${INPUT}`}>
+            <select aria-required="true" id="a-asset" value={assetForm.asset_id} onChange={(e) => setAssetForm({ ...assetForm, asset_id: e.target.value })} className={`mt-1 ${INPUT}`}>
               <option value="">— เลือก —</option>
               {(opts?.assets ?? []).map((a) => (
                 <option key={a.id} value={a.id}>
@@ -1373,7 +1373,7 @@ function DialogBody({ dlg, busy, id, opt, opts, scopes, onAct, onClose }: Dialog
             <label htmlFor="p-part" className="text-sm font-medium">
               อะไหล่ <span className="text-danger" aria-hidden="true">*</span>
             </label>
-            <select id="p-part" value={partForm.spare_part_id} onChange={(e) => setPartForm({ ...partForm, spare_part_id: e.target.value })} className={`mt-1 ${INPUT}`}>
+            <select aria-required="true" id="p-part" value={partForm.spare_part_id} onChange={(e) => setPartForm({ ...partForm, spare_part_id: e.target.value })} className={`mt-1 ${INPUT}`}>
               <option value="">— เลือก —</option>
               {(opts?.spare_parts ?? []).map((sp) => (
                 <option key={sp.id} value={sp.id}>

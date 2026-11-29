@@ -126,7 +126,7 @@ export default function ManualCreatePage() {
               <Label htmlFor="manual-title">
                 ชื่อเอกสาร <span className="text-destructive" aria-hidden="true">*</span>
               </Label>
-              <Input
+              <Input required
                 id="manual-title"
                 placeholder="เช่น คู่มือการใช้งานปั๊มน้ำ…"
                 value={title}
@@ -174,7 +174,7 @@ export default function ManualCreatePage() {
               <Label htmlFor="manual-file">
                 ไฟล์เอกสาร (PDF, DOCX) <span className="text-destructive" aria-hidden="true">*</span>
               </Label>
-              <Input
+              <Input required
                 id="manual-file"
                 type="file"
                 accept=".pdf,.docx"

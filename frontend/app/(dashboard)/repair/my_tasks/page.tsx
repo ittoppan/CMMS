@@ -907,7 +907,7 @@ export default function MyTasksPage() {
             <Label htmlFor="close-root-cause">
               สาเหตุของปัญหา <span className="text-destructive" aria-hidden="true">*</span>
             </Label>
-            <Textarea
+            <Textarea required
               id="close-root-cause"
               placeholder="อธิบายสาเหตุที่แท้จริง เช่น ตลับลูกปืนหมดอายุการใช้งาน…"
               value={rootCause}
@@ -920,7 +920,7 @@ export default function MyTasksPage() {
             <Label htmlFor="close-solution">
               วิธีการแก้ไข <span className="text-destructive" aria-hidden="true">*</span>
             </Label>
-            <Textarea
+            <Textarea required
               id="close-solution"
               placeholder="อธิบายขั้นตอนการซ่อม เช่น ถอดเปลี่ยน SKF 6205 และอัดจาระบี…"
               value={solution}
@@ -937,7 +937,7 @@ export default function MyTasksPage() {
               value={contaminateChecking || "__none__"}
               onValueChange={(v) => setContaminateChecking(v === "__none__" ? "" : v)}
             >
-              <SelectTrigger id="close-contaminate" aria-label="ผลตรวจการปนเปื้อน">
+              <SelectTrigger aria-required="true" id="close-contaminate" aria-label="ผลตรวจการปนเปื้อน">
                 <SelectValue placeholder="เลือกผลตรวจการปนเปื้อน (บังคับ)" />
               </SelectTrigger>
               <SelectContent>
@@ -1023,7 +1023,7 @@ export default function MyTasksPage() {
               <Label htmlFor="mytasks-receiver-name">
                 ชื่อผู้รับมอบงานซ่อมเสร็จ <span className="text-destructive" aria-hidden="true">*</span>
               </Label>
-              <Input
+              <Input required
                 id="mytasks-receiver-name"
                 placeholder="กรอกชื่อผู้รับมอบงาน…"
                 value={receiverName}

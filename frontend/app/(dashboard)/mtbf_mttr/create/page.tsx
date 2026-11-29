@@ -142,7 +142,7 @@ export default function MtbfMttrCreatePage() {
                 เครื่องจักร/อุปกรณ์ <span className="text-destructive" aria-hidden="true">*</span>
               </Label>
               <Select value={assetId || undefined} onValueChange={(v) => setAssetId(v)}>
-                <SelectTrigger>
+                <SelectTrigger aria-required="true">
                   <SelectValue placeholder="เลือกเครื่องจักร…" />
                 </SelectTrigger>
                 <SelectContent>
@@ -160,7 +160,7 @@ export default function MtbfMttrCreatePage() {
                 <Label htmlFor="mtbf-year">
                   ปี <span className="text-destructive" aria-hidden="true">*</span>
                 </Label>
-                <Input
+                <Input required
                   id="mtbf-year"
                   placeholder="เช่น 2026"
                   value={year}
@@ -172,7 +172,7 @@ export default function MtbfMttrCreatePage() {
                   เดือน <span className="text-destructive" aria-hidden="true">*</span>
                 </Label>
                 <Select value={month} onValueChange={(v) => setMonth(v)}>
-                  <SelectTrigger>
+                  <SelectTrigger aria-required="true">
                     <SelectValue placeholder="เลือกเดือน…" />
                   </SelectTrigger>
                   <SelectContent>

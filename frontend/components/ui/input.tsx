@@ -19,6 +19,8 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, label, required, error, hint, isLabelHidden, id, inputSize = "md", ...props }, ref) => {
+    const ariaRequiredProp = (props as { "aria-required"?: boolean | string })["aria-required"];
+    const isRequired = required || ariaRequiredProp === true || ariaRequiredProp === "true";
     const autoId = useId();
     const inputId = id || autoId;
     const errorId = error ? `${inputId}-error` : undefined;
@@ -41,14 +43,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             )}
           >
             {label}
-            {required && <span className="text-destructive" aria-hidden="true"> *</span>}
+            {isRequired && <span className="text-destructive" aria-hidden="true"> *</span>}
           </label>
         )}
         <input
           ref={ref}
           id={inputId}
           aria-invalid={!!error || undefined}
-          aria-required={required || undefined}
+          aria-required={isRequired || undefined}
           aria-describedby={[errorId, hintId].filter(Boolean).join(" ") || undefined}
           autoComplete={props.autoComplete ?? (props.type === "email" ? "email" : props.type === "tel" ? "tel" : props.type === "url" ? "url" : props.type === "password" ? "current-password" : "off")}
           className={cn(

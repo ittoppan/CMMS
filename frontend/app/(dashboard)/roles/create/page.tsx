@@ -100,7 +100,7 @@ export default function RoleCreatePage() {
             <Label htmlFor="role-create-name">
               {t("form.role_name")} <span className="text-destructive" aria-hidden="true">*</span>
             </Label>
-            <Input
+            <Input required
               id="role-create-name"
               placeholder={t("placeholder.roles")}
               value={name}

@@ -89,7 +89,7 @@ export default function CreateAssetPage() {
             <div className="space-y-1.5">
               <Label>{t("form.category_req")}<span className="text-destructive" aria-hidden="true"> *</span></Label>
               <Select>
-                <SelectTrigger aria-label={t("form.category_req")}>
+                <SelectTrigger aria-required="true" aria-label={t("form.category_req")}>
                   <SelectValue placeholder={t("form.select_category")} />
                 </SelectTrigger>
                 <SelectContent>
@@ -102,7 +102,7 @@ export default function CreateAssetPage() {
             <div className="space-y-1.5">
               <Label>{t("form.department_req")}<span className="text-destructive" aria-hidden="true"> *</span></Label>
               <Select>
-                <SelectTrigger aria-label={t("form.department_req")}>
+                <SelectTrigger aria-required="true" aria-label={t("form.department_req")}>
                   <SelectValue placeholder={t("form.select_department")} />
                 </SelectTrigger>
                 <SelectContent>
