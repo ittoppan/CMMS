@@ -216,29 +216,29 @@ export default function OnboardingPage() {
       case "settings":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Label>setting_key *</Label><Input value={f.setting_key} onChange={(e) => set("setting_key", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>setting_value *</Label><Input value={f.setting_value} onChange={(e) => set("setting_value", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>setting_group</Label><Input value={f.setting_group} onChange={(e) => set("setting_group", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>description</Label><Input value={f.description} onChange={(e) => set("description", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="setting_key *" value={f.setting_key} onChange={(e) => set("setting_key", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="setting_value *" value={f.setting_value} onChange={(e) => set("setting_value", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="setting_group" value={f.setting_group} onChange={(e) => set("setting_group", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="description" value={f.description} onChange={(e) => set("description", e.target.value)} /></div>
           </div>
         );
       case "roles":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Label>ชื่อ role *</Label><Input value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>คำอธิบาย</Label><Input value={f.description} onChange={(e) => set("description", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="ชื่อ role *" value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="คำอธิบาย" value={f.description} onChange={(e) => set("description", e.target.value)} /></div>
           </div>
         );
       case "users":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Label>username *</Label><Input value={f.username} onChange={(e) => set("username", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>password *</Label><Input type="password" value={f.password} onChange={(e) => set("password", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>ชื่อ-นามสกุล</Label><Input value={f.full_name} onChange={(e) => set("full_name", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="username *" value={f.username} onChange={(e) => set("username", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="password *" type="password" value={f.password} onChange={(e) => set("password", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="ชื่อ-นามสกุล" value={f.full_name} onChange={(e) => set("full_name", e.target.value)} /></div>
             <div className="space-y-1.5">
               <Label>role</Label>
               <Select value={String(f.role_id || "")} onValueChange={(v) => set("role_id", v)}>
-                <SelectTrigger><SelectValue placeholder="เลือก role" /></SelectTrigger>
+                <SelectTrigger aria-label="role"><SelectValue placeholder="เลือก role" /></SelectTrigger>
                 <SelectContent>
                   {roles.map((r) => <SelectItem key={r.id} value={String(r.id)}>{r.name}</SelectItem>)}
                 </SelectContent>
@@ -247,7 +247,7 @@ export default function OnboardingPage() {
             <div className="space-y-1.5">
               <Label>แผนก</Label>
               <Select value={String(f.department_id || "")} onValueChange={(v) => set("department_id", v)}>
-                <SelectTrigger><SelectValue placeholder="เลือกแผนก" /></SelectTrigger>
+                <SelectTrigger aria-label="แผนก"><SelectValue placeholder="เลือกแผนก" /></SelectTrigger>
                 <SelectContent>
                   {departments.map((d) => <SelectItem key={d.id} value={String(d.id)}>{d.name || d.code}</SelectItem>)}
                 </SelectContent>
@@ -258,62 +258,62 @@ export default function OnboardingPage() {
       case "departments":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Label>รหัส *</Label><Input value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>ชื่อแผนก *</Label><Input value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
-            <div className="space-y-1.5 sm:col-span-2"><Label>คำอธิบาย</Label><Textarea value={f.description} onChange={(e) => set("description", e.target.value)} rows={2} /></div>
+            <div className="space-y-1.5"><Input label="รหัส *" value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="ชื่อแผนก *" value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
+            <div className="space-y-1.5 sm:col-span-2"><Textarea label="คำอธิบาย" value={f.description} onChange={(e) => set("description", e.target.value)} rows={2} /></div>
           </div>
         );
       case "locations":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Label>รหัส *</Label><Input value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>ชื่อสถานที่ *</Label><Input value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>ประเภท</Label><Input value={f.type} onChange={(e) => set("type", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>คำอธิบาย</Label><Input value={f.description} onChange={(e) => set("description", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="รหัส *" value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="ชื่อสถานที่ *" value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="ประเภท" value={f.type} onChange={(e) => set("type", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="คำอธิบาย" value={f.description} onChange={(e) => set("description", e.target.value)} /></div>
           </div>
         );
       case "suppliers":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Label>รหัส *</Label><Input value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>ชื่อ *</Label><Input value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>ผู้ติดต่อ</Label><Input value={f.contact} onChange={(e) => set("contact", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>อีเมล</Label><Input type="email" value={f.email} onChange={(e) => set("email", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>โทรศัพท์</Label><Input value={f.phone} onChange={(e) => set("phone", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>เลขประจำตัวผู้เสียภาษี</Label><Input value={f.taxId} onChange={(e) => set("taxId", e.target.value)} /></div>
-            <div className="space-y-1.5 sm:col-span-2"><Label>ที่อยู่</Label><Textarea value={f.address} onChange={(e) => set("address", e.target.value)} rows={2} /></div>
+            <div className="space-y-1.5"><Input label="รหัส *" value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="ชื่อ *" value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="ผู้ติดต่อ" value={f.contact} onChange={(e) => set("contact", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="อีเมล" type="email" value={f.email} onChange={(e) => set("email", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="โทรศัพท์" value={f.phone} onChange={(e) => set("phone", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="เลขประจำตัวผู้เสียภาษี" value={f.taxId} onChange={(e) => set("taxId", e.target.value)} /></div>
+            <div className="space-y-1.5 sm:col-span-2"><Textarea label="ที่อยู่" value={f.address} onChange={(e) => set("address", e.target.value)} rows={2} /></div>
           </div>
         );
       case "assets":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Label>รหัสเครื่องจักร *</Label><Input value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>ชื่อเครื่องจักร *</Label><Input value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>หมวดหมู่</Label><Input value={f.category} onChange={(e) => set("category", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>สถานที่ติดตั้ง</Label><Input value={f.location} onChange={(e) => set("location", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>ระดับความสำคัญ (A/B/C)</Label><Input value={f.criticality} onChange={(e) => set("criticality", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>สถานะ</Label><Input value={f.status} onChange={(e) => set("status", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="รหัสเครื่องจักร *" value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="ชื่อเครื่องจักร *" value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="หมวดหมู่" value={f.category} onChange={(e) => set("category", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="สถานที่ติดตั้ง" value={f.location} onChange={(e) => set("location", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="ระดับความสำคัญ (A/B/C)" value={f.criticality} onChange={(e) => set("criticality", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="สถานะ" value={f.status} onChange={(e) => set("status", e.target.value)} /></div>
           </div>
         );
       case "spare_parts":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Label>รหัสอะไหล่ *</Label><Input value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>ชื่ออะไหล่ *</Label><Input value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>หน่วย</Label><Input value={f.unit} onChange={(e) => set("unit", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>สต็อก</Label><Input type="number" value={String(f.stock_qty)} onChange={(e) => set("stock_qty", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>min stock</Label><Input type="number" value={String(f.min_stock)} onChange={(e) => set("min_stock", e.target.value)} /></div>
-            <div className="space-y-1.5"><Label>ที่เก็บ</Label><Input value={f.location} onChange={(e) => set("location", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="รหัสอะไหล่ *" value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="ชื่ออะไหล่ *" value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="หน่วย" value={f.unit} onChange={(e) => set("unit", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="สต็อก" type="number" value={String(f.stock_qty)} onChange={(e) => set("stock_qty", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="min stock" type="number" value={String(f.min_stock)} onChange={(e) => set("min_stock", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="ที่เก็บ" value={f.location} onChange={(e) => set("location", e.target.value)} /></div>
           </div>
         );
       case "pm":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5 sm:col-span-2"><Label>ชื่อแผน PM *</Label><Input value={f.title} onChange={(e) => set("title", e.target.value)} /></div>
+            <div className="space-y-1.5 sm:col-span-2"><Input label="ชื่อแผน PM *" value={f.title} onChange={(e) => set("title", e.target.value)} /></div>
             <div className="space-y-1.5">
               <Label>เครื่องจักร *</Label>
               <Select value={String(f.asset_id || "")} onValueChange={(v) => set("asset_id", v)}>
-                <SelectTrigger><SelectValue placeholder="เลือกเครื่องจักร" /></SelectTrigger>
+                <SelectTrigger aria-label="เครื่องจักร"><SelectValue placeholder="เลือกเครื่องจักร" /></SelectTrigger>
                 <SelectContent>
                   {assets.map((a) => <SelectItem key={a.id} value={String(a.id)}>{a.code} - {a.name}</SelectItem>)}
                 </SelectContent>
@@ -322,7 +322,7 @@ export default function OnboardingPage() {
             <div className="space-y-1.5">
               <Label>ความถี่</Label>
               <Select value={f.frequency_type} onValueChange={(v) => set("frequency_type", v)}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="ความถี่"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="daily">รายวัน</SelectItem>
                   <SelectItem value="weekly">รายสัปดาห์</SelectItem>
@@ -332,7 +332,7 @@ export default function OnboardingPage() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-1.5"><Label>วันครบกำหนด</Label><Input type="date" value={f.due_date} onChange={(e) => set("due_date", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="วันครบกำหนด" type="date" value={f.due_date} onChange={(e) => set("due_date", e.target.value)} /></div>
           </div>
         );
       default:
@@ -364,7 +364,7 @@ export default function OnboardingPage() {
               <Card key={s.id} className="p-4">
                 <div className="flex flex-wrap items-center gap-4">
                   <div className={"flex h-12 w-12 shrink-0 items-center justify-center rounded-lg " + (st === "done" ? "bg-emerald-100 text-emerald-700" : st === "empty" ? "bg-rose-100 text-rose-700" : "bg-amber-100 text-amber-700")}>
-                    {st === "done" ? <CheckCircle2 className="w-6 h-6" /> : <Icon className="w-6 h-6" />}
+                    {st === "done" ? <CheckCircle2 className="w-6 h-6" aria-hidden="true" /> : <Icon className="w-6 h-6" aria-hidden="true" />}
                   </div>
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center gap-2">
@@ -377,11 +377,11 @@ export default function OnboardingPage() {
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <Button variant="secondary" size="sm" onClick={() => { setOpenForm(isOpen ? null : s.id); setFormError(""); setSuccessMsg(""); }} className="gap-1.5">
-                      {isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                      {isOpen ? <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" /> : <Plus className="w-3.5 h-3.5" aria-hidden="true" />}
                       {isOpen ? "ปิดฟอร์ม" : "เพิ่มข้อมูล"}
                     </Button>
                     <Button variant="secondary" size="sm" onClick={() => router.push(s.href)} className="gap-1.5">
-                      ไปจัดการ <ExternalLink className="w-3.5 h-3.5" />
+                      ไปจัดการ <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     </Button>
                   </div>
                 </div>
@@ -406,7 +406,7 @@ export default function OnboardingPage() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Rocket className="w-5 h-5 text-[var(--cmms-primary-hover)]" />
+              <Rocket className="w-5 h-5 text-[var(--cmms-primary-hover)]" aria-hidden="true" />
               Readiness Check ก่อน Go Live
             </CardTitle>
           </CardHeader>
@@ -416,7 +416,7 @@ export default function OnboardingPage() {
               return (
                 <div key={s.id} className="flex items-center justify-between gap-3 text-sm">
                   <span className="flex items-center gap-2">
-                    {ok ? <CheckCircle2 className="w-4 h-4 text-emerald-600" /> : <Circle className="w-4 h-4 text-rose-500" />}
+                    {ok ? <CheckCircle2 className="w-4 h-4 text-emerald-600" aria-hidden="true" /> : <Circle className="w-4 h-4 text-rose-500" aria-hidden="true" />}
                     {s.title}
                   </span>
                   <span className={ok ? "text-emerald-600 font-medium" : "text-rose-600 font-medium"}>{ok ? "ผ่าน" : "ไม่ผ่าน"}</span>
@@ -425,7 +425,7 @@ export default function OnboardingPage() {
             })}
             <div className="pt-4 flex flex-wrap items-center gap-3">
               <Button disabled={!allDone || goLiveDone} onClick={() => setGoLiveDone(true)} className="gap-1.5">
-                <Rocket className="w-4 h-4" />
+                <Rocket className="w-4 h-4" aria-hidden="true" />
                 {goLiveDone ? "Go Live แล้ว" : "ยืนยัน Go Live"}
               </Button>
               {!allDone && <p className="text-sm text-muted-foreground">กรุณาทำให้ทุกขั้นตอน "ผ่าน" ก่อน Go Live</p>}
