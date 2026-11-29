@@ -302,11 +302,11 @@ if ($action === 'send') {
         $st->execute([$userId, $title, $scope]);
         $sid = (int)$pdo->lastInsertId();
     } else {
-        $st = $pdo->prepare('SELECT id, scope FROM ai_chat_sessions WHERE id = ? AND user_id = ?');
+        $st = $pdo->prepare('SELECT id FROM ai_chat_sessions WHERE id = ? AND user_id = ?');
         $st->execute([$sid, $userId]);
-        $row = $st->fetch(PDO::FETCH_ASSOC);
-        if (!$row) ai_fail('session not found', 404);
-        $scope = $row['scope'] ?: $scope;
+        if (!$st->fetch()) ai_fail('session not found', 404);
+        // ใช้ scope ที่ผู้ใช้เลือกในรอบนี้ (validate แล้วด้านบน) แทน scope เดิมของ session
+        // เพื่อให้การเปลี่ยน Scope selector มีผลทันทีและถูกบันทึกกลับไปที่ session
     }
 
     // Save user message.
