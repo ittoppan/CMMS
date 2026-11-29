@@ -1,9 +1,9 @@
 <?php
 if (session_status() === PHP_SESSION_NONE) {
-    // Cookie hardening: HttpOnly + SameSite=Lax; อายุยาวรองรับโหมดไม่หมดอายุเซสชัน
-    @ini_set('session.gc_maxlifetime', '31536000');
+    // Cookie hardening: HttpOnly + SameSite=Lax; อายุ 30 วัน
+    @ini_set('session.gc_maxlifetime', '2592000');
     @session_set_cookie_params([
-        'lifetime' => 31536000,
+        'lifetime' => 2592000,
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
