@@ -104,7 +104,11 @@ function encodeAuditValue(mixed $value, array $knownNames = []): ?string {
         $value = array_filter($value, fn($v) => $v !== null && $v !== '');
         if ($value === []) return null;
     }
-    $value = pii_mask_value($value, null, $knownNames);
+    if (is_array($value)) {
+        $value = pii_mask_value($value, null, $knownNames);
+    } elseif (is_string($value)) {
+        $value = pii_mask_text($value, $knownNames);
+    }
     $json = json_encode($value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     if ($json === false) return null;
     return mb_substr($json, 0, 4000);

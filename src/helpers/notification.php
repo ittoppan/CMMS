@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/settings.php';
+require_once __DIR__ . '/pii.php';
 
 /**
  * CMMS-TPT Notification Helpers
@@ -466,7 +467,7 @@ function logLineSend($recipient, $template = '', $status = 'SENT', $content = ''
             $raw !== null ? mb_substr((string)$raw, 0, 2000) : null,
         ]);
     } catch (Exception $e) {
-        error_log('[line] logLineSend failed: ' . $e->getMessage());
+        error_log('[line] logLineSend failed: ' . pii_mask_text($e->getMessage()));
     }
 }
 
@@ -1164,7 +1165,7 @@ function emailNotifyAdmins(PDO $pdo, $module, $event, array $vars = [], $targetU
             }
         }
     } catch (Throwable $e) {
-        error_log('[email] notify admins failed: ' . $e->getMessage());
+        error_log('[email] notify admins failed: ' . pii_mask_text($e->getMessage()));
     }
     return $sent;
 }

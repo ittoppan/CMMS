@@ -21,6 +21,7 @@
  */
 
 require_once __DIR__ . '/calendar.php';
+require_once __DIR__ . '/pii.php';
 
 /** เกณฑ์ของหลัก (อ่าน settings — มี default ครบ ไม่มีฮาร์ดโค้ดค่าในโค้ด) */
 function pln_config(PDO $pdo): array {
@@ -512,7 +513,7 @@ function pln_log_schedule(PDO $pdo, int $repairId, string $action, array $before
             $uid,
         ]);
     } catch (Exception $e) {
-        error_log('[planning] repair_schedule_log: ' . $e->getMessage());
+        error_log('[planning] repair_schedule_log: ' . pii_mask_text($e->getMessage()));
     }
     $labels = [
         'schedule' => 'วางแผนรอบเวลา', 'reschedule' => 'เลื่อนกำหนดงาน', 'assign' => 'มอบหมายงาน',
@@ -523,8 +524,9 @@ function pln_log_schedule(PDO $pdo, int $repairId, string $action, array $before
         if ($reason !== null && $reason !== '') $desc .= ' — ' . mb_substr($reason, 0, 200);
         $a = $pdo->prepare('INSERT INTO repair_activity_log (repair_id, user_id, action, description, old_value, new_value, created_at)
                             VALUES (?,?,?,?,?,?,NOW())');
-        $a->execute([$repairId, $uid, $action, $desc, ($before['planned_start_at'] ?? '') . ($before['assigned_to'] ?? '') ?: null, ($after['planned_start_at'] ?? '') ?: null]);
+        $desc = pii_mask_text($desc);
+        $a->execute([$repairId, $uid, $action, $desc, pii_mask_value(($before['planned_start_at'] ?? '') . ($before['assigned_to'] ?? '') ?: null, null, []), pii_mask_value(($after['planned_start_at'] ?? '') ?: null, null, [])]);
     } catch (Exception $e) {
-        error_log('[planning] repair_activity_log: ' . $e->getMessage());
+        error_log('[planning] repair_activity_log: ' . pii_mask_text($e->getMessage()));
     }
 }

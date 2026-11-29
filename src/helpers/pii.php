@@ -249,18 +249,43 @@ function pii_mask_audit_row(array $row, bool $decodeValues = false): array {
         $row['user_name'] = pii_mask_name($row['user_name']);
     }
 
+    // key context for scalar PII (e.g. settings_audit_log.setting_key)
+    $keyContext = null;
+    if (isset($row['setting_key']) && is_string($row['setting_key']) && trim($row['setting_key']) !== '') {
+        $keyContext = $row['setting_key'];
+    }
+
     foreach (['old_value', 'new_value'] as $field) {
         if (!array_key_exists($field, $row) || $row[$field] === null || $row[$field] === '') continue;
         $value = $row[$field];
 
         if (is_string($value)) {
             $decoded = json_decode($value, true);
-            if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+            $jsonOk = (json_last_error() === JSON_ERROR_NONE);
+            if ($jsonOk && is_array($decoded)) {
                 $masked = pii_mask_value($decoded, null, $knownNames);
                 $encoded = json_encode($masked, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
                 $row[$field] = $decodeValues ? $masked : (is_string($encoded) ? $encoded : pii_mask_text($value, $knownNames));
+            } elseif ($jsonOk) {
+                // scalar JSON value: preserve decoded display (no quotes) when requested,
+                // and apply key-aware + free-text PII masking to string scalars
+                $maskedScalar = $decoded;
+                if (is_string($decoded)) {
+                    $maskedScalar = pii_mask_value($decoded, $keyContext, $knownNames);
+                    if (is_string($maskedScalar)) {
+                        $maskedScalar = pii_mask_text($maskedScalar, $knownNames);
+                    }
+                }
+                $row[$field] = $decodeValues
+                    ? $maskedScalar
+                    : json_encode($maskedScalar, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
             } else {
-                $row[$field] = pii_mask_text($value, $knownNames);
+                // plain (non-JSON) scalar string: key-aware + free-text masking
+                $masked = pii_mask_value($value, $keyContext, $knownNames);
+                if (is_string($masked)) {
+                    $masked = pii_mask_text($masked, $knownNames);
+                }
+                $row[$field] = $masked;
             }
         } elseif (is_array($value)) {
             $masked = pii_mask_value($value, null, $knownNames);

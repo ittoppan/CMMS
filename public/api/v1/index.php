@@ -4,6 +4,7 @@ header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/../../../src/config/db.php';
 require_once __DIR__ . '/../../../src/auth.php';
 require_once __DIR__ . '/../../../src/helpers/assignees.php';
+require_once __DIR__ . '/../../../src/helpers/pii.php';
 session_start();
 require_once __DIR__ . '/../../../src/csrf.php';
 // CORS: เฉพาะ origin ที่เชื่อถือได้ — ห้าม wildcard 'Access-Control-Allow-Origin: *'
@@ -138,6 +139,6 @@ try {
         echo json_encode(['status' => 'error', 'code' => 404, 'message' => 'Resource not found'], JSON_UNESCAPED_UNICODE);
     }
 } catch (Exception $e) {
-    error_log(sprintf('[CMMS API index] %s: %s @ %s:%d', get_class($e), $e->getMessage(), $e->getFile(), $e->getLine()));
+    error_log(sprintf('[CMMS API index] %s: %s @ %s:%d', get_class($e), pii_mask_text($e->getMessage()), $e->getFile(), $e->getLine()));
     echo json_encode(['status' => 'error', 'code' => 500, 'message' => 'Internal server error'], JSON_UNESCAPED_UNICODE);
 }

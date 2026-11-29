@@ -303,6 +303,35 @@ check('legacy row actor masked', $aLegacy['user_name'] === 'S*** J***');
 check('legacy row description masked', !str_contains($aLegacy['description'], 'Somchai Jaidee') && !str_contains($aLegacy['description'], 'somchai@example.com'));
 check('legacy row old_value masked', ($aLegacy['old_value']['phone'] ?? '') === '***-***-5678' && ($aLegacy['old_value']['full_name'] ?? '') === 'S*** J***');
 
+// regression: JSON scalar old/new values are decoded (no quotes) on display, and scalar PII is masked
+$_SESSION = ['user_id' => $U9, 'user_name' => 'Somchai Jaidee'];
+$scalarRow = pii_mask_audit_row([
+    'user_name' => 'Somchai Jaidee',
+    'setting_key' => 'contact_name',
+    'old_value' => json_encode('Somchai Jaidee', JSON_UNESCAPED_UNICODE),
+    'new_value' => json_encode('Niran Jaidee', JSON_UNESCAPED_UNICODE),
+], true);
+check('scalar old_value decoded (no quotes)', $scalarRow['old_value'] === 'S*** J***', (string)$scalarRow['old_value']);
+check('scalar new_value decoded (no quotes)', $scalarRow['new_value'] === 'N*** J***', (string)$scalarRow['new_value']);
+$scalarRowEmail = pii_mask_audit_row([
+    'user_name' => 'Somchai Jaidee',
+    'setting_key' => 'contact_email',
+    'old_value' => json_encode('somchai@example.com', JSON_UNESCAPED_UNICODE),
+], true);
+check('scalar email decoded + masked', $scalarRowEmail['old_value'] === 'so***@example.com', (string)$scalarRowEmail['old_value']);
+$scalarRow2 = pii_mask_audit_row([
+    'user_name' => 'Somchai Jaidee',
+    'setting_key' => 'contact_phone',
+    'old_value' => json_encode('081-234-5678', JSON_UNESCAPED_UNICODE),
+    'new_value' => '081-234-5678',
+], true);
+check('scalar phone decoded + masked (json)', $scalarRow2['old_value'] === '***-***-5678', (string)$scalarRow2['old_value']);
+check('scalar phone masked (plain)', $scalarRow2['new_value'] === '***-***-5678', (string)$scalarRow2['new_value']);
+$enc = encodeAuditValue('Somchai Jaidee', ['Somchai Jaidee']);
+check('encodeAuditValue scalar masked', $enc === json_encode('S*** J***', JSON_UNESCAPED_UNICODE), (string)$enc);
+$enc2 = encodeAuditValue('somchai@example.com', []);
+check('encodeAuditValue email masked', $enc2 === json_encode('so***@example.com', JSON_UNESCAPED_UNICODE), (string)$enc2);
+
 $eid2 = record_error($pdo, [
     'module' => 'api', 'endpoint' => '/x?email=somchai@example.com', 'method' => 'GET',
     'user_id' => $U9, 'user_name' => 'Somchai Jaidee', 'category' => 'EXCEPTION',

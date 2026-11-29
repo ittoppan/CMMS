@@ -18,6 +18,7 @@
  */
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../helpers/notification.php';
+require_once __DIR__ . '/../helpers/pii.php';
 require_once __DIR__ . '/../helpers/ntfy.php';
 require_once __DIR__ . '/NotificationService.php';
 require_once __DIR__ . '/WebPushService.php';
@@ -148,7 +149,7 @@ class NotificationCenterService
 
             self::seedTemplates($pdo);
         } catch (Throwable $e) {
-            error_log('[NotificationCenter] install failed: ' . $e->getMessage());
+            error_log('[NotificationCenter] install failed: ' . pii_mask_text($e->getMessage()));
         }
     }
 
@@ -199,7 +200,7 @@ class NotificationCenterService
                 $st->execute([$tpl['module'], $tpl['event'], $tpl['title_template'], $tpl['message_template'], $tpl['priority'], $tpl['url_template']]);
             }
         } catch (Throwable $e) {
-            error_log('[NotificationCenter] seed templates failed: ' . $e->getMessage());
+            error_log('[NotificationCenter] seed templates failed: ' . pii_mask_text($e->getMessage()));
         }
     }
 
@@ -347,7 +348,7 @@ class NotificationCenterService
             }
             return $created;
         } catch (Throwable $e) {
-            error_log('[NotificationCenter] notify failed: ' . $e->getMessage());
+            error_log('[NotificationCenter] notify failed: ' . pii_mask_text($e->getMessage()));
             return 0;
         }
     }
@@ -406,7 +407,7 @@ class NotificationCenterService
             $ok = telegramAdminAlert($title, $message, $url, $level);
             return $ok;
         } catch (Throwable $e) {
-            error_log('[NotificationCenter] telegram: ' . $e->getMessage());
+            error_log('[NotificationCenter] telegram: ' . pii_mask_text($e->getMessage()));
             return false;
         }
     }
@@ -416,7 +417,7 @@ class NotificationCenterService
         try {
             return teamsAdminAlert($title, $message, $url, $level);
         } catch (Throwable $e) {
-            error_log('[NotificationCenter] teams: ' . $e->getMessage());
+            error_log('[NotificationCenter] teams: ' . pii_mask_text($e->getMessage()));
             return false;
         }
     }
@@ -426,7 +427,7 @@ class NotificationCenterService
         try {
             return ntfyAdminAlert($title, $message, $url, $level);
         } catch (Throwable $e) {
-            error_log('[NotificationCenter] ntfy: ' . $e->getMessage());
+            error_log('[NotificationCenter] ntfy: ' . pii_mask_text($e->getMessage()));
             return false;
         }
     }
@@ -463,7 +464,7 @@ class NotificationCenterService
                     return false;
             }
         } catch (Throwable $e) {
-            error_log('[NotificationCenter] dispatch ' . $channel . ' failed: ' . $e->getMessage());
+            error_log('[NotificationCenter] dispatch ' . $channel . ' failed: ' . pii_mask_text($e->getMessage()));
             return false;
         }
     }
@@ -475,7 +476,7 @@ class NotificationCenterService
                            VALUES (?, ?, ?, ?, 1, ?, NOW(), ?)')
                 ->execute([$notificationId, $userId, $channel, $ok ? 'sent' : 'failed', $ok ? null : 'send failed', $ok ? date('Y-m-d H:i:s') : null]);
         } catch (Throwable $e) {
-            error_log('[NotificationCenter] recordDelivery: ' . $e->getMessage());
+            error_log('[NotificationCenter] recordDelivery: ' . pii_mask_text($e->getMessage()));
         }
     }
 

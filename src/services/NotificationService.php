@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../helpers/notification.php'; // publicBaseUrl()
+require_once __DIR__ . '/../helpers/pii.php';
 
 class NotificationService {
     
@@ -110,7 +111,7 @@ class NotificationService {
                 sendLineTemplatePush((string)$uid, $tplKey, $vars, $targetUrl, $photos);
             }
         } catch (Exception $e) {
-            error_log('[NotificationService] sendLineTemplateToAll failed: ' . $e->getMessage());
+            error_log('[NotificationService] sendLineTemplateToAll failed: ' . pii_mask_text($e->getMessage()));
         }
     }
 

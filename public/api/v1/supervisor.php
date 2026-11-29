@@ -28,6 +28,7 @@ require_once __DIR__ . '/../../../src/helpers/notification.php';
 require_once __DIR__ . '/../../../src/services/NotificationCenterService.php';
 require_once __DIR__ . '/../../../src/helpers/assignees.php';
 require_once __DIR__ . '/../../../src/helpers/workforce.php';
+require_once __DIR__ . '/../../../src/helpers/pii.php';
 require_once __DIR__ . '/../../../src/helpers/kpi.php';
 require_once __DIR__ . '/../../../src/helpers/audit.php';
 require_once __DIR__ . '/../../../src/helpers/repair_time.php';
@@ -152,9 +153,12 @@ function p14_log_repair(PDO $pdo, int $id, string $action, string $desc, $oldVal
     try {
         $st = $pdo->prepare('INSERT INTO repair_activity_log (repair_id, user_id, action, description, old_value, new_value, created_at)
                              VALUES (?,?,?,?,?,?,NOW())');
+        $desc = pii_mask_text((string)$desc, []);
+        $oldValue = pii_mask_value($oldValue, null, []);
+        $newValue = pii_mask_value($newValue, null, []);
         $st->execute([$id, $uid ?? p14_uid(), $action, $desc, $oldValue, $newValue]);
     } catch (Exception $e) {
-        error_log('[supervisor.php] repair_activity_log: ' . $e->getMessage());
+        error_log('[supervisor.php] repair_activity_log: ' . pii_mask_text($e->getMessage()));
     }
 }
 
@@ -162,9 +166,12 @@ function p14_log_mr(PDO $pdo, int $reqId, string $action, string $desc, $oldValu
     try {
         $st = $pdo->prepare('INSERT INTO maintenance_request_activity (request_id, user_id, action, description, old_value, new_value, created_at)
                              VALUES (?,?,?,?,?,?,NOW())');
+        $desc = pii_mask_text((string)$desc, []);
+        $oldValue = pii_mask_value($oldValue, null, []);
+        $newValue = pii_mask_value($newValue, null, []);
         $st->execute([$reqId, p14_uid(), $action, $desc, $oldValue, $newValue]);
     } catch (Exception $e) {
-        error_log('[supervisor.php] maintenance_request_activity: ' . $e->getMessage());
+        error_log('[supervisor.php] maintenance_request_activity: ' . pii_mask_text($e->getMessage()));
     }
 }
 

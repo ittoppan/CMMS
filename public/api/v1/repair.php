@@ -9,6 +9,7 @@ require_once __DIR__ . '/../../../src/helpers/roles.php';
 require_once __DIR__ . '/../../../src/helpers/idempotency.php';
 require_once __DIR__ . '/../../../src/services/NotificationCenterService.php';
 require_once __DIR__ . '/../../../src/helpers/workforce.php';
+require_once __DIR__ . '/../../../src/helpers/pii.php';
 require_once __DIR__ . '/../../../src/helpers/failure.php';
 require_once __DIR__ . '/../../../src/helpers/repair_time.php';
 require_once __DIR__ . '/../../../src/helpers/sla.php';
@@ -290,7 +291,7 @@ try {
                     }
                     $pdo->prepare("UPDATE repair SET spare_approval_status = 'pending', spare_approved_by = NULL, spare_approved_at = NULL WHERE id = ?")->execute([$newId]);
                 } catch (Exception $e) {
-                    error_log('[repair.php] spare_parts failed: ' . $e->getMessage());
+                    error_log('[repair.php] spare_parts failed: ' . pii_mask_text($e->getMessage()));
                 }
             }
             // ---- LINE แจ้งขอเบิกอะไหล่ → หัวหน้า/แอดมินอนุมัติ (ถ้ามีรายการ) ----
@@ -329,7 +330,7 @@ try {
                         'total_cost' => number_format((float)($r['cost_parts'] ?? 0)),
                     ], publicBaseUrl() . '/repair/view?id=' . $newId, 'line_tpl_spare_request');
                 } catch (Exception $e) {
-                    error_log('[repair.php] spare_request notify failed: ' . $e->getMessage());
+                    error_log('[repair.php] spare_request notify failed: ' . pii_mask_text($e->getMessage()));
                 }
             }
 
@@ -361,7 +362,7 @@ try {
                         }
                     }
                 } catch (Exception $e) {
-                    error_log('[repair.php] team save failed: ' . $e->getMessage());
+                    error_log('[repair.php] team save failed: ' . pii_mask_text($e->getMessage()));
                 }
             }
             // ---- LINE แจ้งเตือนงานใหม่เข้า (non-blocking — fail เงียบไม่พังการ submit) ----
@@ -420,7 +421,7 @@ try {
                     }
                 }
             } catch (Exception $e) {
-                error_log("[repair.php] LINE notify failed: " . $e->getMessage());
+                error_log("[repair.php] LINE notify failed: " . pii_mask_text($e->getMessage()));
             }
 
             // ---- ช่องทางเสริม (Telegram / Teams / ntfy) ตามเมทริกซ์เหตุการณ์ × ช่องทาง ----
@@ -454,7 +455,7 @@ try {
                     );
                 }
             } catch (Exception $e) {
-                error_log("[repair.php] extra channel notify failed: " . $e->getMessage());
+                error_log("[repair.php] extra channel notify failed: " . pii_mask_text($e->getMessage()));
             }
             // ---- อีเมลแจ้งใบแจ้งซ่อมใหม่ (ผู้แจ้ง + ผู้ดูแล) — ทุกใบ ไม่เฉพาะงานด่วน ----
             try {
@@ -489,12 +490,12 @@ try {
                     && getSettingValue('email_notify_enabled', '0') === '1'
                     && notify_channel_enabled('line_tpl_breakdown', 'email')) {
                     $mailOk = sendEmailWithTemplate($mailTo, $mailName ?: 'ผู้แจ้งซ่อม', 'repair', 'created', $mailVars, repair_track_url());
-                    if (!$mailOk) error_log('[repair.php] reporter email not sent to ' . $mailTo);
+                    if (!$mailOk) error_log('[repair.php] reporter email not sent to ' . pii_mask_email($mailTo));
                 }
                 // แจ้งผู้ดูแล/หัวหน้างานทางอีเมลด้วยทุกใบ (ไม่เฉพาะงานด่วน)
                 emailNotifyAdmins($pdo, 'repair', 'created', $mailVars, publicBaseUrl() . '/repair/view?id=' . $newId, 'line_tpl_breakdown');
             } catch (Throwable $e) {
-                error_log('[repair.php] repair-created email failed: ' . $e->getMessage());
+                error_log('[repair.php] repair-created email failed: ' . pii_mask_text($e->getMessage()));
             }
             // ---- Notification Center inbox (app channel — LINE/Telegram ส่งไปแล้วข้างบน) ----
             try {
@@ -523,7 +524,7 @@ try {
                     'url' => '/repair/view?id=' . $newId,
                 ]);
             } catch (Exception $e) {
-                error_log('[repair.php] center notify create failed: ' . $e->getMessage());
+                error_log('[repair.php] center notify create failed: ' . pii_mask_text($e->getMessage()));
             }
             break;
         case 'PUT':
@@ -602,7 +603,7 @@ try {
                             $curRow['status'] = 'accepted';
                         }
                     } catch (Exception $e) {
-                        error_log('[repair.php] accept status upgrade failed: ' . $e->getMessage());
+                        error_log('[repair.php] accept status upgrade failed: ' . pii_mask_text($e->getMessage()));
                     }
                     $accepted = true;
                     // Notification Center inbox — งานถูกช่างรับแล้ว (มีช่องทาง LINE/SMS เดิมหรือไม่ก็ตาม)
@@ -630,7 +631,7 @@ try {
                             ]);
                         }
                     } catch (Exception $e) {
-                        error_log('[repair.php] center notify accept failed: ' . $e->getMessage());
+                        error_log('[repair.php] center notify accept failed: ' . pii_mask_text($e->getMessage()));
                     }
                 }
             }
@@ -744,7 +745,7 @@ try {
                 try {
                     repair_time_stamp($pdo, $id);
                 } catch (Throwable $e) {
-                    error_log('[repair.php] repair_time_stamp failed: ' . $e->getMessage());
+                    error_log('[repair.php] repair_time_stamp failed: ' . pii_mask_text($e->getMessage()));
                 }
             }
 
@@ -754,7 +755,7 @@ try {
                 try {
                     sla_apply_to_work_order($pdo, (int)$id, isset($data['priority']) ? (string)$data['priority'] : null);
                 } catch (Throwable $e) {
-                    error_log('[repair.php] sla_apply failed: ' . $e->getMessage());
+                    error_log('[repair.php] sla_apply failed: ' . pii_mask_text($e->getMessage()));
                 }
             }
 
@@ -767,7 +768,7 @@ try {
                     }
                     $pdo->prepare("UPDATE repair SET spare_approval_status = 'pending', spare_approved_by = NULL, spare_approved_at = NULL WHERE id = ?")->execute([$id]);
                 } catch (Exception $e) {
-                    error_log('[repair.php] spare_parts failed: ' . $e->getMessage());
+                    error_log('[repair.php] spare_parts failed: ' . pii_mask_text($e->getMessage()));
                 }
             }
             // ---- แจ้งเตือน: งานถูกมอบหมาย → ช่างผู้รับ + ขอเบิกอะไหล่ → หัวหน้า/แอดมินอนุมัติ (LINE + Telegram เหมือนกัน) ----
@@ -834,7 +835,7 @@ try {
                             if ($e->getCode() >= 400 && $e->getCode() < 600) {
                                 throw $e;
                             }
-                            error_log('[repair.php] wf gate failed: ' . $e->getMessage());
+                            error_log('[repair.php] wf gate failed: ' . pii_mask_text($e->getMessage()));
                         }
                         $cu = currentUser($pdo);
                         $res = setWorkAssignees($pdo, 'repair', $id, $teamIds, $leadIdAssign > 0 ? $leadIdAssign : (int)($data['assigned_to'] ?? $oldAssignedTo), $cu['id'] ?? null);
@@ -943,7 +944,7 @@ try {
                     }
                 }
             } catch (Exception $e) {
-                error_log("[repair.php] assign/spare notify failed: " . $e->getMessage());
+                error_log("[repair.php] assign/spare notify failed: " . pii_mask_text($e->getMessage()));
             }
             clientActionFinish($pdo, $idemKey, 'success', 'repair', $id, 200);
             echo json_encode(['success' => true]);
@@ -1026,13 +1027,13 @@ try {
                             try {
                                 sendEmailNotification($creatorEmail, $creatorName, $subj, $msgBody, repair_track_url());
                             } catch (Throwable $e) {
-                                error_log('[repair.php] creator email notify failed: ' . $e->getMessage());
+                                error_log('[repair.php] creator email notify failed: ' . pii_mask_text($e->getMessage()));
                             }
                         }
                     }
                 }
             } catch (Exception $e) {
-                error_log("[repair.php] completed notify failed: " . $e->getMessage());
+                error_log("[repair.php] completed notify failed: " . pii_mask_text($e->getMessage()));
             }
         case 'DELETE':
             // mutation ต้องผ่าน CSRF + สิทธิ์ลบ (เดิมเปิดให้ผู้ใช้ที่ล็อกอินคนใดก็ลบได้)

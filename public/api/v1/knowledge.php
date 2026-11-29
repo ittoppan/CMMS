@@ -484,6 +484,6 @@ try {
     }
     kn_api_fail('no result', 'KN_NO_RESULT', 500);
 } catch (Throwable $e) {
-    error_log(sprintf('[CMMS knowledge API] %s: %s @ %s:%d', get_class($e), $e->getMessage(), $e->getFile(), $e->getLine()));
+    error_log(sprintf('[CMMS knowledge API] %s: %s @ %s:%d', get_class($e), pii_mask_text($e->getMessage()), $e->getFile(), $e->getLine()));
     kn_api_fail('เกิดข้อผิดพลาดภายในระบบ กรุณาลองใหม่ภายหลัง', 'INTERNAL_ERROR', 500);
 }
