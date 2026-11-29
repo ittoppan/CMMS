@@ -140,10 +140,11 @@ export function DataTable<TData extends RowData>({
     headerGroups.forEach((group) => {
       group.headers.forEach((h) => {
         if (h.isPlaceholder) return;
-        const label =
+        const raw =
           typeof h.column.columnDef.header === "string"
             ? h.column.columnDef.header
             : h.column.id;
+        const label = (raw && String(raw).trim()) ? String(raw).trim() : h.column.id;
         map.set(h.column.id, label);
       });
     });
@@ -327,43 +328,33 @@ export function DataTable<TData extends RowData>({
                     }
                     scope="col"
                   >
-                    {header.isPlaceholder ? null : (
+                    {header.isPlaceholder ? null : canSort ? (
                       <button
                         type="button"
-                        className={cn(
-                          "inline-flex items-center gap-1.5 text-left",
-                          canSort &&
-                            "cursor-pointer hover:text-[var(--cmms-text-primary)]"
-                        )}
+                        className="inline-flex items-center gap-1.5 text-left cursor-pointer hover:text-[var(--cmms-text-primary)]"
                         onClick={header.column.getToggleSortingHandler()}
-                        disabled={!canSort}
-                        aria-label={
-                          canSort
-                            ? sorted === "asc"
-                              ? `เรียงตาม ${sortLabel} จากน้อยไปมาก`
-                              : sorted === "desc"
-                                ? `เรียงตาม ${sortLabel} จากมากไปน้อย`
-                                : `เรียงตาม ${sortLabel}`
-                            : undefined
-                        }
+                        aria-label={`เรียงตาม ${sortLabel}`}
                       >
                         <span className="whitespace-nowrap">
                           <table.FlexRender header={header} />
                         </span>
-                        {canSort &&
-                          (sorted === "asc" ? (
-                            <ArrowUp size={13} strokeWidth={2} aria-hidden="true" />
-                          ) : sorted === "desc" ? (
-                            <ArrowDown size={13} strokeWidth={2} aria-hidden="true" />
-                          ) : (
-                            <ArrowUpDown
-                              size={13}
-                              strokeWidth={1.75}
-                              className="text-[var(--cmms-text-muted)]"
-                              aria-hidden="true"
-                            />
-                          ))}
+                        {sorted === "asc" ? (
+                          <ArrowUp size={13} strokeWidth={2} aria-hidden="true" />
+                        ) : sorted === "desc" ? (
+                          <ArrowDown size={13} strokeWidth={2} aria-hidden="true" />
+                        ) : (
+                          <ArrowUpDown
+                            size={13}
+                            strokeWidth={1.75}
+                            className="text-[var(--cmms-text-muted)]"
+                            aria-hidden="true"
+                          />
+                        )}
                       </button>
+                    ) : (
+                      <span className="whitespace-nowrap">
+                        <table.FlexRender header={header} />
+                      </span>
                     )}
                   </th>
                 );

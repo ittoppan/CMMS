@@ -37,10 +37,10 @@ export function toColumnDefs<T extends RowData>(
 ): ColumnDef<UiTableFeatures, T, unknown>[] {
   return cols.map((col) => ({
     id: col.key,
-    header: col.header,
+    header: (col.header && String(col.header).trim()) ? col.header : col.key,
     // accessorFn → getValue() คืนค่าจริง ทำให้เรียงลำดับถูก และ "ส่งออก CSV" ได้ค่าที่อ่านได้
     accessorFn: (row: T) => (row as Record<string, unknown>)[col.key],
-    enableSorting: col.enableSorting ?? true,
+    enableSorting: col.enableSorting ?? !(col.key === "actions" || col.key === "action"),
     meta: { align: col.align },
     cell: (ctx: { row: { original: T } }) => {
       const row = ctx.row.original;
