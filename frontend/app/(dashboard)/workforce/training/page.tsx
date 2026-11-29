@@ -204,7 +204,7 @@ export default function WorkforceTrainingPage() {
 {
           key: "status",
           header: "สถานะ",
-          renderCell: (r) => <AndonLamp status={statusMeta(r.status).andon} size="sm" showLabel />,
+          renderCell: (r) => <AndonLamp status={statusMeta(r.status).andon} size="sm" showLabel label={statusMeta(r.status).label} />,
         },
     {
       key: "score",

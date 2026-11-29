@@ -58,11 +58,11 @@ function fmtDate(v: string | null | undefined): string {
 const STATUS_FLOW = ["open", "investigating", "root_cause_identified", "action_in_progress", "verification", "closed"];
 
 function sevBadge(s: string) {
-  return <AndonLamp status={SEV_ANDON[s] ?? "idle"} size="sm" showLabel />;
+  return <AndonLamp status={SEV_ANDON[s] ?? "idle"} size="sm" showLabel label={s} />;
 }
 
 function statusBadge(s: string) {
-  return <AndonLamp status={STATUS_ANDON[s] ?? "idle"} size="sm" showLabel />;
+  return <AndonLamp status={STATUS_ANDON[s] ?? "idle"} size="sm" showLabel label={s} />;
 }
 
 export default function RcaDetailPage() {

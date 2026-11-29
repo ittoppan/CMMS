@@ -19,22 +19,26 @@ export default function AndonLamp({
   size = "md",
   showLabel = false,
   decorative = false,
+  label,
 }: {
   status?: AndonStatus;
   size?: "sm" | "md" | "lg";
   showLabel?: boolean;
+  /** ข้อความสถานะเฉพาะโดเมน (override ป้าย generic พร้อมใช้งาน/ไม่มีการทำงาน) */
+  label?: string;
   /** ซ่อนจาก screen reader เมื่อมีข้อความสถานะอยู่ข้าง ๆ แล้ว */
   decorative?: boolean;
 }) {
   const px = size === "sm" ? 6 : size === "lg" ? 12 : 9;
+  const text = label || LABELS[status];
   const gap = size === "sm" ? 2 : 3;
   return (
     <span
       className={`cmms-andon lit-${status}`}
       role={decorative ? undefined : "img"}
-      aria-label={decorative ? undefined : `สถานะ: ${LABELS[status]}`}
+      aria-label={decorative ? undefined : `สถานะ: ${text}`}
       aria-hidden={decorative || undefined}
-      title={decorative ? undefined : LABELS[status]}
+      title={decorative ? undefined : text}
       style={showLabel ? { flexDirection: "row", alignItems: "center", gap: 8, padding: "4px 10px 4px 6px" } : undefined}
     >
       <span
@@ -51,7 +55,7 @@ export default function AndonLamp({
       />
       {showLabel && (
         <span style={{ fontSize: "0.72rem", fontWeight: 600, color: "inherit" }}>
-          {LABELS[status]}
+          {text}
         </span>
       )}
     </span>

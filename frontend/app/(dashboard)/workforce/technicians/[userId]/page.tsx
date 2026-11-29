@@ -54,11 +54,11 @@ const SKILL_LEVELS = [
 ];
 
 function CertBadge({ c }: { c: Certification }) {
-  if (c.expired) return <AndonLamp status="down" size="sm" showLabel />;
+  if (c.expired) return <AndonLamp status="down" size="sm" showLabel label="หมดอายุ" />;
   if (c.expiring_soon) {
-    return <AndonLamp status="warn" size="sm" showLabel />;
+    return <AndonLamp status="warn" size="sm" showLabel label="ใกล้หมดอายุ" />;
   }
-  return <AndonLamp status="ok" size="sm" showLabel />;
+  return <AndonLamp status="ok" size="sm" showLabel label="ปกติ" />;
 }
 
 export default function TechnicianDetailPage({
@@ -309,7 +309,7 @@ export default function TechnicianDetailPage({
     {
       key: "status",
       header: "สถานะ",
-      renderCell: (t) => <AndonLamp status={t.status === "completed" ? "ok" : "idle"} size="sm" showLabel />,
+      renderCell: (t) => <AndonLamp status={t.status === "completed" ? "ok" : "idle"} size="sm" showLabel label={t.status} />,
     },
     {
       key: "score",

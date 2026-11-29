@@ -305,7 +305,7 @@ export default function AssetReliabilityProfilePage() {
     { key: "unit", header: "หน่วย", renderCell: (r) => r.unit || "—" },
     { key: "serial", header: "Serial ล่าสุด", renderCell: (r) => r.current_serial || r.serial_number || "—" },
     { key: "installed", header: "ติดตั้งเมื่อ", renderCell: (r) => r.install_date || r.installed_at || "—" },
-    { key: "status", header: "สถานะ", renderCell: (r) => <AndonLamp status={r.status === "active" ? "ok" : "idle"} size="sm" showLabel /> },
+    { key: "status", header: "สถานะ", renderCell: (r) => <AndonLamp status={r.status === "active" ? "ok" : "idle"} size="sm" showLabel label={r.status} /> },
     {
       key: "actions", header: "จัดการ", align: "right",
       renderCell: (r) => (
@@ -364,7 +364,7 @@ export default function AssetReliabilityProfilePage() {
             <div className="space-y-1">
               <p className="text-sm text-muted-foreground">ความสำคัญ (Criticality)</p>
               <p className="flex items-center gap-2">
-                <AndonLamp status={data.criticality?.level === "A" ? "down" : data.criticality?.level === "B" ? "warn" : data.criticality?.level === "C" ? "idle" : "ok"} size="sm" showLabel />
+                <AndonLamp status={data.criticality?.level === "A" ? "down" : data.criticality?.level === "B" ? "warn" : data.criticality?.level === "C" ? "idle" : "ok"} size="sm" showLabel label={data.criticality?.level ?? ""} />
                 <span className="text-xs text-muted-foreground">คะแนน: {data.criticality?.score ?? "—"}</span>
               </p>
             </div>
@@ -610,7 +610,7 @@ export default function AssetReliabilityProfilePage() {
                     { key: "failure_date", header: "วันที่", renderCell: (r) => r.failure_date || "—" },
                     { key: "title", header: "คำอธิบาย", renderCell: (r) => r.title || r.notes || "—" },
                     { key: "type", header: "ประเภท", renderCell: (r) => <div className="flex flex-col"><span>{r.failure_type_name || "—"}</span>{r.failure_mode_name && <span className="text-xs text-muted-foreground">{r.failure_mode_name}</span>}</div> },
-                    { key: "rca", header: "RCA", renderCell: (r) => r.rca_status ? <AndonLamp status="idle" size="sm" showLabel /> : <span className="text-muted-foreground">—</span> },
+                    { key: "rca", header: "RCA", renderCell: (r) => r.rca_status ? <AndonLamp status="idle" size="sm" showLabel label="RCA" /> : <span className="text-muted-foreground">—</span> },
                   ]}
                   data={data.failure_events.items}
                   idKey="id"
@@ -728,7 +728,7 @@ export default function AssetReliabilityProfilePage() {
                     { key: "planned_start", header: "เริ่มตามแผน", renderCell: (r) => r.planned_start || r.actual_start || "—" },
                     { key: "completed", header: "ที่ทำจริง", renderCell: (r) => r.actual_start ? (r.actual_end || "ทำอยู่") : "—" },
                     { key: "status", header: "สถานะ", renderCell: (r) => {
-                        const m: Record<string, any> = { planned: <AndonLamp status="idle" size="sm" showLabel />, in_progress: <AndonLamp status="warn" size="sm" showLabel />, completed: <AndonLamp status="ok" size="sm" showLabel />, cancelled: <AndonLamp status="idle" size="sm" showLabel /> };
+                        const m: Record<string, any> = { planned: <AndonLamp status="idle" size="sm" showLabel label="planned" />, in_progress: <AndonLamp status="warn" size="sm" showLabel label="in_progress" />, completed: <AndonLamp status="ok" size="sm" showLabel label="completed" />, cancelled: <AndonLamp status="idle" size="sm" showLabel label="cancelled" /> };
                         return m[r.status] || <AndonLamp status="idle" size="sm" showLabel />;
                       } },
                     { key: "reason", header: "เหตุผล", renderCell: (r) => r.reason || "—" },

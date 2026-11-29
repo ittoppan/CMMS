@@ -29,7 +29,7 @@ const SEV_ANDON: Record<string, "ok" | "warn" | "down" | "idle"> = {
 };
 
 function sevBadge(s: string) {
-  return <AndonLamp status={SEV_ANDON[s] ?? "idle"} size="sm" showLabel />;
+  return <AndonLamp status={SEV_ANDON[s] ?? "idle"} size="sm" showLabel label={s} />;
 }
 
 function fmtDate(v: string | null | undefined): string {

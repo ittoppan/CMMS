@@ -332,7 +332,7 @@ export default function WorkforceShiftsPage() {
           header: "สถานะ",
           renderCell: (r) => (
             <div className="space-y-1">
-              <AndonLamp status={LEAVE_STATUS_ANDON[r.status]} size="sm" showLabel />
+              <AndonLamp status={LEAVE_STATUS_ANDON[r.status]} size="sm" showLabel label={r.status} />
               {r.reduces_capacity ? (
                 <div className="text-xs text-muted-foreground">หักความจุ</div>
               ) : r.status === "planned" ? (
