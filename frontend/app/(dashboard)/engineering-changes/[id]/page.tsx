@@ -365,7 +365,9 @@ export default function EngineeringChangeDetailPage() {
             return (
               <button
                 key={t.key}
+                id={`ecr-tab-${t.key}`}
                 onClick={() => setTab(t.key)}
+                aria-controls={tab === t.key ? `ecr-panel-${t.key}` : undefined}
                 className={cn(
                   "-mb-px flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium transition-colors",
                   tab === t.key
@@ -387,7 +389,7 @@ export default function EngineeringChangeDetailPage() {
         </div>
 
         {tab === "workflow" && (
-          <div className="space-y-3">
+          <div className="space-y-3" role="tabpanel" id="ecr-panel-workflow" aria-labelledby="ecr-tab-workflow">
             <Card>
               <CardHeader>
                 <CardTitle>ไทม์ไลน์สถานะ</CardTitle>
@@ -431,7 +433,7 @@ export default function EngineeringChangeDetailPage() {
         )}
 
         {tab === "impacts" && (
-          <div className="space-y-3">
+          <div className="space-y-3" role="tabpanel" id="ecr-panel-impacts" aria-labelledby="ecr-tab-impacts">
             {(d.impacts ?? []).length === 0 ? (
               <EmptyState title="ยังไม่มีผลกระทบ" description="ประเมินผลกระทบก่อนขออนุมัติ — งานระดับ critical ต้องมีผู้รับผิดชอบและ action ที่ต้องทำ" icon={<TriangleAlert size={40} />} />
             ) : (
@@ -475,7 +477,7 @@ export default function EngineeringChangeDetailPage() {
         )}
 
         {tab === "links" && (
-          <div className="space-y-3">
+          <div className="space-y-3" role="tabpanel" id="ecr-panel-links" aria-labelledby="ecr-tab-links">
             {d.links.length === 0 ? (
               <EmptyState title="ยังไม่มีความเชื่อมโยง"
                 description="เชื่อมโยงเพื่อการสืบค้นย้อนกลับ (traceability) — เช่น เอกสารที่ต้องแก้ไข หรืออะไหล่ที่เปลี่ยน"
@@ -524,7 +526,7 @@ export default function EngineeringChangeDetailPage() {
         )}
 
         {tab === "approvals" && (
-          <Card>
+          <Card role="tabpanel" id="ecr-panel-approvals" aria-labelledby="ecr-tab-approvals">
             <CardHeader>
               <CardTitle>ขั้นตอนการอนุมัติ</CardTitle>
               <CardDescription>ECR ระดับ critical จะมีขั้น engineering_approval เพิ่มเสมอ — ผู้ขอห้ามอนุมัติ ECR ของตัวเอง</CardDescription>
@@ -570,7 +572,7 @@ export default function EngineeringChangeDetailPage() {
         )}
 
         {tab === "verifications" && (
-          <Card>
+          <Card role="tabpanel" id="ecr-panel-verifications" aria-labelledby="ecr-tab-verifications">
             <CardHeader>
               <CardTitle>ผลการตรวจสอบ</CardTitle>
               <CardDescription>บันทึกซ้ำได้หลายรอบ — ผลไม่ผ่านจะพากลับไปดำเนินงานจนกว่าจะผ่าน</CardDescription>
@@ -618,7 +620,7 @@ export default function EngineeringChangeDetailPage() {
         )}
 
         {tab === "activity" && (
-          <Card>
+          <Card role="tabpanel" id="ecr-panel-activity" aria-labelledby="ecr-tab-activity">
             <CardHeader><CardTitle>ประวัติการใช้งาน (audit trail)</CardTitle></CardHeader>
             <CardContent className="space-y-2">
               {(d.activity ?? []).length === 0 ? (

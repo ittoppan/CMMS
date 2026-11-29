@@ -454,7 +454,9 @@ export default function DocumentDetailPage() {
             return (
               <button
                 key={t.key}
+                id={`doc-tab-${t.key}`}
                 onClick={() => setTab(t.key)}
+                aria-controls={tab === t.key ? `doc-panel-${t.key}` : undefined}
                 className={cn(
                   "-mb-px flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium transition-colors",
                   tab === t.key
@@ -479,7 +481,7 @@ export default function DocumentDetailPage() {
         </div>
 
         {tab === "revisions" && (
-          <div className="space-y-3">
+          <div className="space-y-3" role="tabpanel" id="doc-panel-revisions" aria-labelledby="doc-tab-revisions">
             {(d.revisions ?? []).length === 0 ? (
               <EmptyState title="ยังไม่มี revision" description="สร้าง revision แรกเพื่อเริ่มกระบวนการควบคุม" icon={<History size={40} />} />
             ) : (
@@ -582,7 +584,7 @@ export default function DocumentDetailPage() {
         )}
 
         {tab === "impacts" && (
-          <div className="space-y-3">
+          <div className="space-y-3" role="tabpanel" id="doc-panel-impacts" aria-labelledby="doc-tab-impacts">
             {allImpacts.length === 0 ? (
               <EmptyState title="ยังไม่มีผลกระทบ" description="เพิ่มผลกระทบของ revision เพื่อให้การประกาศใช้งานคำนึงถึงงานที่ต้องทำตาม" icon={<TriangleAlert size={40} />} />
             ) : (
@@ -625,7 +627,7 @@ export default function DocumentDetailPage() {
         )}
 
         {tab === "acks" && (
-          <Card>
+          <Card role="tabpanel" id="doc-panel-acks" aria-labelledby="doc-tab-acks">
             <CardHeader>
               <CardTitle>ผู้รับทราบ</CardTitle>
               <CardDescription>การรับทราบผูกกับ revision ที่อ่านจริง — ป้องกันการรับทราบผิดฉบับจาก offline replay</CardDescription>
@@ -675,7 +677,7 @@ export default function DocumentDetailPage() {
         )}
 
         {tab === "links" && (
-          <Card>
+          <Card role="tabpanel" id="doc-panel-links" aria-labelledby="doc-tab-links">
             <CardHeader>
               <CardTitle>ความเชื่อมโยง</CardTitle>
               <CardDescription>เชื่อมโยงเพื่อการสืบค้นย้อนกลับ (traceability) เท่านั้น — ไม่แก้ข้อมูลเจ้าของระบบอัตโนมัติ</CardDescription>
@@ -712,7 +714,7 @@ export default function DocumentDetailPage() {
         )}
 
         {tab === "training" && (
-          <Card>
+          <Card role="tabpanel" id="doc-panel-training" aria-labelledby="doc-tab-training">
             <CardHeader>
               <CardTitle>หลักสูตรที่ผูกกับเอกสารนี้</CardTitle>
               <CardDescription>
@@ -757,7 +759,7 @@ export default function DocumentDetailPage() {
         )}
 
         {tab === "activity" && (
-          <Card>
+          <Card role="tabpanel" id="doc-panel-activity" aria-labelledby="doc-tab-activity">
             <CardHeader><CardTitle>ประวัติการใช้งาน (audit trail)</CardTitle></CardHeader>
             <CardContent className="space-y-2">
               {(d.activity ?? []).length === 0 ? (

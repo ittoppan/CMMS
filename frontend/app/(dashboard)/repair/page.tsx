@@ -813,48 +813,32 @@ export default function WorkOrdersPage() {
           </div>
         </Card>
         <Card className="p-4">
-          <button
-            type="button"
-            aria-pressed={outsourceFilter === "out"}
-            onClick={() => setFilters({ outsourceFilter: outsourceFilter === "out" ? "all" : "out" })}
-            title={outsourceFilter === "out" ? "ยกเลิกกรองงานภายนอก" : "กรองเฉพาะงานจ้างภายนอก"}
-            className="block w-full rounded-[var(--cmms-radius)] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)] cmms-kpi-toggle"
-          >
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-sm text-muted-foreground">จ้างภายนอก (Outsource)</span>
-                <AndonLamp status="warn" size="sm" />
-              </div>
-              <div className="cmms-kpi-value">
-                {(stats.outsourceCount)}
-                <span className="cmms-kpi-unit">ใบ</span>
-              </div>
-              <p className="text-sm text-muted-foreground">
-                ฿{stats.outsourceCost.toLocaleString("th-TH")}
-              </p>
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm text-muted-foreground">จ้างภายนอก (Outsource)</span>
+              <AndonLamp status="warn" size="sm" />
             </div>
-          </button>
+            <div className="cmms-kpi-value">
+              {(stats.outsourceCount)}
+              <span className="cmms-kpi-unit">ใบ</span>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              ฿{stats.outsourceCost.toLocaleString("th-TH")}
+            </p>
+          </div>
         </Card>
         {stats.overdue > 0 && (
           <Card className="p-4">
-            <button
-              type="button"
-              aria-pressed={statusFilter === "overdue"}
-              onClick={() => setFilters({ statusFilter: statusFilter === "overdue" ? "" : "overdue" })}
-              title={statusFilter === "overdue" ? "ยกเลิกกรองงานเกินกำหนด" : "กรองเฉพาะงานเกินกำหนด"}
-              className="block w-full rounded-[var(--cmms-radius)] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)] cmms-kpi-toggle"
-            >
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm text-muted-foreground">เกินกำหนด</span>
-                  <AndonLamp status="down" size="sm" />
-                </div>
-                <div className="cmms-kpi-value">
-                  {(stats.overdue)}
-                  <span className="cmms-kpi-unit">รายการ</span>
-                </div>
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm text-muted-foreground">เกินกำหนด</span>
+                <AndonLamp status="down" size="sm" />
               </div>
-            </button>
+              <div className="cmms-kpi-value">
+                {(stats.overdue)}
+                <span className="cmms-kpi-unit">รายการ</span>
+              </div>
+            </div>
           </Card>
         )}
       </Grid>

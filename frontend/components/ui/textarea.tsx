@@ -8,13 +8,15 @@ import { cn } from "@/lib/cn";
  */
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
+  /** show red asterisk after the label */
+  required?: boolean;
   error?: string;
   hint?: string;
   isLabelHidden?: boolean;
 }
 
 const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, label, error, hint, isLabelHidden, id, rows = 4, ...props }, ref) => {
+  ({ className, label, required, error, hint, isLabelHidden, id, rows = 4, ...props }, ref) => {
     const autoId = useId();
     const textareaId = id || autoId;
     const errorId = error ? `${textareaId}-error` : undefined;
@@ -31,6 +33,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             )}
           >
             {label}
+            {required && <span className="text-destructive" aria-hidden="true"> *</span>}
           </label>
         )}
         <textarea
@@ -38,6 +41,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           id={textareaId}
           rows={rows}
           aria-invalid={!!error || undefined}
+          aria-required={required || undefined}
           aria-describedby={[errorId, hintId].filter(Boolean).join(" ") || undefined}
           className={cn(
             "w-full rounded-[var(--cmms-radius-sm)] border bg-[var(--cmms-bg-card)] px-3 py-2 text-base text-[var(--cmms-text-primary)] placeholder:text-[var(--cmms-text-muted)] transition-[border-color,box-shadow] duration-[var(--cmms-transition)] focus-visible:outline-none focus-visible:border-[var(--cmms-border-focus)] focus-visible:shadow-[var(--cmms-shadow-focus)] disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm",
