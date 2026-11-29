@@ -1032,13 +1032,17 @@ export default function MyTasksPage() {
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-sm font-medium text-[var(--cmms-text-primary)]">
+              <span id="mytasks-signature-label" className="text-sm font-medium text-[var(--cmms-text-primary)]">
                 ลายเซ็นผู้รับมอบงาน (วาดด้วยเมาส์/นิ้ว) <span className="text-destructive" aria-hidden="true">*</span>
+                <span className="sr-only"> (จำเป็น)</span>
               </span>
               <canvas
                 ref={canvasRef}
                 role="img"
                 aria-label="ลายเซ็นผู้รับมอบงาน"
+                aria-required="true"
+                aria-labelledby="mytasks-signature-label"
+                aria-describedby="mytasks-signature-hint"
                 width={280}
                 height={90}
                 onMouseDown={startDrawing}
@@ -1050,7 +1054,7 @@ export default function MyTasksPage() {
                 className="border-2 border-dashed border-emerald-500 rounded-xl bg-white cursor-crosshair touch-none w-full"
               />
               <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span>ใช้เมาส์หรือนิ้วเซ็นชื่อลงในช่อง</span>
+                <span id="mytasks-signature-hint">ใช้เมาส์หรือนิ้วเซ็นชื่อลงในช่อง (จำเป็น)</span>
                 <button
                   type="button"
                   onClick={clearSignature}
