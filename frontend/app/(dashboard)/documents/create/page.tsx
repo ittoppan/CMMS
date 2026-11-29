@@ -154,7 +154,7 @@ export default function CreateDocumentPage() {
 
           <Field label="ประเภทเอกสาร" required>
             <Select value={f.doc_type} onValueChange={(v) => setF({ ...f, doc_type: v })}>
-              <SelectTrigger className="w-full"><SelectValue placeholder="เลือกประเภท" /></SelectTrigger>
+              <SelectTrigger className="w-full" aria-required="true" aria-label="ประเภทเอกสาร"><SelectValue placeholder="เลือกประเภท" /></SelectTrigger>
               <SelectContent>
                 {types.map((t) => (
                   <SelectItem key={t.key} value={t.key}>
