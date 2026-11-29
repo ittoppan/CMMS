@@ -24,7 +24,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog } from "@/components/ui/dialog";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "@/lib/cn";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -1184,13 +1184,32 @@ export default function SparePartsPage() {
       {/* Tabs + quick links + panel toggle */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-          <Tabs value={activeTab} onValueChange={handleTabChange}>
-            <TabsList>
-              <TabsTrigger value="all">ทั้งหมด ({kpis.total})</TabsTrigger>
-              <TabsTrigger value="low">ใกล้หมด ({kpis.lowCount})</TabsTrigger>
-              <TabsTrigger value="out">หมดคลัง ({kpis.outCount})</TabsTrigger>
-            </TabsList>
-          </Tabs>
+          <div
+            className="inline-flex items-center gap-1 rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-wash)] p-1"
+            role="group"
+            aria-label="ตัวกรองสถานะสต็อก"
+          >
+            {([
+              { v: "all", label: `ทั้งหมด (${kpis.total})` },
+              { v: "low", label: `ใกล้หมด (${kpis.lowCount})` },
+              { v: "out", label: `หมดคลัง (${kpis.outCount})` },
+            ] as const).map((opt) => (
+              <button
+                key={opt.v}
+                type="button"
+                onClick={() => handleTabChange(opt.v)}
+                aria-pressed={activeTab === opt.v}
+                className={cn(
+                  "inline-flex min-h-10 items-center rounded-[var(--cmms-radius-sm)] px-3 py-2 text-xs font-semibold transition-colors duration-[var(--cmms-transition-fast)]",
+                  activeTab === opt.v
+                    ? "bg-[var(--cmms-bg-card)] text-[var(--cmms-primary-hover)] shadow-[var(--cmms-shadow-sm)]"
+                    : "text-[var(--cmms-text-secondary)] hover:text-[var(--cmms-text-primary)]"
+                )}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <Button variant="outline" size="sm" className="h-auto min-h-8 whitespace-normal py-1.5 text-left sm:whitespace-nowrap" onClick={() => router.push("/spare_parts/sage_sync")}>
               ตั้งค่าการดึง Sage 300

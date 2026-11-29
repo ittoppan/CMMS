@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { DetailHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "@/lib/cn";
 import { DataTable, type UiTableFeatures } from "@/components/ui/table";
 import type { ColumnDef } from "@tanstack/react-table";
 import {
@@ -347,14 +347,33 @@ export default function InventoryOptimizationPage() {
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v)}>
-          <TabsList>
-            <TabsTrigger value="all">อะไหล่ทั้งหมด ({items.length})</TabsTrigger>
-            <TabsTrigger value="deadstock">อะไหล่ค้างคลัง ({stats.deadCount})</TabsTrigger>
-            <TabsTrigger value="classA">กลุ่มสำคัญสูง ({stats.classA})</TabsTrigger>
-            <TabsTrigger value="reorder">ต้องสั่งซื้อ ({stats.reorder})</TabsTrigger>
-          </TabsList>
-        </Tabs>
+        <div
+          className="inline-flex items-center gap-1 rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-wash)] p-1"
+          role="group"
+          aria-label="ตัวกรองอะไหล่"
+        >
+          {([
+            { v: "all", label: `อะไหล่ทั้งหมด (${items.length})` },
+            { v: "deadstock", label: `อะไหล่ค้างคลัง (${stats.deadCount})` },
+            { v: "classA", label: `กลุ่มสำคัญสูง (${stats.classA})` },
+            { v: "reorder", label: `ต้องสั่งซื้อ (${stats.reorder})` },
+          ] as const).map((opt) => (
+            <button
+              key={opt.v}
+              type="button"
+              onClick={() => setActiveTab(opt.v)}
+              aria-pressed={activeTab === opt.v}
+              className={cn(
+                "inline-flex min-h-10 items-center rounded-[var(--cmms-radius-sm)] px-3 py-2 text-xs font-semibold transition-colors duration-[var(--cmms-transition-fast)]",
+                activeTab === opt.v
+                  ? "bg-[var(--cmms-bg-card)] text-[var(--cmms-primary-hover)] shadow-[var(--cmms-shadow-sm)]"
+                  : "text-[var(--cmms-text-secondary)] hover:text-[var(--cmms-text-primary)]"
+              )}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
         {stats.reorder > 0 && (
           <button
             type="button"

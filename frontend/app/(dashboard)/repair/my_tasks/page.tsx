@@ -42,7 +42,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 import { DataTable, type UiTableFeatures } from "@/components/ui/table";
 import { cn } from "@/lib/cn";
 
@@ -733,16 +733,32 @@ export default function MyTasksPage() {
       {/* Filter: status tabs + outsource segmented control */}
       <Card>
         <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
-          <Tabs
-            value={activeTab}
-            onValueChange={(v) => setActiveTab(v as "new" | "in_progress" | "completed")}
+          <div
+            className="inline-flex items-center gap-1 rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-wash)] p-1"
+            role="group"
+            aria-label="ตัวกรองสถานะงาน"
           >
-            <TabsList>
-              <TabsTrigger value="new">งานใหม่ ({countNew})</TabsTrigger>
-              <TabsTrigger value="in_progress">กำลังซ่อม ({countInProg})</TabsTrigger>
-              <TabsTrigger value="completed">ซ่อมเสร็จแล้ว ({countDone})</TabsTrigger>
-            </TabsList>
-          </Tabs>
+            {([
+              { v: "new" as const, label: `งานใหม่ (${countNew})` },
+              { v: "in_progress" as const, label: `กำลังซ่อม (${countInProg})` },
+              { v: "completed" as const, label: `ซ่อมเสร็จแล้ว (${countDone})` },
+            ] as const).map((opt) => (
+              <button
+                key={opt.v}
+                type="button"
+                onClick={() => setActiveTab(opt.v)}
+                aria-pressed={activeTab === opt.v}
+                className={cn(
+                  "inline-flex min-h-10 items-center rounded-[var(--cmms-radius-sm)] px-3 py-2 text-xs font-semibold transition-colors duration-[var(--cmms-transition-fast)]",
+                  activeTab === opt.v
+                    ? "bg-[var(--cmms-bg-card)] text-[var(--cmms-primary-hover)] shadow-[var(--cmms-shadow-sm)]"
+                    : "text-[var(--cmms-text-secondary)] hover:text-[var(--cmms-text-primary)]"
+                )}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
 
           <div className="inline-flex items-center gap-1 rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-wash)] p-1">
             {([

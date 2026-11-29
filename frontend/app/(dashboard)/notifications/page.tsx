@@ -19,7 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { cn } from "@/lib/cn";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -280,16 +280,32 @@ export default function NotificationCenterPage() {
         {/* Tabs + Filters */}
         <Card>
           <CardContent className="space-y-3 p-4">
-            <Tabs value={tab} onValueChange={(v) => setTab(v)}>
-              <TabsList>
-                <TabsTrigger value="all">ทั้งหมด</TabsTrigger>
-                <TabsTrigger value="unread">
-                  ยังไม่อ่าน
-                  {unread > 0 && <span className="ml-1.5">({unread})</span>}
-                </TabsTrigger>
-                <TabsTrigger value="read">อ่านแล้ว</TabsTrigger>
-              </TabsList>
-            </Tabs>
+            <div
+              className="inline-flex items-center gap-1 rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-wash)] p-1"
+              role="group"
+              aria-label="ตัวกรองการแจ้งเตือน"
+            >
+              {([
+                { v: "all", label: "ทั้งหมด" },
+                { v: "unread", label: `ยังไม่อ่าน${unread > 0 ? ` (${unread})` : ""}` },
+                { v: "read", label: "อ่านแล้ว" },
+              ] as const).map((opt) => (
+                <button
+                  key={opt.v}
+                  type="button"
+                  onClick={() => setTab(opt.v)}
+                  aria-pressed={tab === opt.v}
+                  className={cn(
+                    "inline-flex min-h-10 items-center rounded-[var(--cmms-radius-sm)] px-3 py-2 text-xs font-semibold transition-colors duration-[var(--cmms-transition-fast)]",
+                    tab === opt.v
+                      ? "bg-[var(--cmms-bg-card)] text-[var(--cmms-primary-hover)] shadow-[var(--cmms-shadow-sm)]"
+                      : "text-[var(--cmms-text-secondary)] hover:text-[var(--cmms-text-primary)]"
+                  )}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative min-w-[220px] flex-1">
                 <Search size={16} strokeWidth={1.75} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
