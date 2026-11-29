@@ -216,8 +216,8 @@ export default function OnboardingPage() {
       case "settings":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Input label="setting_key *" value={f.setting_key} onChange={(e) => set("setting_key", e.target.value)} /></div>
-            <div className="space-y-1.5"><Input label="setting_value *" value={f.setting_value} onChange={(e) => set("setting_value", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="setting_key" value={f.setting_key} onChange={(e) => set("setting_key", e.target.value)} required /></div>
+            <div className="space-y-1.5"><Input label="setting_value" value={f.setting_value} onChange={(e) => set("setting_value", e.target.value)} required /></div>
             <div className="space-y-1.5"><Input label="setting_group" value={f.setting_group} onChange={(e) => set("setting_group", e.target.value)} /></div>
             <div className="space-y-1.5"><Input label="description" value={f.description} onChange={(e) => set("description", e.target.value)} /></div>
           </div>
@@ -225,15 +225,15 @@ export default function OnboardingPage() {
       case "roles":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Input label="ชื่อ role *" value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="ชื่อ role" value={f.name} onChange={(e) => set("name", e.target.value)} required /></div>
             <div className="space-y-1.5"><Input label="คำอธิบาย" value={f.description} onChange={(e) => set("description", e.target.value)} /></div>
           </div>
         );
       case "users":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Input label="username *" value={f.username} onChange={(e) => set("username", e.target.value)} /></div>
-            <div className="space-y-1.5"><Input label="password *" type="password" value={f.password} onChange={(e) => set("password", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="username" value={f.username} onChange={(e) => set("username", e.target.value)} required /></div>
+            <div className="space-y-1.5"><Input label="password" type="password" value={f.password} onChange={(e) => set("password", e.target.value)} required /></div>
             <div className="space-y-1.5"><Input label="ชื่อ-นามสกุล" value={f.full_name} onChange={(e) => set("full_name", e.target.value)} /></div>
             <div className="space-y-1.5">
               <Label>role</Label>
@@ -258,16 +258,16 @@ export default function OnboardingPage() {
       case "departments":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Input label="รหัส *" value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
-            <div className="space-y-1.5"><Input label="ชื่อแผนก *" value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="รหัส" value={f.code} onChange={(e) => set("code", e.target.value)} required /></div>
+            <div className="space-y-1.5"><Input label="ชื่อแผนก" value={f.name} onChange={(e) => set("name", e.target.value)} required /></div>
             <div className="space-y-1.5 sm:col-span-2"><Textarea label="คำอธิบาย" value={f.description} onChange={(e) => set("description", e.target.value)} rows={2} /></div>
           </div>
         );
       case "locations":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Input label="รหัส *" value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
-            <div className="space-y-1.5"><Input label="ชื่อสถานที่ *" value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="รหัส" value={f.code} onChange={(e) => set("code", e.target.value)} required /></div>
+            <div className="space-y-1.5"><Input label="ชื่อสถานที่" value={f.name} onChange={(e) => set("name", e.target.value)} required /></div>
             <div className="space-y-1.5"><Input label="ประเภท" value={f.type} onChange={(e) => set("type", e.target.value)} /></div>
             <div className="space-y-1.5"><Input label="คำอธิบาย" value={f.description} onChange={(e) => set("description", e.target.value)} /></div>
           </div>
@@ -275,8 +275,8 @@ export default function OnboardingPage() {
       case "suppliers":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Input label="รหัส *" value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
-            <div className="space-y-1.5"><Input label="ชื่อ *" value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="รหัส" value={f.code} onChange={(e) => set("code", e.target.value)} required /></div>
+            <div className="space-y-1.5"><Input label="ชื่อ" value={f.name} onChange={(e) => set("name", e.target.value)} required /></div>
             <div className="space-y-1.5"><Input label="ผู้ติดต่อ" value={f.contact} onChange={(e) => set("contact", e.target.value)} /></div>
             <div className="space-y-1.5"><Input label="อีเมล" type="email" value={f.email} onChange={(e) => set("email", e.target.value)} /></div>
             <div className="space-y-1.5"><Input label="โทรศัพท์" value={f.phone} onChange={(e) => set("phone", e.target.value)} /></div>
@@ -287,8 +287,8 @@ export default function OnboardingPage() {
       case "assets":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Input label="รหัสเครื่องจักร *" value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
-            <div className="space-y-1.5"><Input label="ชื่อเครื่องจักร *" value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="รหัสเครื่องจักร" value={f.code} onChange={(e) => set("code", e.target.value)} required /></div>
+            <div className="space-y-1.5"><Input label="ชื่อเครื่องจักร" value={f.name} onChange={(e) => set("name", e.target.value)} required /></div>
             <div className="space-y-1.5"><Input label="หมวดหมู่" value={f.category} onChange={(e) => set("category", e.target.value)} /></div>
             <div className="space-y-1.5"><Input label="สถานที่ติดตั้ง" value={f.location} onChange={(e) => set("location", e.target.value)} /></div>
             <div className="space-y-1.5"><Input label="ระดับความสำคัญ (A/B/C)" value={f.criticality} onChange={(e) => set("criticality", e.target.value)} /></div>
@@ -298,8 +298,8 @@ export default function OnboardingPage() {
       case "spare_parts":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5"><Input label="รหัสอะไหล่ *" value={f.code} onChange={(e) => set("code", e.target.value)} /></div>
-            <div className="space-y-1.5"><Input label="ชื่ออะไหล่ *" value={f.name} onChange={(e) => set("name", e.target.value)} /></div>
+            <div className="space-y-1.5"><Input label="รหัสอะไหล่" value={f.code} onChange={(e) => set("code", e.target.value)} required /></div>
+            <div className="space-y-1.5"><Input label="ชื่ออะไหล่" value={f.name} onChange={(e) => set("name", e.target.value)} required /></div>
             <div className="space-y-1.5"><Input label="หน่วย" value={f.unit} onChange={(e) => set("unit", e.target.value)} /></div>
             <div className="space-y-1.5"><Input label="สต็อก" type="number" value={String(f.stock_qty)} onChange={(e) => set("stock_qty", e.target.value)} /></div>
             <div className="space-y-1.5"><Input label="min stock" type="number" value={String(f.min_stock)} onChange={(e) => set("min_stock", e.target.value)} /></div>
@@ -309,11 +309,11 @@ export default function OnboardingPage() {
       case "pm":
         return (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-1.5 sm:col-span-2"><Input label="ชื่อแผน PM *" value={f.title} onChange={(e) => set("title", e.target.value)} /></div>
+            <div className="space-y-1.5 sm:col-span-2"><Input label="ชื่อแผน PM" value={f.title} onChange={(e) => set("title", e.target.value)} required /></div>
             <div className="space-y-1.5">
-              <Label>เครื่องจักร *</Label>
+              <Label htmlFor="onb-pm-asset">เครื่องจักร *</Label>
               <Select value={String(f.asset_id || "")} onValueChange={(v) => set("asset_id", v)}>
-                <SelectTrigger aria-label="เครื่องจักร"><SelectValue placeholder="เลือกเครื่องจักร" /></SelectTrigger>
+                <SelectTrigger id="onb-pm-asset" aria-required="true" aria-label="เครื่องจักร"><SelectValue placeholder="เลือกเครื่องจักร" /></SelectTrigger>
                 <SelectContent>
                   {assets.map((a) => <SelectItem key={a.id} value={String(a.id)}>{a.code} - {a.name}</SelectItem>)}
                 </SelectContent>
