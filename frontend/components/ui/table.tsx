@@ -96,6 +96,22 @@ function csvCell(value: unknown): string {
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
+/** หาค่าที่ผู้ใช้เห็น (WO/PM/code) จาก row.original เพื่อใช้ใน aria-label แทน row.id ภายใน */
+function rowDisplayId(row: { id: string; original: unknown }): string {
+  const o = (row.original ?? {}) as Record<string, unknown>;
+  const candidates = [
+    "woNumber", "work_order_no", "wo_no",
+    "pmNumber", "pm_no", "plan_no",
+    "code", "itemCode", "component_code", "asset_code",
+    "name", "title",
+  ];
+  for (const k of candidates) {
+    const v = o[k];
+    if (v !== undefined && v !== null && String(v).trim() !== "") return String(v);
+  }
+  return row.id;
+}
+
 export function DataTable<TData extends RowData>({
   columns,
   data,
@@ -296,7 +312,11 @@ export function DataTable<TData extends RowData>({
       )}
       <div className={cn("w-full overflow-x-auto rounded-xl border border-border bg-card shadow-sm", className)}>
       <table className={variant === "cards" ? "cmms-card-table" : "cmms-ui-table"}>
-        {caption && <caption>{caption}</caption>}
+        {caption ? (
+          <caption>{caption}</caption>
+        ) : (
+          <caption className="sr-only">ตารางข้อมูล</caption>
+        )}
         <thead>
           {headerGroups.map((group) => (
             <tr key={group.id}>
@@ -380,7 +400,7 @@ export function DataTable<TData extends RowData>({
                 key={row.id}
                 tabIndex={onRowClick ? 0 : undefined}
                 role={onRowClick ? "button" : undefined}
-                aria-label={onRowClick ? `${caption ?? "แถว"} ${row.id}` : undefined}
+                aria-label={onRowClick ? `${caption ?? "แถว"} ${rowDisplayId(row)}` : undefined}
                 onClick={onRowClick ? () => onRowClick(row.original) : undefined}
                 onKeyDown={
                   onRowClick
@@ -407,7 +427,7 @@ export function DataTable<TData extends RowData>({
                       data-hit-area="36"
                       checked={selectedIds.has(row.id)}
                       onCheckedChange={() => toggleRow(row.id)}
-                      aria-label={`เลือกแถว ${row.id}`}
+                      aria-label={`เลือกแถว ${rowDisplayId(row)}`}
                     />
                   </td>
                 )}
