@@ -1544,6 +1544,7 @@ const flushQueue = async (notifyOnAuthFail = false) => {
               <Input
                 label="ชื่อ-นามสกุล"
                 isLabelHidden
+                required
                 placeholder="เช่น สมชาย ใจดี"
                 value={form.reporterName}
                 onChange={(e) => update("reporterName", e.target.value)}
@@ -1557,7 +1558,7 @@ const flushQueue = async (notifyOnAuthFail = false) => {
                   value={form.departmentCode || "__none__"}
                   onValueChange={(v) => update("departmentCode", v === "__none__" ? "" : v)}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-required="true">
                     <SelectValue placeholder="เลือกแผนก…" />
                   </SelectTrigger>
                   <SelectContent>
@@ -1583,7 +1584,7 @@ const flushQueue = async (notifyOnAuthFail = false) => {
                   value={form.office}
                   onValueChange={(v) => update("office", v)}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger aria-required="true">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -1599,6 +1600,7 @@ const flushQueue = async (notifyOnAuthFail = false) => {
               <Input
                 label="เบอร์ติดต่อ"
                 isLabelHidden
+                required
                 placeholder="เช่น 083-0000000"
                 value={form.phone}
                 onChange={(e) => update("phone", e.target.value)}

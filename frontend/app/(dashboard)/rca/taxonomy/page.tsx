@@ -213,6 +213,7 @@ export default function RcaTaxonomyPage() {
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">รหัส *</span>
             <input
+              required
               value={fCode}
               onChange={(e) => setFCode(e.target.value)}
               placeholder={`เช่น ${KIND_META[kind].codePrefix}-001`}
@@ -222,6 +223,7 @@ export default function RcaTaxonomyPage() {
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ชื่อ *</span>
             <input
+              required
               value={fName}
               onChange={(e) => setFName(e.target.value)}
               placeholder="ชื่อรายการ"

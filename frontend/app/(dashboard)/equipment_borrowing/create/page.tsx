@@ -127,7 +127,7 @@ export default function BorrowingCreatePage() {
           <div className="space-y-1.5">
             <Label htmlFor="brw-create-asset">อุปกรณ์ / เครื่องมือที่ต้องการยืม *</Label>
             <Select value={assetId || undefined} onValueChange={(v) => setAssetId(v)}>
-              <SelectTrigger id="brw-create-asset">
+              <SelectTrigger id="brw-create-asset" aria-required="true">
                 <SelectValue placeholder="เลือกอุปกรณ์…" />
               </SelectTrigger>
               <SelectContent>
@@ -143,7 +143,7 @@ export default function BorrowingCreatePage() {
           <div className="space-y-1.5">
             <Label htmlFor="brw-create-borrower">ผู้ขอยืม *</Label>
             <Select value={borrowerId || undefined} onValueChange={(v) => setBorrowerId(v)}>
-              <SelectTrigger id="brw-create-borrower">
+              <SelectTrigger id="brw-create-borrower" aria-required="true">
                 <SelectValue placeholder="เลือกผู้ยืม…" />
               </SelectTrigger>
               <SelectContent>
@@ -161,6 +161,7 @@ export default function BorrowingCreatePage() {
               <Label htmlFor="brw-create-borrow-date">วันที่ยืม *</Label>
               <Input
                 id="brw-create-borrow-date"
+                required
                 type="date"
                 value={borrowDate ?? ""}
                 onChange={(e) =>

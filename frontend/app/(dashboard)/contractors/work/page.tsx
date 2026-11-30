@@ -280,7 +280,7 @@ export default function ContractorWorkPage() {
             <span className="block">
               <span className="mb-1 block text-xs font-medium text-muted-foreground">ผู้รับเหมา *</span>
               <Select value={aContractor} onValueChange={setAContractor}>
-                <SelectTrigger className="w-full" aria-label="ผู้รับเหมา"><SelectValue placeholder="เลือกผู้รับเหมา" /></SelectTrigger>
+                <SelectTrigger className="w-full" aria-label="ผู้รับเหมา" aria-required="true"><SelectValue placeholder="เลือกผู้รับเหมา" /></SelectTrigger>
                 <SelectContent>
                   {(contractors || []).map((c) => <SelectItem key={c.id} value={String(c.id)}>{c.company_name}</SelectItem>)}
                 </SelectContent>
@@ -308,7 +308,7 @@ export default function ContractorWorkPage() {
             </span>
             <label className="block sm:col-span-2 lg:col-span-1">
               <span className="mb-1 block text-xs font-medium text-muted-foreground">หัวข้อ / ชื่องาน *</span>
-              <input className={inputCls} value={aTitle} onChange={(e) => setATitle(e.target.value)} placeholder="เช่น เปลี่ยนสายพานสายการผลิต A" />
+              <input required className={inputCls} value={aTitle} onChange={(e) => setATitle(e.target.value)} placeholder="เช่น เปลี่ยนสายพานสายการผลิต A" />
             </label>
             <label className="block sm:col-span-2 lg:col-span-2">
               <span className="mb-1 block text-xs font-medium text-muted-foreground">ขอบเขตงาน</span>

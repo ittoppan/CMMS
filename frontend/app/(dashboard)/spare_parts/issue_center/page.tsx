@@ -415,7 +415,7 @@ export default function SageIssueCenterPage() {
                   value={workOrder || "__none__"}
                   onValueChange={(v) => setWorkOrder(v === "__none__" ? "" : v)}
                 >
-                  <SelectTrigger id="issue-work-order" size="lg" aria-label="ใบสั่งงานซ่อม (Work Order)">
+                  <SelectTrigger id="issue-work-order" size="lg" aria-label="ใบสั่งงานซ่อม (Work Order)" aria-required="true">
                     <SelectValue placeholder="เลือกใบสั่งงาน…" />
                   </SelectTrigger>
                   <SelectContent>
@@ -432,7 +432,7 @@ export default function SageIssueCenterPage() {
                   value={technician || "__none__"}
                   onValueChange={(v) => setTechnician(v === "__none__" ? "" : v)}
                 >
-                  <SelectTrigger id="issue-technician" size="lg" aria-label="ช่างผู้เบิก / ผู้รับผิดชอบ">
+                  <SelectTrigger id="issue-technician" size="lg" aria-label="ช่างผู้เบิก / ผู้รับผิดชอบ" aria-required="true">
                     <SelectValue placeholder="เลือกช่าง…" />
                   </SelectTrigger>
                   <SelectContent>

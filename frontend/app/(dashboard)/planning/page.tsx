@@ -1209,7 +1209,7 @@ export default function PlanningCenterPage() {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="space-y-1">
               <Label>ชื่อทักษะ *</Label>
-              <Input value={fSkill.skill_name} onChange={(e) => setFSkill((p) => ({ ...p, skill_name: e.target.value }))} placeholder="เช่น ไฟฟ้า, กลไก, PLC" />
+              <Input required value={fSkill.skill_name} onChange={(e) => setFSkill((p) => ({ ...p, skill_name: e.target.value }))} placeholder="เช่น ไฟฟ้า, กลไก, PLC" />
             </div>
             <div className="space-y-1">
               <Label>ระดับความชำนาญ</Label>

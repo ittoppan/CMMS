@@ -466,7 +466,7 @@ export default function InspectionRunPage() {
           <div className="max-w-[640px] space-y-1.5">
             <span className="text-sm font-medium text-[var(--cmms-text-primary)]">เลือกรอบตรวจ *</span>
             <Select value={selectedId || "__none__"} onValueChange={(v) => handleSelect(v === "__none__" ? "" : v)} disabled={schedules.length === 0}>
-              <SelectTrigger aria-label="เลือกรอบตรวจ">
+              <SelectTrigger aria-label="เลือกรอบตรวจ" aria-required="true">
                 <SelectValue placeholder={schedules.length === 0 ? "ไม่มีรอบตรวจที่รอดำเนินการ" : "เลือกรอบตรวจ…"} />
               </SelectTrigger>
               <SelectContent>
@@ -647,7 +647,7 @@ export default function InspectionRunPage() {
                                 {isNg ? "พบความผิดปกติ — ระบุรายละเอียด" : item.remark_required ? "ระบุหมายเหตุ (จำเป็น)" : "ข้อสังเกต"}
                               </p>
                             </div>
-                            <Textarea label="สาเหตุที่พบ / หมายเหตุ" aria-label={`สาเหตุที่พบ / หมายเหตุ ข้อที่ ${index + 1}`} placeholder="อธิบายอาการ/รายละเอียด…" value={item.note} onChange={(e) => updateItem(index, { note: e.target.value })} />
+                            <Textarea required={item.remark_required || undefined} label="สาเหตุที่พบ / หมายเหตุ" aria-label={`สาเหตุที่พบ / หมายเหตุ ข้อที่ ${index + 1}`} placeholder="อธิบายอาการ/รายละเอียด…" value={item.note} onChange={(e) => updateItem(index, { note: e.target.value })} />
                           </div>
                         </div>
                       )}

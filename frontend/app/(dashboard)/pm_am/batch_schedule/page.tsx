@@ -187,6 +187,7 @@ export default function BatchSchedulePage() {
               <h2 className="font-bold">1. กำหนดแผน PM</h2>
               <div className="space-y-4">
                 <Input
+                  required
                   label="ชื่อแผน PM *"
                   placeholder="เช่น PM ประจำเดือน: ตรวจสอบสายพานลำเลียง"
                   value={formData.title}
@@ -195,7 +196,7 @@ export default function BatchSchedulePage() {
                 <div className="space-y-1.5">
                   <Label htmlFor="batch-frequency">รอบความถี่ *</Label>
                   <Select value={formData.frequency} onValueChange={(v) => setFormData({ ...formData, frequency: v })}>
-                    <SelectTrigger id="batch-frequency" aria-label="รอบความถี่">
+                    <SelectTrigger id="batch-frequency" aria-label="รอบความถี่" aria-required="true">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

@@ -335,7 +335,7 @@ export default function InspectionsPage() {
               <div className="space-y-1.5">
                 <span className="text-sm font-medium text-[var(--cmms-text-primary)]">เทมเพลต *</span>
                 <Select value={cf.template_id || "__none__"} onValueChange={(v) => setCf({ ...cf, template_id: v === "__none__" ? "" : v })}>
-                  <SelectTrigger aria-label="เทมเพลต"><SelectValue placeholder="เลือกเทมเพลต…" /></SelectTrigger>
+                  <SelectTrigger aria-label="เทมเพลต" aria-required="true"><SelectValue placeholder="เลือกเทมเพลต…" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="__none__">เลือกเทมเพลต…</SelectItem>
                     {templates.map((tpl) => <SelectItem key={tpl.id} value={String(tpl.id)}>{tpl.title} ({tpl.code})</SelectItem>)}
@@ -345,7 +345,7 @@ export default function InspectionsPage() {
               <div className="space-y-1.5">
                 <span className="text-sm font-medium text-[var(--cmms-text-primary)]">เครื่องจักร / อุปกรณ์ *</span>
                 <Select value={cf.asset_id || "__none__"} onValueChange={(v) => setCf({ ...cf, asset_id: v === "__none__" ? "" : v })}>
-                  <SelectTrigger aria-label="เครื่องจักร / อุปกรณ์"><SelectValue placeholder="เลือกเครื่อง…" /></SelectTrigger>
+                  <SelectTrigger aria-label="เครื่องจักร / อุปกรณ์" aria-required="true"><SelectValue placeholder="เลือกเครื่อง…" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="__none__">เลือกเครื่อง…</SelectItem>
                     {assets.map((a) => <SelectItem key={a.id} value={String(a.id)}>{a.name}{a.code ? ` (${a.code})` : ""}</SelectItem>)}

@@ -179,7 +179,7 @@ export default function PMCreatePage() {
           <div className="space-y-1.5">
             <label htmlFor="pm-create-asset" className="text-sm font-medium text-[var(--cmms-text-primary)]">เครื่องจักรเป้าหมาย *</label>
             <Select value={assetId || "__none__"} onValueChange={(v) => setAssetId(v === "__none__" ? "" : v)}>
-              <SelectTrigger id="pm-create-asset" aria-label="เครื่องจักรเป้าหมาย">
+              <SelectTrigger id="pm-create-asset" aria-label="เครื่องจักรเป้าหมาย" aria-required="true">
                 <SelectValue placeholder="เลือกเครื่องจักร…" />
               </SelectTrigger>
               <SelectContent>
@@ -194,7 +194,7 @@ export default function PMCreatePage() {
           <div className="space-y-1.5">
             <label htmlFor="pm-create-assignee" className="text-sm font-medium text-[var(--cmms-text-primary)]">ผู้รับผิดชอบ (ช่าง) *</label>
             <Select value={assignedTo || "__none__"} onValueChange={(v) => setAssignedTo(v === "__none__" ? "" : v)}>
-              <SelectTrigger id="pm-create-assignee" aria-label="ผู้รับผิดชอบ">
+              <SelectTrigger id="pm-create-assignee" aria-label="ผู้รับผิดชอบ" aria-required="true">
                 <SelectValue placeholder="เลือกช่างที่รับผิดชอบงาน PM นี้…" />
               </SelectTrigger>
               <SelectContent>
@@ -233,7 +233,7 @@ export default function PMCreatePage() {
             <div className="space-y-1.5">
               <label htmlFor="pm-create-frequency" className="text-sm font-medium text-[var(--cmms-text-primary)]">รอบความถี่ *</label>
               <Select value={frequency} onValueChange={(v) => setFrequency(v)}>
-                <SelectTrigger id="pm-create-frequency" aria-label="รอบความถี่">
+                <SelectTrigger id="pm-create-frequency" aria-label="รอบความถี่" aria-required="true">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

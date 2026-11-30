@@ -301,6 +301,7 @@ export default function KnowledgeTaxonomyPage() {
                   <Label htmlFor="c-code">รหัส (ตัวพิมพ์ใหญ่/ตัวเลข) *</Label>
                   <Input
                     id="c-code"
+                    required
                     value={catCode}
                     onChange={(e) => setCatCode(e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, ""))}
                     placeholder="เช่น PUMP"
@@ -315,7 +316,7 @@ export default function KnowledgeTaxonomyPage() {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="c-th">ชื่อภาษาไทย *</Label>
-                  <Input id="c-th" value={catTh} onChange={(e) => setCatTh(e.target.value)} />
+                  <Input id="c-th" required value={catTh} onChange={(e) => setCatTh(e.target.value)} />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="c-en">ชื่อภาษาอังกฤษ</Label>
@@ -444,6 +445,7 @@ export default function KnowledgeTaxonomyPage() {
                   <Label htmlFor="t-name">คำแท็ก (ภาษาอังกฤษ/ตัวพิมพ์เล็ก) *</Label>
                   <Input
                     id="t-name"
+                    required
                     value={tagName}
                     onChange={(e) => setTagName(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""))}
                     placeholder="เช่น vibration"

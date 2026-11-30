@@ -795,7 +795,7 @@ export default function DocumentDetailPage() {
         <div className="space-y-3">
           <div className="space-y-1">
             <label className="text-xs font-semibold" htmlFor="revSummary">สรุปการเปลี่ยนแปลง *</label>
-            <Textarea id="revSummary" rows={3} value={revForm.change_summary}
+            <Textarea id="revSummary" required rows={3} value={revForm.change_summary}
               onChange={(e) => setRevForm({ ...revForm, change_summary: e.target.value })}
               placeholder="เช่น เพิ่มขั้นตอน LOTO ก่อนงานซ่อมปิดระบบ" />
           </div>
@@ -813,6 +813,7 @@ export default function DocumentDetailPage() {
             <input
               id="revFile"
               type="file"
+              required
               className={inputCls}
               onChange={async (e) => {
                 const f = e.target.files?.[0] ?? null;
@@ -856,7 +857,7 @@ export default function DocumentDetailPage() {
           </div>
           <div className="space-y-1">
             <label className="text-xs font-semibold" htmlFor="editSummary">สรุปการเปลี่ยนแปลง *</label>
-            <Textarea id="editSummary" rows={3} value={editForm.change_summary}
+            <Textarea id="editSummary" required rows={3} value={editForm.change_summary}
               onChange={(e) => setEditForm({ ...editForm, change_summary: e.target.value })} />
           </div>
           <div className="space-y-1">

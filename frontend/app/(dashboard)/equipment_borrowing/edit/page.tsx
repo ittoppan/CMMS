@@ -173,7 +173,7 @@ function EditBorrowingContent() {
               <div className="space-y-1.5">
                 <Label htmlFor="brw-edit-asset">อุปกรณ์ / เครื่องมือที่ยืม *</Label>
                 <Select value={assetId || undefined} onValueChange={(v) => setAssetId(v)}>
-                  <SelectTrigger id="brw-edit-asset">
+                  <SelectTrigger id="brw-edit-asset" aria-required="true">
                     <SelectValue placeholder="เลือกอุปกรณ์…" />
                   </SelectTrigger>
                   <SelectContent>
@@ -189,7 +189,7 @@ function EditBorrowingContent() {
               <div className="space-y-1.5">
                 <Label htmlFor="brw-edit-borrower">ผู้ยืม *</Label>
                 <Select value={borrowerId || undefined} onValueChange={(v) => setBorrowerId(v)}>
-                  <SelectTrigger id="brw-edit-borrower">
+                  <SelectTrigger id="brw-edit-borrower" aria-required="true">
                     <SelectValue placeholder="เลือกผู้ยืม…" />
                   </SelectTrigger>
                   <SelectContent>
@@ -207,6 +207,7 @@ function EditBorrowingContent() {
                   <Label htmlFor="brw-edit-borrow-date">วันที่ยืม *</Label>
                   <Input
                     id="brw-edit-borrow-date"
+                    required
                     type="date"
                     value={borrowDate ?? ""}
                     onChange={(e) =>

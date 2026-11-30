@@ -380,6 +380,7 @@ export default function KnowledgeReviewsPage() {
                 <Label htmlFor="rv-findings">ผลการตรวจสอบ *</Label>
                 <Textarea
                   id="rv-findings"
+                  required
                   value={findings}
                   onChange={(e) => setFindings(e.target.value)}
                   rows={3}

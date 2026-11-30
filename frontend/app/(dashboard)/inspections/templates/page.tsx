@@ -266,11 +266,11 @@ export default function InspectionTemplatesPage() {
             )}
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Input label="รหัส Template * (เช่น CHK-CCTV-D)" placeholder="CHK-CCTV-D" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
+            <Input required label="รหัส Template * (เช่น CHK-CCTV-D)" placeholder="CHK-CCTV-D" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
             <div className="space-y-1.5">
               <span className="text-sm font-medium text-[var(--cmms-text-primary)]">ความถี่ *</span>
               <Select value={form.frequency} onValueChange={(v) => setForm({ ...form, frequency: v })}>
-                <SelectTrigger aria-label="ความถี่">
+                <SelectTrigger aria-label="ความถี่" aria-required="true">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

@@ -850,7 +850,7 @@ export default function AssetReliabilityProfilePage() {
                 {canLifeChange.map((s) => <SelectItem key={s} value={s}>{LIFE_LABELS[s] || s}</SelectItem>)}
               </SelectContent>
             </Select>
-            <Textarea label="เหตุผล (จำเป็น)" value={lifeReason} onChange={(e) => setLifeReason(e.target.value)} placeholder="ระบุเหตุผลในการเปลี่ยนสถานะ" />
+            <Textarea required label="เหตุผล (จำเป็น)" value={lifeReason} onChange={(e) => setLifeReason(e.target.value)} placeholder="ระบุเหตุผลในการเปลี่ยนสถานะ" />
           </div>
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={() => setLifecycleDialog(false)}>ยกเลิก</Button>

@@ -859,6 +859,7 @@ export default function KnowledgeArticleDetailPage() {
                   </Button>
                 )}
                 <Input
+                  required
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   placeholder="เหตุผล (จำเป็น)"

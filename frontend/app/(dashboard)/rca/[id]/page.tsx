@@ -558,7 +558,7 @@ export default function RcaDetailPage() {
           <span className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ประเภท</span>
             <Select value={evType} onValueChange={setEvType}><SelectTrigger className="w-full" aria-label="ประเภทหลักฐาน"><SelectValue /></SelectTrigger><SelectContent>{RCA_EVIDENCE_TYPES.map((t) => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}</SelectContent></Select>
           </span>
-          <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ชื่อหลักฐาน *</span><input value={evTitle} onChange={(e) => setEvTitle(e.target.value)} placeholder="เช่น ภาพถ่ายแบริ่งที่ไหม้" className={inputCls} /></label>
+          <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ชื่อหลักฐาน *</span><input required value={evTitle} onChange={(e) => setEvTitle(e.target.value)} placeholder="เช่น ภาพถ่ายแบริ่งที่ไหม้" className={inputCls} /></label>
           <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">คำอธิบาย</span><textarea value={evDesc} onChange={(e) => setEvDesc(e.target.value)} rows={3} className={textareaCls} /></label>
           <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">แหล่งที่มา</span><input value={evSource} onChange={(e) => setEvSource(e.target.value)} placeholder="เช่น แผนกซ่อมบำรุง, วิศวกรช่วงกลางวัน" className={inputCls} /></label>
         </div>
@@ -570,10 +570,10 @@ export default function RcaDetailPage() {
             <Select value={mType} onValueChange={setMType}><SelectTrigger className="w-full" aria-label="ประเภทการวัด"><SelectValue /></SelectTrigger><SelectContent>{RCA_MEASUREMENT_TYPES.map((t) => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}</SelectContent></Select>
           </span>
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ค่า *</span><input type="number" step="any" value={mValue} onChange={(e) => setMValue(e.target.value)} className={inputCls} /></label>
+            <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ค่า *</span><input required type="number" step="any" value={mValue} onChange={(e) => setMValue(e.target.value)} className={inputCls} /></label>
             <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">หน่วย</span><input value={mUnit} onChange={(e) => setMUnit(e.target.value)} placeholder="mm/s, °C, bar…" className={inputCls} /></label>
           </div>
-          <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">เครื่องมือที่ใช้ *</span><input value={mInstrument} onChange={(e) => setMInstrument(e.target.value)} placeholder="เช่น Fluke 805 (SN xxx)" className={inputCls} /></label>
+          <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">เครื่องมือที่ใช้ *</span><input required value={mInstrument} onChange={(e) => setMInstrument(e.target.value)} placeholder="เช่น Fluke 805 (SN xxx)" className={inputCls} /></label>
           <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">หมายเหตุ</span><input value={mNote} onChange={(e) => setMNote(e.target.value)} className={inputCls} /></label>
         </div>
       </Dialog>
@@ -588,7 +588,7 @@ export default function RcaDetailPage() {
               <Select value={aPriority} onValueChange={setAPriority}><SelectTrigger className="w-full" aria-label="ลำดับความสำคัญ"><SelectValue /></SelectTrigger><SelectContent>{RCA_PRIORITY_OPTIONS.map((p) => <SelectItem key={p.value} value={p.value}>{p.label}</SelectItem>)}</SelectContent></Select>
             </span>
           </div>
-          <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ชื่อ action *</span><input value={aTitle} onChange={(e) => setATitle(e.target.value)} placeholder="เช่น เปลี่ยนมาตรฐานการหล่อลื่นแบริ่งทุก 500 ชม." className={inputCls} /></label>
+          <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ชื่อ action *</span><input required value={aTitle} onChange={(e) => setATitle(e.target.value)} placeholder="เช่น เปลี่ยนมาตรฐานการหล่อลื่นแบริ่งทุก 500 ชม." className={inputCls} /></label>
           <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">รายละเอียด</span><textarea value={aDesc} onChange={(e) => setADesc(e.target.value)} rows={3} className={textareaCls} /></label>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">กำหนดเสร็จ</span><input type="date" value={aDue} onChange={(e) => setADue(e.target.value)} className={inputCls} /></label>
@@ -608,9 +608,9 @@ export default function RcaDetailPage() {
           <span className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ประเภท</span>
             <Select value={lType} onValueChange={setLType}><SelectTrigger className="w-full" aria-label="ประเภทการเปลี่ยนแปลง"><SelectValue /></SelectTrigger><SelectContent>{LINK_TYPE_OPTIONS.map((t) => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}</SelectContent></Select>
           </span>
-          <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ชื่อ *</span><input value={lTitle} onChange={(e) => setLTitle(e.target.value)} placeholder="เช่น เพิ่มจุดตรวจสอบแบริ่ง X ใน PM-014" className={inputCls} /></label>
+          <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ชื่อ *</span><input required value={lTitle} onChange={(e) => setLTitle(e.target.value)} placeholder="เช่น เพิ่มจุดตรวจสอบแบริ่ง X ใน PM-014" className={inputCls} /></label>
           <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">คำอธิบาย</span><textarea value={lDesc} onChange={(e) => setLDesc(e.target.value)} rows={2} className={textareaCls} /></label>
-          <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">รายละเอียดการเปลี่ยนแปลงที่เสนอ *</span><textarea value={lProposed} onChange={(e) => setLProposed(e.target.value)} rows={3} placeholder="ระบุให้ชัดเจนว่าต้องแก้อะไร ที่ไหน เมื่อไหร่" className={textareaCls} /></label>
+          <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">รายละเอียดการเปลี่ยนแปลงที่เสนอ *</span><textarea required value={lProposed} onChange={(e) => setLProposed(e.target.value)} rows={3} placeholder="ระบุให้ชัดเจนว่าต้องแก้อะไร ที่ไหน เมื่อไหร่" className={textareaCls} /></label>
           <span className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">เชื่อมกับ Action (ถ้ามี)</span>
             <Select value={lActionId} onValueChange={setLActionId}><SelectTrigger className="w-full" aria-label="เชื่อมกับ Action"><SelectValue placeholder="ไม่ระบุ" /></SelectTrigger><SelectContent><SelectItem value="0">ไม่ระบุ</SelectItem>{(d?.actions || []).map((a) => <SelectItem key={a.id} value={String(a.id)}>{a.title}</SelectItem>)}</SelectContent></Select>
           </span>
@@ -623,8 +623,8 @@ export default function RcaDetailPage() {
             <Select value={effValue} onValueChange={setEffValue}><SelectTrigger className="w-full" aria-label="ผลการทบทวน"><SelectValue /></SelectTrigger><SelectContent>{RCA_EFFECTIVENESS_OPTIONS.map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent></Select>
           </span>
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ครั้งก่อนเริ่ม (12 เดือน)*</span><input type="number" min={0} value={effBefore} onChange={(e) => setEffBefore(e.target.value)} className={inputCls} /></label>
-            <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ครั้งหลังเริ่ม *</span><input type="number" min={0} value={effAfter} onChange={(e) => setEffAfter(e.target.value)} className={inputCls} /></label>
+            <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ครั้งก่อนเริ่ม (12 เดือน)*</span><input required type="number" min={0} value={effBefore} onChange={(e) => setEffBefore(e.target.value)} className={inputCls} /></label>
+            <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ครั้งหลังเริ่ม *</span><input required type="number" min={0} value={effAfter} onChange={(e) => setEffAfter(e.target.value)} className={inputCls} /></label>
             <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ระยะก่อน (เดือน)</span><input type="number" min={0} value={effBeforeM} onChange={(e) => setEffBeforeM(e.target.value)} className={inputCls} /></label>
             <label className="block"><span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ระยะหลัง (เดือน)</span><input type="number" min={0} value={effAfterM} onChange={(e) => setEffAfterM(e.target.value)} className={inputCls} /></label>
           </div>

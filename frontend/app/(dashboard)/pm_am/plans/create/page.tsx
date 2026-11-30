@@ -393,7 +393,7 @@ export default function PMPlanFormPage() {
             <div className="space-y-1.5">
               <span className="text-sm font-medium text-[var(--cmms-text-primary)]">ความถี่ *</span>
               <Select value={form.frequency_type} onValueChange={(v) => setForm({ ...form, frequency_type: v })}>
-                <SelectTrigger aria-label="ความถี่"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-label="ความถี่" aria-required="true"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {FREQ_OPTIONS.map((o) => (
                     <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>

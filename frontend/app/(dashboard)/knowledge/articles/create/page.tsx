@@ -309,7 +309,7 @@ export default function KnowledgeArticleCreatePage() {
               <div className="space-y-1.5">
                 <Label htmlFor="category">หมวดหมู่ *</Label>
                 <Select value={categoryId} onValueChange={setCategoryId}>
-                  <SelectTrigger id="category" aria-label="เลือกหมวดหมู่">
+                  <SelectTrigger id="category" aria-label="เลือกหมวดหมู่" aria-required="true">
                     <SelectValue placeholder="เลือกหมวดหมู่" />
                   </SelectTrigger>
                   <SelectContent>

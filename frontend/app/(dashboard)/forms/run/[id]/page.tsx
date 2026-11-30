@@ -198,6 +198,7 @@ export default function FormRunPage() {
             {label}
             <textarea
               id={name}
+              required={f.required}
               rows={f.rows || 3}
               className={inputClass}
               placeholder={f.placeholder}
@@ -211,7 +212,7 @@ export default function FormRunPage() {
         return (
           <div key={i} className="cmms-form-block">
             {label}
-            <select id={name} className={inputClass} value={value} onChange={(e) => setValue(name, e.target.value)}>
+            <select id={name} required={f.required} className={inputClass} value={value} onChange={(e) => setValue(name, e.target.value)}>
               <option value="">— เลือก —</option>
               {(f.values || []).map((opt, oi) => (
                 <option key={oi} value={opt.value}>{opt.label}</option>
@@ -252,6 +253,7 @@ export default function FormRunPage() {
                 <label key={oi} className="flex items-center gap-2 text-sm text-foreground">
                   <input
                     type="radio"
+                    required={f.required}
                     name={name}
                     value={opt.value}
                     checked={value === opt.value}
@@ -267,7 +269,7 @@ export default function FormRunPage() {
         return (
           <div key={i} className="cmms-form-block">
             {label}
-            <input type="file" className={inputClass} />
+            <input type="file" required={f.required} className={inputClass} />
           </div>
         );
       case "hidden":
@@ -280,6 +282,7 @@ export default function FormRunPage() {
             {bind ? (
               <select
                 id={name}
+                required={f.required}
                 className={inputClass}
                 value={value}
                 onChange={(e) => setValue(name, e.target.value)}
@@ -292,6 +295,7 @@ export default function FormRunPage() {
             ) : (
               <input
                 id={name}
+                required={f.required}
                 type={f.subtype === "number" ? "number" : f.subtype === "date" ? "date" : "text"}
                 className={inputClass}
                 placeholder={f.placeholder}

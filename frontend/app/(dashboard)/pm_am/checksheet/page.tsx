@@ -675,7 +675,7 @@ export default function PMChecksheetPage() {
               onValueChange={(v) => handleSelectPlan(v === "__none__" ? "" : v)}
               disabled={plans.length === 0}
             >
-              <SelectTrigger id="pm-plan" aria-label="เลือกแผน PM">
+              <SelectTrigger id="pm-plan" aria-label="เลือกแผน PM" aria-required="true">
                 <SelectValue placeholder={plans.length === 0 ? "วันนี้ไม่มีแผน PM ที่ครบกำหนด" : "เลือกแผน PM…"} />
               </SelectTrigger>
               <SelectContent>

@@ -150,14 +150,14 @@ export default function CreateEngineeringChangePage() {
         <CardContent className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Field label="หัวข้อ ECR" required>
-              <Input value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })}
+              <Input required value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })}
                 placeholder="เช่น เปลี่ยนระยะเวลาตรวจสอบสายพานระหว่างจาก 6 เดือนเป็น 3 เดือน" />
             </Field>
           </div>
 
           <Field label="ประเภทการเปลี่ยนแปลง" required>
             <Select value={f.change_type} onValueChange={(v) => setF({ ...f, change_type: v })}>
-              <SelectTrigger className="w-full"><SelectValue placeholder="เลือกประเภท" /></SelectTrigger>
+              <SelectTrigger className="w-full" aria-required="true"><SelectValue placeholder="เลือกประเภท" /></SelectTrigger>
               <SelectContent>
                 {Object.entries(changeTypes).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}
               </SelectContent>

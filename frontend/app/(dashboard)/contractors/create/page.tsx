@@ -127,7 +127,7 @@ export default function ContractorCreatePage() {
         <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <label className="block">
             <span className="mb-1 block text-xs font-medium text-muted-foreground">ชื่อบริษัท/ผู้รับเหมา *</span>
-            <input className={inputCls} value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="เช่น บริษัท เอสที แมชชีน จำกัด" />
+            <input required className={inputCls} value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="เช่น บริษัท เอสที แมชชีน จำกัด" />
           </label>
           <label className="block">
             <span className="mb-1 block text-xs font-medium text-muted-foreground">ชื่อนิติบุคคล (ตามทะเบียน)</span>

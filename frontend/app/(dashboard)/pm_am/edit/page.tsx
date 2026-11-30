@@ -244,7 +244,7 @@ function EditPMContent() {
               <div className="space-y-1.5">
                 <label htmlFor="pm-edit-assignee" className="text-sm font-medium text-[var(--cmms-text-primary)]">ผู้รับผิดชอบ (ช่าง) *</label>
                 <Select value={assignedTo || "__none__"} onValueChange={(v) => setAssignedTo(v === "__none__" ? "" : v)}>
-                  <SelectTrigger id="pm-edit-assignee" aria-label="ผู้รับผิดชอบ">
+                  <SelectTrigger id="pm-edit-assignee" aria-label="ผู้รับผิดชอบ" aria-required="true">
                     <SelectValue placeholder="เลือกช่างที่รับผิดชอบงาน PM นี้…" />
                   </SelectTrigger>
                   <SelectContent>

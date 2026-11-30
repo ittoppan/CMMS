@@ -179,7 +179,7 @@ export default function RcaNewPage() {
             <span className="block">
               <span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">เครื่องจักร *</span>
               <Select value={assetId} onValueChange={setAssetId}>
-                <SelectTrigger className="w-full" aria-label="เครื่องจักร"><SelectValue placeholder="เลือกเครื่องจักร" /></SelectTrigger>
+                <SelectTrigger className="w-full" aria-label="เครื่องจักร" aria-required="true"><SelectValue placeholder="เลือกเครื่องจักร" /></SelectTrigger>
                 <SelectContent>
                   {assets.map((a) => (
                     <SelectItem key={a.id} value={String(a.id)}>{a.code} — {a.name}{a.criticality ? ` (${a.criticality})` : ""}</SelectItem>
@@ -206,7 +206,7 @@ export default function RcaNewPage() {
             <span className="block">
               <span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ความรุนแรง *</span>
               <Select value={sev} onValueChange={setSev}>
-                <SelectTrigger className="w-full" aria-label="ความรุนแรง"><SelectValue placeholder="ระดับ" /></SelectTrigger>
+                <SelectTrigger className="w-full" aria-label="ความรุนแรง" aria-required="true"><SelectValue placeholder="ระดับ" /></SelectTrigger>
                 <SelectContent>
                   {FAILURE_SEVERITIES.map((s) => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}
                 </SelectContent>
@@ -268,7 +268,7 @@ export default function RcaNewPage() {
 
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">รายละเอียดเหตุการณ์ *</span>
-            <textarea value={desc} onChange={(e) => setDesc(e.target.value)} rows={4} placeholder="เล่าตามลำดับเหตุจริง: เกิดอะไรขึ้น ก่อน/ระหว่าง/หลัง ใครพบเห็น" className="w-full resize-none rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg)] px-3 py-2 text-sm outline-none transition-colors focus-visible:border-[var(--cmms-border-focus)] focus-visible:ring-2 focus-visible:ring-[var(--cmms-border-focus)]" />
+            <textarea required value={desc} onChange={(e) => setDesc(e.target.value)} rows={4} placeholder="เล่าตามลำดับเหตุจริง: เกิดอะไรขึ้น ก่อน/ระหว่าง/หลัง ใครพบเห็น" className="w-full resize-none rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg)] px-3 py-2 text-sm outline-none transition-colors focus-visible:border-[var(--cmms-border-focus)] focus-visible:ring-2 focus-visible:ring-[var(--cmms-border-focus)]" />
           </label>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -300,7 +300,7 @@ export default function RcaNewPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">หัวข้อ RCA *</span>
-                <input value={rcaTitle} onChange={(e) => setRcaTitle(e.target.value)} placeholder="เช่น วิเคราะห์ปั๊ม PE-04 พังซ้ำ" className={inputCls} />
+                <input required value={rcaTitle} onChange={(e) => setRcaTitle(e.target.value)} placeholder="เช่น วิเคราะห์ปั๊ม PE-04 พังซ้ำ" className={inputCls} />
               </label>
               <span className="block">
                 <span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">ผู้รับผิดชอบ (Investigator)</span>
