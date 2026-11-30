@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState, useEffect, useRef, type MouseEvent, type TouchEvent } from "react";
+import { Suspense, useState, useEffect, useRef } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -28,6 +28,7 @@ import SagePartAddModal from "@/components/spare/SagePartAddModal";
 import { EmployeeAvatar } from "@/components/ui/employee-avatar";
 import { assetUrl } from "@/lib/utils";
 import { useInlineValidation } from "@/lib/use-inline-validation";
+import { SignatureField } from "@/components/ui/signature-field";
 
 function splitPaths(value: string | null | undefined): string[] {
   return (value ?? "").split("|").map((path) => path.trim()).filter(Boolean);
@@ -131,9 +132,8 @@ function EditWorkOrderContent() {
   const [completedAt, setCompletedAt] = useState("");
   const [receiverName, setReceiverName] = useState("");
   const [receiverSignature, setReceiverSignature] = useState("");
-  const [isDrawing, setIsDrawing] = useState(false);
+  const [signatureError, setSignatureError] = useState("");
   const [hasDrawnSignature, setHasDrawnSignature] = useState(false);
-  const signatureCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   // auto-fill นาที downtime จาก Start/Finish เมื่อกรอกครบและไม่ได้ใส่ค่าเอง (>0) — ตรงกับ fallback ของ backend
   useEffect(() => {
@@ -258,57 +258,6 @@ function EditWorkOrderContent() {
     setAfterImages(next);
   };
 
-  const getCanvasPos = (e: MouseEvent<HTMLCanvasElement> | TouchEvent<HTMLCanvasElement>) => {
-    const canvas = signatureCanvasRef.current;
-    if (!canvas) return { x: 0, y: 0 };
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-    if ("touches" in e) {
-      const t = e.touches[0];
-      return { x: (t.clientX - rect.left) * scaleX, y: (t.clientY - rect.top) * scaleY };
-    }
-    return { x: (e.clientX - rect.left) * scaleX, y: (e.clientY - rect.top) * scaleY };
-  };
-  const startSignature = (e: MouseEvent<HTMLCanvasElement> | TouchEvent<HTMLCanvasElement>) => {
-    e.preventDefault();
-    const ctx = signatureCanvasRef.current?.getContext("2d");
-    if (!ctx) return;
-    const { x, y } = getCanvasPos(e);
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    setIsDrawing(true);
-  };
-  const drawSignature = (e: MouseEvent<HTMLCanvasElement> | TouchEvent<HTMLCanvasElement>) => {
-    if (!isDrawing) return;
-    e.preventDefault();
-    const ctx = signatureCanvasRef.current?.getContext("2d");
-    if (!ctx) return;
-    const { x, y } = getCanvasPos(e);
-    ctx.lineWidth = 2.5;
-    ctx.lineCap = "round";
-    ctx.strokeStyle = "rgb(17, 24, 39)";
-    ctx.lineTo(x, y);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-  };
-  const stopSignature = () => {
-    if (!isDrawing) return;
-    setIsDrawing(false);
-    if (signatureCanvasRef.current) {
-      setReceiverSignature(signatureCanvasRef.current.toDataURL("image/png"));
-      setHasDrawnSignature(true);
-    }
-  };
-  const clearSignature = () => {
-    const canvas = signatureCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
-    setReceiverSignature("");
-    setHasDrawnSignature(false);
-  };
 
   const formatStamp = (v: string) => {
     if (!v) return "— ยังไม่ประทับ (ประทับอัตโนมัติตามสถานะ)";
@@ -325,9 +274,11 @@ function EditWorkOrderContent() {
     ) {
       if (closing && !receiverSignature) {
         setError("กรุณาให้ผู้แจ้งเซ็นรับงานก่อนปิดงาน");
+        setSignatureError("กรุณาให้ผู้แจ้งเซ็นรับงานก่อนปิดงาน");
       }
       return;
     }
+    setSignatureError("");
     setSubmitting(true);
     setError("");
 
@@ -827,33 +778,22 @@ function EditWorkOrderContent() {
                 onChange={(e) => setReceiverName(e.target.value)}
               />
               <div className="space-y-2">
-                <span className="text-sm font-medium text-[var(--cmms-text-primary)]">ลายเซ็นผู้แจ้ง{status === "completed" ? <span className="text-destructive" aria-hidden="true"> *</span> : null}</span>
-                <div className="rounded-md border border-input bg-white p-2">
-                  <canvas
-                    ref={signatureCanvasRef}
-                    width={600}
-                    height={180}
-                    role="img"
-                    aria-label="ลายเซ็นผู้แจ้ง"
-                    className="h-[180px] w-full touch-none rounded bg-white"
-                    style={{ touchAction: "none" }}
-                    onMouseDown={startSignature}
-                    onMouseMove={drawSignature}
-                    onMouseUp={stopSignature}
-                    onMouseLeave={stopSignature}
-                    onTouchStart={startSignature}
-                    onTouchMove={drawSignature}
-                    onTouchEnd={stopSignature}
-                  />
-                </div>
-                <div className="flex items-center gap-2">
-                  <Button type="button" variant="outline" size="sm" onClick={clearSignature}>
-                    ล้างลายเซ็น
-                  </Button>
-                  {receiverSignature && (
-                    <span className="text-xs text-emerald-700">มีลายเซ็นแล้ว</span>
-                  )}
-                </div>
+                <SignatureField
+                  id="wo-edit-receiver-signature"
+                  value={receiverSignature}
+                  onChange={(value) => {
+                    setReceiverSignature(value);
+                    setHasDrawnSignature(Boolean(value));
+                    if (value) setSignatureError("");
+                  }}
+                  label="ลายเซ็นผู้แจ้ง"
+                  hint="วาดด้วยเมาส์/นิ้ว หรือพิมพ์ชื่อแทนการวาด (ผู้แจ้งเซ็นรับงาน)"
+                  error={signatureError}
+                  required={status === "completed"}
+                  allowTypedName
+                  canvasWidth={600}
+                  canvasHeight={180}
+                />
                 {receiverSignature && !hasDrawnSignature && (
                   <p className="text-xs text-muted-foreground">มีลายเซ็นเดิมอยู่ในระบบ (เซ็นใหม่เพื่อแทนที่)</p>
                 )}

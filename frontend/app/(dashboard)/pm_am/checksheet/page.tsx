@@ -29,6 +29,7 @@ import { snapshotSave, snapshotLoad } from "@/lib/offline-store";
 import { formatClockTime, formatRelativeTime } from "@/lib/time-utils";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
+import { SignatureField } from "@/components/ui/signature-field";
 import PMChecksheetDocument from "@/components/PMChecksheetDocument";
 
 interface CheckItem {
@@ -90,9 +91,6 @@ export default function PMChecksheetPage() {
   const [operatorSig, setOperatorSig] = useState<string>("");
   const [operatorName, setOperatorName] = useState<string>("");
   const [currentUserName, setCurrentUserName] = useState<string>("");
-  const inspectorCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const operatorCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const drawingSigRef = useRef<"inspector" | "operator" | null>(null);
 
   const [flushing, setFlushing] = useState(false);
   const [flushMsg, setFlushMsg] = useState<string | null>(null);
@@ -324,48 +322,6 @@ export default function PMChecksheetPage() {
     setChecklist((prev) => prev.map((item) => (item.id === id ? { ...item, note } : item)));
   };
 
-  // ── วาดลายเซ็นบน canvas (เมาส์/นิ้ว) — แยกช่องผู้ตรวจเช็คกับผู้ควบคุมเครื่อง ──
-  const startSig = (which: "inspector" | "operator") => (e: any) => {
-    drawingSigRef.current = which;
-    drawSig(e);
-  };
-  const stopSig = () => {
-    const which = drawingSigRef.current;
-    drawingSigRef.current = null;
-    if (!which) return;
-    const canvas = which === "inspector" ? inspectorCanvasRef.current : operatorCanvasRef.current;
-    if (canvas) {
-      const dataUrl = canvas.toDataURL();
-      if (which === "inspector") setInspectorSig(dataUrl);
-      else setOperatorSig(dataUrl);
-    }
-  };
-  const drawSig = (e: any) => {
-    const which = drawingSigRef.current;
-    if (!which) return;
-    const canvas = which === "inspector" ? inspectorCanvasRef.current : operatorCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const rect = canvas.getBoundingClientRect();
-    const x = (e.clientX || e.touches?.[0]?.clientX) - rect.left;
-    const y = (e.clientY || e.touches?.[0]?.clientY) - rect.top;
-    ctx.lineWidth = 2.5;
-    ctx.lineCap = "round";
-    ctx.strokeStyle = "var(--cmms-text-primary)";
-    ctx.lineTo(x, y);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-  };
-  const clearSig = (which: "inspector" | "operator") => {
-    const canvas = which === "inspector" ? inspectorCanvasRef.current : operatorCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (which === "inspector") setInspectorSig("");
-    else setOperatorSig("");
-  };
 
   const allFilled =
     checklist.length > 0 &&
@@ -526,30 +482,6 @@ export default function PMChecksheetPage() {
     }
     setSubmitting(false);
   };
-
-  const renderSigCanvas = (which: "inspector" | "operator") => (
-    <canvas
-      ref={which === "inspector" ? inspectorCanvasRef : operatorCanvasRef}
-      role="img"
-      aria-label={which === "inspector" ? "พื้นที่วาดลายเซ็นผู้ตรวจเช็ค" : "พื้นที่วาดลายเซ็นผู้ควบคุมเครื่อง"}
-      width={280}
-      height={90}
-      onMouseDown={startSig(which)}
-      onMouseUp={stopSig}
-      onMouseMove={drawSig}
-      onTouchStart={startSig(which)}
-      onTouchEnd={stopSig}
-      onTouchMove={drawSig}
-      style={{
-        border: "2px dashed var(--cmms-primary)",
-        borderRadius: 8,
-        background: "white",
-        cursor: "crosshair",
-        touchAction: "none",
-        width: "100%",
-      }}
-    />
-  );
 
   if (loading) {
     return (
@@ -899,24 +831,26 @@ export default function PMChecksheetPage() {
         {selectedPlan && (
           <div className="max-h-[70vh] space-y-4 overflow-y-auto p-6">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="space-y-1">
-                <span className="text-sm font-medium text-[var(--cmms-text-primary)]">
-                  {!!Number(selectedPlan.is_outsource) ? `ลายเซ็นผู้ตรวจเช็ค (บริษัทภายนอก: ${selectedPlan.outsource_by || "-"}) *` : `ลายเซ็นผู้ตรวจเช็ค (ผู้ปฏิบัติงาน: ${currentUserName || "-"}) *`}
-                </span>
-                {renderSigCanvas("inspector")}
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-[var(--cmms-text-secondary)]">วาดด้วยเมาส์/นิ้ว</span>
-                  <button type="button" onClick={() => clearSig("inspector")} className="text-xs underline" style={{ color: "var(--cmms-text-muted)" }}>ล้าง</button>
-                </div>
-              </div>
+              <SignatureField
+                id="pm-inspector-signature"
+                value={inspectorSig}
+                onChange={setInspectorSig}
+                label={!!Number(selectedPlan.is_outsource) ? `ลายเซ็นผู้ตรวจเช็ค (บริษัทภายนอก: ${selectedPlan.outsource_by || "-"})` : `ลายเซ็นผู้ตรวจเช็ค (ผู้ปฏิบัติงาน: ${currentUserName || "-"})`}
+                hint="วาดด้วยเมาส์/นิ้ว หรือพิมพ์ชื่อแทนได้"
+                required
+                allowTypedName
+              />
 
               <div className="space-y-1">
-                <span className="text-sm font-medium text-[var(--cmms-text-primary)]">ลายเซ็นผู้ควบคุมเครื่อง *</span>
-                {renderSigCanvas("operator")}
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-[var(--cmms-text-secondary)]">วาดด้วยเมาส์/นิ้ว</span>
-                  <button type="button" onClick={() => clearSig("operator")} className="text-xs underline" style={{ color: "var(--cmms-text-muted)" }}>ล้าง</button>
-                </div>
+                <SignatureField
+                  id="pm-operator-signature"
+                  value={operatorSig}
+                  onChange={setOperatorSig}
+                  label="ลายเซ็นผู้ควบคุมเครื่อง"
+                  hint="วาดด้วยเมาส์/นิ้ว หรือพิมพ์ชื่อแทนได้"
+                  required
+                  allowTypedName
+                />
                 <Input
                   id="operator-name-input"
                   label="ชื่อผู้ควบคุมเครื่อง"
@@ -931,7 +865,7 @@ export default function PMChecksheetPage() {
             {(!inspectorSig.trim() || !operatorSig.trim() || !operatorName.trim()) && (
               <div className="flex items-center gap-2">
                 <TriangleAlert size={16} strokeWidth={1.75} style={{ color: "var(--cmms-danger)" }} aria-hidden="true" />
-                <p className="text-sm font-semibold" style={{ color: "var(--cmms-danger)" }}>
+                <p role="status" aria-live="polite" className="text-sm font-semibold" style={{ color: "var(--cmms-danger)" }}>
                   กรุณาเซ็นครบทั้ง 2 ช่อง และกรอกชื่อผู้ควบคุมเครื่อง ก่อนบันทึกผล
                 </p>
               </div>

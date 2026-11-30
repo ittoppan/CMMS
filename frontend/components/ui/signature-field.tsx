@@ -12,6 +12,9 @@ export interface SignatureFieldProps {
   error?: string;
   required?: boolean;
   disabled?: boolean;
+  /** แสดงช่องพิมพ์ชื่อแทนการวาด สำหรับผู้ไม่สะดวกใช้เมาส์/นิ้ว */
+  allowTypedName?: boolean;
+  typedNameLabel?: string;
   id?: string;
   className?: string;
   canvasWidth?: number;
@@ -33,6 +36,8 @@ export function SignatureField({
   error,
   required,
   disabled,
+  allowTypedName = false,
+  typedNameLabel = "หรือพิมพ์ชื่อ-นามสกุลแทนการวาด",
   id,
   className,
   canvasWidth = 280,
@@ -50,6 +55,7 @@ export function SignatureField({
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
   const lastEmitRef = useRef("");
   const [status, setStatus] = useState(value ? "ลงนามแล้ว" : "ยังไม่ได้ลงนาม");
+  const [typedName, setTypedName] = useState("");
 
   const describedBy = [hintId, errorId, statusId].filter(Boolean).join(" ");
 
@@ -72,6 +78,7 @@ export function SignatureField({
 
     if (!value) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      setTypedName("");
       setStatus("ยังไม่ได้ลงนาม");
       return;
     }
@@ -107,6 +114,10 @@ export function SignatureField({
     event.preventDefault();
     canvas.setPointerCapture(event.pointerId);
     drawingRef.current = true;
+    if (typedName) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      setTypedName("");
+    }
 
     const styles = getComputedStyle(canvas);
     ctx.lineWidth = 2.5;
@@ -153,8 +164,39 @@ export function SignatureField({
     clearCanvas();
     lastEmitRef.current = "";
     lastPointRef.current = null;
+    setTypedName("");
     onChange("");
     setStatus("ล้างลายเซ็นแล้ว");
+  };
+
+  // ทางเลือกสำหรับผู้ไม่สะดวกวาด: พิมพ์ชื่อ แล้ว render เป็นรูปลายเซ็น (data URL เดิม)
+  const handleTypedName = (name: string) => {
+    setTypedName(name);
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+
+    const trimmed = name.trim();
+    if (!trimmed) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      lastEmitRef.current = "";
+      onChange("");
+      setStatus("ยังไม่ได้ลงนาม");
+      return;
+    }
+
+    const styles = getComputedStyle(canvas);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = styles.getPropertyValue("--cmms-text-primary").trim() || "#111827";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `600 ${Math.round(canvas.height * 0.38)}px "Sarabun", "Noto Sans Thai", sans-serif`;
+    ctx.fillText(trimmed, canvas.width / 2, canvas.height / 2, canvas.width - 16);
+
+    const dataUrl = canvas.toDataURL("image/png");
+    lastEmitRef.current = dataUrl;
+    onChange(dataUrl);
+    setStatus(`พิมพ์ชื่อแล้ว: ${trimmed}`);
   };
 
   return (
@@ -195,6 +237,27 @@ export function SignatureField({
         <p id={hintId} className="text-xs text-muted-foreground">
           {hint}
         </p>
+      )}
+
+      {allowTypedName && (
+        <div className="space-y-1 pt-1">
+          <label
+            htmlFor={`${baseId}-typed-name`}
+            className="text-xs font-medium text-[var(--cmms-text-primary)]"
+          >
+            {typedNameLabel}
+          </label>
+          <input
+            id={`${baseId}-typed-name`}
+            type="text"
+            value={typedName}
+            onChange={(event) => handleTypedName(event.target.value)}
+            disabled={disabled}
+            aria-describedby={describedBy || undefined}
+            placeholder="พิมพ์ชื่อ-นามสกุล…"
+            className="h-10 w-full rounded-lg border border-input bg-card px-3 text-base text-[var(--cmms-text-primary)] placeholder:text-[var(--cmms-text-muted)] focus-visible:border-[var(--cmms-border-focus)] focus-visible:outline-none sm:text-sm"
+          />
+        </div>
       )}
 
       {error && (
