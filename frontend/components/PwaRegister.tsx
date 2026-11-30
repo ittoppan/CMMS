@@ -104,10 +104,8 @@ export default function PwaRegister() {
         (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
       const dismissed = window.localStorage.getItem("cmms_install_banner_dismissed") === "1";
       const onInstallPage = window.location.pathname === "/install";
-      if (!standalone && window.isSecureContext && !dismissed && !onInstallPage) {
-        // หน่วงเล็กน้อยเพื่อไม่รบกวนการโหลดหน้าแรก
-        window.setTimeout(() => setShowInstallBanner(true), 2500);
-      }
+      // install banner disabled (user request: remove from all pages)
+      void standalone; void dismissed; void onInstallPage;
     } catch { /* ignore */ }
 
     if (!("serviceWorker" in navigator)) {
@@ -364,77 +362,8 @@ export default function PwaRegister() {
     );
   }
 
-  if (!showInstallBanner) return null;
-
-  return (
-    <div
-      role="dialog"
-      aria-labelledby="pwa-install-banner-title"
-      style={{
-        position: "fixed",
-        left: 12,
-        right: 12,
-        bottom: 12,
-        zIndex: 9998,
-        background: "var(--tp-surface-white)",
-        color: "var(--tp-navy-dark)",
-        border: "1px solid rgba(0,104,181,0.18)",
-        borderRadius: 14,
-        boxShadow: "0 8px 24px rgba(0,0,0,0.18)",
-        padding: "12px 14px",
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        maxWidth: 520,
-        margin: "0 auto",
-        fontFamily: "inherit",
-      }}
-    >
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div id="pwa-install-banner-title" style={{ fontWeight: 700, fontSize: 14 }}>ติดตั้ง CMMS-TOPPAN บนหน้าจอโฮม</div>
-        <div style={{ fontSize: 12, color: "#475569", marginTop: 2 }}>
-          เปิดเร็วขึ้น ใช้งานเต็มจอ และรับแจ้งเตือนได้
-        </div>
-      </div>
-      <button
-        type="button"
-        onClick={handleInstallClick}
-        disabled={installing}
-        style={{
-          background: "var(--tp-toppan-blue)",
-          color: "var(--tp-text-on-brand)",
-          padding: "8px 12px",
-          borderRadius: 10,
-          fontSize: 13,
-          fontWeight: 600,
-          border: "none",
-          cursor: installing ? "wait" : "pointer",
-          whiteSpace: "nowrap",
-          opacity: installing ? 0.7 : 1,
-        }}
-      >
-        {installing ? "กำลังติดตั้ง…" : "ติดตั้ง"}
-      </button>
-      <button
-        type="button"
-        onClick={dismissBanner}
-        aria-label="ปิด"
-        style={{
-          background: "transparent",
-          border: "none",
-          color: "#64748b",
-          fontSize: 18,
-          lineHeight: 1,
-          cursor: "pointer",
-          padding: "4px 6px",
-          minWidth: 24,
-          minHeight: 24,
-        }}
-      >
-        ×
-      </button>
-    </div>
-  );
+  // install banner removed (user request)
+  return null;
 }
 
 /** base64url -> Uint8Array สำหรับ applicationServerKey */
@@ -445,4 +374,5 @@ function urlBase64ToUint8Array(base64: string): Uint8Array {
   const out = new Uint8Array(raw.length);
   for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
   return out;
-}
+}
+
