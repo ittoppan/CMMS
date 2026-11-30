@@ -41,6 +41,7 @@ import {
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Alert } from "@/components/ui/alert";
+import { SignatureField } from "@/components/ui/signature-field";
 import { Badge } from "@/components/ui/badge";
 
 import { DataTable, type UiTableFeatures } from "@/components/ui/table";
@@ -149,6 +150,7 @@ export default function MyTasksPage() {
   const [afterFile, setAfterFile] = useState<File | null>(null);
   const [receiverName, setReceiverName] = useState("");
   const [receiverSignature, setReceiverSignature] = useState("");
+  const [signatureError, setSignatureError] = useState("");
   const [closing, setClosing] = useState(false);
   const [contaminateChecking, setContaminateChecking] = useState("");
   const [costParts, setCostParts] = useState("");
@@ -157,8 +159,6 @@ export default function MyTasksPage() {
   const [downtimeMinutes, setDowntimeMinutes] = useState("");
   const [outsourceBy, setOutsourceBy] = useState("");
 
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [isDrawing, setIsDrawing] = useState(false);
 
   useEffect(() => {
     const updateOffline = async () => {
@@ -312,37 +312,6 @@ export default function MyTasksPage() {
     return unsubOnline;
   }, []);
 
-  const startDrawing = (e: any) => {
-    setIsDrawing(true);
-    draw(e);
-  };
-  const stopDrawing = () => {
-    setIsDrawing(false);
-    if (canvasRef.current) {
-      setReceiverSignature(canvasRef.current.toDataURL());
-    }
-  };
-  const draw = (e: any) => {
-    if (!isDrawing || !canvasRef.current) return;
-    const ctx = canvasRef.current.getContext("2d");
-    if (!ctx) return;
-    const rect = canvasRef.current.getBoundingClientRect();
-    const x = (e.clientX || e.touches?.[0]?.clientX) - rect.left;
-    const y = (e.clientY || e.touches?.[0]?.clientY) - rect.top;
-    ctx.lineWidth = 2.5;
-    ctx.lineCap = "round";
-    ctx.strokeStyle = "var(--cmms-success)";
-    ctx.lineTo(x, y);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-  };
-  const clearSignature = () => {
-    if (!canvasRef.current) return;
-    const ctx = canvasRef.current.getContext("2d");
-    if (ctx) ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
-    setReceiverSignature("");
-  };
 
   const reportOutcome = (out: SendOutcome, label: string) => {
     if (out === "queued") showToast("info", `${label} — บันทึกไว้ในเครื่องแล้ว จะส่งเมื่อกลับมาออนไลน์`);
@@ -435,6 +404,7 @@ export default function MyTasksPage() {
     setDowntimeMinutes(task.downtimeMinutes ? String(task.downtimeMinutes) : "");
     setOutsourceBy(task.outsourceBy || "");
     setContaminateChecking("");
+    setSignatureError("");
     setCloseModalOpen(true);
   };
 
@@ -448,10 +418,16 @@ export default function MyTasksPage() {
       showToast("error", "กรุณาระบุผลตรวจการปนเปื้อน (ไม่พบการปนเปื้อน / พบการปนเปื้อน / ไม่เกี่ยวข้องกับงานนี้) ก่อนปิดใบงานซ่อม");
       return;
     }
-    if (!receiverName.trim() || !receiverSignature) {
-      showToast("error", "กรุณากรอกชื่อผู้รับมอบงาน และวาดลายเซ็นผู้รับมอบงาน");
+    if (!receiverName.trim()) {
+      showToast("error", "กรุณากรอกชื่อผู้รับมอบงาน");
       return;
     }
+    if (!receiverSignature) {
+      setSignatureError("กรุณาวาดลายเซ็นผู้รับมอบงาน");
+      showToast("error", "กรุณาวาดลายเซ็นผู้รับมอบงาน");
+      return;
+    }
+    setSignatureError("");
     setClosing(true);
     try {
       const out = await sendOrEnqueue({
@@ -1031,39 +1007,18 @@ export default function MyTasksPage() {
               />
             </div>
 
-            <div className="space-y-1.5">
-              <span id="mytasks-signature-label" className="text-sm font-medium text-[var(--cmms-text-primary)]">
-                ลายเซ็นผู้รับมอบงาน (วาดด้วยเมาส์/นิ้ว) <span className="text-destructive" aria-hidden="true">*</span>
-                <span className="sr-only"> (จำเป็น)</span>
-              </span>
-              <canvas
-                ref={canvasRef}
-                role="img"
-                aria-label="ลายเซ็นผู้รับมอบงาน"
-                aria-required="true"
-                aria-labelledby="mytasks-signature-label"
-                aria-describedby="mytasks-signature-hint"
-                width={280}
-                height={90}
-                onMouseDown={startDrawing}
-                onMouseUp={stopDrawing}
-                onMouseMove={draw}
-                onTouchStart={startDrawing}
-                onTouchEnd={stopDrawing}
-                onTouchMove={draw}
-                className="border-2 border-dashed border-emerald-500 rounded-xl bg-white cursor-crosshair touch-none w-full"
-              />
-              <div className="flex items-center justify-between text-xs text-muted-foreground">
-                <span id="mytasks-signature-hint">ใช้เมาส์หรือนิ้วเซ็นชื่อลงในช่อง (จำเป็น)</span>
-                <button
-                  type="button"
-                  onClick={clearSignature}
-                  className="text-destructive hover:underline font-semibold"
-                >
-                  ล้างลายเซ็น
-                </button>
-              </div>
-            </div>
+            <SignatureField
+              id="mytasks-signature"
+              value={receiverSignature}
+              onChange={(value) => {
+                setReceiverSignature(value);
+                if (value) setSignatureError("");
+              }}
+              label="ลายเซ็นผู้รับมอบงาน (วาดด้วยเมาส์/นิ้ว)"
+              hint="ใช้เมาส์หรือนิ้วเซ็นชื่อลงในช่อง"
+              error={signatureError}
+              required
+            />
           </div>
         </div>
 
