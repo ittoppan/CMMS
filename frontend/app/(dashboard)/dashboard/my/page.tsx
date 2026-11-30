@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { EmployeeAvatar } from "@/components/ui/employee-avatar";
 import { Alert } from "@/components/ui/alert";
+import { NumberTicker } from "@/components/ui/number-ticker";
+import { BorderBeam } from "@/components/ui/border-beam";
 import {
   ClipboardList,
   Wrench,
@@ -309,7 +311,7 @@ export default function MyDashboardPage() {
                   {c.icon}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="text-3xl font-bold tabular-nums">{loading ? "…" : fmtNum(c.value)}</div>
+                  <div className="text-3xl font-bold tabular-nums">{loading ? "…" : <NumberTicker value={c.value} />}</div>
                   <div className="text-sm font-medium text-[var(--cmms-text-secondary)]">{c.label}</div>
                   <div className="text-xs text-[var(--cmms-text-muted)]">{c.sub}</div>
                 </div>
@@ -317,6 +319,7 @@ export default function MyDashboardPage() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </CardContent>
+              {c.key === "overdue" && overdue > 0 && <BorderBeam size={80} duration={8} colorFrom="#dc2626" colorTo="#f87171" />}
             </Card>
           ))}
         </div>
