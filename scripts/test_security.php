@@ -12,7 +12,10 @@
  * api_log_error.
  *
  * Runs against a THROWAWAY database whose name is the live DB name + "_sectest".
- *   php scripts/test_security.php [--keep]
+ *   php scripts/test_security.php [--keep] [--only=pii]
+ *
+ * --only=pii runs just the PII masking / audit-sanitization checks (section 11)
+ * so they can pass on their own while unrelated legacy failures remain.
  */
 
 declare(strict_types=1);
@@ -20,6 +23,13 @@ error_reporting(E_ALL);
 ini_set('display_errors', '1');
 
 $KEEP = in_array('--keep', $argv ?? [], true);
+$ONLY = '';
+foreach (($argv ?? []) as $arg) {
+    if (str_starts_with($arg, '--only=')) {
+        $ONLY = strtolower(trim(substr($arg, strlen('--only='))));
+    }
+}
+$PII_ONLY = in_array($ONLY, ['pii', 'privacy'], true);
 
 function parseDotEnv(string $path): array {
     $out = [];
@@ -88,6 +98,9 @@ function ins(PDO $pdo, string $table, array $data): int {
 }
 
 $U9 = ins($pdo, 'users', ['username' => 'u9', 'email' => 'u9@x.io', 'password' => 'x', 'full_name' => 'User Nine', 'role_id' => 5]);
+
+// --only=pii: ข้าม section 1-10 (legacy ที่ยัง fail ไม่เกี่ยวกับ PII) แล้วรันเฉพาะ section 11
+if (!$PII_ONLY) {
 
 /* ================================================================= 1. perm_default_granted */
 echo "\n[1] perm_default_granted()\n";
@@ -246,6 +259,8 @@ $lrow = $pdo->query('SELECT * FROM system_errors ORDER BY id DESC LIMIT 1')->fet
 check('api_log_error redacts secret', !str_contains((string)$lrow['technical_message'], 'abcd1234'), (string)$lrow['technical_message']);
 check('api_log_error keeps user_message', $lrow['user_message'] === 'safe msg');
 check('api_log_error module', $lrow['module'] === 'asset');
+
+} // end !$PII_ONLY
 
 /* ================================================================= 11. PII masking + audit sanitization */
 echo "\n[11] PII masking + audit sanitization\n";
