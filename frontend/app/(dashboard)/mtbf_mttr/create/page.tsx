@@ -23,6 +23,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import SuccessDialog from "@/components/SuccessDialog";
+import { FormErrorSummary } from "@/components/ui/form-error-summary";
+import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
 import { Plus } from "lucide-react";
 
 const MONTH_OPTIONS = Array.from({ length: 12 }, (_, i) => ({
@@ -45,6 +47,7 @@ export default function MtbfMttrCreatePage() {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -58,9 +61,16 @@ export default function MtbfMttrCreatePage() {
       .catch(e => console.error("Failed to load assets", e));
   }, []);
 
+  const fieldOrder = ["mtbf-asset", "mtbf-year", "mtbf-month"];
+
   const handleSubmit = async () => {
-    if (!assetId || !year || !month) {
-      setError("กรุณาเลือกเครื่องจักร และระบุปี/เดือน");
+    const nextErrors: Record<string, string> = {};
+    if (!assetId) nextErrors["mtbf-asset"] = "กรุณาเลือกเครื่องจักร/อุปกรณ์";
+    if (!year) nextErrors["mtbf-year"] = "กรุณาระบุปี";
+    if (!month) nextErrors["mtbf-month"] = "กรุณาเลือกเดือน";
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstInvalid(fieldOrder.filter((id) => nextErrors[id]));
       return;
     }
     const hrs = parseFloat(operatingHours) || 0;
@@ -133,16 +143,28 @@ export default function MtbfMttrCreatePage() {
         </CardHeader>
         <CardContent>
           <div className="max-w-[640px] space-y-5">
+            <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
             {error && (
-              <Alert variant="danger" title="เกิดข้อผิดพลาด" description={error} />
+              <Alert variant="danger" title="เกิดข้อผิดพลาด" description={error} aria-live="assertive" />
             )}
 
             <div className="space-y-1.5">
-              <Label>
+              <Label htmlFor="mtbf-asset">
                 เครื่องจักร/อุปกรณ์ <span className="text-destructive" aria-hidden="true">*</span>
               </Label>
-              <Select value={assetId || undefined} onValueChange={(v) => setAssetId(v)}>
-                <SelectTrigger aria-required="true">
+              <Select
+                value={assetId || undefined}
+                onValueChange={(v) => {
+                  setAssetId(v);
+                  if (fieldErrors["mtbf-asset"]) setFieldErrors((s) => ({ ...s, "mtbf-asset": "" }));
+                }}
+              >
+                <SelectTrigger
+                  id="mtbf-asset"
+                  aria-required="true"
+                  aria-invalid={fieldErrors["mtbf-asset"] ? true : undefined}
+                  aria-describedby={fieldErrors["mtbf-asset"] ? "mtbf-asset-error" : undefined}
+                >
                   <SelectValue placeholder="เลือกเครื่องจักร…" />
                 </SelectTrigger>
                 <SelectContent>
@@ -153,6 +175,11 @@ export default function MtbfMttrCreatePage() {
                   ))}
                 </SelectContent>
               </Select>
+              {fieldErrors["mtbf-asset"] && (
+                <p id="mtbf-asset-error" role="alert" className="text-xs font-medium text-[var(--cmms-danger)]">
+                  {fieldErrors["mtbf-asset"]}
+                </p>
+              )}
             </div>
 
             <Grid columns={{ minWidth: 220, max: 2 }} gap={4}>
@@ -160,19 +187,35 @@ export default function MtbfMttrCreatePage() {
                 <Label htmlFor="mtbf-year">
                   ปี <span className="text-destructive" aria-hidden="true">*</span>
                 </Label>
-                <Input required
+                <Input
+                  required
                   id="mtbf-year"
                   placeholder="เช่น 2026"
+                  error={fieldErrors["mtbf-year"]}
                   value={year}
-                  onChange={(e) => setYear(e.target.value)}
+                  onChange={(e) => {
+                    setYear(e.target.value);
+                    if (fieldErrors["mtbf-year"]) setFieldErrors((s) => ({ ...s, "mtbf-year": "" }));
+                  }}
                 />
               </div>
               <div className="space-y-1.5">
-                <Label>
+                <Label htmlFor="mtbf-month">
                   เดือน <span className="text-destructive" aria-hidden="true">*</span>
                 </Label>
-                <Select value={month} onValueChange={(v) => setMonth(v)}>
-                  <SelectTrigger aria-required="true">
+                <Select
+                  value={month}
+                  onValueChange={(v) => {
+                    setMonth(v);
+                    if (fieldErrors["mtbf-month"]) setFieldErrors((s) => ({ ...s, "mtbf-month": "" }));
+                  }}
+                >
+                  <SelectTrigger
+                    id="mtbf-month"
+                    aria-required="true"
+                    aria-invalid={fieldErrors["mtbf-month"] ? true : undefined}
+                    aria-describedby={fieldErrors["mtbf-month"] ? "mtbf-month-error" : undefined}
+                  >
                     <SelectValue placeholder="เลือกเดือน…" />
                   </SelectTrigger>
                   <SelectContent>
@@ -183,6 +226,11 @@ export default function MtbfMttrCreatePage() {
                     ))}
                   </SelectContent>
                 </Select>
+                {fieldErrors["mtbf-month"] && (
+                  <p id="mtbf-month-error" role="alert" className="text-xs font-medium text-[var(--cmms-danger)]">
+                    {fieldErrors["mtbf-month"]}
+                  </p>
+                )}
               </div>
             </Grid>
 

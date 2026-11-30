@@ -24,6 +24,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import SuccessDialog from "@/components/SuccessDialog";
+import { FormErrorSummary } from "@/components/ui/form-error-summary";
+import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
 import { Upload } from "lucide-react";
 
 export default function ManualCreatePage() {
@@ -40,6 +42,7 @@ export default function ManualCreatePage() {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -53,9 +56,14 @@ export default function ManualCreatePage() {
       .catch(e => console.error("Failed to load assets", e));
   }, []);
 
+  const fieldOrder = ["manual-title"];
+
   const handleSubmit = async () => {
-    if (!title) {
-      setError("กรุณาระบุชื่อเอกสาร (Title)");
+    const nextErrors: Record<string, string> = {};
+    if (!title.trim()) nextErrors["manual-title"] = "กรุณาระบุชื่อเอกสาร (Title)";
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstInvalid(fieldOrder.filter((id) => nextErrors[id]));
       return;
     }
     setLoading(true);
@@ -118,19 +126,25 @@ export default function ManualCreatePage() {
         </CardHeader>
         <CardContent>
           <div className="max-w-[640px] space-y-5">
+            <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
             {error && (
-              <Alert variant="danger" title="เกิดข้อผิดพลาด" description={error} />
+              <Alert variant="danger" title="เกิดข้อผิดพลาด" description={error} aria-live="assertive" />
             )}
 
             <div className="space-y-1.5">
               <Label htmlFor="manual-title">
                 ชื่อเอกสาร <span className="text-destructive" aria-hidden="true">*</span>
               </Label>
-              <Input required
+              <Input
+                required
                 id="manual-title"
                 placeholder="เช่น คู่มือการใช้งานปั๊มน้ำ…"
+                error={fieldErrors["manual-title"]}
                 value={title}
-                onChange={(e) => setTitle(e.target.value)}
+                onChange={(e) => {
+                  setTitle(e.target.value);
+                  if (fieldErrors["manual-title"]) setFieldErrors((s) => ({ ...s, "manual-title": "" }));
+                }}
               />
             </div>
 

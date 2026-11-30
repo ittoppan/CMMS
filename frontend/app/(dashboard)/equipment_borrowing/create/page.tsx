@@ -12,6 +12,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Alert } from "@/components/ui/alert";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { FormErrorSummary } from "@/components/ui/form-error-summary";
+import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
 import {
   Select,
   SelectContent,
@@ -40,6 +42,7 @@ export default function BorrowingCreatePage() {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -58,9 +61,16 @@ export default function BorrowingCreatePage() {
       .catch(e => console.error("Failed to load users", e));
   }, []);
 
+  const fieldOrder = ["brw-create-asset", "brw-create-borrower", "brw-create-borrow-date"];
+
   const handleSubmit = async () => {
-    if (!assetId || !borrowerId || !borrowDate) {
-      setError("กรุณาเลือกอุปกรณ์, ผู้ยืม และระบุวันที่ยืม");
+    const nextErrors: Record<string, string> = {};
+    if (!assetId) nextErrors["brw-create-asset"] = "กรุณาเลือกอุปกรณ์ / เครื่องมือที่ต้องการยืม";
+    if (!borrowerId) nextErrors["brw-create-borrower"] = "กรุณาเลือกผู้ขอยืม";
+    if (!borrowDate) nextErrors["brw-create-borrow-date"] = "กรุณาระบุวันที่ยืม";
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstInvalid(fieldOrder.filter((id) => nextErrors[id]));
       return;
     }
     setLoading(true);
@@ -122,12 +132,24 @@ export default function BorrowingCreatePage() {
       <div className="space-y-6">
       <Card className="mx-auto w-full max-w-[640px]">
         <CardContent className="space-y-5">
-          {error && <Alert variant="danger">{error}</Alert>}
+          <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
+          {error && <Alert variant="danger" aria-live="assertive">{error}</Alert>}
 
           <div className="space-y-1.5">
             <Label htmlFor="brw-create-asset">อุปกรณ์ / เครื่องมือที่ต้องการยืม *</Label>
-            <Select value={assetId || undefined} onValueChange={(v) => setAssetId(v)}>
-              <SelectTrigger id="brw-create-asset" aria-required="true">
+            <Select
+              value={assetId || undefined}
+              onValueChange={(v) => {
+                setAssetId(v);
+                if (fieldErrors["brw-create-asset"]) setFieldErrors((s) => ({ ...s, "brw-create-asset": "" }));
+              }}
+            >
+              <SelectTrigger
+                id="brw-create-asset"
+                aria-required="true"
+                aria-invalid={fieldErrors["brw-create-asset"] ? true : undefined}
+                aria-describedby={fieldErrors["brw-create-asset"] ? "brw-create-asset-error" : undefined}
+              >
                 <SelectValue placeholder="เลือกอุปกรณ์…" />
               </SelectTrigger>
               <SelectContent>
@@ -138,12 +160,28 @@ export default function BorrowingCreatePage() {
                 ))}
               </SelectContent>
             </Select>
+            {fieldErrors["brw-create-asset"] && (
+              <p id="brw-create-asset-error" role="alert" className="text-xs font-medium text-[var(--cmms-danger)]">
+                {fieldErrors["brw-create-asset"]}
+              </p>
+            )}
           </div>
 
           <div className="space-y-1.5">
             <Label htmlFor="brw-create-borrower">ผู้ขอยืม *</Label>
-            <Select value={borrowerId || undefined} onValueChange={(v) => setBorrowerId(v)}>
-              <SelectTrigger id="brw-create-borrower" aria-required="true">
+            <Select
+              value={borrowerId || undefined}
+              onValueChange={(v) => {
+                setBorrowerId(v);
+                if (fieldErrors["brw-create-borrower"]) setFieldErrors((s) => ({ ...s, "brw-create-borrower": "" }));
+              }}
+            >
+              <SelectTrigger
+                id="brw-create-borrower"
+                aria-required="true"
+                aria-invalid={fieldErrors["brw-create-borrower"] ? true : undefined}
+                aria-describedby={fieldErrors["brw-create-borrower"] ? "brw-create-borrower-error" : undefined}
+              >
                 <SelectValue placeholder="เลือกผู้ยืม…" />
               </SelectTrigger>
               <SelectContent>
@@ -154,6 +192,11 @@ export default function BorrowingCreatePage() {
                 ))}
               </SelectContent>
             </Select>
+            {fieldErrors["brw-create-borrower"] && (
+              <p id="brw-create-borrower-error" role="alert" className="text-xs font-medium text-[var(--cmms-danger)]">
+                {fieldErrors["brw-create-borrower"]}
+              </p>
+            )}
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -163,10 +206,12 @@ export default function BorrowingCreatePage() {
                 id="brw-create-borrow-date"
                 required
                 type="date"
+                error={fieldErrors["brw-create-borrow-date"]}
                 value={borrowDate ?? ""}
-                onChange={(e) =>
-                  setBorrowDate(e.target.value ? (e.target.value as ISODate) : undefined)
-                }
+                onChange={(e) => {
+                  setBorrowDate(e.target.value ? (e.target.value as ISODate) : undefined);
+                  if (fieldErrors["brw-create-borrow-date"]) setFieldErrors((s) => ({ ...s, "brw-create-borrow-date": "" }));
+                }}
               />
             </div>
             <div className="space-y-1.5">

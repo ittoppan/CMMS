@@ -16,6 +16,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Plus, ArrowLeft } from "lucide-react";
 import ImageUploadField from "@/components/ImageUploadField";
 import SuccessDialog from "@/components/SuccessDialog";
+import { FormErrorSummary } from "@/components/ui/form-error-summary";
+import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
 
 export default function CreateAssetPage() {
   const hero = usePageHero("asset_registry/create");
@@ -24,6 +26,7 @@ export default function CreateAssetPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const [form, setForm] = useState({
     code: "",
@@ -40,9 +43,15 @@ export default function CreateAssetPage() {
 
   const update = (key: string, val: any) => setForm(prev => ({ ...prev, [key]: val }));
 
+  const fieldOrder = ["code", "name"];
+
   const handleSubmit = async () => {
-    if (!form.code || !form.name) {
-      setErrorMessage("กรุณากรอกรหัสเครื่องจักร และชื่อเครื่องจักร");
+    const nextErrors: Record<string, string> = {};
+    if (!form.code.trim()) nextErrors["code"] = "กรุณากรอกรหัสเครื่องจักร";
+    if (!form.name.trim()) nextErrors["name"] = "กรุณากรอกชื่อเครื่องจักร / อุปกรณ์";
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstInvalid(fieldOrder.filter((id) => nextErrors[id]));
       return;
     }
     setSubmitting(true);
@@ -116,32 +125,43 @@ export default function CreateAssetPage() {
           <CardDescription>ฟอร์มมาตรฐาน F-EN-01 · ช่องที่มี * จำเป็นต้องกรอก</CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
+          <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
           {errorMessage && (
-            <Alert variant="danger" title="เกิดข้อผิดพลาด" description={errorMessage} />
+            <Alert variant="danger" title="เกิดข้อผิดพลาด" description={errorMessage} aria-live="assertive" />
           )}
 
           <Grid columns={{ minWidth: 260, max: 2 }} gap={4}>
             <div className="space-y-1.5">
               <Label htmlFor="code">รหัสเครื่องจักร <span className="text-destructive" aria-hidden="true">*</span></Label>
-              <Input required
+              <Input
+                required
                 id="code"
                 label="รหัสเครื่องจักร"
                 isLabelHidden
+                error={fieldErrors["code"]}
                 placeholder="เช่น MC-FX-05, MC-LM-02"
                 value={form.code}
-                onChange={(e) => update("code", e.target.value)}
+                onChange={(e) => {
+                  update("code", e.target.value);
+                  if (fieldErrors["code"]) setFieldErrors((s) => ({ ...s, "code": "" }));
+                }}
               />
             </div>
 
             <div className="space-y-1.5">
               <Label htmlFor="name">ชื่อเครื่องจักร / อุปกรณ์ <span className="text-destructive" aria-hidden="true">*</span></Label>
-              <Input required
+              <Input
+                required
                 id="name"
                 label="ชื่อเครื่องจักร"
                 isLabelHidden
+                error={fieldErrors["name"]}
                 placeholder="เช่น เครื่องพิมพ์เฟล็กโซ 10 สี"
                 value={form.name}
-                onChange={(e) => update("name", e.target.value)}
+                onChange={(e) => {
+                  update("name", e.target.value);
+                  if (fieldErrors["name"]) setFieldErrors((s) => ({ ...s, "name": "" }));
+                }}
               />
             </div>
 

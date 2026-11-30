@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import ImageUploadField from "@/components/ImageUploadField";
 import SuccessDialog from "@/components/SuccessDialog";
+import { FormErrorSummary } from "@/components/ui/form-error-summary";
+import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
 import { t } from "@/lib/i18n";
 import { usePageHero } from "@/lib/i18n";
 
@@ -40,14 +42,21 @@ export default function CreateSparePartPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const [form, setForm] = useState(EMPTY_FORM);
 
   const update = (key: string, val: any) => setForm(prev => ({ ...prev, [key]: val }));
 
+  const fieldOrder = ["spare-part-code", "spare-part-name"];
+
   const handleSubmit = async () => {
-    if (!form.code || !form.name) {
-      setErrorMessage(t("msg.part_code_name_required"));
+    const nextErrors: Record<string, string> = {};
+    if (!form.code.trim()) nextErrors["spare-part-code"] = t("msg.part_code_required");
+    if (!form.name.trim()) nextErrors["spare-part-name"] = t("msg.part_name_required");
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstInvalid(fieldOrder.filter((id) => nextErrors[id]));
       return;
     }
     setSubmitting(true);
@@ -127,25 +136,36 @@ export default function CreateSparePartPage() {
 
       <Card>
         <CardContent className="space-y-5 p-6">
+          <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
           {errorMessage && (
-            <Alert variant="danger" title="Error" description={errorMessage} />
+            <Alert variant="danger" title="Error" description={errorMessage} aria-live="assertive" />
           )}
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input
+              id="spare-part-code"
               label={t("form.part_code_req")}
               required
+              error={fieldErrors["spare-part-code"]}
               placeholder={t("placeholder.part_code")}
               value={form.code}
-              onChange={(e) => update("code", e.target.value)}
+              onChange={(e) => {
+                update("code", e.target.value);
+                if (fieldErrors["spare-part-code"]) setFieldErrors((s) => ({ ...s, "spare-part-code": "" }));
+              }}
             />
 
             <Input
+              id="spare-part-name"
               label={t("form.part_name_req")}
               required
+              error={fieldErrors["spare-part-name"]}
               placeholder={t("placeholder.part_description")}
               value={form.name}
-              onChange={(e) => update("name", e.target.value)}
+              onChange={(e) => {
+                update("name", e.target.value);
+                if (fieldErrors["spare-part-name"]) setFieldErrors((s) => ({ ...s, "spare-part-name": "" }));
+              }}
             />
 
             <div className="space-y-1.5">

@@ -15,6 +15,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Alert } from "@/components/ui/alert";
+import { FormErrorSummary } from "@/components/ui/form-error-summary";
+import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
 import { ArrowLeft, Plus } from "lucide-react";
 
 export default function RoleCreatePage() {
@@ -28,10 +30,16 @@ export default function RoleCreatePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  const fieldOrder = ["role-create-name"];
 
   const handleSubmit = async () => {
-    if (!name) {
-      setError(t("msg.role_name_required"));
+    const nextErrors: Record<string, string> = {};
+    if (!name.trim()) nextErrors["role-create-name"] = t("msg.role_name_required");
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstInvalid(fieldOrder.filter((id) => nextErrors[id]));
       return;
     }
     setLoading(true);
@@ -92,19 +100,25 @@ export default function RoleCreatePage() {
       <div className="space-y-6">
       <Card className="mx-auto w-full max-w-[640px]">
         <CardContent className="space-y-5">
+          <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
           {error && (
-            <Alert variant="danger">{error}</Alert>
+            <Alert variant="danger" aria-live="assertive">{error}</Alert>
           )}
 
           <div className="space-y-1.5">
             <Label htmlFor="role-create-name">
               {t("form.role_name")} <span className="text-destructive" aria-hidden="true">*</span>
             </Label>
-            <Input required
+            <Input
+              required
               id="role-create-name"
               placeholder={t("placeholder.roles")}
+              error={fieldErrors["role-create-name"]}
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (fieldErrors["role-create-name"]) setFieldErrors((s) => ({ ...s, "role-create-name": "" }));
+              }}
             />
           </div>
 

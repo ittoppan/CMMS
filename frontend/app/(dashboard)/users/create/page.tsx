@@ -10,6 +10,8 @@ import SuccessDialog from "@/components/SuccessDialog";
 import { t } from "@/lib/i18n";
 import { usePageHero } from "@/lib/i18n";
 import { useInlineValidation } from "@/lib/use-inline-validation";
+import { FormErrorSummary } from "@/components/ui/form-error-summary";
+import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -42,6 +44,7 @@ export default function CreateUserPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [summaryErrors, setSummaryErrors] = useState<{ id: string; message: string }[]>([]);
 
   // บทบาทจากตาราง roles (หน้าจัดการสิทธิ์) — ไม่ hardcode รายชื่อเดิมอีก
   const [roles, setRoles] = useState<{ id: number; name: string; description?: string }[]>([]);
@@ -107,16 +110,22 @@ export default function CreateUserPage() {
 
   const handleSubmit = async () => {
     iv.submit();
-    if (!form.roleId) {
-      setErrorMessage("กรุณาเลือกบทบาทการใช้งาน (ต้องมีอยู่ในหน้าจัดการสิทธิ์)");
-      return;
-    }
-    if (!form.username.trim() || !form.employeeCode.trim() || !form.fullName.trim() || !form.password) {
+    const fieldOrder = ["create-role", "create-username", "create-full-name", "create-employee-code", "create-password"];
+    const nextErrors: Record<string, string> = {};
+    if (!form.roleId) nextErrors["create-role"] = "กรุณาเลือกบทบาทการใช้งาน (ต้องมีอยู่ในหน้าจัดการสิทธิ์)";
+    if (!form.username.trim()) nextErrors["create-username"] = t("msg.username_required");
+    if (!form.fullName.trim()) nextErrors["create-full-name"] = t("msg.full_name_required");
+    if (!form.employeeCode.trim()) nextErrors["create-employee-code"] = t("msg.employee_code_required");
+    if (!form.password) nextErrors["create-password"] = t("msg.password_required");
+    setSummaryErrors(toErrorItems(nextErrors, fieldOrder));
+    if (Object.keys(nextErrors).length > 0) {
       setErrorMessage(t("msg.user_required_fields"));
+      focusFirstInvalid(fieldOrder.filter((id) => nextErrors[id]));
       return;
     }
     setSubmitting(true);
     setErrorMessage("");
+    setSummaryErrors([]);
 
     try {
       const res = await fetch("/api/v1/users.php", {
@@ -188,8 +197,9 @@ export default function CreateUserPage() {
       <div className="space-y-6">
       <Card className="mx-auto w-full max-w-[880px]">
         <CardContent className="space-y-5">
+          <FormErrorSummary items={summaryErrors} />
           {errorMessage && (
-            <Alert variant="danger">{errorMessage}</Alert>
+            <Alert variant="danger" aria-live="assertive">{errorMessage}</Alert>
           )}
 
           {/* Profile Picture Upload & Avatar Preview */}

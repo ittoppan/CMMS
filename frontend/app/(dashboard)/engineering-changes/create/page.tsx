@@ -20,6 +20,8 @@ import {
   type EcrConfigResponse, type EcrOptions,
 } from "@/lib/engineering_change";
 import { newClientActionId } from "@/lib/document";
+import { FormErrorSummary } from "@/components/ui/form-error-summary";
+import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
 
 const Field = ({ label, required, hint, children }: { label: string; required?: boolean; hint?: string; children: React.ReactNode }) => (
   <div className="space-y-1">
@@ -39,6 +41,7 @@ export default function CreateEngineeringChangePage() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const [f, setF] = useState({
     title: "", change_type: "", priority: "medium",
@@ -60,8 +63,16 @@ export default function CreateEngineeringChangePage() {
     })();
   }, []);
 
+  const fieldOrder = ["ecr-title"];
+
   async function submit() {
-    if (!f.title.trim()) { setError("กรุณาระบุหัวข้อ ECR"); return; }
+    const nextErrors: Record<string, string> = {};
+    if (!f.title.trim()) nextErrors["ecr-title"] = "กรุณาระบุหัวข้อ ECR";
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstInvalid(fieldOrder.filter((id) => nextErrors[id]));
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -129,7 +140,8 @@ export default function CreateEngineeringChangePage() {
         }
       />
 
-      {error && <Alert variant="danger" title="ไม่สามารถสร้าง ECR" description={error} />}
+      <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
+      {error && <Alert variant="danger" title="ไม่สามารถสร้าง ECR" description={error} aria-live="assertive" />}
 
       <Alert variant="info" title="ECR เริ่มต้นที่สถานะร่าง และเปลี่ยนสถานะทางเดียว"
         description="ลำดับ: ร่าง → ส่งแล้ว → ตรวจทาน → ประเมินผลกระทบ → รออนุมัติ → ดำเนินงาน → ตรวจสอบผล → ปิดงาน" />
@@ -149,10 +161,18 @@ export default function CreateEngineeringChangePage() {
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <Field label="หัวข้อ ECR" required>
-              <Input required value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })}
-                placeholder="เช่น เปลี่ยนระยะเวลาตรวจสอบสายพานระหว่างจาก 6 เดือนเป็น 3 เดือน" />
-            </Field>
+            <Input
+              id="ecr-title"
+              label="หัวข้อ ECR"
+              required
+              error={fieldErrors["ecr-title"]}
+              value={f.title}
+              onChange={(e) => {
+                setF({ ...f, title: e.target.value });
+                if (fieldErrors["ecr-title"]) setFieldErrors((s) => ({ ...s, "ecr-title": "" }));
+              }}
+              placeholder="เช่น เปลี่ยนระยะเวลาตรวจสอบสายพานระหว่างจาก 6 เดือนเป็น 3 เดือน"
+            />
           </div>
 
           <Field label="ประเภทการเปลี่ยนแปลง" required>

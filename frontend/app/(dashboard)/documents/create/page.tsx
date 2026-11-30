@@ -13,6 +13,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ToastProvider";
+import { FormErrorSummary } from "@/components/ui/form-error-summary";
+import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
 import { ArrowLeft, FileText, BookMarked } from "lucide-react";
 import {
   fetchDocConfig, fetchDocOptions, docPost, newClientActionId,
@@ -38,6 +40,7 @@ export default function CreateDocumentPage() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const [f, setF] = useState({
     title: "", doc_no: "", doc_type: "", description: "",
@@ -65,9 +68,17 @@ export default function CreateDocumentPage() {
     })();
   }, []);
 
+  const fieldOrder = ["doc-title", "doc-type"];
+
   async function submit() {
-    if (!f.title.trim()) { setError("กรุณาระบุชื่อเอกสาร"); return; }
-    if (!f.doc_type) { setError("กรุณาเลือกประเภทเอกสาร"); return; }
+    const nextErrors: Record<string, string> = {};
+    if (!f.title.trim()) nextErrors["doc-title"] = "กรุณาระบุชื่อเอกสาร";
+    if (!f.doc_type) nextErrors["doc-type"] = "กรุณาเลือกประเภทเอกสาร";
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstInvalid(fieldOrder.filter((id) => nextErrors[id]));
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -131,7 +142,8 @@ export default function CreateDocumentPage() {
         }
       />
 
-      {error && <Alert variant="danger" title="ไม่สามารถสร้างเอกสาร" description={error} />}
+      <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
+      {error && <Alert variant="danger" title="ไม่สามารถสร้างเอกสาร" description={error} aria-live="assertive" />}
 
       <Alert variant="info" title="ระบบสร้าง revision 1.0 ให้อัตโนมัติ"
         description="เอกสารทุกฉบับต้องมี revision — หลังสร้างแล้วให้ไปหน้าเอกสารเพื่อแนบไฟล์และส่งตรวจทาน" />
@@ -146,15 +158,41 @@ export default function CreateDocumentPage() {
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <Field label="ชื่อเอกสาร" required>
-              <Input value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })}
-                placeholder="เช่น คู่มือการทำงานปลอดภัยด้วย LOTO" />
-            </Field>
+            <Input
+              id="doc-title"
+              label="ชื่อเอกสาร"
+              required
+              error={fieldErrors["doc-title"]}
+              value={f.title}
+              onChange={(e) => {
+                setF({ ...f, title: e.target.value });
+                if (fieldErrors["doc-title"]) setFieldErrors((s) => ({ ...s, "doc-title": "" }));
+              }}
+              placeholder="เช่น คู่มือการทำงานปลอดภัยด้วย LOTO"
+            />
           </div>
 
-          <Field label="ประเภทเอกสาร" required>
-            <Select value={f.doc_type} onValueChange={(v) => setF({ ...f, doc_type: v })}>
-              <SelectTrigger className="w-full" aria-required="true" aria-label="ประเภทเอกสาร"><SelectValue placeholder="เลือกประเภท" /></SelectTrigger>
+          <div className="space-y-1.5">
+            <label htmlFor="doc-type" className="text-sm font-medium text-[var(--cmms-text-primary)]">
+              ประเภทเอกสาร <span className="text-destructive" aria-hidden="true">*</span>
+            </label>
+            <Select
+              value={f.doc_type}
+              onValueChange={(v) => {
+                setF({ ...f, doc_type: v });
+                if (fieldErrors["doc-type"]) setFieldErrors((s) => ({ ...s, "doc-type": "" }));
+              }}
+            >
+              <SelectTrigger
+                id="doc-type"
+                className="w-full"
+                aria-label="ประเภทเอกสาร"
+                aria-required="true"
+                aria-invalid={fieldErrors["doc-type"] ? true : undefined}
+                aria-describedby={fieldErrors["doc-type"] ? "doc-type-error" : undefined}
+              >
+                <SelectValue placeholder="เลือกประเภท" />
+              </SelectTrigger>
               <SelectContent>
                 {types.map((t) => (
                   <SelectItem key={t.key} value={t.key}>
@@ -163,7 +201,12 @@ export default function CreateDocumentPage() {
                 ))}
               </SelectContent>
             </Select>
-          </Field>
+            {fieldErrors["doc-type"] && (
+              <p id="doc-type-error" role="alert" className="text-xs font-medium text-[var(--cmms-danger)]">
+                {fieldErrors["doc-type"]}
+              </p>
+            )}
+          </div>
 
           <Field label="เลขเอกสาร" hint="เว้นว่างให้ระบบสร้างตามประเภทอัตโนมัติ">
             <Input value={f.doc_no} onChange={(e) => setF({ ...f, doc_no: e.target.value })}

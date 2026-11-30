@@ -16,6 +16,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Alert } from "@/components/ui/alert";
 import { Switch } from "@/components/ui/switch";
+import { FormErrorSummary } from "@/components/ui/form-error-summary";
+import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
 import { ArrowLeft, Plus } from "lucide-react";
 
 export default function SupplierCreatePage() {
@@ -35,10 +37,17 @@ export default function SupplierCreatePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  const fieldOrder = ["supplier-create-code", "supplier-create-name"];
 
   const handleSubmit = async () => {
-    if (!name || !code) {
-      setError(t("msg.manufacturer_code_name_required"));
+    const nextErrors: Record<string, string> = {};
+    if (!code.trim()) nextErrors["supplier-create-code"] = "กรุณาระบุรหัสอ้างอิงผู้จำหน่าย";
+    if (!name.trim()) nextErrors["supplier-create-name"] = "กรุณาระบุชื่อบริษัท";
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstInvalid(fieldOrder.filter((id) => nextErrors[id]));
       return;
     }
     setLoading(true);
@@ -105,8 +114,9 @@ export default function SupplierCreatePage() {
       <div className="space-y-6">
       <Card className="mx-auto w-full max-w-[640px]">
         <CardContent className="space-y-5">
+          <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
           {error && (
-            <Alert variant="danger">{error}</Alert>
+            <Alert variant="danger" aria-live="assertive">{error}</Alert>
           )}
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -114,22 +124,32 @@ export default function SupplierCreatePage() {
               <Label htmlFor="supplier-create-code">
                 {t("form.reference_code")} <span className="text-destructive" aria-hidden="true">*</span>
               </Label>
-              <Input required
+              <Input
+                required
                 id="supplier-create-code"
                 placeholder={t("placeholder.supplier_code")}
+                error={fieldErrors["supplier-create-code"]}
                 value={code}
-                onChange={(e) => setCode(e.target.value)}
+                onChange={(e) => {
+                  setCode(e.target.value);
+                  if (fieldErrors["supplier-create-code"]) setFieldErrors((s) => ({ ...s, "supplier-create-code": "" }));
+                }}
               />
             </div>
             <div className="space-y-1.5 sm:col-span-2">
               <Label htmlFor="supplier-create-name">
                 {t("field.company_name")} <span className="text-destructive" aria-hidden="true">*</span>
               </Label>
-              <Input required
+              <Input
+                required
                 id="supplier-create-name"
                 placeholder={t("placeholder.company_name")}
+                error={fieldErrors["supplier-create-name"]}
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (fieldErrors["supplier-create-name"]) setFieldErrors((s) => ({ ...s, "supplier-create-name": "" }));
+                }}
               />
             </div>
           </div>

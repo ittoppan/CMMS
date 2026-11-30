@@ -12,6 +12,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert } from "@/components/ui/alert";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { FormErrorSummary } from "@/components/ui/form-error-summary";
+import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
 import {
   Select,
   SelectContent,
@@ -36,6 +38,7 @@ export default function CalibrationCreatePage() {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -49,9 +52,16 @@ export default function CalibrationCreatePage() {
       .catch(e => console.error("Failed to load assets", e));
   }, []);
 
+  const fieldOrder = ["cal-create-asset", "cal-create-last-date", "cal-create-due-date"];
+
   const handleSubmit = async () => {
-    if (!assetId || !calDate || !dueDate) {
-      setError(t("msg.cal_required_fields"));
+    const nextErrors: Record<string, string> = {};
+    if (!assetId) nextErrors["cal-create-asset"] = "กรุณาเลือกเครื่องมือวัดที่ต้องการสอบเทียบ";
+    if (!calDate) nextErrors["cal-create-last-date"] = "กรุณาระบุวันที่สอบเทียบครั้งล่าสุด";
+    if (!dueDate) nextErrors["cal-create-due-date"] = "กรุณาระบุวันครบกำหนดสอบเทียบครั้งถัดไป";
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      focusFirstInvalid(fieldOrder.filter((id) => nextErrors[id]));
       return;
     }
     setLoading(true);
@@ -110,12 +120,24 @@ export default function CalibrationCreatePage() {
       <div className="space-y-6">
       <Card className="mx-auto w-full max-w-[640px]">
         <CardContent className="space-y-5">
-          {error && <Alert variant="danger">{error}</Alert>}
+          <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
+          {error && <Alert variant="danger" aria-live="assertive">{error}</Alert>}
 
           <div className="space-y-1.5">
             <Label htmlFor="cal-create-asset">{t("form.measuring_tool_req")}<span className="text-destructive" aria-hidden="true"> *</span></Label>
-            <Select value={assetId || undefined} onValueChange={(v) => setAssetId(v)}>
-              <SelectTrigger aria-required="true" id="cal-create-asset">
+            <Select
+              value={assetId || undefined}
+              onValueChange={(v) => {
+                setAssetId(v);
+                if (fieldErrors["cal-create-asset"]) setFieldErrors((s) => ({ ...s, "cal-create-asset": "" }));
+              }}
+            >
+              <SelectTrigger
+                aria-required="true"
+                id="cal-create-asset"
+                aria-invalid={fieldErrors["cal-create-asset"] ? true : undefined}
+                aria-describedby={fieldErrors["cal-create-asset"] ? "cal-create-asset-error" : undefined}
+              >
                 <SelectValue placeholder={t("placeholder.select_tool")} />
               </SelectTrigger>
               <SelectContent>
@@ -126,6 +148,11 @@ export default function CalibrationCreatePage() {
                 ))}
               </SelectContent>
             </Select>
+            {fieldErrors["cal-create-asset"] && (
+              <p id="cal-create-asset-error" role="alert" className="text-xs font-medium text-[var(--cmms-danger)]">
+                {fieldErrors["cal-create-asset"]}
+              </p>
+            )}
           </div>
 
           <div className="space-y-1.5">
@@ -144,24 +171,30 @@ export default function CalibrationCreatePage() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label htmlFor="cal-create-last-date">{t("form.last_cal_date_req")}<span className="text-destructive" aria-hidden="true"> *</span></Label>
-              <Input required
+              <Input
+                required
                 id="cal-create-last-date"
                 type="date"
+                error={fieldErrors["cal-create-last-date"]}
                 value={calDate ?? ""}
-                onChange={(e) =>
-                  setCalDate(e.target.value ? (e.target.value as ISODate) : undefined)
-                }
+                onChange={(e) => {
+                  setCalDate(e.target.value ? (e.target.value as ISODate) : undefined);
+                  if (fieldErrors["cal-create-last-date"]) setFieldErrors((s) => ({ ...s, "cal-create-last-date": "" }));
+                }}
               />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="cal-create-due-date">{t("form.due_date_req")}<span className="text-destructive" aria-hidden="true"> *</span></Label>
-              <Input required
+              <Input
+                required
                 id="cal-create-due-date"
                 type="date"
+                error={fieldErrors["cal-create-due-date"]}
                 value={dueDate ?? ""}
-                onChange={(e) =>
-                  setDueDate(e.target.value ? (e.target.value as ISODate) : undefined)
-                }
+                onChange={(e) => {
+                  setDueDate(e.target.value ? (e.target.value as ISODate) : undefined);
+                  if (fieldErrors["cal-create-due-date"]) setFieldErrors((s) => ({ ...s, "cal-create-due-date": "" }));
+                }}
               />
             </div>
           </div>
