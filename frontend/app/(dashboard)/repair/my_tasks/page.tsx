@@ -403,6 +403,13 @@ export default function MyTasksPage() {
     setCostOutsource(task.costOutsource ? String(task.costOutsource) : "");
     setDowntimeMinutes(task.downtimeMinutes ? String(task.downtimeMinutes) : "");
     setOutsourceBy(task.outsourceBy || "");
+    // รีเซ็ตข้อมูลปิดงานของใบก่อนหน้า — กันลายเซ็น/ชื่อผู้รับติดไปใบงานอื่น
+    setRootCause("");
+    setSolution("");
+    setAfterFile(null);
+    setAfterImg(task.afterImg || "");
+    setReceiverName(task.receiverName && task.receiverName !== "-" ? task.receiverName : "");
+    setReceiverSignature(task.receiverSignature || "");
     setContaminateChecking("");
     setSignatureError("");
     setCloseModalOpen(true);
@@ -423,8 +430,8 @@ export default function MyTasksPage() {
       return;
     }
     if (!receiverSignature) {
-      setSignatureError("กรุณาวาดลายเซ็นผู้รับมอบงาน");
-      showToast("error", "กรุณาวาดลายเซ็นผู้รับมอบงาน");
+      setSignatureError("กรุณาลงนามผู้รับมอบงาน (วาดหรือพิมพ์ชื่อ)");
+      showToast("error", "กรุณาลงนามผู้รับมอบงาน (วาดหรือพิมพ์ชื่อ)");
       return;
     }
     setSignatureError("");
@@ -707,7 +714,7 @@ export default function MyTasksPage() {
       />
       <div className="space-y-6">
       {/* Filter: status tabs + outsource segmented control */}
-      <Card>
+      <Card className="cmms-fade-up">
         <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
           <div
             className="inline-flex items-center gap-1 rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-wash)] p-1"
@@ -810,7 +817,7 @@ export default function MyTasksPage() {
           icon={<Wrench className="w-8 h-8 text-muted-foreground" />}
         />
       ) : (
-        <Card>
+        <Card className="cmms-fade-up">
           <CardHeader className="flex flex-row items-center justify-between py-3">
             <CardTitle className="flex items-center gap-2 text-base">
               <Wrench className="w-5 h-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -1014,10 +1021,11 @@ export default function MyTasksPage() {
                 setReceiverSignature(value);
                 if (value) setSignatureError("");
               }}
-              label="ลายเซ็นผู้รับมอบงาน (วาดด้วยเมาส์/นิ้ว)"
-              hint="ใช้เมาส์หรือนิ้วเซ็นชื่อลงในช่อง"
+              label="ลายเซ็นผู้รับมอบงาน"
+              hint="วาดด้วยเมาส์/นิ้ว หรือพิมพ์ชื่อ-นามสกุลแทนการวาด"
               error={signatureError}
               required
+              allowTypedName
             />
           </div>
         </div>
