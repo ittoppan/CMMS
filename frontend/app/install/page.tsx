@@ -136,7 +136,7 @@ export default function InstallPage() {
   const chromeIntent = platform === "android" && url ? androidChromeIntent(url) : null;
 
   return (
-    <main className="min-h-[100dvh] bg-[var(--cmms-bg-page)] px-4 py-8">
+    <main id="cmms-main-scroll" tabIndex={-1} aria-label="ติดตั้งระบบ" className="min-h-[100dvh] bg-[var(--cmms-bg-page)] px-4 py-8">
       <div className="mx-auto w-full max-w-[560px]">
         <VStack gap={5}>
           {/* หัวเรื่อง */}

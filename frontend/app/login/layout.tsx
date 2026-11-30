@@ -1,4 +1,4 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 
 /**
  * หน้า login เป็นจอเข้มเต็มจอ — พื้นหลังจริงคือ
@@ -11,6 +11,10 @@ import type { Viewport } from "next";
  * หมายเหตุ: splash (#193264 → #12244A) เป็น overlay ชั่วคราวที่เกิดทุกหน้า
  * จึงไม่มี meta แยกของตัวเอง — ใช้ค่าตามหน้าที่กำลังโหลด
  */
+export const metadata: Metadata = {
+  title: "เข้าสู่ระบบ · CMMS-TOPPAN",
+};
+
 export const viewport: Viewport = {
   themeColor: "#061826",
 };

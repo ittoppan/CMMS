@@ -2198,15 +2198,37 @@ html, body {
 }
 
 /* ---- Focus ring (keyboard a11y) ---- */
+/* main รับโฟกัสด้วยโปรแกรมหลังเปลี่ยนหน้า — ไม่ต้องมี outline เต็มจอ */
+#cmms-main-scroll:focus,
+#cmms-main-scroll:focus-visible {
+  outline: none;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="menuitem"]:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--cmms-primary);
+  outline: 2px solid var(--cmms-border-focus, var(--cmms-primary));
   outline-offset: 2px;
   border-radius: var(--cmms-radius-sm);
+  /* วงแหวนนอกรอบ — มองเห็นได้ทั้งธีมสว่าง/มืด/tower เพราะอิงสี focus ของธีม */
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cmms-border-focus, var(--cmms-primary)) 32%, transparent);
+}
+@media (forced-colors: active) {
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid Highlight;
+  }
 }
 ::selection {
   background: var(--cmms-primary-glow);

@@ -264,7 +264,7 @@ function LoginContent() {
       </aside>
 
       {/* Login form */}
-      <main className="cmms-login-panel cmms-login-panel--neo">
+      <main id="cmms-main-scroll" tabIndex={-1} aria-label="เข้าสู่ระบบ" className="cmms-login-panel cmms-login-panel--neo">
         <form
       ref={formRef}
       onMouseMove={onFormMove}

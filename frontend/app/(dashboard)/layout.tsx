@@ -132,6 +132,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [drawerOpen, setDrawerOpen] = useState(false);
   // ปุ่มเปิดเมนู — ใช้คืน focus เมื่อลิ้นชักปิด (ไม่ให้ focus ตกไปที่ body)
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  // เนื้อหาหลัก — รับโฟกัสหลังเปลี่ยนหน้า (client-side navigation)
+  const mainRef = useRef<HTMLElement | null>(null);
+  const firstRouteFocusRef = useRef(true);
 
   // ปุ่ม "ย้อนกลับ" บน app bar มือถือ: แสดงเฉพาะเมื่อผู้ใช้เดินทางภายในแอปมาแล้ว
   // (หน้าแรกที่เปิด = ไม่มีอะไรให้ย้อนกลับ — กดไปจะหลุดออกจากแอป/PWA)
@@ -255,20 +258,32 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     router.replace("/login");
   };
 
-  // tab title ต่อหน้า
+  // tab title ต่อ route — ตั้งทันทีเมื่อรู้ชื่อหน้า แล้วค่อย fallback จาก heading
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (pageTitle) {
-        document.title = `${pageTitle} · CMMS-TOPPAN`;
-        return;
-      }
+    if (pageTitle) {
+      document.title = `${pageTitle} · CMMS-TOPPAN`;
+      return;
+    }
+    const timer = window.setTimeout(() => {
       const h = document.querySelector("h1:not(.cmms-mobile-app-bar-title), h2");
       const heading = h?.textContent?.trim();
-      if (heading) document.title = `${heading} · CMMS-TOPPAN`;
-    }, 350);
-    return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- อัปเดตตาม pathname/pageTitle
-  }, [pathname, pageTitle]);
+      document.title = `${heading || "CMMS-TOPPAN"} · CMMS-TOPPAN`;
+    }, 200);
+    return () => window.clearTimeout(timer);
+  }, [pathname, pageTitle, lang]);
+
+  // ย้ายโฟกัสไปที่เนื้อหาหลักหลังเปลี่ยนหน้า — ให้ screen reader อ่านบริบทใหม่
+  // (ไม่แย่งโฟกัสตอนโหลดหน้าครั้งแรก)
+  useEffect(() => {
+    if (firstRouteFocusRef.current) {
+      firstRouteFocusRef.current = false;
+      return;
+    }
+    const el = mainRef.current;
+    if (!el) return;
+    const timer = window.setTimeout(() => el.focus({ preventScroll: false }), 0);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
 
   // UX P4: route-level guard — path ที่ perm ถูกปิด "ครบทุกตัว" (fail-open: ไม่รู้จัก/ยังโหลด = ผ่าน)
   const routeBlocked = routeIsBlocked(pathname, permission);
@@ -280,7 +295,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <ConnectivityProvider>
           <LiffBridge />
           <div className="min-h-dvh w-full bg-background">
-            <main id="cmms-main-scroll" className="min-h-dvh w-full overflow-y-auto">
+            <main id="cmms-main-scroll" tabIndex={-1} aria-label="เนื้อหาหลัก" className="min-h-dvh w-full overflow-y-auto">
               <div className={isTower ? "h-full w-full p-3 lg:p-4" : "w-full p-3 lg:p-6"}>
                 {children}
               </div>
@@ -299,21 +314,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <LiffBridge />
       <SessionExpiryGuard />
 
-      {/* Skip link — ให้คีย์บอร์ด/Screen reader ข้าม sidebar+topbar ไปเนื้อหา */}
-      <a
-        href="#cmms-main-scroll"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:rounded-lg focus:border focus-visible:border-border focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-foreground focus-visible:shadow-lg"
-      >
-        ข้ามไปยังเนื้อหา
-      </a>
-
       {/* ═══════════ DESKTOP SHELL (≥1024px): sidebar + topbar ═══════════ */}
       {/* หมายเหตุ: ไม่ติด data-tower-shell ที่ /dashboard แล้ว — หน้า /dashboard
           เป็น hub ปกติ (ไม่ใช่จอ TV) การใช้ shell มืดทำให้หัวข้อใน Sidebar
           กลายเป็นตัวอักษรเข้มบนพื้นเข้มและอ่านไม่ออก */}
       <div className="min-h-dvh bg-background lg:flex lg:h-dvh lg:overflow-hidden">
         {/* Sidebar */}
-        <aside className="relative hidden w-64 shrink-0 flex-col overflow-hidden border-r border-border bg-[var(--cmms-bg-sidebar)] lg:flex">
+        <aside aria-label="เมนูด้านข้าง" className="relative hidden w-64 shrink-0 flex-col overflow-hidden border-r border-border bg-[var(--cmms-bg-sidebar)] lg:flex">
           {/* Subtle scanline texture — Andon board aesthetic */}
           <div className="pointer-events-none absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 2px, currentColor 2px, currentColor 3px)" }} aria-hidden="true" />
           {/* แบรนด์: โลโก้ TOPPAN กว้างตามสัดส่วนจริง (6.09:1) — ต้องจำกัดความกว้าง
@@ -412,7 +419,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           {/* Content */}
           <main
             id="cmms-main-scroll"
-            className={`min-h-0 flex-1 ${isTower ? "overflow-y-auto lg:overflow-hidden" : "overflow-y-auto"}`}
+            ref={mainRef}
+            tabIndex={-1}
+            aria-label="เนื้อหาหลัก"
+            className={`min-h-0 flex-1 focus:outline-none ${isTower ? "overflow-y-auto lg:overflow-hidden" : "overflow-y-auto"}`}
           >
             <div
               className={

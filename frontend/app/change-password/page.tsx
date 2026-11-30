@@ -113,7 +113,7 @@ function ChangePasswordContent() {
   const mismatch = next !== confirm && confirm.length > 0;
 
   return (
-    <main className="cmms-gate-page">
+    <main id="cmms-main-scroll" tabIndex={-1} aria-label="เปลี่ยนรหัสผ่าน" className="cmms-gate-page">
       <div className="cmms-gate-wrap">
         <div className="cmms-gate-brand">
           <div className="cmms-login-logo-icon">

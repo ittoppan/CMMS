@@ -1,4 +1,4 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 
 /**
  * หน้าเปลี่ยนรหัสผ่านครั้งแรก (first login) เป็นจอกว้างพื้นอ่อน — พื้นหลังจริงคือ
@@ -10,6 +10,10 @@ import type { Viewport } from "next";
  * dashboard shell แต่หน้านี้ไม่มี app bar จึงต้องประกาศทับที่ segment นี้ให้ตรงกับ
  * พื้นจริง (Next ใช้ viewport ของ layout ที่ลึกที่สุดของ route นั้น)
  */
+export const metadata: Metadata = {
+  title: "เปลี่ยนรหัสผ่าน · CMMS-TOPPAN",
+};
+
 export const viewport: Viewport = {
   themeColor: "#F5F7FA",
 };

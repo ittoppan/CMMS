@@ -74,6 +74,13 @@ export default function RootLayout({
     // (data-openwork-shell, className) เข้า <html> หลัง SSR — กัน warning ปลอม
     <html lang="th" suppressHydrationWarning>
       <body>
+        {/* Skip link — คีย์บอร์ด/screen reader ข้ามเมนูไปเนื้อหาหลักได้ทุกหน้า */}
+        <a
+          href="#cmms-main-scroll"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:rounded-lg focus:border focus:border-border focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-foreground focus-visible:shadow-lg"
+        >
+          ข้ามไปยังเนื้อหา
+        </a>
         <style>{SPLASH_CSS}</style>
         <div id="cmms-splash" aria-hidden="true">
           <img src="/loading.svg" alt="" className="cmms-splash-loading" width={200} height={200} />
