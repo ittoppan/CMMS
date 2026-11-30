@@ -325,7 +325,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="pointer-events-none absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 2px, currentColor 2px, currentColor 3px)" }} aria-hidden="true" />
           {/* แบรนด์: โลโก้ TOPPAN กว้างตามสัดส่วนจริง (6.09:1) — ต้องจำกัดความกว้าง
               ไม่งั้นโลโก้กินพื้นที่จนชื่อระบบถูกตัดเหลือ "C..." */}
-          <Link href="/dashboard" className="flex items-center gap-2.5 border-b border-border px-4 py-4">
+          <Link href="/home" className="flex items-center gap-2.5 border-b border-border px-4 py-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.png" alt="TOPPAN" width={104} height={28} className="h-7 w-auto max-w-[104px] shrink-0 object-contain" />
             <span className="min-w-0 truncate text-sm font-bold tracking-tight text-[var(--cmms-sidebar-text-strong)]" translate="no">CMMS-TOPPAN</span>
