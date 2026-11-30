@@ -2,6 +2,7 @@
 
 import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
+import { useResponsiveView } from "@/lib/use-responsive-view";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { usePageHero } from "@/lib/i18n";
@@ -82,6 +83,8 @@ export default function SupervisorQueuePage() {
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [technicians, setTechnicians] = useState<TechnicianRow[]>([]);
   const [selected, setSelected] = useState<Set<string>>(new Set());
+  // ฝั่งที่ซ่อนด้วย CSS ต้องไม่ถูก SR/keyboard เข้าถึง — เติม inert + aria-hidden ให้ชัดเจน
+  const view = useResponsiveView(1024);
 
   // เก็บค่าล่าสุดของช่องค้นหาไว้ใน ref เพื่อ flush ตอน blur (closure ใน effect อาจ stale)
   const searchInputRef = useRef(searchInput);
@@ -394,7 +397,11 @@ export default function SupervisorQueuePage() {
       )}
 
       {/* Desktop table */}
-      <Card className="hidden overflow-hidden lg:block">
+      <Card
+        className="hidden overflow-hidden lg:block"
+        inert={view.hydrated && !view.isWide}
+        aria-hidden={view.hydrated && !view.isWide ? true : undefined}
+      >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
@@ -479,7 +486,11 @@ export default function SupervisorQueuePage() {
       </Card>
 
       {/* Mobile cards — อ่านได้โดยไม่ต้อง scroll แนวนอน */}
-      <div className="space-y-2 lg:hidden">
+      <div
+        className="space-y-2 lg:hidden"
+        inert={view.hydrated && view.isWide}
+        aria-hidden={view.hydrated && view.isWide ? true : undefined}
+      >
         {loading ? (
           <Card className="overflow-hidden"><QueueSkeleton /></Card>
         ) : items.length === 0 ? (

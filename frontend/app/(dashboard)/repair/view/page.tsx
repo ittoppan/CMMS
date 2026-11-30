@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { useResponsiveView } from "@/lib/use-responsive-view";
 import { t, statusText, priorityText } from "@/lib/i18n";
 import { usePageHero } from "@/lib/i18n";
 import { assetUrl } from "@/lib/utils";
@@ -302,6 +303,8 @@ export default function RepairViewDetailsPage() {
   const photoInputRef = useRef<HTMLInputElement>(null);
   // โหมด offline — แสดง banner + เวลา "ข้อมูล ณ" จาก snapshot (IndexedDB)
   const [offline, setOffline] = useState(false);
+  // ตาราง desktop กับการ์ด mobile ซ่อนกันด้วย CSS — ปิดฝั่งที่มองไม่เห็นจาก SR/keyboard ด้วย inert
+  const view = useResponsiveView(768);
   const [snapshotTime, setSnapshotTime] = useState<number | null>(null);
   const [retryMsg, setRetryMsg] = useState("");
   // เพิ่งกลับมามีเน็ต — ยังไม่ refresh ข้อมูล (คง banner ไว้ให้กด "โหลดข้อมูลใหม่")
@@ -1060,7 +1063,11 @@ export default function RepairViewDetailsPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="hidden overflow-x-auto rounded-xl border border-border md:block">
+              <div
+                className="hidden overflow-x-auto rounded-xl border border-border md:block"
+                inert={view.hydrated && !view.isWide}
+                aria-hidden={view.hydrated && !view.isWide ? true : undefined}
+              >
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="bg-muted/60 text-left border-b border-border">
@@ -1098,7 +1105,11 @@ export default function RepairViewDetailsPage() {
                 </table>
               </div>
               {/* Mobile cards — อ่านได้โดยไม่ต้อง scroll แนวนอน */}
-              <div className="space-y-2 md:hidden">
+              <div
+                className="space-y-2 md:hidden"
+                inert={view.hydrated && view.isWide}
+                aria-hidden={view.hydrated && view.isWide ? true : undefined}
+              >
                 {wo.requestedParts.map((p, i) => (
                   <div key={`m-${p.code}-${p.name}-${i}`} className="rounded-xl border border-border p-3">
                     <div className="flex items-start justify-between gap-2">
@@ -1169,7 +1180,11 @@ export default function RepairViewDetailsPage() {
             {partRows.length === 0 ? (
               <p className="text-sm text-muted-foreground">ยังไม่มีอะไหล่ในใบเบิก — ค้นหา Item Code ใน Sage 300 แล้วกด "เพิ่ม" ด้านล่าง</p>
             ) : (
-              <div className="hidden overflow-x-auto rounded-xl border border-border md:block">
+              <div
+                className="hidden overflow-x-auto rounded-xl border border-border md:block"
+                inert={view.hydrated && !view.isWide}
+                aria-hidden={view.hydrated && !view.isWide ? true : undefined}
+              >
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="bg-muted/60 text-left border-b border-border">
@@ -1251,7 +1266,11 @@ export default function RepairViewDetailsPage() {
             )}
 
             {/* Mobile cards — อ่านได้โดยไม่ต้อง scroll แนวนอน */}
-            <div className="space-y-2 md:hidden">
+            <div
+              className="space-y-2 md:hidden"
+              inert={view.hydrated && view.isWide}
+              aria-hidden={view.hydrated && view.isWide ? true : undefined}
+            >
               {partRows.map((r) => (
                 <div key={`m-${r.id}-${r.code}`} className="space-y-2 rounded-xl border border-border p-3">
                   <div className="flex items-start justify-between gap-2">
