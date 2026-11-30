@@ -456,10 +456,10 @@ export default function WorkModePage() {
 
       {/* ───── Complete modal ───── */}
       {completeOpen && (
-        <div ref={completeDialogRef} tabIndex={-1} className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-label="ปิดงาน">
+        <div ref={completeDialogRef} tabIndex={-1} className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="field-complete-dialog-title">
           <Card style={{ width: "100%", maxWidth: 460, maxHeight: "92dvh", overflowY: "auto" }}>
             <CardContent className="flex flex-col gap-3 p-4">
-              <h2 className="m-0 text-lg font-bold">ปิดงาน — ส่งตรวจรับ</h2>
+              <h2 id="field-complete-dialog-title" className="m-0 text-lg font-bold">ปิดงาน — ส่งตรวจรับ</h2>
               <div className="rounded-lg p-3 text-sm" style={{ background: "var(--cmms-warning-light)", color: "var(--cmms-warning-dark)" }}>
                 <AlertTriangle className="mr-1 inline h-4 w-4" aria-hidden="true" />
                 ต้องระบุผลตรวจการปนเปื้อนก่อนปิดงาน (ข้อกำหนดโรงงานอาหาร)

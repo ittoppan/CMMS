@@ -1247,12 +1247,12 @@ export default function DashboardPage() {
             className="tower-modal-card"
             role="dialog"
             aria-modal="true"
-            aria-label="รายละเอียดงานค้างและผู้รับผิดชอบ"
+            aria-labelledby="tower-pending-dialog-title"
             tabIndex={-1}
           >
             <header className="tower-modal-head">
               <div className="min-w-0">
-                <div className="tower-modal-title">งานค้าง · ผู้รับผิดชอบ</div>
+                <div id="tower-pending-dialog-title" className="tower-modal-title">งานค้าง · ผู้รับผิดชอบ</div>
                 <div className="tower-modal-sub">
                   {pending
                     ? `งานค้าง ${fmtNumber(pending.total)} ใบ · มีผู้รับผิดชอบ ${fmtNumber(pendingOwned)} · ยังไม่มอบหมาย ${fmtNumber(

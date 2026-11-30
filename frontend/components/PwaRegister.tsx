@@ -369,7 +369,7 @@ export default function PwaRegister() {
   return (
     <div
       role="dialog"
-      aria-label="ติดตั้งแอป CMMS-TOPPAN"
+      aria-labelledby="pwa-install-banner-title"
       style={{
         position: "fixed",
         left: 12,
@@ -391,7 +391,7 @@ export default function PwaRegister() {
       }}
     >
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontWeight: 700, fontSize: 14 }}>ติดตั้ง CMMS-TOPPAN บนหน้าจอโฮม</div>
+        <div id="pwa-install-banner-title" style={{ fontWeight: 700, fontSize: 14 }}>ติดตั้ง CMMS-TOPPAN บนหน้าจอโฮม</div>
         <div style={{ fontSize: 12, color: "#475569", marginTop: 2 }}>
           เปิดเร็วขึ้น ใช้งานเต็มจอ และรับแจ้งเตือนได้
         </div>
@@ -445,4 +445,4 @@ function urlBase64ToUint8Array(base64: string): Uint8Array {
   const out = new Uint8Array(raw.length);
   for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
   return out;
-}
+}
