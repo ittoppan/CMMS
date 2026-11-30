@@ -22,6 +22,7 @@ class SettingsService
         'lang_default', 'date_format', 'animations_enabled', 'design_andon_ok', 'design_andon_warn',
         'design_andon_down', 'kpi_sla_target_minutes', 'kpi_pm_ontime_target', 'kpi_mtbf_target_hours',
         'kpi_mttr_target_minutes',
+        'home_hero_image', 'home_technician_image',
     ];
 
     /** อ่าน settings สาธารณะ (ยังไม่ login) */

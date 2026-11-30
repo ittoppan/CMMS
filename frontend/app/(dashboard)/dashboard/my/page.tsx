@@ -131,19 +131,23 @@ export default function MyDashboardPage() {
   const [overview, setOverview] = useState<AnyObj | null>(null);
   const [wo, setWo] = useState<AnyObj[]>([]);
   const [woTotal, setWoTotal] = useState<number | null>(null);
+  const [heroImage, setHeroImage] = useState<string>("/uploads/assets/water_pump.jpg");
+  const [techImage, setTechImage] = useState<string>("/uploads/assets/cnc_lathe.jpg");
 
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const [profRes, ovRes, woRes] = await Promise.all([
+      const [profRes, ovRes, woRes, settingsRes] = await Promise.all([
         fetch("/api/v1/profile.php", { credentials: "include" }),
         fetch("/api/v1/dashboard.php?action=overview&personal=1", { credentials: "include" }),
         fetch("/api/v1/dashboard.php?action=wo&group=all&limit=5&personal=1", { credentials: "include" }),
+        fetch("/api/v1/settings.php", { credentials: "include" }),
       ]);
       const profJson = await profRes.json().catch(() => null);
       const ovJson = await ovRes.json().catch(() => null);
       const woJson = await woRes.json().catch(() => null);
+      const settingsJson = await settingsRes.json().catch(() => null);
       if (!profRes.ok) throw new Error(profJson?.error || "โหลดโปรไฟล์ไม่สำเร็จ");
       if (!ovRes.ok) throw new Error(ovJson?.error || "โหลดภาพรวมไม่สำเร็จ");
       setProfile(profJson?.user ?? profJson ?? null);
@@ -151,6 +155,12 @@ export default function MyDashboardPage() {
       const items = Array.isArray(woJson?.items) ? woJson.items : Array.isArray(woJson) ? woJson : [];
       setWo(items.slice(0, 5));
       setWoTotal(typeof woJson?.total === "number" ? woJson.total : items.length);
+      // read image paths from settings (configurable)
+      const settingsRows = Array.isArray(settingsJson) ? settingsJson : (settingsJson?.items ?? []);
+      for (const s of settingsRows) {
+        if (s?.setting_key === "home_hero_image" && s?.setting_value) setHeroImage(s.setting_value);
+        if (s?.setting_key === "home_technician_image" && s?.setting_value) setTechImage(s.setting_value);
+      }
     } catch (e: any) {
       setError(e?.message || "ไม่สามารถโหลดข้อมูลแดชบอร์ดส่วนบุคคลได้");
     } finally {
@@ -269,7 +279,7 @@ export default function MyDashboardPage() {
               </div>
             </div>
             <div className="relative hidden overflow-hidden rounded-r-xl sm:block sm:w-64">
-              <img src="/uploads/assets/water_pump.jpg" alt="" className="h-full w-full object-cover" aria-hidden="true" />
+              <img src={heroImage} alt="" className="h-full w-full object-cover" aria-hidden="true" />
               <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-3">
                 <p className="text-xs font-semibold text-white">Maintenance Today... A Better Tomorrow</p>
               </div>
@@ -502,7 +512,7 @@ export default function MyDashboardPage() {
           </Card>
 
           <Card className="lg:col-span-1 overflow-hidden">
-            <img src="/uploads/repair/20261008_075605_d9677b9d.jpg" alt="" className="h-full min-h-[200px] w-full object-cover" aria-hidden="true" />
+            <img src={techImage} alt="" className="h-full min-h-[200px] w-full object-cover" aria-hidden="true" />
           </Card>
 
           <Card className="lg:col-span-1">

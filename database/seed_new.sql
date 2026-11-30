@@ -214,6 +214,8 @@ INSERT INTO `settings` (`setting_key`, `setting_value`, `setting_group`, `descri
 ('org_chart_enabled', '1', 'general', 'เปิดใช้งานผังองค์กร'),
 ('qr_code_enabled', '1', 'general', 'เปิดใช้งาน QR Code'),
 ('calendar_view_default', 'month', 'general', ' มุมมองปฏิทินเริ่มต้น');
+('home_hero_image', '/uploads/assets/water_pump.jpg', 'general', 'X'),
+('home_technician_image', '/uploads/assets/cnc_lathe.jpg', 'general', 'X');
 
 -- Asset Responsible Persons
 INSERT INTO `asset_responsible_persons` (`id`, `asset_id`, `user_id`, `role_type`) VALUES

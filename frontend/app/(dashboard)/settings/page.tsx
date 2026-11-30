@@ -186,6 +186,8 @@ const KEY_META: Record<string, { label: string; hint?: string }> = {
   border_radius_style: { label: "รูปแบบมุมโค้ง UI" },
   calendar_view_default: { label: "มุมมองปฏิทินเริ่มต้น" },
   currency_symbol: { label: "สัญลักษณ์สกุลเงิน" },
+  home_hero_image: { label: "Home Hero Image (path)" },
+  home_technician_image: { label: "Home Technician Image (path)" },
   date_format: { label: "รูปแบบวันที่" },
   default_warehouse: { label: "คลังเริ่มต้น (Sage)" },
   enable_borrowing: { label: "เปิดใช้งานการยืม-คืนอุปกรณ์" },

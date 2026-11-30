@@ -137,6 +137,9 @@ function settingsDefaultValues(): array {
         'pm_lead_days'          => '7',
         'pm_reminder_days'      => '3',
         'pm_reminder_cooldown_hours' => '20',
+        // home dashboard images (configurable)
+        'home_hero_image' => '/uploads/assets/water_pump.jpg',
+        'home_technician_image' => '/uploads/assets/cnc_lathe.jpg',
         'pm_deferral_enabled'   => '1',  // อนุญาตเลื่อนกำหนด PM พร้อมเหตุผล + อนุมัติหัวหน้า
 
         // ── repair ──
