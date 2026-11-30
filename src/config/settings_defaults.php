@@ -136,6 +136,7 @@ function settingsDefaultValues(): array {
         'default_pm_frequency'  => 'monthly',
         'pm_lead_days'          => '7',
         'pm_reminder_days'      => '3',
+        'pm_reminder_cooldown_hours' => '20',
         'pm_deferral_enabled'   => '1',  // อนุญาตเลื่อนกำหนด PM พร้อมเหตุผล + อนุมัติหัวหน้า
 
         // ── repair ──
@@ -155,6 +156,11 @@ function settingsDefaultValues(): array {
         'kpi_pm_ontime_target'   => '80',
         'kpi_mtbf_target_hours'  => '',
         'kpi_mttr_target_minutes'=> '',
+        // lookback windows (days) — formerly hardcoded in src/helpers/kpi.php
+        'kpi_mttr_lookback_days'  => '30',
+        'kpi_sla_lookback_days'   => '30',
+        'kpi_health_lookback_days'=> '90',
+        'kpi_mtbf_lookback_days'  => '180',
 
         // ── andon_board ──
         'andon_refresh_sec'     => '30',  // ความถี่รีเฟรชจอ Andon TV (วินาที) - default 30

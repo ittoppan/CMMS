@@ -313,6 +313,11 @@ function kpi_core_metrics(PDO $pdo, array $opts): array {
     $completedRange = kpi_range_sql($range, 'r.completed_at');
     $params = array_merge($flt['params'], $scope['params']);
 
+    // lookback windows (settings — default เท่าเดิม: MTTR/SLA 30 วัน, MTBF 180 วัน)
+    $mttrLookbackDays = max(1, min(365, (int)setting_value('kpi_mttr_lookback_days', '30')));
+    $slaLookbackDays  = max(1, min(365, (int)setting_value('kpi_sla_lookback_days', '30')));
+    $mtbfLookbackDays = max(30, min(730, (int)setting_value('kpi_mtbf_lookback_days', '180')));
+
     // ---------- counts (เหมือน supervisor kpis แต่ scope ตาม role) ----------
     $role4 = ($roleId === 4);
     $cntRepair = function (string $cond) use ($pdo, $where, $params) {
@@ -381,7 +386,7 @@ function kpi_core_metrics(PDO $pdo, array $opts): array {
     if ($range) {
         $mttrSql .= $completedRange;
     } else {
-        $mttrSql .= ' AND r.completed_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)';
+        $mttrSql .= ' AND r.completed_at >= DATE_SUB(NOW(), INTERVAL ' . $mttrLookbackDays . ' DAY)';
     }
     $mttrSql .= $flt['sql'] . $scope['sql']; // K4: ตัวกรอง (แผนก/ที่ตั้ง/เครื่อง/ช่าง) ต้องมีผลกับ MTTR
     $mttrParams = array_merge($range ? [$range['start'], $range['end']] : [], $flt['params'], $scope['params']);
@@ -394,7 +399,7 @@ function kpi_core_metrics(PDO $pdo, array $opts): array {
     $mtbf = null;
     $st = $pdo->prepare("SELECT r.asset_id, r.completed_at FROM repair r
                          WHERE r.source_type='breakdown' AND r.completed_at IS NOT NULL
-                           AND r.completed_at >= DATE_SUB(NOW(), INTERVAL 180 DAY)
+                           AND r.completed_at >= DATE_SUB(NOW(), INTERVAL " . $mtbfLookbackDays . " DAY)
                            AND r.status IN ('closed','verified','completed','resolved')" . $flt['sql'] . $scope['sql'] . " ORDER BY r.asset_id, r.completed_at ASC"); // K4: ตัวกรองต้องมีผลกับ MTBF
     $st->execute(array_merge($flt['params'], $scope['params'])); // K4
     $byAsset = [];
@@ -425,7 +430,7 @@ function kpi_core_metrics(PDO $pdo, array $opts): array {
         $slaSql .= $completedRange;
         $slaParams = array_merge($slaParams, [$range['start'], $range['end']]);
     } else {
-        $slaSql .= ' AND r.completed_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)';
+        $slaSql .= ' AND r.completed_at >= DATE_SUB(NOW(), INTERVAL ' . $slaLookbackDays . ' DAY)';
     }
     $slaSql .= $flt['sql'] . $scope['sql']; // K4
     $slaParams = array_merge($slaParams, $flt['params'], $scope['params']);
@@ -986,6 +991,8 @@ function kpi_failure(PDO $pdo, array $opts): array {
 }
 
 function kpi_asset_health(PDO $pdo): array {
+    // lookback window (settings — default 90 วัน เท่าเดิม)
+    $healthDays = max(7, min(365, (int)setting_value('kpi_health_lookback_days', '90')));
     $total = (int)$pdo->query('SELECT COUNT(*) FROM asset_registry WHERE status <> "disposed"')->fetchColumn();
     $running = (int)$pdo->query('SELECT COUNT(*) FROM asset_registry WHERE status = "active"')->fetchColumn();
     $activeList = '"' . implode('","', kpi_active_statuses()) . '"';
@@ -997,17 +1004,17 @@ function kpi_asset_health(PDO $pdo): array {
 
     // repeated failure 90 วัน
     $repeated = (int)$pdo->query("SELECT COUNT(*) FROM (
-            SELECT r.asset_id FROM repair r WHERE r.source_type='breakdown' AND r.created_at >= DATE_SUB(NOW(), INTERVAL 90 DAY)
+            SELECT r.asset_id FROM repair r WHERE r.source_type='breakdown' AND r.created_at >= DATE_SUB(NOW(), INTERVAL {$healthDays} DAY)
             GROUP BY r.asset_id HAVING COUNT(*) > 1) t")->fetchColumn();
 
     // high downtime 90 วัน
     $highDt = (int)$pdo->query("SELECT COUNT(*) FROM (
-            SELECT r.asset_id FROM repair r WHERE r.created_at >= DATE_SUB(NOW(), INTERVAL 90 DAY)
+            SELECT r.asset_id FROM repair r WHERE r.created_at >= DATE_SUB(NOW(), INTERVAL {$healthDays} DAY)
             GROUP BY r.asset_id HAVING SUM(COALESCE(r.downtime_minutes,0)) >= 1440) t")->fetchColumn();
 
     // high cost 90 วัน
     $highCost = (int)$pdo->query("SELECT COUNT(*) FROM (
-            SELECT r.asset_id FROM repair r WHERE r.created_at >= DATE_SUB(NOW(), INTERVAL 90 DAY)
+            SELECT r.asset_id FROM repair r WHERE r.created_at >= DATE_SUB(NOW(), INTERVAL {$healthDays} DAY)
             GROUP BY r.asset_id HAVING SUM(COALESCE(r.cost_labor,0)+COALESCE(r.cost_parts,0)+COALESCE(r.cost_outsource,0)) >= 50000) t")->fetchColumn();
 
     return [
