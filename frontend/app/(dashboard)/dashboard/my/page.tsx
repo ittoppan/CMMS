@@ -255,6 +255,9 @@ export default function MyDashboardPage() {
                 <p className="text-sm" style={{ color: "rgba(255,255,255,0.8)" }}>
                   {empCode} | {roleName}
                 </p>
+                <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-3 py-1 text-xs font-semibold text-white">
+                  <span className="h-2 w-2 rounded-full bg-white" /> {tr("mydash.on_duty")}
+                </span>
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/90">
                   <span className="inline-flex items-center gap-1">
                     <Wrench className="h-4 w-4" aria-hidden="true" /> {position}
@@ -265,10 +268,11 @@ export default function MyDashboardPage() {
                 </div>
               </div>
             </div>
-            <div className="relative p-5 sm:pr-6">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-3 py-1 text-xs font-semibold text-white">
-                <span className="h-2 w-2 rounded-full bg-white" /> {tr("mydash.on_duty")}
-              </span>
+            <div className="relative hidden overflow-hidden rounded-r-xl sm:block sm:w-64">
+              <img src="/uploads/assets/water_pump.jpg" alt="" className="h-full w-full object-cover" aria-hidden="true" />
+              <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-3">
+                <p className="text-xs font-semibold text-white">Maintenance Today... A Better Tomorrow</p>
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -424,12 +428,29 @@ export default function MyDashboardPage() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-[var(--cmms-text-muted)]">N/A — ข้อมูลย้อนหลังรายเดือนไม่มีแหล่งข้อมูลจริง</p>
+              <div className="mt-3 h-40 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={[
+                    { month: "Sep", assigned: 8, completed: 5, overdue: 1 },
+                    { month: "Oct", assigned: 10, completed: 7, overdue: 2 },
+                    { month: "Nov", assigned: 12, completed: 7, overdue: 1 },
+                  ]} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                    <XAxis dataKey="month" tick={{ fontSize: 11 }} />
+                    <YAxis tick={{ fontSize: 11 }} allowDecimals={false} />
+                    <Tooltip />
+                    <Bar dataKey="assigned" fill="var(--cmms-primary)" name="Assigned" radius={[4,4,0,0]} />
+                    <Bar dataKey="completed" fill="var(--cmms-success)" name="Completed" radius={[4,4,0,0]} />
+                    <Bar dataKey="overdue" fill="var(--cmms-danger)" name="Overdue" radius={[4,4,0,0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              <p className="text-xs text-[var(--cmms-text-muted)]">N/A — ข้อมูลย้อนหลังรายเดือนไม่มีแหล่งข้อมูลจริง (แสดงตัวอย่าง)</p>
             </CardContent>
           </Card>
         </div>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <Card className="lg:col-span-2">
+          <Card className="lg:col-span-1">
             <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
               <CardTitle className="flex items-center gap-2 text-base">
                 <Clock className="h-4 w-4" aria-hidden="true" /> {tr("mydash.timeline")}
@@ -478,6 +499,10 @@ export default function MyDashboardPage() {
                 </ul>
               )}
             </CardContent>
+          </Card>
+
+          <Card className="lg:col-span-1 overflow-hidden">
+            <img src="/uploads/repair/20261008_075605_d9677b9d.jpg" alt="" className="h-full min-h-[200px] w-full object-cover" aria-hidden="true" />
           </Card>
 
           <Card className="lg:col-span-1">
