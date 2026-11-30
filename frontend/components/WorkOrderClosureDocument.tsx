@@ -239,11 +239,11 @@ export default function WorkOrderClosureDocument({ wo }: { wo: WorkOrderDocData 
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, border: "1px solid #CBD5E1" }}>
             <thead>
               <tr style={{ background: "#F1F5F9", textAlign: "left" }}>
-                <th style={{ padding: "8px 10px", border: "1px solid #CBD5E1" }}>รหัส</th>
-                <th style={{ padding: "8px 10px", border: "1px solid #CBD5E1" }}>ชื่ออะไหล่</th>
-                <th style={{ padding: "8px 10px", border: "1px solid #CBD5E1", textAlign: "right" }}>จำนวน</th>
-                <th style={{ padding: "8px 10px", border: "1px solid #CBD5E1", textAlign: "right" }}>ราคา/หน่วย</th>
-                <th style={{ padding: "8px 10px", border: "1px solid #CBD5E1", textAlign: "right" }}>รวม</th>
+                <th scope="col" style={{ padding: "8px 10px", border: "1px solid #CBD5E1" }}>รหัส</th>
+                <th scope="col" style={{ padding: "8px 10px", border: "1px solid #CBD5E1" }}>ชื่ออะไหล่</th>
+                <th scope="col" style={{ padding: "8px 10px", border: "1px solid #CBD5E1", textAlign: "right" }}>จำนวน</th>
+                <th scope="col" style={{ padding: "8px 10px", border: "1px solid #CBD5E1", textAlign: "right" }}>ราคา/หน่วย</th>
+                <th scope="col" style={{ padding: "8px 10px", border: "1px solid #CBD5E1", textAlign: "right" }}>รวม</th>
               </tr>
             </thead>
             <tbody>

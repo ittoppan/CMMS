@@ -1188,13 +1188,13 @@ export default function RepairViewDetailsPage() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="bg-muted/60 text-left border-b border-border">
-                      <th className="p-3 text-xs font-semibold text-muted-foreground">รหัส</th>
-                      <th className="p-3 text-xs font-semibold text-muted-foreground">ชื่ออะไหล่</th>
-                      <th className="p-3 text-xs font-semibold text-muted-foreground">จำนวน</th>
-                      <th className="p-3 text-xs font-semibold text-muted-foreground">ราคา/หน่วย</th>
-                      <th className="p-3 text-xs font-semibold text-muted-foreground">รวม</th>
-                      <th className="p-3 text-xs font-semibold text-muted-foreground">สถานะเบิก</th>
-                      <th className="p-3 text-right text-xs font-semibold text-muted-foreground">จัดการ</th>
+                      <th scope="col" className="p-3 text-xs font-semibold text-muted-foreground">รหัส</th>
+                      <th scope="col" className="p-3 text-xs font-semibold text-muted-foreground">ชื่ออะไหล่</th>
+                      <th scope="col" className="p-3 text-xs font-semibold text-muted-foreground">จำนวน</th>
+                      <th scope="col" className="p-3 text-xs font-semibold text-muted-foreground">ราคา/หน่วย</th>
+                      <th scope="col" className="p-3 text-xs font-semibold text-muted-foreground">รวม</th>
+                      <th scope="col" className="p-3 text-xs font-semibold text-muted-foreground">สถานะเบิก</th>
+                      <th scope="col" className="p-3 text-right text-xs font-semibold text-muted-foreground">จัดการ</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
