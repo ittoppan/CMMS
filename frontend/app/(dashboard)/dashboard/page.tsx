@@ -6,6 +6,16 @@ import { Search, Tv, Star } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { HubGrid, HubCard } from "@/components/layout/hub-grid";
 import { useMenuPermission } from "@/lib/useMenuPermission";
+import dynamic from "next/dynamic";
+
+const Plant3DOverview = dynamic(() => import("@/components/dashboard/plant-3d"), {
+  ssr: false,
+  loading: () => (
+    <div className="rounded-[var(--cmms-radius-xl)] border border-[var(--cmms-border)] bg-[var(--cmms-surface)] p-4 text-sm text-muted-foreground">
+      กำลังโหลดภาพรวมโรงงาน 3D…
+    </div>
+  ),
+});
 import {
   DASHBOARD_REGISTRY,
   DASHBOARD_GROUPS,
@@ -105,6 +115,9 @@ export default function DashboardPortalPage() {
       }
     >
       <div className="space-y-6">
+        {/* ภาพรวมโรงงาน 3D (lazy, client-only) */}
+        <Plant3DOverview />
+
         {/* ช่องค้นหา + สรุปจำนวน */}
         <div className="relative overflow-hidden rounded-[var(--cmms-radius-xl)] border border-[var(--cmms-border)] bg-[var(--cmms-surface)] p-3.5 sm:p-4">
           <div
