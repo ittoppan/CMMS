@@ -106,7 +106,7 @@ export default function DashboardPortalPage() {
     >
       <div className="space-y-6">
         {/* ช่องค้นหา + สรุปจำนวน */}
-        <div className="relative overflow-hidden rounded-[var(--cmms-radius-xl)] border border-[var(--cmms-border)] bg-[var(--cmms-surface)] p-3.5 sm:p-4">
+        <div className="relative overflow-hidden rounded-[var(--cmms-radius-xl)] border border-[var(--cmms-border)] bg-[var(--cmms-surface)] p-3.5 sm:p-4 cmms-fade-up">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full bg-[var(--cmms-primary)]/10 blur-2xl"
@@ -139,7 +139,7 @@ export default function DashboardPortalPage() {
 
         {/* ใช้บ่อย */}
         {frequentItems.length > 0 && !q && (
-          <section className="space-y-3">
+          <section className="space-y-3 cmms-fade-up" style={{ animationDelay: "40ms" }}>
             <h2 className="flex items-center gap-2 text-[15px] font-semibold text-foreground">
               <span aria-hidden="true" className="h-4 w-1 rounded-full bg-[var(--cmms-primary)]" />
               <Star size={15} aria-hidden="true" className="text-[var(--cmms-primary)]" />
@@ -163,12 +163,12 @@ export default function DashboardPortalPage() {
         )}
 
         {/* กลุ่ม */}
-        {DASHBOARD_GROUPS.map((g) => {
+        {DASHBOARD_GROUPS.map((g, gi) => {
           const items = dashboardsByGroup(g.key).filter((d) => visibleItems.includes(d));
           if (items.length === 0) return null;
           const accent = GROUP_ACCENT[g.key] ?? "var(--cmms-primary)";
           return (
-            <section key={g.key} className="space-y-3">
+            <section key={g.key} className="space-y-3 cmms-fade-up" style={{ animationDelay: `${80 + gi * 50}ms` }}>
               <div className="flex items-center gap-2.5">
                 <span aria-hidden="true" className="h-4 w-1 rounded-full" style={{ backgroundColor: accent }} />
                 <h2 className="text-[15px] font-semibold text-foreground">

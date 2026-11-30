@@ -993,8 +993,11 @@ html, body {
 .cmms-home-lamp:nth-child(3) { animation-delay: 100ms; }
 .cmms-home-lamp:nth-child(4) { animation-delay: 150ms; }
 
+/* generic entrance fade-up (reusable across pages) */
+.cmms-fade-up { animation: cmms-home-fade-up 420ms cubic-bezier(0.2,0.8,0.2,1) both; }
+
 @media (prefers-reduced-motion: reduce) {
-  .cmms-home-tile, .cmms-home-hero, .cmms-home-lamp { animation: none !important; }
+  .cmms-home-tile, .cmms-home-hero, .cmms-home-lamp, .cmms-fade-up { animation: none !important; }
   .cmms-home-tile:hover, .cmms-home-lamp:hover, .cmms-home-hero-stat:hover { transform: none !important; }
 }
 
