@@ -131,6 +131,8 @@ export default function MyDashboardPage() {
   const [overview, setOverview] = useState<AnyObj | null>(null);
   const [wo, setWo] = useState<AnyObj[]>([]);
   const [woTotal, setWoTotal] = useState<number | null>(null);
+  const [pmJobs, setPmJobs] = useState<AnyObj[]>([]);
+  const [pmTotal, setPmTotal] = useState<number | null>(null);
   const [heroImage, setHeroImage] = useState<string>("/uploads/assets/water_pump.jpg");
   const [techImage, setTechImage] = useState<string>("/uploads/assets/cnc_lathe.jpg");
 
@@ -138,16 +140,18 @@ export default function MyDashboardPage() {
     setLoading(true);
     setError(null);
     try {
-      const [profRes, ovRes, woRes, settingsRes] = await Promise.all([
+      const [profRes, ovRes, woRes, settingsRes, pmRes] = await Promise.all([
         fetch("/api/v1/profile.php", { credentials: "include" }),
         fetch("/api/v1/dashboard.php?action=overview&personal=1", { credentials: "include" }),
         fetch("/api/v1/dashboard.php?action=wo&group=all&limit=5&personal=1", { credentials: "include" }),
         fetch("/api/v1/settings.php", { credentials: "include" }),
+        fetch("/api/v1/dashboard.php?action=pm&group=all&limit=100&personal=1", { credentials: "include" }),
       ]);
       const profJson = await profRes.json().catch(() => null);
       const ovJson = await ovRes.json().catch(() => null);
       const woJson = await woRes.json().catch(() => null);
       const settingsJson = await settingsRes.json().catch(() => null);
+      const pmJson = await pmRes.json().catch(() => null);
       if (!profRes.ok) throw new Error(profJson?.error || "โหลดโปรไฟล์ไม่สำเร็จ");
       if (!ovRes.ok) throw new Error(ovJson?.error || "โหลดภาพรวมไม่สำเร็จ");
       setProfile(profJson?.user ?? profJson ?? null);
@@ -155,6 +159,9 @@ export default function MyDashboardPage() {
       const items = Array.isArray(woJson?.items) ? woJson.items : Array.isArray(woJson) ? woJson : [];
       setWo(items.slice(0, 5));
       setWoTotal(typeof woJson?.total === "number" ? woJson.total : items.length);
+      const pmItems = Array.isArray(pmJson?.items) ? pmJson.items : [];
+      setPmJobs(pmItems);
+      setPmTotal(typeof pmJson?.total === "number" ? pmJson.total : pmItems.length);
       // read image paths from settings (configurable)
       const settingsRows = Array.isArray(settingsJson) ? settingsJson : (settingsJson?.items ?? []);
       for (const s of settingsRows) {
@@ -181,7 +188,7 @@ export default function MyDashboardPage() {
   const position = profile?.position || "N/A";
   const avatar = avatarUrl(profile, menuAvatar);
 
-  const assigned = Number(counts.assigned ?? 0);
+  const assigned = Number(counts.assigned ?? 0) + pmJobs.filter((j) => ["pending", "in_progress", "assigned", "accepted"].includes(String(j.status || "").toLowerCase())).length;
   const inProgress = Number(counts.active ?? 0);
   const completed = Number(counts.verified ?? 0) + Number(counts.pending_verification ?? 0);
   const overdue = Number(counts.overdue ?? 0);
