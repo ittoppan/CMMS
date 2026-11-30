@@ -29,9 +29,11 @@ export interface HubCardProps {
   className?: string;
   /** สีเน้นของการ์ด (CSS color/token) — ใช้กับไอคอน ขอบตอน hover และลูกศร */
   accent?: string;
+  /** การ์ดเด่น (tier 1) — ใหญ่ขึ้น, span 2 คอลัมน์บน lg */
+  featured?: boolean;
 }
 
-export function HubCard({ icon, title, description, href, onClick, badge, className, accent }: HubCardProps) {
+export function HubCard({ icon, title, description, href, onClick, badge, className, accent, featured }: HubCardProps) {
   const accentStyle = accent ? ({ "--hub-accent": accent } as React.CSSProperties) : undefined;
   const interactive = Boolean(href || onClick);
 
@@ -39,6 +41,7 @@ export function HubCard({ icon, title, description, href, onClick, badge, classN
     <Card
       className={cn(
         "group/card relative h-full overflow-hidden transition-[border-color,box-shadow,transform] duration-200",
+        featured && "lg:col-span-2",
         interactive && "hover:border-[color:var(--hub-accent,var(--cmms-border-hover))] hover:shadow-[var(--cmms-shadow)] hover:-translate-y-0.5",
         className
       )}
@@ -48,7 +51,10 @@ export function HubCard({ icon, title, description, href, onClick, badge, classN
         <div className="flex items-start justify-between gap-3">
           {icon && (
             <div
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--cmms-radius)] bg-[var(--cmms-primary-light)] text-[var(--cmms-primary)] transition-colors"
+              className={cn(
+                "flex shrink-0 items-center justify-center rounded-[var(--cmms-radius)] bg-[var(--cmms-primary-light)] text-[var(--cmms-primary)] transition-colors",
+                featured ? "h-12 w-12" : "h-10 w-10"
+              )}
               style={
                 accent
                   ? { backgroundColor: `color-mix(in srgb, ${accent} 12%, transparent)`, color: accent }

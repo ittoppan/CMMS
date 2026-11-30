@@ -105,6 +105,22 @@ export default function DashboardPortalPage() {
       }
     >
       <div className="space-y-6">
+        {/* สรุปจำนวน (hero strip) */}
+        <div className="grid grid-cols-3 gap-3">
+          <div className="rounded-[var(--cmms-radius-lg)] border border-[var(--cmms-border)] bg-[var(--cmms-surface)] px-4 py-3">
+            <div className="text-[1.5rem] font-bold tabular-nums leading-none text-[var(--cmms-text-primary)]">{visibleItems.length}</div>
+            <div className="mt-1 text-xs font-medium text-[var(--cmms-text-secondary)]">Dashboard ทั้งหมด</div>
+          </div>
+          <div className="rounded-[var(--cmms-radius-lg)] border border-[var(--cmms-border)] bg-[var(--cmms-surface)] px-4 py-3">
+            <div className="text-[1.5rem] font-bold tabular-nums leading-none text-[var(--cmms-success,#16a34a)]">{visibleItems.filter((d) => d.status === "ready").length}</div>
+            <div className="mt-1 text-xs font-medium text-[var(--cmms-text-secondary)]">พร้อมใช้งาน</div>
+          </div>
+          <div className="rounded-[var(--cmms-radius-lg)] border border-[var(--cmms-border)] bg-[var(--cmms-surface)] px-4 py-3">
+            <div className="text-[1.5rem] font-bold tabular-nums leading-none text-[var(--cmms-text-primary)]">{DASHBOARD_GROUPS.filter((g) => dashboardsByGroup(g.key).some((d) => visibleItems.includes(d))).length}</div>
+            <div className="mt-1 text-xs font-medium text-[var(--cmms-text-secondary)]">กลุ่ม</div>
+          </div>
+        </div>
+
         {/* ช่องค้นหา + สรุปจำนวน */}
         <div className="relative overflow-hidden rounded-[var(--cmms-radius-xl)] border border-[var(--cmms-border)] bg-[var(--cmms-surface)] p-3.5 sm:p-4">
           <div
@@ -169,7 +185,7 @@ export default function DashboardPortalPage() {
           const accent = GROUP_ACCENT[g.key] ?? "var(--cmms-primary)";
           return (
             <section key={g.key} className="space-y-3">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5 rounded-[var(--cmms-radius)] px-3 py-2" style={{ backgroundColor: `color-mix(in srgb, ${accent} 6%, transparent)` }}>
                 <span aria-hidden="true" className="h-4 w-1 rounded-full" style={{ backgroundColor: accent }} />
                 <h2 className="text-[15px] font-semibold text-foreground">
                   {g.titleTh}
@@ -208,6 +224,7 @@ export default function DashboardPortalPage() {
                       href={item.href}
                       onClick={() => handleOpen(item)}
                       accent={accent}
+                      featured={item.tier === 1 && item.status === "ready"}
                       badge={
                         item.status === "partial" ? (
                           <span className="rounded-full bg-[var(--cmms-warning-light)] px-2 py-0.5 text-xs font-medium text-[var(--cmms-warning-dark)]">บางส่วน</span>
