@@ -15,15 +15,7 @@ import {
 
 const FREQ_KEY = "cmms_dashboard_frequent";
 
-const GROUP_IMAGE: Record<string, string> = {
-  A: "/images/dashboard/group-a.jpg",
-  B: "/images/dashboard/group-b.jpg",
-  C: "/images/dashboard/group-c.jpg",
-  D: "/images/dashboard/group-d.jpg",
-  E: "/images/dashboard/group-e.jpg",
-  F: "/images/dashboard/group-f.jpg",
-};
-
+/** สีเน้นต่อกลุ่ม (ใช้ token ของระบบทั้งหมด — ไม่มี hex) */
 const GROUP_ACCENT: Record<string, string> = {
   A: "var(--cmms-primary)",
   B: "var(--cmms-info)",
@@ -157,7 +149,7 @@ export default function DashboardPortalPage() {
               {frequentItems.map((item) => (
                 <HubCard
                   key={`freq-${item.id}`}
-                  icon={<img src={GROUP_IMAGE[item.group] ?? "/images/dashboard/group-a.jpg"} alt="" className="h-5 w-5 rounded object-cover" aria-hidden="true" />}
+                  icon={<item.icon size={20} aria-hidden="true" />}
                   title={item.titleTh}
                   description={item.descriptionTh}
                   href={item.href}
@@ -198,7 +190,7 @@ export default function DashboardPortalPage() {
                         aria-disabled="true"
                       >
                         <HubCard
-                          icon={<img src={GROUP_IMAGE[item.group] ?? "/images/dashboard/group-a.jpg"} alt="" className="h-5 w-5 rounded object-cover" aria-hidden="true" />}
+                          icon={<item.icon size={20} aria-hidden="true" />}
                           title={item.titleTh}
                           description={item.descriptionTh}
                           accent={accent}
@@ -210,7 +202,7 @@ export default function DashboardPortalPage() {
                   return (
                     <HubCard
                       key={item.id}
-                      icon={<img src={GROUP_IMAGE[item.group] ?? "/images/dashboard/group-a.jpg"} alt="" className="h-5 w-5 rounded object-cover" aria-hidden="true" />}
+                      icon={<item.icon size={20} aria-hidden="true" />}
                       title={item.titleTh}
                       description={item.descriptionTh}
                       href={item.href}
