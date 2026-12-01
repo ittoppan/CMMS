@@ -36,18 +36,23 @@ if (!function_exists('generateWorkOrderNo')) {
 if (!function_exists('saveRepairSpareParts')) {
     function saveRepairSpareParts(PDO $pdo, int $repairId, array $items, bool $replace = false): array {
         $deduct = getSettingValue('spare_deduct_stock', '1') === '1';
-        $ins = $pdo->prepare('INSERT INTO repair_spare_parts (repair_id, spare_part_id, quantity_used, unit_price) VALUES (?,?,?,?)');
+        $upsert = $pdo->prepare('
+            INSERT INTO repair_spare_parts (repair_id, spare_part_id, quantity_used, unit_price)
+            VALUES (?, ?, ?, ?) AS new
+            ON DUPLICATE KEY UPDATE
+                unit_price = (repair_spare_parts.quantity_used * repair_spare_parts.unit_price + new.quantity_used * new.unit_price) / (repair_spare_parts.quantity_used + new.quantity_used),
+                quantity_used = repair_spare_parts.quantity_used + new.quantity_used
+        ');
         $getPrice = $pdo->prepare('SELECT stock_qty, unit_price FROM spare_parts WHERE id = ?');
         $setStock = $pdo->prepare('UPDATE spare_parts SET stock_qty = ? WHERE id = ?');
-        $costParts = 0.0;
         $rows = 0;
-
-        if ($replace) {
-            $pdo->prepare('DELETE FROM repair_spare_parts WHERE repair_id = ?')->execute([$repairId]);
-        }
 
         $pdo->beginTransaction();
         try {
+            if ($replace) {
+                $pdo->prepare('DELETE FROM repair_spare_parts WHERE repair_id = ?')->execute([$repairId]);
+            }
+
             foreach ($items as $it) {
                 $spId = (int)($it['spare_part_id'] ?? 0);
                 $qty = max(0, (float)($it['quantity_used'] ?? 0));
@@ -56,13 +61,16 @@ if (!function_exists('saveRepairSpareParts')) {
                 $sp = $getPrice->fetch();
                 if (!$sp) continue;
                 $price = max(0, (float)($it['unit_price'] ?? $sp['unit_price'] ?? 0));
-                $ins->execute([$repairId, $spId, $qty, $price]);
+                $upsert->execute([$repairId, $spId, $qty, $price]);
                 $rows++;
-                $costParts += $qty * $price;
                 if ($deduct) {
                     $setStock->execute([max(0, (float)$sp['stock_qty'] - $qty), $spId]);
                 }
             }
+            $costStmt = $pdo->prepare('SELECT COALESCE(SUM(quantity_used * unit_price), 0) FROM repair_spare_parts WHERE repair_id = ?');
+            $costStmt->execute([$repairId]);
+            $costParts = round((float)$costStmt->fetchColumn(), 2);
+            $pdo->prepare('UPDATE repair SET cost_parts = ? WHERE id = ?')->execute([$costParts, $repairId]);
             $pdo->commit();
         } catch (Exception $e) {
             $pdo->rollBack();

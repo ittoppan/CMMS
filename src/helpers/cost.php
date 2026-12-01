@@ -5,7 +5,7 @@
  * ทุกหน้าจอ (dashboard / /cost / /budget / report / export) ต้องใช้สูตรจากไฟล์นี้
  * ห้ามคำนวณยอดต่างที่ (Phase 26 Do.D.) — แหล่งข้อมูลจริง:
  *   parts    = v_maintenance_cost.parts_cost   (repair_spare_parts snapshot ราคา Sage)
- *              + fallback manual เมื่อ WO มี cost_parts แต่ไม่มีรายการอะไหล่ (import/เก่า)
+ *              (strict: ไม่มี legacy fallback จาก cost_parts — ป้องกันยอดไม่ตรงกับอะไหล่)
  *   labor    = cost_labor_recorded (ถ้ากรอก) หรือ repair_time_minutes/60 × standard_labor_rate
  *              (ปิดได้: cost_labor_enabled=0)
  *   external = cost_outsource_recorded (บันทึกในใบสั่งซ่อม — wo_response)
@@ -61,13 +61,13 @@ function cost_money($v): float {
 /* ── SQL fragment ของคอมโพเนนต์ต้นทุน (ใช้กับ v_maintenance_cost alias r) ── */
 
 /**
- * คืน [ 'parts' => sql, 'manual' => sql, 'labor' => sql, 'external' => sql, 'total' => sql ]
+ * คืน [ 'parts' => sql, 'labor' => sql, 'external' => sql, 'total' => sql ]
  * คอมโพเนนต์คำนวณจากคอลัมน์จริงของ view (ห้ามแก้ที่อื่น)
  */
 function cost_comp_sql(PDO $pdo, string $r = 'r'): array {
     $cfg = cost_config($pdo);
-    $parts = "({$r}.parts_cost + IF({$r}.parts_lines = 0 AND {$r}.cost_parts_snapshot > 0, {$r}.cost_parts_snapshot, 0))";
-    $manual = "IF({$r}.parts_lines = 0 AND {$r}.cost_parts_snapshot > 0, {$r}.cost_parts_snapshot, 0)";
+    // Strict parts-source rule: parts cost comes only from repair_spare_parts rows (parts_cost).
+    $parts = "{$r}.parts_cost";
     if ($cfg['labor_enabled'] && $cfg['labor_rate'] > 0) {
         $rate = sprintf('%.2f', $cfg['labor_rate']);
         $labor = "IF({$r}.cost_labor_recorded > 0, {$r}.cost_labor_recorded, IF({$r}.repair_time_minutes > 0, {$r}.repair_time_minutes / 60.0 * {$rate}, 0))";
@@ -78,7 +78,6 @@ function cost_comp_sql(PDO $pdo, string $r = 'r'): array {
     $total = "(($parts) + ($labor) + ($external))";
     return [
         'parts'    => $parts,
-        'manual'   => $manual,
         'labor'    => $labor,
         'external' => $external,
         'total'    => $total,
@@ -168,21 +167,33 @@ function cost_wo_parts(PDO $pdo, int $woId): array {
     ];
 }
 
-/** รายละเอียดต้นทุนของใบสั่งซ่อมเดียว (พร้อม flag Not Available ของแต่ละคอมโพเนนต์) */
-function cost_wo_breakdown(PDO $pdo, int $woId): array {
-    $cfg = cost_config($pdo);
-    $st = $pdo->prepare("SELECT * FROM v_maintenance_cost WHERE repair_id = ?");
-    $st->execute([$woId]);
-    $row = $st->fetch(PDO::FETCH_ASSOC);
-    if (!$row) {
-        throw new DomainException('ไม่พบใบสั่งซ่อมนี้');
+/**
+ * คอมโพเนนต์ต้นทุนจากแถว v_maintenance_cost (หรือแถว repair ที่มี parts_*)
+ * ใช้สูตรเดียวกับ cost_wo_breakdown() — API อื่นที่แสดงยอดต้นทุนต้องเรียกฟังก์ชันนี้
+ * ห้ามคำนวณ parts/labor/external ซ้ำเอง
+ */
+function cost_breakdown_from_row(PDO $pdo, array $row, ?array $parts = null, ?array $cfg = null): array {
+    $cfg = $cfg ?? cost_config($pdo);
+
+    if ($parts === null) {
+        $parts = [
+            'lines' => [],
+            'total' => $row['parts_cost'] ?? 0,
+            'lines_count' => (int)($row['parts_lines'] ?? 0),
+            'missing_price_lines' => (int)($row['parts_missing_price'] ?? 0),
+        ];
     }
-    $parts = cost_wo_parts($pdo, $woId);
-    $partsValue = $parts['total'];
+    $parts = [
+        'lines' => $parts['lines'] ?? [],
+        'total' => cost_money($parts['total'] ?? 0),
+        'lines_count' => (int)($parts['lines_count'] ?? 0),
+        'missing_price_lines' => (int)($parts['missing_price_lines'] ?? 0),
+        'available' => (bool)($parts['available'] ?? (($parts['missing_price_lines'] ?? 0) === 0)),
+    ];
 
     // labor
-    $minutes = (float)$row['repair_time_minutes'];
-    $laborRecorded = (float)$row['cost_labor_recorded'];
+    $minutes = (float)($row['repair_time_minutes'] ?? 0);
+    $laborRecorded = (float)($row['cost_labor_recorded'] ?? $row['cost_labor'] ?? 0);
     if ($cfg['labor_enabled'] && $cfg['labor_rate'] > 0) {
         $laborValue = $laborRecorded > 0 ? $laborRecorded : ($minutes > 0 ? ($minutes / 60.0) * $cfg['labor_rate'] : 0.0);
         $labor = [
@@ -199,8 +210,8 @@ function cost_wo_breakdown(PDO $pdo, int $woId): array {
     }
 
     // external
-    $externalValue = (float)$row['cost_outsource_recorded'];
-    $outsourceBy = trim((string)$row['outsource_by']);
+    $externalValue = (float)($row['cost_outsource_recorded'] ?? $row['cost_outsource'] ?? 0);
+    $outsourceBy = trim((string)($row['outsource_by'] ?? ''));
     if ($externalValue > 0) {
         $external = ['value' => cost_money($externalValue), 'available' => true, 'reason' => [], 'outsource_by' => $outsourceBy];
     } elseif ($outsourceBy !== '') {
@@ -212,11 +223,34 @@ function cost_wo_breakdown(PDO $pdo, int $woId): array {
     // other — ยังไม่มีแหล่งข้อมูล (documented) → Not Available เสมอ
     $other = ['value' => 0.0, 'available' => false, 'reason' => ['other_cost_not_recorded']];
 
-    $totalValue = $partsValue + $labor['value'] + $externalValue;
+    $totalValue = $parts['total'] + $labor['value'] + $externalValue;
     $unavailable = [];
     foreach (['parts' => $parts['available'], 'labor' => $labor['available'], 'external' => $external['available'], 'other' => $other['available']] as $k => $ok) {
         if (!$ok) $unavailable[] = $k;
     }
+
+    return [
+        'parts' => $parts,
+        'labor' => $labor,
+        'external' => $external,
+        'other' => $other,
+        'total' => cost_money($totalValue),
+        'unavailable_components' => $unavailable,
+        'unavailable' => count($unavailable) > 0,
+    ];
+}
+
+/** รายละเอียดต้นทุนของใบสั่งซ่อมเดียว (พร้อม flag Not Available ของแต่ละคอมโพเนนต์) */
+function cost_wo_breakdown(PDO $pdo, int $woId): array {
+    $cfg = cost_config($pdo);
+    $st = $pdo->prepare("SELECT * FROM v_maintenance_cost WHERE repair_id = ?");
+    $st->execute([$woId]);
+    $row = $st->fetch(PDO::FETCH_ASSOC);
+    if (!$row) {
+        throw new DomainException('ไม่พบใบสั่งซ่อมนี้');
+    }
+    $parts = cost_wo_parts($pdo, $woId);
+    $breakdown = cost_breakdown_from_row($pdo, $row, $parts, $cfg);
 
     return [
         'repair_id' => (int)$row['repair_id'],
@@ -235,13 +269,13 @@ function cost_wo_breakdown(PDO $pdo, int $woId): array {
             'labor_enabled' => $cfg['labor_enabled'],
             'currency_symbol' => $cfg['currency_symbol'],
         ],
-        'parts' => $parts,
-        'labor' => $labor,
-        'external' => $external,
-        'other' => $other,
-        'total' => cost_money($totalValue),
-        'unavailable_components' => $unavailable,
-        'unavailable' => count($unavailable) > 0,
+        'parts' => $breakdown['parts'],
+        'labor' => $breakdown['labor'],
+        'external' => $breakdown['external'],
+        'other' => $breakdown['other'],
+        'total' => $breakdown['total'],
+        'unavailable_components' => $breakdown['unavailable_components'],
+        'unavailable' => $breakdown['unavailable'],
     ];
 }
 
@@ -260,7 +294,6 @@ function cost_summary(PDO $pdo, array $opts): array {
         SUM(CASE WHEN completed_at IS NOT NULL OR status = 'completed' OR status = 'closed' THEN 1 ELSE 0 END) AS wo_completed,
         SUM(CASE WHEN {$c['total']} > 0 THEN 1 ELSE 0 END)     AS wo_with_cost,
         SUM({$c['parts']})                                     AS parts,
-        SUM({$c['manual']})                                    AS parts_manual,
         SUM({$c['labor']})                                     AS labor,
         SUM({$c['external']})                                  AS external,
         SUM({$c['total']})                                     AS total,
@@ -278,7 +311,6 @@ function cost_summary(PDO $pdo, array $opts): array {
 
     $woCount = (int)$a['wo_count'];
     $parts = cost_money($a['parts'] ?? 0);
-    $partsManual = cost_money($a['parts_manual'] ?? 0);
     $labor = cost_money($a['labor'] ?? 0);
     $external = cost_money($a['external'] ?? 0);
     $total = cost_money($a['total'] ?? 0);
@@ -293,8 +325,6 @@ function cost_summary(PDO $pdo, array $opts): array {
         'wo_completed' => (int)$a['wo_completed'],
         'wo_with_cost' => (int)$a['wo_with_cost'],
         'parts' => $parts,
-        'parts_from_spare_usage' => cost_money($parts - $partsManual),
-        'parts_from_manual_record' => $partsManual,
         'labor' => $labor,
         'external' => $external,
         'other' => 0.0,
@@ -350,7 +380,6 @@ function cost_trend(PDO $pdo, array $opts, ?array $range = null): array {
         YEAR(r.created_at) AS y, MONTH(r.created_at) AS m,
         COUNT(*) AS wo_count,
         SUM({$c['parts']}) AS parts,
-        SUM({$c['manual']}) AS parts_manual,
         SUM({$c['labor']}) AS labor,
         SUM({$c['external']}) AS external,
         SUM({$c['total']}) AS total

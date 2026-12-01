@@ -16,6 +16,7 @@ require_once __DIR__ . '/../../../src/auth.php';
 require_once __DIR__ . '/../../../src/helpers/roles.php';
 require_once __DIR__ . '/../../../src/helpers/sage300.php';
 require_once __DIR__ . '/../../../src/helpers/idempotency.php';
+require_once __DIR__ . '/../../../src/helpers/spare_issue.php';
 header('Content-Type: application/json; charset=utf-8');
 session_start();
 
@@ -133,15 +134,21 @@ requireLogin($pdo);
                        (rsp.quantity_used * rsp.unit_price) AS total_cost, rsp.created_at,
                        sp.stock_qty, sp.reserved_qty, sp.last_synced_at,
                        sp.code AS spare_code, sp.name AS spare_name, sp.image_url AS spare_image_url,
-                       siri.issued_qty, siri.returned_qty, sir.status AS request_status, sir.id AS request_id, sir.sage_doc_no
+                       sir.issued_qty, sir.returned_qty, sir.status AS request_status, sir.request_id AS request_id, sir.sage_doc_no
                 FROM repair_spare_parts rsp
                 LEFT JOIN spare_parts sp ON sp.id = rsp.spare_part_id
-                LEFT JOIN spare_issue_request_items siri ON siri.spare_part_id = rsp.spare_part_id
-                LEFT JOIN spare_issue_requests sir ON sir.id = siri.request_id AND sir.work_order_id = rsp.repair_id
+                LEFT JOIN (
+                    SELECT siri.spare_part_id, sir.work_order_id, siri.issued_qty, siri.returned_qty,
+                           sir.status, sir.technician_id, sir.id AS request_id, sir.sage_doc_no,
+                           ROW_NUMBER() OVER (PARTITION BY sir.work_order_id, siri.spare_part_id ORDER BY sir.id DESC, siri.id DESC) AS rn
+                    FROM spare_issue_request_items siri
+                    JOIN spare_issue_requests sir ON sir.id = siri.request_id
+                    WHERE sir.work_order_id = ?
+                ) sir ON sir.spare_part_id = rsp.spare_part_id AND sir.work_order_id = rsp.repair_id AND sir.rn = 1
                 WHERE rsp.repair_id = ?
                 ORDER BY rsp.created_at DESC, rsp.id DESC
             ");
-            $stmt->execute([$woId]);
+            $stmt->execute([$woId, $woId]);
             $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
             foreach ($rows as &$r) {
                 $r['quantity_used'] = (float)$r['quantity_used'];
@@ -151,6 +158,13 @@ requireLogin($pdo);
                 $r['item_code'] = $r['sage_item_code'] ?: ($r['spare_code'] ?: ($r['spare_part_id'] ? '#' . $r['spare_part_id'] : '-'));
                 $r['item_description'] = $r['item_description'] ?: $r['spare_name'];
                 $r['image_url'] = $r['image_url'] ?? $r['spare_image_url'];
+                $unissued = (float)($r['issued_qty'] ?? 0) <= 0
+                    && !in_array((string)($r['request_status'] ?? ''), ['Issued', 'Returned', 'partial'], true);
+                $techId = isset($r['technician_id']) ? (int)$r['technician_id'] : 0;
+                $userId = (int)($_SESSION['user_id'] ?? 0);
+                $owned = canIssue() || ($userId > 0 && $techId === $userId)
+                    || isRepairAssignee($pdo, $woId);
+                $r['can_remove'] = $unissued && $owned;
             }
             echo json_encode(['success' => true, 'work_order_id' => $woId, 'stock_source_label' => 'Stock from Sage 300', 'parts' => $rows]);
             exit;
@@ -236,18 +250,17 @@ requireLogin($pdo);
                             ->execute([$woId, (int)$part['id'], $qty, $price, $itemCode, $part['name'], $part['unit'] ?: 'pcs']);
                     }
 
-                    // upsert request item (Pending Issue) — ต่อยอดยอดเดิม
-                    $exi = $pdo->prepare("SELECT id, qty FROM spare_issue_request_items WHERE request_id = ? AND spare_part_id = ?");
-                    $exi->execute([$reqId, (int)$part['id']]);
-                    $rowI = $exi->fetch(PDO::FETCH_ASSOC);
-                    if ($rowI) {
-                        $pdo->prepare("UPDATE spare_issue_request_items SET qty = qty + ?, part_code = ?, part_name = ?, unit = ?, unit_price = ?, stock_qty_at_request = ? WHERE id = ?")
-                            ->execute([$qty, $itemCode, $part['name'], $part['unit'] ?: 'pcs', $price, (float)$part['stock_qty'], (int)$rowI['id']]);
-                    } else {
-                        $pdo->prepare("INSERT INTO spare_issue_request_items (request_id, spare_part_id, part_code, part_name, qty, unit, unit_price, stock_qty_at_request)
-                                       VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
-                            ->execute([$reqId, (int)$part['id'], $itemCode, $part['name'], $qty, $part['unit'] ?: 'pcs', $price, (float)$part['stock_qty']]);
-                    }
+                    // upsert request item (Pending Issue) — atomic, protected by uk_siri_request_part
+                    $pdo->prepare("INSERT INTO spare_issue_request_items (request_id, spare_part_id, part_code, part_name, qty, unit, unit_price, stock_qty_at_request)
+                                   VALUES (?, ?, ?, ?, ?, ?, ?, ?) AS new
+                                   ON DUPLICATE KEY UPDATE
+                                     qty = spare_issue_request_items.qty + new.qty,
+                                     part_code = new.part_code,
+                                     part_name = new.part_name,
+                                     unit = new.unit,
+                                     unit_price = new.unit_price,
+                                     stock_qty_at_request = new.stock_qty_at_request")
+                        ->execute([$reqId, (int)$part['id'], $itemCode, $part['name'], $qty, $part['unit'] ?: 'pcs', $price, (float)$part['stock_qty']]);
                     $added[] = ['item_code' => $itemCode, 'description' => $part['name'], 'qty' => $qty, 'available' => max(0, (float)$part['stock_qty'] - (float)$part['reserved_qty'])];
                 }
                 // recalc totals
@@ -272,61 +285,45 @@ requireLogin($pdo);
         }
 
         if ($action === 'remove') {
-            requireRole(canIssue(), 'เฉพาะคลัง/หัวหน้างานที่ลบรายการอะไหล่ได้');
             $id = (int)($data['id'] ?? 0);
             if (!$id) { http_response_code(400); echo json_encode(['error' => 'Missing id']); exit; }
             $row = $pdo->prepare("SELECT rsp.repair_id, rsp.spare_part_id FROM repair_spare_parts rsp WHERE rsp.id = ?");
             $row->execute([$id]);
             $rs = $row->fetch(PDO::FETCH_ASSOC);
             if (!$rs) { http_response_code(404); echo json_encode(['error' => 'Not found']); exit; }
-            $issued = $pdo->prepare("SELECT SUM(issued_qty) FROM spare_issue_request_items WHERE spare_part_id = ? AND request_id IN (SELECT id FROM spare_issue_requests WHERE work_order_id = ?)");
-            $issued->execute([(int)$rs['spare_part_id'], (int)$rs['repair_id']]);
-            if ((float)$issued->fetchColumn() > 0) { http_response_code(400); echo json_encode(['error' => 'จ่ายของแล้วไม่สามารถลบรายการได้']); exit; }
-
-            $pdo->beginTransaction();
-            try {
-                $pdo->prepare("DELETE FROM repair_spare_parts WHERE id = ?")->execute([$id]);
-                // เอารายการในใบเบิก Pending ออกด้วย + คำนวณยอดใหม่ (ลบใบเบิกถ้าไม่มีรายการเหลือ)
-                $repairId = (int)$rs['repair_id'];
-                $reqIds = $pdo->prepare("SELECT id FROM spare_issue_requests WHERE work_order_id = ? AND status IN ('pending','Requested')");
-                $reqIds->execute([(int)$rs['repair_id']]);
-                foreach ($reqIds->fetchAll(PDO::FETCH_COLUMN) as $rid) {
-                    $pdo->prepare("DELETE FROM spare_issue_request_items WHERE request_id = ? AND spare_part_id = ? AND IFNULL(issued_qty,0) = 0")
-                        ->execute([(int)$rid, (int)$rs['spare_part_id']]);
-                    $total = $pdo->prepare("SELECT SUM(qty), SUM(qty*unit_price), COUNT(*) FROM spare_issue_request_items WHERE request_id = ?");
-                    $total->execute([(int)$rid]);
-                    $tt = $total->fetch(PDO::FETCH_NUM);
-                    if ((int)$tt[2] === 0) {
-                        $pdo->prepare("DELETE FROM spare_issue_requests WHERE id = ?")->execute([(int)$rid]);
-                    } else {
-                        $pdo->prepare("UPDATE spare_issue_requests SET total_qty = ?, total_value = ? WHERE id = ?")->execute([(float)$tt[0], (float)$tt[1], (int)$rid]);
-                    }
-                }
-                // Roll-up: sync repair.cost_parts snapshot after removal (Phase 26 cost model)
-                $pdo->prepare("UPDATE repair SET cost_parts = (SELECT COALESCE(SUM(quantity_used * unit_price), 0) FROM repair_spare_parts WHERE repair_id = ?) WHERE id = ?")
-                    ->execute([$repairId, $repairId]);
-                $pdo->commit();
-            } catch (Exception $e) {
-                $pdo->rollBack();
-                api_safe_catch($e);
+            $repairId = (int)$rs['repair_id'];
+            $res = removeRepairSparePart(
+                $pdo, $id,
+                (int)($_SESSION['user_id'] ?? 0),
+                canIssue()
+            );
+            http_response_code($res['http']);
+            if (!$res['ok']) {
+                echo json_encode(['error' => $res['error']], JSON_UNESCAPED_UNICODE);
+                exit;
             }
-            echo json_encode(['success' => true, 'message' => 'ลบรายการอะไหล่ออกจากใบสั่งซ่อมแล้ว']);
+            echo json_encode(['success' => true, 'message' => 'ลบรายการอะไหล่ออกจากใบสั่งซ่อมแล้ว'], JSON_UNESCAPED_UNICODE);
             exit;
         }
 
         if ($action === 'set_qty') {
             $id = (int)($data['id'] ?? 0);
+            $woId = (int)($data['work_order_id'] ?? 0);
             $qty = (float)($data['qty'] ?? 0);
-            if (!$id || $qty <= 0) { http_response_code(400); echo json_encode(['error' => 'Missing id or qty']); exit; }
-            $pdo->prepare("UPDATE repair_spare_parts SET quantity_used = ? WHERE id = ?")->execute([$qty, $id]);
-            $row = $pdo->prepare("SELECT repair_id FROM repair_spare_parts WHERE id = ?");
-            $row->execute([$id]);
-            $rid2 = (int)($row->fetchColumn() ?: 0);
-            if ($rid2) {
-                $pdo->prepare("UPDATE repair SET cost_parts = (SELECT COALESCE(SUM(quantity_used * unit_price), 0) FROM repair_spare_parts WHERE repair_id = ?) WHERE id = ?")
-                    ->execute([$rid2, $rid2]);
+
+            $res = setRepairSparePartQty($pdo, $id, $qty, $woId);
+            http_response_code($res['http']);
+            if (!$res['ok']) {
+                echo json_encode(['error' => $res['error']], JSON_UNESCAPED_UNICODE);
+                exit;
             }
-            echo json_encode(['success' => true, 'message' => 'อัปเดตจำนวนเรียบร้อย']);
+            echo json_encode([
+                'success' => true,
+                'message' => 'อัปเดตจำนวนเรียบร้อย',
+                'request_id' => $res['request_id'],
+                'total_qty' => $res['total_qty'],
+                'total_value' => $res['total_value'],
+            ], JSON_UNESCAPED_UNICODE);
             exit;
         }
 

@@ -18,6 +18,15 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Alert } from "@/components/ui/alert";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { PageHeader } from "@/components/layout";
 import { useTvRotate } from "@/lib/use-tv-rotate";
 
@@ -28,6 +37,7 @@ interface WorkloadApiRow {
   avatar?: string | null;
   avatar_legacy?: string | null;
   open_count: number;
+  waiting_parts_count?: number;
   overdue_count: number;
   active_count: number;
   due_7d_count: number;
@@ -37,11 +47,24 @@ interface WorkloadApiRow {
 
 interface WorkloadSummary {
   total_open: number;
+  total_waiting_parts: number;
   total_overdue: number;
   total_urgent: number;
   unassigned: number;
   technicians: number;
   done_7d: number;
+}
+
+interface WorkloadCrew {
+  id: number;
+  code?: string;
+  name_th?: string;
+  name_en?: string;
+  member_count: number;
+  member_ids: number[];
+  open_count: number;
+  waiting_parts_count: number;
+  overdue_count: number;
 }
 
 interface RepairRow {
@@ -67,12 +90,27 @@ interface TechCard {
   name: string;
   avatar: string;
   openCount: number;
+  waitingPartsCount: number;
   overdueCount: number;
   activeCount: number;
   due7dCount: number;
   done7dCount: number;
   urgentCount: number;
   jobs: RepairRow[];
+}
+
+const EMPTY_SUMMARY: WorkloadSummary = {
+  total_open: 0,
+  total_waiting_parts: 0,
+  total_overdue: 0,
+  total_urgent: 0,
+  unassigned: 0,
+  technicians: 0,
+  done_7d: 0,
+};
+
+function crewLabel(crew: WorkloadCrew) {
+  return crew.name_th || crew.name_en || crew.code || `ทีม #${crew.id}`;
 }
 
 function normalizeAvatarPath(v?: string | null) {
@@ -229,22 +267,45 @@ function jobTone(status?: string | null, prio?: string | null): "down" | "warn" 
   return "idle";
 }
 
+function SupervisorMetric({
+  label,
+  total,
+  tech,
+  metric,
+  emptyLabel,
+}: {
+  label: string;
+  total: number;
+  tech: TechCard | null;
+  metric: "openCount" | "overdueCount" | "waitingPartsCount";
+  emptyLabel: string;
+}) {
+  const count = tech ? tech[metric] : 0;
+  const detail = tech ? `${tech.name} · ${count} งาน` : total > 0 ? "ยังไม่มอบหมาย" : emptyLabel;
+  return (
+    <div className="rounded-lg border border-[var(--cmms-border)] bg-white px-3 py-2">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="text-xs font-medium text-[var(--cmms-text-secondary)]">{label}</span>
+        <span className="text-lg font-bold tabular-nums">{total}</span>
+      </div>
+      <p className="mt-0.5 truncate text-xs text-[var(--cmms-text-muted)]" title={detail}>
+        {detail}
+      </p>
+    </div>
+  );
+}
+
 export default function WorkloadPage() {
   const hero = usePageHero("repair/workload");
   /* โหมดจอ TV: สลับหน้าแดชบอร์ดอัตโนมัติ (ปิดได้ด้วย ?tv=0) */
   const tv = useTvRotate();
   const [rows, setRows] = useState<WorkloadApiRow[]>([]);
   const [jobs, setJobs] = useState<RepairRow[]>([]);
-  const [summary, setSummary] = useState<WorkloadSummary>({
-    total_open: 0,
-    total_overdue: 0,
-    total_urgent: 0,
-    unassigned: 0,
-    technicians: 0,
-    done_7d: 0,
-  });
+  const [summary, setSummary] = useState<WorkloadSummary>(EMPTY_SUMMARY);
+  const [crews, setCrews] = useState<WorkloadCrew[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [scope, setScope] = useState("all");
 
   const fetchWorkload = useCallback(async () => {
     setLoading(true);
@@ -259,16 +320,8 @@ export default function WorkloadPage() {
 
       if (wJson.status === "success") {
         setRows(Array.isArray(wJson.data) ? wJson.data : []);
-        setSummary(
-          wJson.summary || {
-            total_open: 0,
-            total_overdue: 0,
-            total_urgent: 0,
-            unassigned: 0,
-            technicians: 0,
-            done_7d: 0,
-          }
-        );
+        setCrews(Array.isArray(wJson.crews) ? wJson.crews : []);
+        setSummary({ ...EMPTY_SUMMARY, ...(wJson.summary || {}) });
       } else {
         setError(wJson.message || "ไม่สามารถโหลดภาระงานได้");
       }
@@ -313,6 +366,7 @@ export default function WorkloadPage() {
         name: r.full_name || `ผู้ใช้ #${uid}`,
         avatar: fromWorkload || fromJobs,
         openCount: Number(r.open_count || 0),
+        waitingPartsCount: Number(r.waiting_parts_count || 0),
         overdueCount: Number(r.overdue_count || 0),
         activeCount: Number(r.active_count || 0),
         due7dCount: Number(r.due_7d_count || 0),
@@ -332,6 +386,63 @@ export default function WorkloadPage() {
     });
     return cards;
   }, [rows, jobs]);
+
+  const techOptions = useMemo(() => techCards.filter((tech) => tech.userId > 0), [techCards]);
+
+  useEffect(() => {
+    if (scope === "all") return;
+    const crewId = scope.startsWith("crew:") ? Number(scope.slice(5)) : 0;
+    const valid = crewId > 0
+      ? crews.some((crew) => crew.id === crewId)
+      : techOptions.some((tech) => String(tech.userId) === scope);
+    if (!valid) setScope("all");
+  }, [scope, techOptions, crews]);
+
+  const scopedCrew = scope.startsWith("crew:")
+    ? crews.find((crew) => `crew:${crew.id}` === scope) || null
+    : null;
+  const scopedTech = scope === "all" || scopedCrew
+    ? null
+    : techCards.find((tech) => String(tech.userId) === scope) || null;
+  const scopedTotals = scopedTech
+    ? {
+        total_open: scopedTech.openCount,
+        total_overdue: scopedTech.overdueCount,
+        total_waiting_parts: scopedTech.waitingPartsCount,
+      }
+    : scopedCrew
+    ? {
+        total_open: scopedCrew.open_count,
+        total_overdue: scopedCrew.overdue_count,
+        total_waiting_parts: scopedCrew.waiting_parts_count,
+      }
+    : summary;
+
+  // Deterministic supervisor brief from the same workload counts — no AI/LLM call.
+  const supervisorBrief = useMemo(() => {
+    const crewMemberIds = scopedCrew ? new Set(scopedCrew.member_ids) : null;
+    const assigned = techCards.filter((tech) => {
+      if (tech.userId <= 0) return false;
+      if (crewMemberIds) return crewMemberIds.has(tech.userId);
+      return scope === "all" || String(tech.userId) === scope;
+    });
+    const topBy = (getCount: (tech: TechCard) => number) =>
+      assigned.reduce<TechCard | null>((best, tech) => {
+        const count = getCount(tech);
+        if (count <= 0) return best;
+        if (!best) return tech;
+        const diff = count - getCount(best);
+        if (diff !== 0) return diff > 0 ? tech : best;
+        const byName = tech.name.localeCompare(best.name, "th");
+        if (byName !== 0) return byName < 0 ? tech : best;
+        return tech.userId < best.userId ? tech : best;
+      }, null);
+    return {
+      topOpen: topBy((tech) => tech.openCount),
+      topOverdue: topBy((tech) => tech.overdueCount),
+      topWaiting: topBy((tech) => tech.waitingPartsCount),
+    };
+  }, [techCards, scope, scopedCrew]);
 
   return (
     <div className="space-y-6">
@@ -382,7 +493,7 @@ export default function WorkloadPage() {
         <Card className="cmms-kpi-card blue">
           <CardContent className="space-y-2">
             <div className="flex items-center gap-2">
-              <AndonLamp status="idle" size="sm" />
+              <AndonLamp status="idle" size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">ช่างที่มีงาน</span>
             </div>
             <div className="cmms-kpi-value">
@@ -394,7 +505,7 @@ export default function WorkloadPage() {
         <Card className="cmms-kpi-card amber">
           <CardContent className="space-y-2">
             <div className="flex items-center gap-2">
-              <AndonLamp status="warn" size="sm" />
+              <AndonLamp status="warn" size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">งานค้างทั้งหมด</span>
             </div>
             <div className="cmms-kpi-value">
@@ -406,7 +517,7 @@ export default function WorkloadPage() {
         <Card className="cmms-kpi-card cyan">
           <CardContent className="space-y-2">
             <div className="flex items-center gap-2">
-              <AndonLamp status="idle" size="sm" />
+              <AndonLamp status="idle" size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">ยังไม่มอบหมายช่าง</span>
             </div>
             <div className="cmms-kpi-value">
@@ -418,7 +529,7 @@ export default function WorkloadPage() {
         <Card className="cmms-kpi-card red">
           <CardContent className="space-y-2">
             <div className="flex items-center gap-2">
-              <AndonLamp status="down" size="sm" />
+              <AndonLamp status="down" size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">เกินกำหนด</span>
             </div>
             <div className="cmms-kpi-value">
@@ -430,7 +541,7 @@ export default function WorkloadPage() {
         <Card className="cmms-kpi-card red">
           <CardContent className="space-y-2">
             <div className="flex items-center gap-2">
-              <AndonLamp status="warn" size="sm" />
+              <AndonLamp status="warn" size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">ด่วน / วิกฤต</span>
             </div>
             <div className="cmms-kpi-value">
@@ -442,7 +553,7 @@ export default function WorkloadPage() {
         <Card className="cmms-kpi-card green">
           <CardContent className="space-y-2">
             <div className="flex items-center gap-2">
-              <AndonLamp status="ok" size="sm" />
+              <AndonLamp status="ok" size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">ปิดงาน 7 วันล่าสุด</span>
             </div>
             <div className="cmms-kpi-value">
@@ -452,6 +563,81 @@ export default function WorkloadPage() {
           </CardContent>
         </Card>
       </div>
+
+      {!loading && techCards.length > 0 && summary.total_open > 0 && (
+        <Card className="border-[var(--cmms-border)]">
+          <CardContent className="space-y-3 py-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 className="text-sm font-semibold">สรุปภาระงานสำหรับหัวหน้างาน</h2>
+                <p className="text-xs text-[var(--cmms-text-muted)]">
+                  {scopedTech
+                    ? `เฉพาะ ${scopedTech.name} · งานค้าง เกินกำหนด และรออะไหล่`
+                    : scopedCrew
+                    ? `เฉพาะทีม ${crewLabel(scopedCrew)} · ${scopedCrew.member_count} คน · งานค้าง เกินกำหนด และรออะไหล่`
+                    : `ทั้งหมด · จัดอันดับจากงานค้าง เกินกำหนด และรออะไหล่ · ยังไม่มอบหมาย ${summary.unassigned} งาน`}
+                </p>
+              </div>
+              <div className="w-full sm:w-64">
+                <label htmlFor="workload-summary-scope" className="mb-1 block text-xs font-medium text-[var(--cmms-text-secondary)]">
+                  ขอบเขตสรุป
+                </label>
+                <Select value={scope} onValueChange={setScope}>
+                  <SelectTrigger id="workload-summary-scope" aria-label="ขอบเขตสรุปภาระงาน">
+                    <SelectValue placeholder="เลือกขอบเขต" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">ทั้งหมด</SelectItem>
+                    {crews.length > 0 && (
+                      <SelectGroup>
+                        <SelectLabel>ทีม</SelectLabel>
+                        {crews.map((crew) => (
+                          <SelectItem key={`crew-${crew.id}`} value={`crew:${crew.id}`}>
+                            ทีม: {crewLabel(crew)}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    )}
+                    {techOptions.length > 0 && (
+                      <SelectGroup>
+                        <SelectLabel>ช่าง</SelectLabel>
+                        {techOptions.map((tech) => (
+                          <SelectItem key={tech.userId} value={String(tech.userId)}>
+                            {tech.name}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    )}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-3">
+              <SupervisorMetric
+                label="งานค้าง"
+                total={scopedTotals.total_open}
+                tech={supervisorBrief.topOpen}
+                metric="openCount"
+                emptyLabel="ไม่มีงานค้าง"
+              />
+              <SupervisorMetric
+                label="เกินกำหนด"
+                total={scopedTotals.total_overdue}
+                tech={supervisorBrief.topOverdue}
+                metric="overdueCount"
+                emptyLabel="ไม่มีงานเกินกำหนด"
+              />
+              <SupervisorMetric
+                label="รออะไหล่"
+                total={scopedTotals.total_waiting_parts}
+                tech={supervisorBrief.topWaiting}
+                metric="waitingPartsCount"
+                emptyLabel="ไม่มีงานรออะไหล่"
+              />
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Technician dashboard cards */}
       <div className="flex items-center gap-2">
@@ -503,18 +689,6 @@ export default function WorkloadPage() {
                       )}
                     </div>
                   </div>
-                  {tech.userId > 0 && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        const q = encodeURIComponent(`สรุปงานค้างของช่าง ${tech.name}`);
-                        window.location.href = `/ai-assistant?ask=${q}&technician_id=${tech.userId}`;
-                      }}
-                    >
-                      AI สรุป
-                    </Button>
-                  )}
                   <AndonLamp
                     status={tech.overdueCount > 0 ? "down" : tech.openCount > 0 ? "warn" : "ok"}
                     size="sm"

@@ -251,7 +251,7 @@ try {
             if ($rejectedClientClaim || ($owner['source'] === 'none' && $owner['reason'] !== '')) {
                 error_log('[repair.php] owner claim rejected: ' . $owner['reason'] . ' ip=' . ($_SERVER['REMOTE_ADDR'] ?? ''));
             }
-            $allowed = ['work_order_no', 'asset_id', 'assigned_to', 'created_by', 'priority', 'status', 'title', 'description', 'failure_report', 'diagnosis', 'resolution', 'downtime_start', 'downtime_end', 'downtime_minutes', 'cost_parts', 'cost_labor', 'cost_outsource', 'notes', 'repair_type_id', 'failure_code_id', 'repair_code_id', 'work_zone_id', 'location_id', 'department_id', 'safety_related', 'product_lot_no', 'machine_status', 'production_line_status', 'estimated_completion_date', 'actual_start_at', 'acknowledged_at', 'root_cause', 'solution', 'rejection_reason_id', 'rejection_note', 'before_image_path', 'after_image_path', 'receiver_name', 'receiver_signature_path', 'reporter_phone', 'reporter_email', 'office', 'completed_at', 'contaminate_checking', 'outsource_by', 'requested_parts', 'video_path', 'attachment_path'];
+            $allowed = ['work_order_no', 'asset_id', 'assigned_to', 'created_by', 'priority', 'status', 'title', 'description', 'failure_report', 'diagnosis', 'resolution', 'downtime_start', 'downtime_end', 'downtime_minutes', 'cost_labor', 'cost_outsource', 'notes', 'repair_type_id', 'failure_code_id', 'repair_code_id', 'work_zone_id', 'location_id', 'department_id', 'safety_related', 'product_lot_no', 'machine_status', 'production_line_status', 'estimated_completion_date', 'actual_start_at', 'acknowledged_at', 'root_cause', 'solution', 'rejection_reason_id', 'rejection_note', 'before_image_path', 'after_image_path', 'receiver_name', 'receiver_signature_path', 'reporter_phone', 'reporter_email', 'office', 'completed_at', 'contaminate_checking', 'outsource_by', 'requested_parts', 'video_path', 'attachment_path'];
             // ---- บังคับผลตรวจการปนเปื้อนก่อนปิดงานซ่อม (โรงงานอาหาร — กันลืมตรวจ) ----
             $closingNow = (isset($data['status']) && strtolower((string)$data['status']) === 'completed') || isset($data['completed_at']);
             if ($closingNow) {
@@ -285,10 +285,7 @@ try {
             // ---- อะไหล่ที่ใช้ซ่อม (ใบเบิกจากใบซ่อม) — ตัดสต็อก + ผูก repair_spare_parts ----
             if (!empty($data['spare_parts']) && is_array($data['spare_parts'])) {
                 try {
-                    $r = saveRepairSpareParts($pdo, $newId, $data['spare_parts']);
-                    if (!empty($r['cost_parts'])) {
-                        $pdo->prepare('UPDATE repair SET cost_parts = ? WHERE id = ?')->execute([$r['cost_parts'], $newId]);
-                    }
+                    saveRepairSpareParts($pdo, $newId, $data['spare_parts']);
                     $pdo->prepare("UPDATE repair SET spare_approval_status = 'pending', spare_approved_by = NULL, spare_approved_at = NULL WHERE id = ?")->execute([$newId]);
                 } catch (Exception $e) {
                     error_log('[repair.php] spare_parts failed: ' . pii_mask_text($e->getMessage()));
@@ -669,7 +666,7 @@ try {
                 echo json_encode(['error' => 'ต้องระบุเวลาคาดเสร็จ (estimated_completion_date) ก่อนจ่ายงาน', 'code' => 'SLA_DUE_REQUIRED'], JSON_UNESCAPED_UNICODE);
                 exit;
             }
-            $allowed = ['work_order_no', 'asset_id', 'assigned_to', 'priority', 'status', 'title', 'description', 'failure_report', 'diagnosis', 'resolution', 'downtime_start', 'downtime_end', 'downtime_minutes', 'cost_parts', 'cost_labor', 'cost_outsource', 'notes', 'repair_type_id', 'failure_code_id', 'repair_code_id', 'work_zone_id', 'location_id', 'department_id', 'safety_related', 'product_lot_no', 'machine_status', 'production_line_status', 'estimated_completion_date', 'actual_start_at', 'acknowledged_at', 'root_cause', 'solution', 'rejection_reason_id', 'rejection_note', 'before_image_path', 'after_image_path', 'receiver_name', 'receiver_signature_path', 'completed_at', 'contaminate_checking', 'outsource_by', 'requested_parts', 'video_path', 'attachment_path'];
+            $allowed = ['work_order_no', 'asset_id', 'assigned_to', 'priority', 'status', 'title', 'description', 'failure_report', 'diagnosis', 'resolution', 'downtime_start', 'downtime_end', 'downtime_minutes', 'cost_labor', 'cost_outsource', 'notes', 'repair_type_id', 'failure_code_id', 'repair_code_id', 'work_zone_id', 'location_id', 'department_id', 'safety_related', 'product_lot_no', 'machine_status', 'production_line_status', 'estimated_completion_date', 'actual_start_at', 'acknowledged_at', 'root_cause', 'solution', 'rejection_reason_id', 'rejection_note', 'before_image_path', 'after_image_path', 'receiver_name', 'receiver_signature_path', 'completed_at', 'contaminate_checking', 'outsource_by', 'requested_parts', 'video_path', 'attachment_path'];
             // Phase 14: ฟิลด์วางแผนเปิดเฉพาะหัวหน้างาน (Admin/Manager/ASST Manager/Foreman)
             if (canSupervisor()) {
                 $allowed = array_merge($allowed, ['work_order_type', 'planned_start_at', 'planned_end_at', 'estimated_duration_minutes', 'required_skill', 'required_tools', 'safety_requirement', 'instructions', 'sla_due_at']);
@@ -762,10 +759,7 @@ try {
             // ---- อะไหล่ที่ใช้ซ่อม (ใบเบิกจากใบซ่อม) — แทนที่รายการ + ตัดสต็อก + คำนวณต้นทุนรวม ----
             if (isset($data['spare_parts']) && is_array($data['spare_parts'])) {
                 try {
-                    $r = saveRepairSpareParts($pdo, $id, $data['spare_parts'], true);
-                    if (!empty($r['cost_parts'])) {
-                        $pdo->prepare('UPDATE repair SET cost_parts = ? WHERE id = ?')->execute([$r['cost_parts'], $id]);
-                    }
+                    saveRepairSpareParts($pdo, $id, $data['spare_parts'], true);
                     $pdo->prepare("UPDATE repair SET spare_approval_status = 'pending', spare_approved_by = NULL, spare_approved_at = NULL WHERE id = ?")->execute([$id]);
                 } catch (Exception $e) {
                     error_log('[repair.php] spare_parts failed: ' . pii_mask_text($e->getMessage()));

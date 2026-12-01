@@ -198,10 +198,12 @@ check('sp1 stock deducted 10-2=8', abs(stockOf($pdo, $sp1) - 8.0) < 0.001, (stri
 check('sp2 stock deducted 3-1=2', abs(stockOf($pdo, $sp2) - 2.0) < 0.001, (string)stockOf($pdo, $sp2));
 
 $r = saveRepairSpareParts($pdo, $woId, [['spare_part_id' => $sp1, 'quantity_used' => 2, 'unit_price' => 9]]);
-check('explicit unit_price overrides spare price', abs($r['cost_parts'] - 18.0) < 0.001, (string)$r['cost_parts']);
+// weighted average: (2*5 + 2*9)/4 = 7.00  ->  total = 4*7 + 1*2.5 = 30.5
+check('explicit unit_price blends into weighted average; total includes sp2', abs($r['cost_parts'] - 30.5) < 0.001, (string)$r['cost_parts']);
 
-$stored = $pdo->query("SELECT unit_price FROM repair_spare_parts WHERE repair_id = $woId ORDER BY id DESC LIMIT 1")->fetchColumn();
-check('stored unit_price = 9.00', abs((float)$stored - 9.0) < 0.001, (string)$stored);
+$stored = $pdo->query("SELECT quantity_used, unit_price FROM repair_spare_parts WHERE repair_id = $woId AND spare_part_id = $sp1")->fetch(PDO::FETCH_ASSOC);
+check('accumulated quantity = 4.00', abs((float)$stored['quantity_used'] - 4.0) < 0.001, (string)$stored['quantity_used']);
+check('stored unit_price = 7.00 (weighted avg)', abs((float)$stored['unit_price'] - 7.0) < 0.001, (string)$stored['unit_price']);
 
 $r = saveRepairSpareParts($pdo, $woId, [['spare_part_id' => $sp2, 'quantity_used' => 0]]);
 check('qty<=0 skipped', $r['rows'] === 0, json_encode($r));
@@ -224,7 +226,7 @@ check('setting=0 -> no stock deduction', abs(stockOf($pdo, $sp1) - $stockB) < 0.
 check('setting=0 -> row still inserted', countRsp($pdo, $woId) === 1);
 
 $r = saveRepairSpareParts($pdo, $woId, []);
-check('empty items -> 0 rows, 0 cost', $r['rows'] === 0 && $r['cost_parts'] === 0.0, json_encode($r));
+check('empty items -> 0 rows, cost unchanged at 15', $r['rows'] === 0 && abs($r['cost_parts'] - 15.0) < 0.001, json_encode($r));
 
 $r = saveRepairSpareParts($pdo, $woId, [['spare_part_id' => $sp1, 'quantity_used' => 2]], true);
 check('all missing spares skips gracefully', countRsp($pdo, $woId) >= 0 && $r['rows'] === 1, json_encode($r));

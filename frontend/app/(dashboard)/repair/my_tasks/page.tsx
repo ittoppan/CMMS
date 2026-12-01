@@ -43,7 +43,6 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Alert } from "@/components/ui/alert";
 import { SignatureField } from "@/components/ui/signature-field";
 import { Badge } from "@/components/ui/badge";
-
 import { DataTable, type UiTableFeatures } from "@/components/ui/table";
 import { cn } from "@/lib/cn";
 
@@ -153,7 +152,6 @@ export default function MyTasksPage() {
   const [signatureError, setSignatureError] = useState("");
   const [closing, setClosing] = useState(false);
   const [contaminateChecking, setContaminateChecking] = useState("");
-  const [costParts, setCostParts] = useState("");
   const [costLabor, setCostLabor] = useState("");
   const [costOutsource, setCostOutsource] = useState("");
   const [downtimeMinutes, setDowntimeMinutes] = useState("");
@@ -235,7 +233,7 @@ export default function MyTasksPage() {
             outsourceBy: r.outsource_by || "",
             failureCode: r.failure_code || "",
             repairCode: r.repair_code || "",
-            costParts: r.cost_parts ? Number(r.cost_parts) : 0,
+            costParts: Number(r.parts_cost) || 0,
             costLabor: r.cost_labor ? Number(r.cost_labor) : 0,
             costOutsource: r.cost_outsource ? Number(r.cost_outsource) : 0,
             downtimeMinutes: r.downtime_minutes ? Number(r.downtime_minutes) : 0,
@@ -398,7 +396,6 @@ export default function MyTasksPage() {
     setSelectedTask(task);
     setFailureCode(task.failureCode || "");
     setRepairCode(task.repairCode || "");
-    setCostParts(task.costParts ? String(task.costParts) : "");
     setCostLabor(task.costLabor ? String(task.costLabor) : "");
     setCostOutsource(task.costOutsource ? String(task.costOutsource) : "");
     setDowntimeMinutes(task.downtimeMinutes ? String(task.downtimeMinutes) : "");
@@ -450,7 +447,7 @@ export default function MyTasksPage() {
           contaminate_checking: contaminateChecking,
           failure_code_id: failureCodes.find((c) => c.code === failureCode)?.id || null,
           repair_code_id: repairCodes.find((c) => c.code === repairCode)?.id || null,
-          cost_parts: costParts ? Number(costParts) : null,
+          // cost_parts is derived from repair_spare_parts — never overwrite from page state
           cost_labor: costLabor ? Number(costLabor) : null,
           cost_outsource: costOutsource ? Number(costOutsource) : null,
           downtime_minutes: downtimeMinutes ? Number(downtimeMinutes) : null,
@@ -557,7 +554,7 @@ export default function MyTasksPage() {
             : task.status;
         return (
           <div className="flex items-center gap-1.5">
-            <AndonLamp status={repairStatusAndon(k, task.overdue)} size="sm" />
+            <AndonLamp status={repairStatusAndon(k, task.overdue)} size="sm" decorative />
             <span className={`text-sm font-semibold ${task.overdue ? "text-destructive" : ""}`}>
               {task.overdue ? "เกินกำหนด" : repairStatusLabel(k)}
             </span>
@@ -713,7 +710,7 @@ export default function MyTasksPage() {
         actions={[<Button key="ai" variant="secondary" onClick={() => (window.location.href = "/ai-assistant")}>AI Assistant</Button>]}
       />
       <div className="space-y-6">
-      {/* Filter: status tabs + outsource segmented control */}
+      {/* Filter: status buttons + outsource segmented control */}
       <Card className="cmms-fade-up">
         <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
           <div
@@ -722,9 +719,9 @@ export default function MyTasksPage() {
             aria-label="ตัวกรองสถานะงาน"
           >
             {([
-              { v: "new" as const, label: `งานใหม่ (${countNew})` },
-              { v: "in_progress" as const, label: `กำลังซ่อม (${countInProg})` },
-              { v: "completed" as const, label: `ซ่อมเสร็จแล้ว (${countDone})` },
+              { v: "new", label: `งานใหม่ (${countNew})` },
+              { v: "in_progress", label: `กำลังซ่อม (${countInProg})` },
+              { v: "completed", label: `ซ่อมเสร็จแล้ว (${countDone})` },
             ] as const).map((opt) => (
               <button
                 key={opt.v}
@@ -839,9 +836,9 @@ export default function MyTasksPage() {
         className="max-h-[92dvh] max-w-[min(720px,94vw)] cmms-close-work-modal"
       >
         <div className="flex items-start justify-between gap-3 border-b border-border px-6 pb-4 pt-5">
-          <h2 className="text-base font-semibold">
+          <AnimatedDialog.Title className="text-base font-semibold">
             ปิดใบงานซ่อม: {selectedTask?.woNumber}
-          </h2>
+          </AnimatedDialog.Title>
         </div>
         <div className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -937,8 +934,9 @@ export default function MyTasksPage() {
               type="number"
               label="ค่าอะไหล่ (บาท)"
               placeholder="เช่น 4500"
-              value={costParts}
-              onChange={(e) => setCostParts(e.target.value.replace(/\D/g, ""))}
+              value={selectedTask?.costParts ? String(selectedTask.costParts) : ""}
+              disabled
+              hint="คำนวณจากรายการอะไหล่ที่เบิก (แก้ไขที่นี่ไม่ได้)"
             />
             <Input
               type="number"
