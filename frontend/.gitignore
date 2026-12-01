@@ -2,3 +2,6 @@
 .next-v26/
 .next-verify/
 .next-p35/
+
+# สร้างจาก scripts/write-build-info.mjs ตอน build (ห้าม commit SHA เก่าค้าง)
+public/build-info.json

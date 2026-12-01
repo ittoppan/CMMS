@@ -92,3 +92,19 @@ scripts/print/out/*.html
 
 # E2E seed state (transient)
 frontend/tests/e2e/fixtures/.e2e-seed-wo.json
+
+# scratch / junk (auto-generated, not source)
+/polish-*.png
+/shell-*.png
+/drawer-*.png
+/403-*.png
+/tmp/
+/artifacts/
+/wig-err.txt
+/wig-out.json
+scripts/dump_*.py
+scripts/.tmp_a11y_probe.php
+
+# frontend scratch
+frontend/.tmp-*
+frontend/artifacts/
