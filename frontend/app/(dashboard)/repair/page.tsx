@@ -7,6 +7,7 @@ import { Grid } from "@/components/layout";
 import { PageHeader } from "@/components/layout";
 import AndonLamp from "@/components/AndonLamp";
 import { usePageLayout } from "@/lib/pageLayout";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { swalConfirm } from "@/lib/swal";
 import { useCan } from "@/lib/useCan";
@@ -18,6 +19,7 @@ import {
   ClipboardDocumentListIcon,
   DocumentArrowDownIcon,
   MagnifyingGlassIcon,
+  PaperClipIcon,
   PlusIcon,
   TableCellsIcon,
   TrashIcon,
@@ -25,7 +27,7 @@ import {
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import WorkOrderClosureDocument, { WorkOrderDocData, WorkOrderPart } from "../../../components/WorkOrderClosureDocument";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -35,7 +37,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { DataTable, type DataTableProps } from "@/components/ui/table";
 import { useToast } from "@/components/ToastProvider";
 import { cn } from "@/lib/cn";
-import { assetUrl } from "@/lib/utils";
+import { assetUrl, normalizeAssignee } from "@/lib/utils";
 import { Dialog } from "@/components/ui/dialog";
 import {
   DropdownMenu,
@@ -62,6 +64,7 @@ interface WorkOrder extends Record<string, unknown> {
   priority: string;
   assignee: string;
   assigneeAvatar: string | null;
+  evidenceCount: number;
   date: string;
   overdue: boolean;
   /** ใกล้ครบกำหนดส่ง (ยังไม่เกิน) ตาม SLA */
@@ -83,6 +86,9 @@ const priorityLabels: Record<string, string> = {
   medium: "ปานกลาง", Medium: "ปานกลาง",
   low: "ต่ำ", Low: "ต่ำ",
 };
+
+const KPI_TOGGLE_CLASS =
+  "block w-full rounded-[var(--cmms-radius)] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)] cmms-kpi-toggle";
 
 // สถานะ → ไฟ Andon: เขียว=เสร็จ, เหลือง=ต้องดูแล, แดง(กระพริบ)=เกินกำหนด, เทา=รอดำเนินการ
 const andonOf = (s: string): "ok" | "warn" | "down" | "idle" => {
@@ -113,14 +119,21 @@ const priorityVariant = (p: string): "danger" | "warning" | "primary" | "neutral
 
 const ALL_STATUS = "__all__";
 const ALL_PRIORITY = "__all__";
-
 const REPAIR_VIEW_ENTITY = "work_orders";
 const REPAIR_VIEW_VERSION = 1 as const;
 
 type RepairOutsource = "all" | "in" | "out";
+type RepairEvidence = "all" | "has" | "none";
+type RepairFilterState = {
+  search: string;
+  statusFilter: string;
+  priorityFilter: string;
+  outsourceFilter: RepairOutsource;
+  evidenceFilter: RepairEvidence;
+};
 
 // คำค้นหา sync ลง URL เฉพาะตอน blur/กด Enter (ไม่เขียนตอนพิมพ์ทุกตัวอักษร)
-function readRepairFilters(sp: URLSearchParams) {
+function readRepairFilters(sp: URLSearchParams): RepairFilterState {
   const qParam = sp.get("q");
   const woParam = sp.get("wo");
   const search = (qParam ?? woParam ?? "").trim();
@@ -128,10 +141,12 @@ function readRepairFilters(sp: URLSearchParams) {
   const priority = (sp.get("priority") || "").trim();
   const outRaw = (sp.get("outsource") || "all").trim();
   const outsource: RepairOutsource = outRaw === "in" || outRaw === "out" ? outRaw : "all";
-  return { search, statusFilter: status, priorityFilter: priority, outsourceFilter: outsource };
+  const evidenceRaw = (sp.get("evidence") || "all").trim();
+  const evidence: RepairEvidence = evidenceRaw === "has" || evidenceRaw === "none" ? evidenceRaw : "all";
+  return { search, statusFilter: status, priorityFilter: priority, outsourceFilter: outsource, evidenceFilter: evidence };
 }
 
-function buildRepairParams(state: { search: string; statusFilter: string; priorityFilter: string; outsourceFilter: RepairOutsource }, base?: URLSearchParams) {
+function buildRepairParams(state: RepairFilterState, base?: URLSearchParams) {
   const sp = new URLSearchParams(base ? base.toString() : "");
   sp.delete("wo");
   const q = state.search.trim();
@@ -139,6 +154,7 @@ function buildRepairParams(state: { search: string; statusFilter: string; priori
   if (state.statusFilter) sp.set("status", state.statusFilter); else sp.delete("status");
   if (state.priorityFilter) sp.set("priority", state.priorityFilter); else sp.delete("priority");
   if (state.outsourceFilter && state.outsourceFilter !== "all") sp.set("outsource", state.outsourceFilter); else sp.delete("outsource");
+  if (state.evidenceFilter && state.evidenceFilter !== "all") sp.set("evidence", state.evidenceFilter); else sp.delete("evidence");
   return sp;
 }
 
@@ -160,6 +176,7 @@ export default function WorkOrdersPage() {
   const [statusFilter, setStatusFilter] = useState(initialFilters.statusFilter);
   const [priorityFilter, setPriorityFilter] = useState(initialFilters.priorityFilter);
   const [outsourceFilter, setOutsourceFilter] = useState<RepairOutsource>(initialFilters.outsourceFilter);
+  const [evidenceFilter, setEvidenceFilter] = useState<RepairEvidence>(initialFilters.evidenceFilter);
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [rawMap, setRawMap] = useState<Record<number, any>>({});
   const [pdfBuilding, setPdfBuilding] = useState(false);
@@ -175,18 +192,18 @@ export default function WorkOrdersPage() {
   const [saveAsDefault, setSaveAsDefault] = useState(false);
   const appliedSnapshotRef = useRef<string>("");
 
-  const currentFilterState = useMemo(
-    () => ({ search, statusFilter, priorityFilter, outsourceFilter }),
-    [search, statusFilter, priorityFilter, outsourceFilter]
+  const currentFilterState = useMemo<RepairFilterState>(
+    () => ({ search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter }),
+    [search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter]
   );
 
-  const snapshotOf = useCallback((s: { search: string; statusFilter: string; priorityFilter: string; outsourceFilter: RepairOutsource }) => {
-    return JSON.stringify({ q: s.search.trim(), status: s.statusFilter || "", priority: s.priorityFilter || "", outsource: s.outsourceFilter || "all" });
+  const snapshotOf = useCallback((s: RepairFilterState) => {
+    return JSON.stringify({ q: s.search.trim(), status: s.statusFilter || "", priority: s.priorityFilter || "", outsource: s.outsourceFilter || "all", evidence: s.evidenceFilter || "all" });
   }, []);
 
   // เขียน URL ตรงกับ history (ไม่ผ่าน router) — หน้านี้ใช้ state เป็นหลัก
   // จึงไม่ต้องให้ router re-render ตาม query และไม่ชนกับการ replace ของ router
-  const syncUrl = useCallback((next: { search: string; statusFilter: string; priorityFilter: string; outsourceFilter: RepairOutsource }, mode: "replace" | "push" = "replace") => {
+  const syncUrl = useCallback((next: RepairFilterState, mode: "replace" | "push" = "replace") => {
     const sp = buildRepairParams(next, new URLSearchParams(window.location.search));
     const qs = sp.toString();
     const url = qs ? `${pathname}?${qs}` : pathname;
@@ -195,14 +212,15 @@ export default function WorkOrdersPage() {
     else window.history.replaceState(window.history.state, "", url);
   }, [pathname]);
 
-  const setFilters = useCallback((patch: Partial<{ search: string; statusFilter: string; priorityFilter: string; outsourceFilter: RepairOutsource }>) => {
-    const next = { search, statusFilter, priorityFilter, outsourceFilter, ...patch };
+  const setFilters = useCallback((patch: Partial<RepairFilterState>) => {
+    const next = { search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter, ...patch };
     setSearch(next.search);
     setStatusFilter(next.statusFilter);
     setPriorityFilter(next.priorityFilter);
     setOutsourceFilter(next.outsourceFilter);
+    setEvidenceFilter(next.evidenceFilter);
     syncUrl(next, "replace");
-  }, [outsourceFilter, priorityFilter, search, statusFilter, syncUrl]);
+  }, [evidenceFilter, outsourceFilter, priorityFilter, search, statusFilter, syncUrl]);
 
 
   useEffect(() => {
@@ -211,8 +229,8 @@ export default function WorkOrdersPage() {
 
   // ช่องค้นหา: ตารางกรองทันทีที่พิมพ์ แต่เขียน URL เฉพาะตอน blur หรือกด Enter
   const commitSearch = useCallback(() => {
-    syncUrl({ search, statusFilter, priorityFilter, outsourceFilter }, "replace");
-  }, [outsourceFilter, priorityFilter, search, statusFilter, syncUrl]);
+    syncUrl({ search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter }, "replace");
+  }, [evidenceFilter, outsourceFilter, priorityFilter, search, statusFilter, syncUrl]);
 
   useEffect(() => {
     const fromUrl = readRepairFilters(new URLSearchParams(searchParams.toString()));
@@ -220,9 +238,10 @@ export default function WorkOrdersPage() {
     setStatusFilter(fromUrl.statusFilter);
     setPriorityFilter(fromUrl.priorityFilter);
     setOutsourceFilter(fromUrl.outsourceFilter);
+    setEvidenceFilter(fromUrl.evidenceFilter);
   }, [searchParams]);
 
-  const dirty = snapshotOf(currentFilterState) !== (appliedSnapshotRef.current || snapshotOf({ search: "", statusFilter: "", priorityFilter: "", outsourceFilter: "all" }));
+  const dirty = snapshotOf(currentFilterState) !== (appliedSnapshotRef.current || snapshotOf({ search: "", statusFilter: "", priorityFilter: "", outsourceFilter: "all", evidenceFilter: "all" }));
 
   const fetchWO = async () => {
     setLoading(true);
@@ -242,22 +261,27 @@ export default function WorkOrdersPage() {
       setSlaRiskHours(riskHours);
       const json = await res.json();
       if (Array.isArray(json)) {
-        const fetched = json.map((row: any) => ({
+        const fetched = json.map((row: any) => {
+          const assignee = normalizeAssignee(row.assigned_name || row.assigned_to || "");
+          return {
           rawId: row.id,
           id: `wo-${row.id}`,
           woNumber: row.work_order_no || `WO-${row.id}`,
           asset: row.asset_name || row.asset_code || row.title || "ไม่ระบุ",
           status: row.status || "pending",
           priority: row.priority || "Medium",
-          assignee: row.assigned_name || row.assigned_to || "",
-          assigneeAvatar: row.assigned_avatar || row.assigned_avatar_legacy || null,
+          assignee,
+          assigneeAvatar: assignee ? row.assigned_avatar || row.assigned_avatar_legacy || null : null,
+          evidenceCount: [row.before_image_path, row.video_path, row.attachment_path]
+            .filter((path) => typeof path === "string" && path.trim() !== "").length,
           date: row.created_at ? row.created_at.split(" ")[0] : "-",
           // กำหนดส่งจริง: sla_due_at ก่อน → estimated_completion_date (ตรงกับ kpi_is_overdue)
           overdue: isRepairOverdue(row.sla_due_at || row.estimated_completion_date, row.status),
           dueSoon: isRepairDueSoon(row.sla_due_at || row.estimated_completion_date, row.status, riskHours),
           outsourceBy: row.outsource_by || "",
           costOutsource: Number(row.cost_outsource || 0)
-        }));
+          };
+        });
         setWorkOrders(fetched);
         const map: Record<number, any> = {};
         json.forEach((row: any) => { map[row.id] = row; });
@@ -272,21 +296,22 @@ export default function WorkOrdersPage() {
 
   const applyViewState = useCallback((view: SavedView | null) => {
     if (!view) {
-      const next = { search: "", statusFilter: "", priorityFilter: "", outsourceFilter: "all" as RepairOutsource };
-      setSearch(next.search); setStatusFilter(next.statusFilter); setPriorityFilter(next.priorityFilter); setOutsourceFilter(next.outsourceFilter);
+      const next: RepairFilterState = { search: "", statusFilter: "", priorityFilter: "", outsourceFilter: "all", evidenceFilter: "all" };
+      setSearch(next.search); setStatusFilter(next.statusFilter); setPriorityFilter(next.priorityFilter); setOutsourceFilter(next.outsourceFilter); setEvidenceFilter(next.evidenceFilter);
       appliedSnapshotRef.current = snapshotOf(next);
       setActiveViewId("");
       syncUrl(next, "replace");
       return;
     }
     const f = view.filters || {};
-    const next = {
+    const next: RepairFilterState = {
       search: (view.search ?? (typeof f.search === "string" ? f.search : typeof f.q === "string" ? f.q : "")) || "",
       statusFilter: typeof f.status === "string" ? f.status : "",
       priorityFilter: typeof f.priority === "string" ? f.priority : "",
-      outsourceFilter: (f.outsource === "in" || f.outsource === "out") ? f.outsource : "all" as RepairOutsource,
+      outsourceFilter: (f.outsource === "in" || f.outsource === "out") ? f.outsource : "all",
+      evidenceFilter: (f.evidence === "has" || f.evidence === "none") ? f.evidence : "all",
     };
-    setSearch(next.search); setStatusFilter(next.statusFilter); setPriorityFilter(next.priorityFilter); setOutsourceFilter(next.outsourceFilter);
+    setSearch(next.search); setStatusFilter(next.statusFilter); setPriorityFilter(next.priorityFilter); setOutsourceFilter(next.outsourceFilter); setEvidenceFilter(next.evidenceFilter);
     appliedSnapshotRef.current = snapshotOf(next);
     setActiveViewId(view.id);
     syncUrl(next, "replace");
@@ -312,7 +337,7 @@ export default function WorkOrdersPage() {
   const handleSaveView = () => {
     const input = {
       name: saveViewName,
-      filters: { status: statusFilter, priority: priorityFilter, outsource: outsourceFilter } as Record<string, string>,
+      filters: { status: statusFilter, priority: priorityFilter, outsource: outsourceFilter, evidence: evidenceFilter } as Record<string, string>,
       search,
       isDefault: saveAsDefault,
     };
@@ -362,9 +387,10 @@ export default function WorkOrdersPage() {
             : statusGroup(wo.status) === statusFilter);
       const matchPriority = !priorityFilter || wo.priority === priorityFilter;
       const matchOutsource = outsourceFilter === "all" || (outsourceFilter === "out" ? !!wo.outsourceBy : !wo.outsourceBy);
-      return matchSearch && matchStatus && matchPriority && matchOutsource;
+      const matchEvidence = evidenceFilter === "all" || (evidenceFilter === "has" ? wo.evidenceCount > 0 : wo.evidenceCount === 0);
+      return matchSearch && matchStatus && matchPriority && matchOutsource && matchEvidence;
     });
-  }, [search, statusFilter, priorityFilter, outsourceFilter, workOrders]);
+  }, [search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter, workOrders]);
 
   // Compute stats
   const stats = useMemo(() => {
@@ -414,9 +440,7 @@ export default function WorkOrdersPage() {
     createdDate: row.created_at || "-",
     rootCause: row.root_cause || "-",
     solution: row.solution || row.resolution || "-",
-    costParts: Number(row.cost_parts || 0),
-    costLabor: Number(row.cost_labor || 0),
-    costOutsource: Number(row.cost_outsource || 0),
+    costBreakdown: row.cost_breakdown ?? null,
     downtimeMinutes: Number(row.downtime_minutes || 0),
     contaminateChecking: row.contaminate_checking || "not_checked",
     outsourceBy: row.outsource_by || "",
@@ -601,7 +625,37 @@ export default function WorkOrdersPage() {
         />
       ),
     },
-    { accessorKey: "woNumber", header: t("tbl.wo_no_short") },
+    {
+      accessorKey: "woNumber",
+      header: t("tbl.wo_no_short"),
+      cell: ({ row }) => {
+        const count = row.original.evidenceCount;
+        const evidenceLabel = count > 0 ? `มีหลักฐาน ${count} รายการ` : "ไม่มีหลักฐาน";
+        return (
+          <div className="flex items-center gap-2">
+            <Link
+              href={`/repair/view?id=${row.original.rawId || row.original.id}`}
+              className="whitespace-nowrap font-medium text-[var(--cmms-primary)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]"
+            >
+              {row.original.woNumber}
+            </Link>
+            <span
+              className={cn(
+                "inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold",
+                count > 0
+                  ? "bg-[var(--cmms-success-light)] text-[var(--cmms-success-dark)]"
+                  : "bg-[var(--cmms-bg-muted)] text-[var(--cmms-text-muted)]"
+              )}
+              title={evidenceLabel}
+              aria-label={evidenceLabel}
+            >
+              <PaperClipIcon className="h-3 w-3" aria-hidden="true" />
+              {count > 0 ? count : "—"}
+            </span>
+          </div>
+        );
+      },
+    },
     {
       accessorKey: "asset",
       header: t("tbl.asset_full"),
@@ -636,7 +690,7 @@ export default function WorkOrdersPage() {
       accessorKey: "assignee",
       header: t("tbl.assignee"),
       cell: ({ row }) => {
-        const assignee = row.original.assignee.trim();
+        const assignee = row.original.assignee || "";
         return (
           <div className="flex items-center gap-2">
             {assignee && (
@@ -658,47 +712,57 @@ export default function WorkOrdersPage() {
       id: "actions",
       header: t("tbl.actions"),
       enableSorting: false,
-      cell: ({ row }) => (
-        <div className="flex items-center gap-1.5">
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={() => router.push(`/repair/edit?id=${row.original.rawId || row.original.id}`)}
-          >
-            แก้ไข
-          </Button>
-          {canRepair("delete") && (
-          <Button
-            size="sm"
-            variant="ghost"
-            className="text-rose-600 hover:bg-rose-50"
-            aria-label={`ลบงานซ่อม ${row.original.woNumber}`}
-            onClick={async () => {
-              const delId = row.original.rawId || row.original.id;
-              const confirmed = await swalConfirm({
-                title: "ลบงานซ่อมนี้?",
-                text: `งานซ่อม #${delId} และข้อมูลที่เกี่ยวข้อง (spare parts / attachments / ratings) จะถูกลบถาวร`,
-                destructive: true,
-                confirmText: "ลบงานซ่อม",
-              });
-              if (!confirmed) return;
-              try {
-                // apiFetch แนบ X-CSRF-Token ให้อัตโนมัติ (endpoint ใช้ enforceCsrf แล้ว)
-                const res = await apiFetch(`/api/v1/repair.php?id=${delId}`, { method: "DELETE" });
-                if (!res.ok && res.status !== 204) throw new Error(await res.text());
-                await fetchWO();
-                showToast("success", `ลบงานซ่อม #${delId} แล้ว`);
-              } catch (e) {
-                console.error("Delete repair failed", e);
-                showToast("error", "ลบงานซ่อมไม่สำเร็จ กรุณาลองใหม่");
-              }
-            }}
-          >
-            <TrashIcon className="w-4 h-4" aria-hidden="true" />
-          </Button>
-          )}
-        </div>
-      ),
+      cell: ({ row }) => {
+        const href = `/repair/view?id=${row.original.rawId || row.original.id}`;
+        return (
+          <div className="flex items-center gap-1.5">
+            <Link
+              href={href}
+              aria-label={`ดูงาน ${row.original.woNumber}`}
+              className={buttonVariants({ variant: "primary", size: "sm" })}
+            >
+              ดู
+            </Link>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => router.push(`/repair/edit?id=${row.original.rawId || row.original.id}`)}
+            >
+              แก้ไข
+            </Button>
+            {canRepair("delete") && (
+              <Button
+                size="sm"
+                variant="ghost"
+                className="text-rose-600 hover:bg-rose-50"
+                aria-label="ลบงานซ่อม"
+                onClick={async () => {
+                  const delId = row.original.rawId || row.original.id;
+                  const confirmed = await swalConfirm({
+                    title: "ลบงานซ่อมนี้?",
+                    text: `งานซ่อม #${delId} และข้อมูลที่เกี่ยวข้อง (spare parts / attachments / ratings) จะถูกลบถาวร`,
+                    destructive: true,
+                    confirmText: "ลบงานซ่อม",
+                  });
+                  if (!confirmed) return;
+                  try {
+                    // apiFetch แนบ X-CSRF-Token ให้อัตโนมัติ (endpoint ใช้ enforceCsrf แล้ว)
+                    const res = await apiFetch(`/api/v1/repair.php?id=${delId}`, { method: "DELETE" });
+                    if (!res.ok && res.status !== 204) throw new Error(await res.text());
+                    await fetchWO();
+                    showToast("success", `ลบงานซ่อม #${delId} แล้ว`);
+                  } catch (e) {
+                    console.error("Delete repair failed", e);
+                    showToast("error", "ลบงานซ่อมไม่สำเร็จ กรุณาลองใหม่");
+                  }
+                }}
+              >
+                <TrashIcon className="w-4 h-4" aria-hidden="true" />
+              </Button>
+            )}
+          </div>
+        );
+      },
     },
   ];
 
@@ -710,7 +774,7 @@ export default function WorkOrdersPage() {
   });
 
   // ตัวกรองเปลี่ยน → remount DataTable (reset sorting/pagination)
-  const tableKey = `${search}|${statusFilter}|${priorityFilter}|${outsourceFilter}`;
+  const tableKey = `${search}|${statusFilter}|${priorityFilter}|${outsourceFilter}|${evidenceFilter}`;
 
   return (
     <>
@@ -745,9 +809,6 @@ export default function WorkOrdersPage() {
           <Button variant="primary" onClick={() => router.push("/repair/create")}>
             <PlusIcon className="h-4 w-4" />{t("action.create_wo")}
           </Button>
-          <Button variant="secondary" onClick={() => router.push("/ai-assistant")}>
-            AI Assistant
-          </Button>
         </>
       ]}
     />
@@ -768,10 +829,10 @@ export default function WorkOrdersPage() {
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm text-muted-foreground">งานซ่อมทั้งหมด</span>
-              <AndonLamp status="idle" size="sm" />
+              <AndonLamp status="idle" size="sm" decorative />
             </div>
             <div className="cmms-kpi-value">
-              {(stats.total)}
+              {stats.total}
               <span className="cmms-kpi-unit">รายการ</span>
             </div>
           </div>
@@ -780,10 +841,10 @@ export default function WorkOrdersPage() {
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm text-muted-foreground">รอดำเนินการ (Open)</span>
-              <AndonLamp status="warn" size="sm" />
+              <AndonLamp status="warn" size="sm" decorative />
             </div>
             <div className="cmms-kpi-value">
-              {(stats.open)}
+              {stats.open}
               <span className="cmms-kpi-unit">รายการ</span>
             </div>
           </div>
@@ -792,10 +853,10 @@ export default function WorkOrdersPage() {
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm text-muted-foreground">กำลังซ่อม (In Progress)</span>
-              <AndonLamp status="warn" size="sm" />
+              <AndonLamp status="warn" size="sm" decorative />
             </div>
             <div className="cmms-kpi-value">
-              {(stats.inprog)}
+              {stats.inprog}
               <span className="cmms-kpi-unit">รายการ</span>
             </div>
           </div>
@@ -804,41 +865,57 @@ export default function WorkOrdersPage() {
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm text-muted-foreground">เสร็จสิ้น (Completed)</span>
-              <AndonLamp status="ok" size="sm" />
+              <AndonLamp status="ok" size="sm" decorative />
             </div>
             <div className="cmms-kpi-value">
-              {(stats.done)}
+              {stats.done}
               <span className="cmms-kpi-unit">รายการ</span>
             </div>
           </div>
         </Card>
         <Card className="p-4">
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-sm text-muted-foreground">จ้างภายนอก (Outsource)</span>
-              <AndonLamp status="warn" size="sm" />
+          <button
+            type="button"
+            aria-pressed={outsourceFilter === "out"}
+            onClick={() => setFilters({ outsourceFilter: outsourceFilter === "out" ? "all" : "out" })}
+            title={outsourceFilter === "out" ? "ยกเลิกกรองงานภายนอก" : "กรองเฉพาะงานจ้างภายนอก"}
+            className={KPI_TOGGLE_CLASS}
+          >
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm text-muted-foreground">จ้างภายนอก (Outsource)</span>
+                <AndonLamp status="warn" size="sm" decorative />
+              </div>
+              <div className="cmms-kpi-value">
+                {stats.outsourceCount}
+                <span className="cmms-kpi-unit">ใบ</span>
+              </div>
+              <p className="text-sm text-muted-foreground">
+                ฿{stats.outsourceCost.toLocaleString("th-TH")}
+              </p>
             </div>
-            <div className="cmms-kpi-value">
-              {(stats.outsourceCount)}
-              <span className="cmms-kpi-unit">ใบ</span>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              ฿{stats.outsourceCost.toLocaleString("th-TH")}
-            </p>
-          </div>
+          </button>
         </Card>
         {stats.overdue > 0 && (
           <Card className="p-4">
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-sm text-muted-foreground">เกินกำหนด</span>
-                <AndonLamp status="down" size="sm" />
+            <button
+              type="button"
+              aria-pressed={statusFilter === "overdue"}
+              onClick={() => setFilters({ statusFilter: statusFilter === "overdue" ? "" : "overdue" })}
+              title={statusFilter === "overdue" ? "ยกเลิกกรองงานเกินกำหนด" : "กรองเฉพาะงานเกินกำหนด"}
+              className={KPI_TOGGLE_CLASS}
+            >
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm text-muted-foreground">เกินกำหนด</span>
+                  <AndonLamp status="down" size="sm" decorative />
+                </div>
+                <div className="cmms-kpi-value">
+                  {stats.overdue}
+                  <span className="cmms-kpi-unit">รายการ</span>
+                </div>
               </div>
-              <div className="cmms-kpi-value">
-                {(stats.overdue)}
-                <span className="cmms-kpi-unit">รายการ</span>
-              </div>
-            </div>
+            </button>
           </Card>
         )}
       </Grid>
@@ -904,6 +981,19 @@ export default function WorkOrdersPage() {
               <SelectItem value="high">ด่วน (High)</SelectItem>
               <SelectItem value="medium">ปกติ (Medium)</SelectItem>
               <SelectItem value="low">ต่ำ (Low)</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select
+            value={evidenceFilter}
+            onValueChange={(v) => setFilters({ evidenceFilter: v as RepairEvidence })}
+          >
+            <SelectTrigger aria-label="หลักฐาน" className="w-full sm:w-40">
+              <SelectValue placeholder="หลักฐานทั้งหมด" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">หลักฐานทั้งหมด</SelectItem>
+              <SelectItem value="has">มีหลักฐาน</SelectItem>
+              <SelectItem value="none">ไม่มีหลักฐาน</SelectItem>
             </SelectContent>
           </Select>
           <div className="inline-flex items-center gap-1 rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-wash)] p-1">
@@ -1029,6 +1119,7 @@ export default function WorkOrdersPage() {
           <DataTable<WorkOrder>
             exportFileName="work-orders"
             key={tableKey}
+            className="repair-table"
             columns={columns}
             data={filtered}
             loading={loading}
