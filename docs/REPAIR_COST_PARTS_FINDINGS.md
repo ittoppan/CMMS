@@ -29,7 +29,7 @@ WO‑2611‑001 = `repair.id = 2`.
 - `repair.cost_parts` (stored) = **31.00**
 - `repair_spare_parts` (surviving row): `id=2, repair_id=2, spare_part_id=1, quantity_used=2.00, unit_price=15.50`
 - Computed: `2.00 × 15.50 = 31.00` ✓
-- `v_maintenance_cost.parts_cost` = 31.00, `cost_parts_snapshot` = 31.00 — agree.
+- `v_maintenance_cost.parts_cost` = 31.00 — canonical.
 
 All three UI pages read the same canonical source `row.cost_breakdown` from `GET /api/v1/repair.php?id=…`,
 which is derived from `repair.cost_parts` (recomputed by `saveRepairSpareParts()` as `SUM(quantity_used*unit_price)`):

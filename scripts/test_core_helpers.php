@@ -198,12 +198,12 @@ check('sp1 stock deducted 10-2=8', abs(stockOf($pdo, $sp1) - 8.0) < 0.001, (stri
 check('sp2 stock deducted 3-1=2', abs(stockOf($pdo, $sp2) - 2.0) < 0.001, (string)stockOf($pdo, $sp2));
 
 $r = saveRepairSpareParts($pdo, $woId, [['spare_part_id' => $sp1, 'quantity_used' => 2, 'unit_price' => 9]]);
-// weighted average: (2*5 + 2*9)/4 = 7.00  ->  total = 4*7 + 1*2.5 = 30.5
-check('explicit unit_price blends into weighted average; total includes sp2', abs($r['cost_parts'] - 30.5) < 0.001, (string)$r['cost_parts']);
+// overwrite: price becomes 9.00  ->  total = 4*9 + 1*2.5 = 38.5
+check('explicit unit_price overwrites; total includes sp2', abs($r['cost_parts'] - 38.5) < 0.001, (string)$r['cost_parts']);
 
 $stored = $pdo->query("SELECT quantity_used, unit_price FROM repair_spare_parts WHERE repair_id = $woId AND spare_part_id = $sp1")->fetch(PDO::FETCH_ASSOC);
 check('accumulated quantity = 4.00', abs((float)$stored['quantity_used'] - 4.0) < 0.001, (string)$stored['quantity_used']);
-check('stored unit_price = 7.00 (weighted avg)', abs((float)$stored['unit_price'] - 7.0) < 0.001, (string)$stored['unit_price']);
+check('stored unit_price = 9.00 (overwritten)', abs((float)$stored['unit_price'] - 9.0) < 0.001, (string)$stored['unit_price']);
 
 $r = saveRepairSpareParts($pdo, $woId, [['spare_part_id' => $sp2, 'quantity_used' => 0]]);
 check('qty<=0 skipped', $r['rows'] === 0, json_encode($r));

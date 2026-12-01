@@ -40,8 +40,8 @@ if (!function_exists('saveRepairSpareParts')) {
             INSERT INTO repair_spare_parts (repair_id, spare_part_id, quantity_used, unit_price)
             VALUES (?, ?, ?, ?) AS new
             ON DUPLICATE KEY UPDATE
-                unit_price = (repair_spare_parts.quantity_used * repair_spare_parts.unit_price + new.quantity_used * new.unit_price) / (repair_spare_parts.quantity_used + new.quantity_used),
-                quantity_used = repair_spare_parts.quantity_used + new.quantity_used
+                quantity_used = repair_spare_parts.quantity_used + new.quantity_used,
+                unit_price = new.unit_price
         ');
         $getPrice = $pdo->prepare('SELECT stock_qty, unit_price FROM spare_parts WHERE id = ?');
         $setStock = $pdo->prepare('UPDATE spare_parts SET stock_qty = ? WHERE id = ?');

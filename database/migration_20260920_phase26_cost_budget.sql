@@ -80,7 +80,6 @@ SELECT
   r.planned_end_at                                              AS planned_end_at,
   COALESCE(r.downtime_minutes, 0)                               AS downtime_minutes,
   COALESCE(r.repair_time_minutes, 0)                            AS repair_time_minutes,
-  COALESCE(r.cost_parts, 0)                                     AS cost_parts_snapshot,
   COALESCE(r.cost_labor, 0)                                     AS cost_labor_recorded,
   COALESCE(r.cost_outsource, 0)                                 AS cost_outsource_recorded,
   COALESCE(r.outsource_by, '')                                  AS outsource_by,

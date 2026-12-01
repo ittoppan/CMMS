@@ -238,17 +238,16 @@ requireLogin($pdo);
                     $price = (float)($item['unit_price'] ?? $part['unit_price'] ?? 0);
                     $itemCode = $part['sage_item_no'] ?: $part['code'];
 
-                    // upsert WO part
-                    $ex = $pdo->prepare("SELECT id FROM repair_spare_parts WHERE repair_id = ? AND spare_part_id = ?");
-                    $ex->execute([$woId, (int)$part['id']]);
-                    $rspId = (int)$ex->fetchColumn();
-                    if ($rspId) {
-                        $pdo->prepare("UPDATE repair_spare_parts SET quantity_used = quantity_used + ?, unit_price = ?, sage_item_code = ?, item_description = ?, unit = ? WHERE id = ?")
-                            ->execute([$qty, $price, $itemCode, $part['name'], $part['unit'] ?: 'pcs', $rspId]);
-                    } else {
-                        $pdo->prepare("INSERT INTO repair_spare_parts (repair_id, spare_part_id, quantity_used, unit_price, sage_item_code, item_description, unit) VALUES (?, ?, ?, ?, ?, ?, ?)")
-                            ->execute([$woId, (int)$part['id'], $qty, $price, $itemCode, $part['name'], $part['unit'] ?: 'pcs']);
-                    }
+                    // upsert WO part (atomic, protected by uk_rsp_repair_part)
+                    $pdo->prepare("INSERT INTO repair_spare_parts (repair_id, spare_part_id, quantity_used, unit_price, sage_item_code, item_description, unit)
+                                   VALUES (?, ?, ?, ?, ?, ?, ?) AS new
+                                   ON DUPLICATE KEY UPDATE
+                                     quantity_used = repair_spare_parts.quantity_used + new.quantity_used,
+                                     unit_price = new.unit_price,
+                                     sage_item_code = new.sage_item_code,
+                                     item_description = new.item_description,
+                                     unit = new.unit")
+                        ->execute([$woId, (int)$part['id'], $qty, $price, $itemCode, $part['name'], $part['unit'] ?: 'pcs']);
 
                     // upsert request item (Pending Issue) — atomic, protected by uk_siri_request_part
                     $pdo->prepare("INSERT INTO spare_issue_request_items (request_id, spare_part_id, part_code, part_name, qty, unit, unit_price, stock_qty_at_request)
@@ -287,11 +286,6 @@ requireLogin($pdo);
         if ($action === 'remove') {
             $id = (int)($data['id'] ?? 0);
             if (!$id) { http_response_code(400); echo json_encode(['error' => 'Missing id']); exit; }
-            $row = $pdo->prepare("SELECT rsp.repair_id, rsp.spare_part_id FROM repair_spare_parts rsp WHERE rsp.id = ?");
-            $row->execute([$id]);
-            $rs = $row->fetch(PDO::FETCH_ASSOC);
-            if (!$rs) { http_response_code(404); echo json_encode(['error' => 'Not found']); exit; }
-            $repairId = (int)$rs['repair_id'];
             $res = removeRepairSparePart(
                 $pdo, $id,
                 (int)($_SESSION['user_id'] ?? 0),

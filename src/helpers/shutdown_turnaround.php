@@ -405,7 +405,7 @@ function sd_cost_summary(PDO $pdo, int $shutdownId): array {
 
     $in = implode(',', array_fill(0, count($repairIds), '?'));
     // cost_comp_sql() fragments are written against the Phase 26 cost read-model
-    // (v_maintenance_cost), where parts_cost/parts_lines/cost_parts_snapshot/
+    // (v_maintenance_cost), where parts_cost/parts_lines/
     // cost_labor_recorded/cost_outsource_recorded exist. Reading them from the base
     // `repair` table raised "Unknown column" and broke the whole summary, so the join
     // to repair is only for the estimate the view does not carry.
