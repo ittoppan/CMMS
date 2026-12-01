@@ -295,3 +295,17 @@ function pii_mask_audit_row(array $row, bool $decodeValues = false): array {
 
     return $row;
 }
+
+/**
+ * Single boundary for any payload that leaves this process toward an external
+ * provider/service. Always mask through this function instead of calling
+ * pii_mask_* helpers directly, so PII handling stays centralized.
+ *
+ * @param mixed $payload
+ * @param array $knownNames
+ * @return mixed
+ */
+function ai_external_payload(mixed $payload, array $knownNames = []): mixed
+{
+    return pii_mask_value($payload, null, $knownNames);
+}

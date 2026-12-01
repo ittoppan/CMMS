@@ -29,6 +29,7 @@ fi
 TESTS=(
   "scripts/test_pm_reminders_reset.php"   # กติกา reset last_notified_at (accept vs reopen)
   "scripts/test_xlsx.php"                 # writer/reader Excel (ไม่มี DB เลย)
+  "scripts/test_settings_select_validation.php"  # SELECT_OPTIONS validation predicate (no DB)
 )
 
 FAILED=0

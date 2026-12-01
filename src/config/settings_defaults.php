@@ -56,6 +56,7 @@ function settingsDefaultValues(): array {
         'sla_overdue_alert'     => '1',
         'rca_action_alert'      => '1',
         'max_login_attempts'    => '5',
+        'ai_rate_limit_per_min' => '30',  // admin-only AI policy (AI assistant rate limit per user/min)
         'notification_sound'    => 'chime',
         'ntfy_enabled'          => '0',
         'ntfy_server_url'       => 'https://ntfy.sh',

@@ -99,6 +99,9 @@ const API_ENDPOINT_PERMISSIONS = [
     /* ---------- Knowledge ---------- */
     'knowledge.php'              => ['read' => ['knowledge', 'read'],     'write' => ['knowledge', 'create']],
 
+    /* ---------- AI assistant ---------- */
+    'ai_assistant.php'           => ['read' => ['ai', 'use'],             'write' => ['ai', 'use']],
+
     /* ---------- Report / Analytics / Cost ---------- */
     'reports.php'                => ['read' => ['reports', 'view'],       'write' => ['report', 'export']],
     'report_schedule.php'        => ['read' => ['report', 'view'],        'write' => ['report', 'export']],
@@ -235,6 +238,7 @@ const API_PERMISSION_ENFORCED = [
     'iot.php',
     'suppliers.php',
     'knowledge.php',
+    'ai_assistant.php',
     'notifications_log.php',
     'feedback.php',
     // Workforce

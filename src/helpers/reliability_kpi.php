@@ -1130,7 +1130,7 @@ function rel_cost_per_op_hour(PDO $pdo, array $ctx, int $roleId = 0): array {
     $inScope = rel_id_in($ids, 'asset_id');
     try {
         $st = $pdo->prepare('SELECT COALESCE(SUM(COALESCE(cost_labor_recorded,0) + COALESCE(cost_outsource_recorded,0)
-                                    + COALESCE(parts_cost,0) + COALESCE(cost_parts_snapshot,0)),0) AS cost,
+                                    + COALESCE(parts_cost,0)),0) AS cost,
                                    COUNT(*) AS c,
                                    COALESCE(SUM(COALESCE(parts_missing_price,0)),0) AS missing
                               FROM v_maintenance_cost

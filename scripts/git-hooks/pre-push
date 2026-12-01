@@ -68,6 +68,17 @@ else
   echo "[pre-push] ⚠️ ไม่พบ php ใน PATH — ข้ามการตรวจชุดทดสอบ PHP"
 fi
 
+# ── Settings select-options drift check (requires DB with settings seeded) ──
+SETTINGS_CHECK="$REPO_ROOT/scripts/check_settings_select_options.php"
+if [ -f "$SETTINGS_CHECK" ] && command -v php >/dev/null 2>&1; then
+  echo ""
+  echo "[pre-push] settings select-options drift check"
+  if ! php "$SETTINGS_CHECK"; then
+    echo "[pre-push] ❌ BLOCKED: settings select options mismatch with DB"
+    FAILED=1
+  fi
+fi
+
 # ── PHP static analysis: PHPStan level 3 + baseline (phpstan.neon) ──
 # ต้องมี vendor/bin/phpstan (composer install) — ไม่มีจะข้ามพร้อมคำเตือน
 # หนี้เดิม 60 รายการถูกล็อกใน phpstan-baseline.neon; โค้ดใหม่ต้องสะอาด
@@ -109,6 +120,19 @@ if [ -f "$NEXT_BUILD_CHECK" ]; then
   fi
 else
   echo "[pre-push] ⚠️ ไม่พบ scripts/next-build-check.sh — ข้ามการตรวจ next build"
+fi
+
+# ── Required-label a11y check: label ที่มี * หรือ "จำเป็น" ต้องผูกกับ control ที่มี required/aria-required ──
+REQUIRED_LABELS_CHECK="$REPO_ROOT/scripts/check-required-labels.mjs"
+if [ -f "$REQUIRED_LABELS_CHECK" ] && command -v node >/dev/null 2>&1; then
+  echo ""
+  echo "[pre-push] required-labels (node scripts/check-required-labels.mjs)"
+  if ! node "$REQUIRED_LABELS_CHECK"; then
+    echo "[pre-push] ❌ BLOCKED: required-labels check ไม่ผ่าน — แก้ให้ผ่านก่อน push"
+    FAILED=1
+  fi
+else
+  echo "[pre-push] ⚠️ ไม่พบ scripts/check-required-labels.mjs หรือ node — ข้ามการตรวจ"
 fi
 
 if [ "$FAILED" -ne 0 ]; then

@@ -12,6 +12,20 @@
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+DROP TABLE IF EXISTS `app_rate_limits`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `app_rate_limits` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `scope_key` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `window_start` datetime NOT NULL,
+  `event_count` int unsigned NOT NULL DEFAULT '0',
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_app_rl` (`scope_key`,`window_start`),
+  KEY `idx_app_rl_window` (`window_start`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `approval_requests`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
@@ -4630,6 +4644,7 @@ CREATE TABLE `repair_spare_parts` (
   `unit` varchar(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_rsp_repair_part` (`repair_id`,`spare_part_id`),
   KEY `fk_rsp_repair_id` (`repair_id`),
   KEY `fk_rsp_spare_part_id` (`spare_part_id`),
   KEY `idx_rsp_repair` (`repair_id`),
@@ -5148,7 +5163,7 @@ CREATE TABLE `spare_issue_request_items` (
   KEY `fk_siri_request` (`request_id`),
   KEY `fk_siri_spare_part` (`spare_part_id`),
   KEY `idx_siri_issued` (`issued_at`),
-  KEY `idx_siri_request_part` (`request_id`,`spare_part_id`),
+  UNIQUE KEY `uk_siri_request_part` (`request_id`,`spare_part_id`),
   CONSTRAINT `fk_siri_request` FOREIGN KEY (`request_id`) REFERENCES `spare_issue_requests` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_siri_spare_part` FOREIGN KEY (`spare_part_id`) REFERENCES `spare_parts` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=62 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -5892,7 +5907,6 @@ SET @saved_cs_client     = @@character_set_client;
  1 AS `planned_end_at`,
  1 AS `downtime_minutes`,
  1 AS `repair_time_minutes`,
- 1 AS `cost_parts_snapshot`,
  1 AS `cost_labor_recorded`,
  1 AS `cost_outsource_recorded`,
  1 AS `outsource_by`,
@@ -6359,7 +6373,7 @@ CREATE TABLE `worker_certifications` (
 /*!50001 SET collation_connection      = utf8mb4_general_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
-/*!50001 VIEW `v_maintenance_cost` AS select `r`.`id` AS `repair_id`,`r`.`work_order_no` AS `work_order_no`,`r`.`asset_id` AS `asset_id`,`a`.`code` AS `asset_code`,`a`.`name` AS `asset_name`,coalesce(`r`.`department_id`,`a`.`department_id`) AS `department_id`,`d`.`name` AS `department_name`,coalesce(`a`.`location`,'') AS `location`,`r`.`priority` AS `priority`,`r`.`status` AS `status`,`r`.`source_type` AS `source_type`,`r`.`work_order_type` AS `work_order_type`,(case when (`r`.`work_order_type` in ('breakdown','corrective','emergency','urgent')) then 'corrective' when (`r`.`work_order_type` in ('preventive','pm','am','inspection','calendar')) then 'preventive' when ((`r`.`pm_am_id` is not null) or (`r`.`pm_plan_id` is not null)) then 'preventive' when (`r`.`source_type` = 'breakdown') then 'corrective' when (`r`.`source_type` in ('modify','modification','build')) then 'improvement' else 'other' end) AS `maintenance_type`,(case when ((`r`.`source_type` = 'breakdown') or (`r`.`work_order_type` in ('breakdown','corrective','emergency','urgent'))) then 1 else 0 end) AS `is_breakdown`,`r`.`created_at` AS `created_at`,`r`.`completed_at` AS `completed_at`,`r`.`planned_start_at` AS `planned_start_at`,`r`.`planned_end_at` AS `planned_end_at`,coalesce(`r`.`downtime_minutes`,0) AS `downtime_minutes`,coalesce(`r`.`repair_time_minutes`,0) AS `repair_time_minutes`,coalesce(`r`.`cost_parts`,0) AS `cost_parts_snapshot`,coalesce(`r`.`cost_labor`,0) AS `cost_labor_recorded`,coalesce(`r`.`cost_outsource`,0) AS `cost_outsource_recorded`,coalesce(`r`.`outsource_by`,'') AS `outsource_by`,coalesce(`rsp`.`parts_cost`,0) AS `parts_cost`,coalesce(`rsp`.`parts_qty`,0) AS `parts_qty`,coalesce(`rsp`.`parts_lines`,0) AS `parts_lines`,coalesce(`rsp`.`parts_missing_price`,0) AS `parts_missing_price` from (((`repair` `r` left join `asset_registry` `a` on((`a`.`id` = `r`.`asset_id`))) left join `departments` `d` on((`d`.`id` = coalesce(`r`.`department_id`,`a`.`department_id`)))) left join (select `repair_spare_parts`.`repair_id` AS `repair_id`,sum((`repair_spare_parts`.`quantity_used` * `repair_spare_parts`.`unit_price`)) AS `parts_cost`,sum(`repair_spare_parts`.`quantity_used`) AS `parts_qty`,count(0) AS `parts_lines`,sum((case when ((`repair_spare_parts`.`unit_price` is null) or (`repair_spare_parts`.`unit_price` <= 0)) then 1 else 0 end)) AS `parts_missing_price` from `repair_spare_parts` group by `repair_spare_parts`.`repair_id`) `rsp` on((`rsp`.`repair_id` = `r`.`id`))) */;
+/*!50001 VIEW `v_maintenance_cost` AS select `r`.`id` AS `repair_id`,`r`.`work_order_no` AS `work_order_no`,`r`.`asset_id` AS `asset_id`,`a`.`code` AS `asset_code`,`a`.`name` AS `asset_name`,coalesce(`r`.`department_id`,`a`.`department_id`) AS `department_id`,`d`.`name` AS `department_name`,coalesce(`a`.`location`,'') AS `location`,`r`.`priority` AS `priority`,`r`.`status` AS `status`,`r`.`source_type` AS `source_type`,`r`.`work_order_type` AS `work_order_type`,(case when (`r`.`work_order_type` in ('breakdown','corrective','emergency','urgent')) then 'corrective' when (`r`.`work_order_type` in ('preventive','pm','am','inspection','calendar')) then 'preventive' when ((`r`.`pm_am_id` is not null) or (`r`.`pm_plan_id` is not null)) then 'preventive' when (`r`.`source_type` = 'breakdown') then 'corrective' when (`r`.`source_type` in ('modify','modification','build')) then 'improvement' else 'other' end) AS `maintenance_type`,(case when ((`r`.`source_type` = 'breakdown') or (`r`.`work_order_type` in ('breakdown','corrective','emergency','urgent'))) then 1 else 0 end) AS `is_breakdown`,`r`.`created_at` AS `created_at`,`r`.`completed_at` AS `completed_at`,`r`.`planned_start_at` AS `planned_start_at`,`r`.`planned_end_at` AS `planned_end_at`,coalesce(`r`.`downtime_minutes`,0) AS `downtime_minutes`,coalesce(`r`.`repair_time_minutes`,0) AS `repair_time_minutes`,coalesce(`r`.`cost_labor`,0) AS `cost_labor_recorded`,coalesce(`r`.`cost_outsource`,0) AS `cost_outsource_recorded`,coalesce(`r`.`outsource_by`,'') AS `outsource_by`,coalesce(`rsp`.`parts_cost`,0) AS `parts_cost`,coalesce(`rsp`.`parts_qty`,0) AS `parts_qty`,coalesce(`rsp`.`parts_lines`,0) AS `parts_lines`,coalesce(`rsp`.`parts_missing_price`,0) AS `parts_missing_price` from (((`repair` `r` left join `asset_registry` `a` on((`a`.`id` = `r`.`asset_id`))) left join `departments` `d` on((`d`.`id` = coalesce(`r`.`department_id`,`a`.`department_id`)))) left join (select `repair_spare_parts`.`repair_id` AS `repair_id`,sum((`repair_spare_parts`.`quantity_used` * `repair_spare_parts`.`unit_price`)) AS `parts_cost`,sum(`repair_spare_parts`.`quantity_used`) AS `parts_qty`,count(0) AS `parts_lines`,sum((case when ((`repair_spare_parts`.`unit_price` is null) or (`repair_spare_parts`.`unit_price` <= 0)) then 1 else 0 end)) AS `parts_missing_price` from `repair_spare_parts` group by `repair_spare_parts`.`repair_id`) `rsp` on((`rsp`.`repair_id` = `r`.`id`))) */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
 /*!50001 SET collation_connection      = @saved_col_connection */;

@@ -87,6 +87,32 @@ if (!function_exists('settings_support_phone')) {
     }
 }
 
+if (!function_exists('settings_select_option_values')) {
+    /**
+     * Return the list of allowed values for a SELECT_OPTIONS key (from the shared JSON),
+     * or null if the key is not a SELECT_OPTIONS key. Single source of truth: frontend/lib/settings-select-options.json.
+     */
+    function settings_select_option_values(string $key): ?array {
+        static $cache = null;
+        if ($cache === null) {
+            $path = dirname(__DIR__, 2) . '/frontend/lib/settings-select-options.json';
+            $cache = [];
+            if (is_file($path)) {
+                $decoded = json_decode((string)file_get_contents($path), true);
+                if (is_array($decoded)) $cache = $decoded;
+            }
+        }
+        if (!isset($cache[$key]) || !is_array($cache[$key])) return null;
+        $vals = [];
+        foreach ($cache[$key] as $entry) {
+            if (is_array($entry) && isset($entry['value']) && is_string($entry['value']) && $entry['value'] !== '') {
+                $vals[] = $entry['value'];
+            }
+        }
+        return $vals;
+    }
+}
+
 if (!function_exists('settings_support_email')) {
     /** คืนอีเมลถ้าใช้ติดต่อได้จริง; คืน '' ถ้าไม่ใช่อีเมล/เป็นโดเมนตัวอย่าง/noreply */
     function settings_support_email(string $raw): string {

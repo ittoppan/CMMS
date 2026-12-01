@@ -10,6 +10,7 @@ require_once __DIR__ . '/../helpers/assignees.php';
 require_once __DIR__ . '/../helpers/sla.php';
 require_once __DIR__ . '/../helpers/settings.php';
 require_once __DIR__ . '/../helpers/repair_time.php';
+require_once __DIR__ . '/../helpers/cost.php';
 
 class RepairService
 {
@@ -55,7 +56,16 @@ class RepairService
 
     public static function findById(PDO $pdo, int $id, ?array $repairMe): ?array
     {
-        $stmt = $pdo->prepare('SELECT r.*, a.name AS asset_name, u.full_name AS assigned_name, u.avatar_path AS assigned_avatar, u.avatar AS assigned_avatar_legacy, fc.code AS failure_code, rc.code AS repair_code, rr.rating_score, rr.rating_comment, uc.full_name AS creator_name FROM repair r LEFT JOIN asset_registry a ON r.asset_id = a.id LEFT JOIN users u ON r.assigned_to = u.id LEFT JOIN users uc ON uc.id = r.created_by LEFT JOIN failure_codes fc ON r.failure_code_id = fc.id LEFT JOIN repair_codes rc ON r.repair_code_id = rc.id LEFT JOIN repair_ratings rr ON rr.repair_id = r.id AND rr.id = (SELECT MAX(rr2.id) FROM repair_ratings rr2 WHERE rr2.repair_id = r.id) WHERE r.id = ?');
+        $stmt = $pdo->prepare('SELECT r.*, a.name AS asset_name, u.full_name AS assigned_name, u.avatar_path AS assigned_avatar, u.avatar AS assigned_avatar_legacy, fc.code AS failure_code, rc.code AS repair_code, rr.rating_score, rr.rating_comment, uc.full_name AS creator_name, vc.parts_cost, vc.parts_lines, vc.parts_missing_price
+                               FROM repair r
+                               LEFT JOIN asset_registry a ON r.asset_id = a.id
+                               LEFT JOIN users u ON r.assigned_to = u.id
+                               LEFT JOIN users uc ON uc.id = r.created_by
+                               LEFT JOIN failure_codes fc ON r.failure_code_id = fc.id
+                               LEFT JOIN repair_codes rc ON r.repair_code_id = rc.id
+                               LEFT JOIN repair_ratings rr ON rr.repair_id = r.id AND rr.id = (SELECT MAX(rr2.id) FROM repair_ratings rr2 WHERE rr2.repair_id = r.id)
+                               LEFT JOIN v_maintenance_cost vc ON vc.repair_id = r.id
+                               WHERE r.id = ?');
         $stmt->execute([$id]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
         if (!$row) return null;
@@ -65,6 +75,7 @@ class RepairService
         }
         $single = [$row];
         attachWorkTeams($single, 'repair');
+        $single[0]['cost_breakdown'] = cost_breakdown_from_row($pdo, $single[0]);
         return $single[0];
     }
 
@@ -74,7 +85,7 @@ class RepairService
     public static function list(PDO $pdo, ?array $repairMe, array $get): array
     {
         $ratingJoin = ' LEFT JOIN repair_ratings rr ON rr.repair_id = r.id AND rr.id = (SELECT MAX(rr2.id) FROM repair_ratings rr2 WHERE rr2.repair_id = r.id)';
-        $baseSelect = 'SELECT r.*, a.name AS asset_name, a.code AS asset_code, u.full_name AS assigned_name, u.avatar_path AS assigned_avatar, u.avatar AS assigned_avatar_legacy, fc.code AS failure_code, rc.code AS repair_code, rr.rating_score, rr.rating_comment, uc.full_name AS creator_name FROM repair r LEFT JOIN asset_registry a ON r.asset_id = a.id LEFT JOIN users u ON r.assigned_to = u.id LEFT JOIN users uc ON uc.id = r.created_by LEFT JOIN failure_codes fc ON r.failure_code_id = fc.id LEFT JOIN repair_codes rc ON r.repair_code_id = rc.id' . $ratingJoin;
+        $baseSelect = 'SELECT r.*, a.name AS asset_name, a.code AS asset_code, u.full_name AS assigned_name, u.avatar_path AS assigned_avatar, u.avatar AS assigned_avatar_legacy, fc.code AS failure_code, rc.code AS repair_code, rr.rating_score, rr.rating_comment, uc.full_name AS creator_name, vc.parts_cost, vc.parts_lines, vc.parts_missing_price FROM repair r LEFT JOIN asset_registry a ON r.asset_id = a.id LEFT JOIN users u ON r.assigned_to = u.id LEFT JOIN users uc ON uc.id = r.created_by LEFT JOIN failure_codes fc ON r.failure_code_id = fc.id LEFT JOIN repair_codes rc ON r.repair_code_id = rc.id LEFT JOIN v_maintenance_cost vc ON vc.repair_id = r.id' . $ratingJoin;
         $baseCount = 'SELECT COUNT(*) FROM repair r LEFT JOIN asset_registry a ON r.asset_id = a.id LEFT JOIN users u ON r.assigned_to = u.id';
 
         $where = [];
@@ -154,6 +165,13 @@ class RepairService
         $stmt->execute($params);
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
         attachWorkTeams($rows, 'repair');
+        if ($rows) {
+            $cfg = cost_config($pdo);
+            foreach ($rows as &$row) {
+                $row['cost_breakdown'] = cost_breakdown_from_row($pdo, $row, null, $cfg);
+            }
+            unset($row);
+        }
 
         if ($wantTotal) {
             return [

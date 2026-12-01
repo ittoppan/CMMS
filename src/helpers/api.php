@@ -34,7 +34,6 @@ const API_SECRET_KEYS = [
     'sage300_db_pass',
     'sage300_db_user',
     'sage300_odbc_dsn',
-    'ai_api_key',
 ];
 
 /** ค่าลับถูกส่งกลับมาแบบ mask หรือไม่ (ไม่ควรเปิดเผยค่าจริงใน response) */
@@ -425,9 +424,10 @@ function apiMaskSettingsRows(array $rows): array {
         $hasValue = isset($r['setting_value']) && $r['setting_value'] !== '' && $r['setting_value'] !== null;
         if ($isSecret) {
             // ค่า secret ห้ามส่งออกทาง API เลย - ส่งแค่ is_set (true/false)
+            // masked หมายถึง "มีค่าที่ถูกซ่อน" ค่าที่ว่างจึงไม่ถูก mask
             $rows[$i]['is_set'] = $hasValue;
             $rows[$i]['setting_value'] = '';
-            $rows[$i]['masked'] = true;
+            $rows[$i]['masked'] = $hasValue;
         } else {
             $rows[$i]['is_set'] = $hasValue;
             $rows[$i]['masked'] = false;

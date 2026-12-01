@@ -165,7 +165,7 @@ $insRepair = $pdo->prepare(
      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
 );
 $insTeam = $pdo->prepare('INSERT INTO work_assignees (ref_type, ref_id, user_id, role, status, accepted_at, assigned_by, created_at) VALUES (?,?,?,?,?,?,?,?)');
-$insPart = $pdo->prepare('INSERT INTO repair_spare_parts (repair_id, spare_part_id, quantity_used, unit_price) VALUES (?,?,?,?)');
+$insPart = $pdo->prepare('INSERT IGNORE INTO repair_spare_parts (repair_id, spare_part_id, quantity_used, unit_price) VALUES (?,?,?,?)');
 $insLog  = $pdo->prepare('INSERT INTO repair_activity_log (repair_id, user_id, action, description, created_at) VALUES (?,?,?,?,?)');
 
 $pdo->beginTransaction();

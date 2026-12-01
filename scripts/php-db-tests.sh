@@ -43,6 +43,7 @@ TESTS=(
   test_calibration.php
   test_contractor.php
   test_core_helpers.php
+  check_settings_select_options.php
   test_cost.php
   test_dispatch_service.php
   test_document_control.php

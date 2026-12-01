@@ -47,6 +47,10 @@ jobs:
       - name: TypeScript check (tsc --noEmit)
         run: npm run typecheck
 
+      - name: Required-label a11y check
+        working-directory: ${{ github.workspace }}
+        run: node scripts/check-required-labels.mjs
+
       - name: Next.js production build (output:standalone)
         run: npm run build
 
@@ -160,6 +164,10 @@ jobs:
       # สคริปต์มี guard: ชื่อ DB ต้องลงท้าย _ci และตัด USE/CREATE DATABASE ออกจากไฟล์ SQL
       - name: Rebuild CI schema
         run: php scripts/ci-bootstrap-db.php cmms_ci
+
+      # seed default settings so check_settings_select_options.php has rows to compare
+      - name: Seed default settings
+        run: php scripts/seed_settings_defaults.php
 
       - name: PHP DB test suites (scratch databases)
         run: bash scripts/php-db-tests.sh

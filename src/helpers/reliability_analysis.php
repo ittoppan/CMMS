@@ -320,7 +320,7 @@ function rel_asset_matrix(PDO $pdo, array $opts, int $roleId = 0): array {
                       GROUP BY asset_id) rp ON rp.asset_id = a.id
          LEFT JOIN (SELECT asset_id,
                            SUM(COALESCE(cost_labor_recorded,0) + COALESCE(cost_outsource_recorded,0)
-                               + COALESCE(parts_cost,0) + COALESCE(cost_parts_snapshot,0)) AS cost,
+                               + COALESCE(parts_cost,0)) AS cost,
                            COUNT(*) AS cost_rows,
                            COALESCE(SUM(COALESCE(parts_missing_price,0)),0) AS missing_price
                       FROM v_maintenance_cost
@@ -581,7 +581,7 @@ function rel_bad_actor_scores(PDO $pdo, array $opts, int $roleId = 0): array {
                      GROUP BY asset_id) rp ON rp.asset_id = a.id
          LEFT JOIN (SELECT asset_id,
                            SUM(COALESCE(cost_labor_recorded,0)+COALESCE(cost_outsource_recorded,0)
-                               + COALESCE(parts_cost,0)+COALESCE(cost_parts_snapshot,0)) AS cost,
+                               + COALESCE(parts_cost,0)) AS cost,
                            COUNT(*) AS cost_rows,
                            COALESCE(SUM(COALESCE(parts_missing_price,0)),0) AS missing_price
                       FROM v_maintenance_cost WHERE created_at BETWEEN ? AND ?' . $inIds . '

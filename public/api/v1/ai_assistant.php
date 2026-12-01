@@ -5,6 +5,12 @@
  * Transport + persistence for the in-app AI assistant. All policy and data
  * access happen here; the frontend is only a view.
  *
+ * Local deterministic assistant only: replies are built in-process from repair
+ * data and AICopilotService rules. There is no external provider, network call,
+ * or provider setting, so no assistant payload leaves this process. If an
+ * outbound transport is added later, it must pass its payload through
+ * ai_external_payload() (the single PII-masking boundary) before sending.
+ *
  * Actions (via ?action= or JSON body):
  *   scopes            GET  - scopes available to this user
  *   sessions          GET  - chat sessions owned by this user
@@ -18,6 +24,8 @@ require_once __DIR__ . '/../../../src/config/db.php';
 require_once __DIR__ . '/../../../src/auth.php';
 require_once __DIR__ . '/../../../src/helpers/api.php';
 require_once __DIR__ . '/../../../src/helpers/permissions.php';
+require_once __DIR__ . '/../../../src/helpers/ai_settings.php';
+require_once __DIR__ . '/../../../src/helpers/rate_limit.php';
 require_once __DIR__ . '/../../../src/services/AICopilotService.php';
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
@@ -29,7 +37,6 @@ header('X-Content-Type-Options: nosniff');
 $pdo = getDb();
 $user = requireLogin($pdo);
 $userId = (int)$user['id'];
-$roleId = (int)$user['role_id'];
 
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 
@@ -67,7 +74,28 @@ function ai_ok(array $data, int $code = 200): void {
     exit;
 }
 
-function ai_scope_allowed(PDO $pdo, int $roleId, string $scope): bool {
+function ai_enforce_rate_limit(PDO $pdo, int $userId): void {
+    $limit = ai_rate_limit_per_min($pdo);
+    $result = rate_limit_check($pdo, 'ai:' . $userId, $limit);
+    if (($result['ok'] ?? false) === true) return;
+
+    if (isset($result['error'])) {
+        ai_fail('AI service temporarily unavailable', 503);
+    }
+
+    $retryAfter = max(1, (int)($result['retry_after'] ?? 60));
+    header('Retry-After: ' . $retryAfter);
+    http_response_code(429);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode([
+        'ok' => false,
+        'error' => 'RATE_LIMITED',
+        'retry_after' => $retryAfter,
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+function ai_scope_allowed(PDO $pdo, string $scope): bool {
     if ($scope === 'general') return true;
     $map = [
         'repair' => ['repair', 'view'],
@@ -78,8 +106,13 @@ function ai_scope_allowed(PDO $pdo, int $roleId, string $scope): bool {
     ];
     if (!isset($map[$scope])) return false;
     [$module, $action] = $map[$scope];
-    if ($roleId === 1) return true;
     return canPerm($pdo, $module, $action);
+}
+
+/** Own summary is always allowed; another technician's needs repair:view. */
+function ai_require_technician_access(PDO $pdo, int $userId, int $technicianId): void {
+    if ($technicianId === $userId) return;
+    if (!ai_scope_allowed($pdo, 'repair')) ai_fail('not allowed', 403);
 }
 
 function ai_sessions(PDO $pdo, int $userId): array {
@@ -130,7 +163,7 @@ function ai_technician_summary(PDO $pdo, int $technicianId): array {
     ];
 }
 
-function ai_build_reply(PDO $pdo, int $userId, int $roleId, string $scope, string $message, int $technicianId): string {
+function ai_build_reply(PDO $pdo, string $scope, string $message, int $technicianId): string {
     $m = mb_strtolower($message, 'UTF-8');
     $lines = [];
 
@@ -233,7 +266,7 @@ function ai_stream(string $text): void {
 if ($action === 'scopes') {
     $scopes = [];
     foreach (['general', 'repair', 'workload', 'knowledge', 'technician', 'spare_parts'] as $s) {
-        $scopes[] = ['key' => $s, 'allowed' => ai_scope_allowed($pdo, $roleId, $s)];
+        $scopes[] = ['key' => $s, 'allowed' => ai_scope_allowed($pdo, $s)];
     }
     ai_ok(['scopes' => $scopes]);
 }
@@ -247,7 +280,7 @@ if ($action === 'session_create') {
     enforceCsrf();
     $title = $getStr('title', 'New chat');
     $scope = $getStr('scope', 'general');
-    if (!ai_scope_allowed($pdo, $roleId, $scope)) ai_fail('scope not allowed', 403);
+    if (!ai_scope_allowed($pdo, $scope)) ai_fail('scope not allowed', 403);
     $st = $pdo->prepare('INSERT INTO ai_chat_sessions (user_id, title, scope) VALUES (?,?,?)');
     $st->execute([$userId, $title, $scope]);
     $id = (int)$pdo->lastInsertId();
@@ -258,6 +291,9 @@ if ($action === 'session_delete') {
     if ($method !== 'POST') ai_fail('method not allowed', 405);
     enforceCsrf();
     $sid = $getInt('session_id');
+    $st = $pdo->prepare('SELECT id FROM ai_chat_sessions WHERE id = ? AND user_id = ?');
+    $st->execute([$sid, $userId]);
+    if (!$st->fetch()) ai_fail('session not found', 404);
     $st = $pdo->prepare('DELETE FROM ai_chat_sessions WHERE id = ? AND user_id = ?');
     $st->execute([$sid, $userId]);
     $deleted = $st->rowCount() > 0;
@@ -276,12 +312,10 @@ if ($action === 'messages') {
 }
 
 if ($action === 'technician_summary') {
+    ai_enforce_rate_limit($pdo, $userId);
     $tid = $getInt('technician_id', $userId);
     if ($tid <= 0) $tid = $userId;
-    // Allow reading own summary; others require repair view.
-    if ($tid !== $userId && !ai_scope_allowed($pdo, $roleId, 'repair')) {
-        ai_fail('not allowed', 403);
-    }
+    ai_require_technician_access($pdo, $userId, $tid);
     ai_ok(['summary' => ai_technician_summary($pdo, $tid)]);
 }
 
@@ -293,7 +327,13 @@ if ($action === 'send') {
     if ($message === '') ai_fail('message required', 422);
 
     $scope = $getStr('scope', 'general');
-    if (!ai_scope_allowed($pdo, $roleId, $scope)) ai_fail('scope not allowed', 403);
+    if (!ai_scope_allowed($pdo, $scope)) ai_fail('scope not allowed', 403);
+
+    ai_enforce_rate_limit($pdo, $userId);
+
+    $techId = $getInt('technician_id', $userId);
+    if ($techId <= 0) $techId = $userId;
+    ai_require_technician_access($pdo, $userId, $techId);
 
     $sid = $getInt('session_id');
     if ($sid <= 0) {
@@ -313,10 +353,7 @@ if ($action === 'send') {
     $st = $pdo->prepare('INSERT INTO ai_chat_messages (session_id, role, content) VALUES (?,?,?)');
     $st->execute([$sid, 'user', $message]);
 
-    $techId = $getInt('technician_id', $userId);
-    if ($techId <= 0) $techId = $userId;
-
-    $reply = ai_build_reply($pdo, $userId, $roleId, $scope, $message, $techId);
+    $reply = ai_build_reply($pdo, $scope, $message, $techId);
 
     // Persist assistant message before/while streaming (content already known).
     $st = $pdo->prepare('INSERT INTO ai_chat_messages (session_id, role, content) VALUES (?,?,?)');

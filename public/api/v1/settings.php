@@ -5,6 +5,7 @@ require_once __DIR__ . '/../../../src/auth.php';
 require_once __DIR__ . '/../../../src/helpers/api.php';
 require_once __DIR__ . '/../../../src/helpers/audit.php';
 require_once __DIR__ . '/../../../src/helpers/permissions.php';
+require_once __DIR__ . '/../../../src/helpers/settings.php';
 require_once __DIR__ . '/../../../src/services/SettingsService.php';
 header('Content-Type: application/json; charset=utf-8');
 session_start();
@@ -90,6 +91,13 @@ try {
                 $effKey = (string)($data['setting_key'] ?? ($old['setting_key'] ?? ''));
                 $isSecret = apiIsSecretKey($effKey);
 
+                if (isset($data['setting_value']) && !$skipMasked($effKey, $data['setting_value'])) {
+                    $allowedVals = settings_select_option_values($effKey);
+                    if (is_array($allowedVals) && !in_array((string)$data['setting_value'], $allowedVals, true)) {
+                        api_fail(400, 'VALIDATION_ERROR', "ค่าที่บันทึกไม่ตรงกับตัวเลือกที่รองรับสำหรับ {$effKey}");
+                    }
+                }
+
                 $allowed = ['setting_key', 'setting_value', 'setting_group', 'description'];
                 $fields = []; $values = [];
                 foreach ($allowed as $col) {
@@ -124,6 +132,13 @@ try {
                 }
                 echo json_encode(['success' => true]);
             } else {
+                if (isset($data['setting_key'], $data['setting_value'])) {
+                    $allowedVals = settings_select_option_values((string)$data['setting_key']);
+                    if (is_array($allowedVals) && !in_array((string)$data['setting_value'], $allowedVals, true)) {
+                        api_fail(400, 'VALIDATION_ERROR', "ค่าที่บันทึกไม่ตรงกับตัวเลือกที่รองรับสำหรับ {$data['setting_key']}");
+                    }
+                }
+
                 $allowed = ['setting_key', 'setting_value', 'setting_group', 'description'];
                 $cols = []; $vals = [];
                 foreach ($allowed as $col) {

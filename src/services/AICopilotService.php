@@ -1,5 +1,8 @@
 <?php
 
+/**
+ * Local rule-based diagnosis. No network, provider, or model call.
+ */
 class AICopilotService {
 
     /**

@@ -72,6 +72,7 @@ const PERMISSION_MATRIX = [
         'workforce'  => ['view', 'manage', 'technician_manage', 'skill_manage', 'skill_assign', 'certification_manage', 'training_manage', 'crew_manage', 'capacity_view', 'capacity_manage', 'assignment_manage', 'analytics'],
         'shutdown'   => ['view', 'plan', 'readiness_manage', 'baseline_create', 'execute', 'startup', 'closeout', 'cancel'],
         'iot'        => ['view', 'read', 'write', 'ingest', 'alarm_ack', 'alarm_resolve', 'alarm_close', 'config', 'admin'],
+        'ai'         => ['use'],
         'reliability'=> ['read', 'write', 'export'],
         // Knowledge (Phase 38) is read by everyone who touches maintenance, because
         // a technician who cannot read the fix cannot do the job. Authoring,
@@ -115,6 +116,7 @@ const PERMISSION_MATRIX = [
         'training'   => ['view', 'manage'],
         'workforce'  => ['view', 'manage', 'technician_manage', 'skill_manage', 'skill_assign', 'certification_manage', 'training_manage', 'crew_manage', 'capacity_view', 'capacity_manage', 'assignment_manage', 'analytics'],
         'shutdown'   => ['view', 'plan', 'readiness_manage', 'baseline_create', 'execute', 'startup', 'closeout', 'cancel'],
+        'ai'         => ['use'],
         'reliability'=> ['read', 'write', 'export'],
         // Knowledge (Phase 38): the ASST Manager owns the knowledge program the
         // same way they own documents. Author, review, approve and publish stay
@@ -156,6 +158,7 @@ const PERMISSION_MATRIX = [
         // publishing is what tells the shop floor to trust it.
         'knowledge'  => ['read', 'search', 'create', 'edit', 'submit', 'feedback', 'manage_gaps'],
         'workforce'  => ['view', 'skill_assign', 'capacity_view', 'assignment_manage'],
+        'ai'         => ['use'],
         // Foreman plans and executes, but startup/closeout/cancel stay with an
         // approver: startup restores equipment, so it is not a foreman-level action.
         'shutdown'   => ['view', 'plan', 'readiness_manage', 'execute'],
@@ -186,6 +189,7 @@ const PERMISSION_MATRIX = [
         'shutdown'   => ['view', 'execute'],
         'reliability'=> ['read', 'export'],
         'notification'=> ['view'],
+        'ai'         => ['use'],
         // A technician reads knowledge and can tell the system whether it helped.
         // Recording the verdict is what makes the usage data real; writing the
         // knowledge is not theirs to do.
@@ -215,6 +219,7 @@ const PERMISSION_MATRIX = [
         'feedback'   => ['view'],
         'notification'=> ['view'],
         'dashboard'  => ['view'],
+        'ai'         => ['use'],
         // เมนูที่ได้รับใน menu_permissions แต่ยังไม่มีใน matrix → เพิ่มให้ข้อมูลโหลดได้จริง
         'calibration' => ['view', 'create', 'edit'],
         'pm_am'      => ['view'],
@@ -237,6 +242,7 @@ const PERMISSION_MATRIX = [
     ],
 
     5 => [ // Viewer — อ่านอย่างเดียว
+        'repair'     => ['view'],
         'request'    => ['view'],
         'asset'      => ['view'],
         'pm_am'      => ['view'],
@@ -312,6 +318,8 @@ function _role_name_by_id(PDO $pdo, int $roleId): ?string {
 /** ค่าเริ่มต้นของ matrix ว่าอนุญาตไหม (ก่อนนำ user_permissions มาทับ) */
 function perm_default_granted(int $roleId, string $module, string $action, ?PDO $pdo = null): bool {
     if ($roleId === 1) return true; // Admin
+    $module = mb_strtolower(trim($module));
+    $action = mb_strtolower(trim($action));
     $m = PERMISSION_MATRIX[$roleId] ?? [];
     if ($m === [] && $pdo !== null) {
         $name = _role_name_by_id($pdo, $roleId);

@@ -1147,8 +1147,7 @@ function apiCompleteWork(PDO $pdo): void {
 
     if (!empty($d['spare_parts']) && is_array($d['spare_parts'])) {
         try {
-            $r = saveRepairSpareParts($pdo, $id, $d['spare_parts'], true);
-            if (!empty($r['cost_parts'])) $pdo->prepare('UPDATE repair SET cost_parts = ? WHERE id = ?')->execute([$r['cost_parts'], $id]);
+            saveRepairSpareParts($pdo, $id, $d['spare_parts'], true);
         } catch (Exception $e) {
             error_log('[supervisor.php] spare_parts: ' . $e->getMessage());
         }

@@ -15,7 +15,7 @@
  *   php scripts/test_security.php [--keep] [--only=pii]
  *
  * --only=pii runs just the PII masking / audit-sanitization checks (section 11)
- * so they can pass on their own while unrelated legacy failures remain.
+ * so they can be run in isolation.
  */
 
 declare(strict_types=1);
@@ -119,7 +119,7 @@ check('knowledge foreman approve denied', perm_default_granted(7, 'knowledge', '
 
 /* ================================================================= 2. perm_allowed — defaults + casing */
 echo "\n[2] perm_allowed() defaults\n";
-check('manufacturer default via perm_allowed', perm_allowed($pdo, 5, 'repair', 'view') === true);
+check('viewer repair view via perm_allowed (no override)', perm_allowed($pdo, 5, 'repair', 'view') === true);
 check('case-insensitive module/action', perm_allowed($pdo, 5, ' REPAIR ', ' VIEW ') === true);
 check('empty module false', perm_allowed($pdo, 5, '', 'view') === false);
 check('empty action false', perm_allowed($pdo, 5, 'repair', '') === false);
@@ -161,9 +161,11 @@ check('canPerm no session denied', canPerm($pdo, 'repair', 'view') === false);
 
 /* ================================================================= 6. permModuleAliases */
 echo "\n[6] permModuleAliases()\n";
+/* asset_registry is a first-class module since the asset-detail redesign;
+   it must stay distinct from the legacy asset permission set. */
 $aliases = [
     'work_order' => 'repair', 'work_orders' => 'repair', 'maintenance_request' => 'request',
-    'asset_registry' => 'asset', 'pm' => 'pm_am', 'spare_part' => 'spare_parts',
+    'asset_registry' => 'asset_registry', 'pm' => 'pm_am', 'spare_part' => 'spare_parts',
     'reports' => 'report', 'user' => 'users', 'system' => 'settings',
     'work_permit' => 'safety', 'turnaround' => 'shutdown', 'ecr' => 'engineering_change',
     'doc_control' => 'document', 'controlled_document' => 'document',
@@ -186,13 +188,15 @@ check('secret key password suffix', apiIsSecretKey('user_password') === true);
 check('secret key private', apiIsSecretKey('vapid_private_key') === true);
 check('non-secret key', apiIsSecretKey('public_base_url') === false);
 check('empty mask', apiMaskSecret('') === '');
-check('masked value hidden', apiMaskSecret('super-secret') === SETTING_MASKED && !str_contains(apiMaskSecret('super-secret'), 'super'));
+$_m = apiMaskSecret('super-secret');
+check('masked value hidden', $_m === SETTING_MASKED && !str_contains($_m, 'super'));
+unset($_m);
 $rows = apiMaskSettingsRows([
     ['setting_key' => 'smtp_pass', 'setting_value' => 'hunter2'],
     ['setting_key' => 'public_base_url', 'setting_value' => 'https://x'],
     ['setting_key' => 'api_token_empty', 'setting_value' => ''],
 ]);
-check('mask secret row', $rows[0]['setting_value'] === SETTING_MASKED && ($rows[0]['masked'] ?? false) === true);
+check('mask secret row', $rows[0]['setting_value'] === '' && ($rows[0]['masked'] ?? false) === true && ($rows[0]['is_set'] ?? false) === true);
 check('non-secret row untouched', $rows[1]['setting_value'] === 'https://x' && $rows[1]['masked'] === false);
 check('empty secret not masked', $rows[2]['setting_value'] === '' && $rows[2]['masked'] === false);
 $arr = apiMaskSecretArray(['smtp_pass' => 'pw', 'name' => 'Public', 'empty_secret' => '']);

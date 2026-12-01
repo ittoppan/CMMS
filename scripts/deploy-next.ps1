@@ -1,5 +1,6 @@
 ﻿# deploy-next.ps1 - Build Next.js PWA, stage standalone output, restart node server, verify.
-# Usage: powershell -ExecutionPolicy Bypass -File deploy-next.ps1 [-SkipBuild] [-Prebuilt <dir>] [-Port 3001]
+# Verify includes content-level CSS/JS checks (scripts/post-deploy-smoke.mjs), not just HTTP 200.
+# Usage: powershell -ExecutionPolicy Bypass -File deploy-next.ps1 [-SkipBuild] [-SkipBackup] [-KeepBackups <N>] [-Prebuilt <dir>] [-Port 3001]
 #   -Prebuilt <dir> : fast-deploy — reuse a prebuilt .next (e.g. from the worktree) instead of
 #                     running `npm run build` on the production box. Cuts the server-down window
 #                     from minutes to seconds. The dir must contain .next\standalone\server.js.
@@ -17,6 +18,8 @@
 param(
     [int]$Port = 3001,
     [switch]$SkipBuild,
+    [switch]$SkipBackup,
+    [int]$KeepBackups = 3,
     [string]$Prebuilt = ""
 )
 
@@ -26,6 +29,7 @@ $frontend = Join-Path $root "frontend"
 $standalone = Join-Path $frontend ".next\standalone"
 $nodeExe = "C:\Program Files\nodejs\node.exe"
 $logDir = Join-Path $root "logs"   # project logs\ — same folder ensure-next.ps1 / nextjs-service.ps1 use
+$backupRoot = Join-Path $root "backups\next-standalone"  # archive of replaced production builds (standalone + BUILD_ID)
 if (-not (Test-Path -LiteralPath $logDir)) { New-Item -ItemType Directory -Path $logDir -Force | Out-Null }
 
 function Stop-NextServer {
@@ -129,6 +133,40 @@ function Assert-DeployableNextDir {
     return ""
 }
 
+function Backup-CurrentBuild {
+    # สำรอง production build ที่กำลังใช้งาน (standalone + BUILD_ID) ลง backups/
+    # ก่อนที่ deploy จะทับ .next ใหม่ — เพื่อให้กู้คืน build เดิมได้ในภายหลัง
+    param(
+        [string]$NextDir,
+        [string]$BackupRoot
+    )
+    $sa = Join-Path $NextDir "standalone"
+    $buildIdFile = Join-Path $NextDir "BUILD_ID"
+    if (-not (Test-Path -LiteralPath (Join-Path $sa "server.js")) -or -not (Test-Path -LiteralPath $buildIdFile)) {
+        Write-Host "Backup: no current production build found - skipping" -ForegroundColor Yellow
+        return
+    }
+    $currentBuildId = (Get-Content -LiteralPath $buildIdFile -Raw).Trim()
+    if (-not $currentBuildId) {
+        Write-Host "Backup: current BUILD_ID is empty - skipping" -ForegroundColor Yellow
+        return
+    }
+
+    $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
+    $safeBuildId = $currentBuildId -replace '[^A-Za-z0-9._-]', '_'
+    $backupDir = Join-Path $BackupRoot "$stamp-$safeBuildId"
+    try {
+        New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
+        Write-Host "Backing up current build BUILD_ID=$currentBuildId -> $backupDir" -ForegroundColor Cyan
+        Copy-Item -Recurse -Force -LiteralPath $sa -Destination (Join-Path $backupDir "standalone")
+        Copy-Item -Force -LiteralPath $buildIdFile -Destination (Join-Path $backupDir "BUILD_ID")
+        Write-Host "Backup complete: $backupDir" -ForegroundColor Green
+    } catch {
+        Write-Host "Backup FAILED: $($_.Exception.Message)" -ForegroundColor Red
+        throw "Backup failed — refusing to replace production without a restore point. Use -SkipBackup to proceed without a backup."
+    }
+}
+
 Write-Host "=== CMMS-TPT Next.js deploy ==="
 
 # 0. fail fast — ตรวจทุกเงื่อนไข “ก่อน” แตะ server ที่รันอยู่
@@ -138,6 +176,24 @@ if ($env:NEXT_DIST_DIR) {
     Write-Host "      build ด้วย distDir ที่ไม่ใช่ .next ทำให้ standalone เก็บไฟล์ใต้ชื่อ distDir และ static/BUILD_ID ตรวจไม่เจอ (asset 404)" -ForegroundColor Red
     Write-Host "      ให้ unset NEXT_DIST_DIR แล้ว build ด้วย distDir ปกติ (หรือส่ง -Prebuilt ที่ build แบบปกติ)" -ForegroundColor Red
     exit 1
+}
+
+# 0a. block deploy from a dirty working tree — a dirty tree makes the build
+#     silently include unrelated uncommitted changes (incident: BUILD_ID built
+#     from a dirty tree). Commit or stash everything first.
+$gitStatus = & git -C $root status --porcelain 2>$null
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "WARN: git status failed (not a git repo?) - skipping dirty-tree check" -ForegroundColor Yellow
+} elseif ($gitStatus) {
+    Write-Host "FAIL: working tree is dirty - refusing to deploy" -ForegroundColor Red
+    Write-Host "      Uncommitted changes would be baked into the build silently." -ForegroundColor Red
+    Write-Host "      Commit or stash them first, then re-run deploy." -ForegroundColor Red
+    Write-Host "--- git status --porcelain ---" -ForegroundColor Red
+    $gitStatus | ForEach-Object { Write-Host "  $_" -ForegroundColor Red }
+    Send-Telegram "[CMMS] DEPLOY BLOCKED: dirty working tree"
+    exit 1
+} else {
+    Write-Host "OK working tree clean"
 }
 
 # 0b. -SkipBuild ต้องมี -Prebuilt (กัน deploy .next ที่พัง/เก่าเงียบ ๆ — เหตุการณ์ 2026-08-30)
@@ -168,6 +224,28 @@ if ($Prebuilt) {
 
 # 1. stop current server (releases the standalone folder lock)
 Stop-NextServer
+
+# 1b. archive the current production build before it is replaced (so it can be restored later)
+if (-not (Test-Path -LiteralPath $backupRoot)) {
+    New-Item -ItemType Directory -Path $backupRoot -Force | Out-Null
+}
+if ($SkipBackup) {
+    Write-Host "WARN: -SkipBackup specified — proceeding without a restore point" -ForegroundColor Yellow
+} else {
+    Backup-CurrentBuild -NextDir (Join-Path $frontend ".next") -BackupRoot $backupRoot | Out-Null
+}
+
+# Prune old backups — keep only the $KeepBackups most recent standalone archives to avoid filling the disk
+Get-ChildItem -LiteralPath $backupRoot -Directory -ErrorAction SilentlyContinue |
+    Sort-Object Name -Descending | Select-Object -Skip $KeepBackups |
+    ForEach-Object {
+        try {
+            Remove-Item -Recurse -Force -LiteralPath $_.FullName
+            Write-Host "Pruned old backup: $($_.Name)" -ForegroundColor DarkGray
+        } catch {
+            Write-Host "WARN: could not prune $($_.Name): $($_.Exception.Message)" -ForegroundColor Yellow
+        }
+    }
 
 # 2. clean + (build หรือ copy prebuilt)
 Remove-Item -Recurse -Force -LiteralPath (Join-Path $frontend ".next") -ErrorAction SilentlyContinue
@@ -260,12 +338,16 @@ foreach ($page in @("/login", "/dashboard")) {
     $code = Test-Url "$hostUrl$page"
     if ($code -eq 200) { $ok++; Write-Host "OK  $page -> 200" } else { Write-Host "FAIL $page -> $code" }
 }
-$html = (Invoke-WebRequest -Uri "$hostUrl/dashboard" -UseBasicParsing -TimeoutSec 15).Content
-$refs = [regex]::Matches($html, '/_next/static/[^"'']+\.(js|css)') | ForEach-Object { $_.Value } | Select-Object -Unique
-foreach ($ref in $refs) {
-    $total++
-    $code = Test-Url "$hostUrl$ref"
-    if ($code -eq 200) { $ok++ } else { Write-Host "FAIL asset $ref -> $code" }
+# 5c. ตรวจ asset เชิงเนื้อหา — HTTP 200 อย่างเดียวไม่พอ: static ที่หายไปมักถูก
+#     ตอบกลับด้วย HTML fallback 200 ทำให้หน้าเว็บไม่มี CSS/JS แต่ check ผ่าน
+#     สคริปต์ตรวจ content-type + ขนาด + ว่าเนื้อหาไม่ใช่ HTML (exit 1 เมื่อ fail)
+Write-Host "Verifying CSS/JS chunks load with correct content-type (not HTML fallback)..."
+$total++
+& $nodeExe (Join-Path $root "scripts\post-deploy-smoke.mjs") --base $hostUrl
+if ($LASTEXITCODE -eq 0) {
+    $ok++
+} else {
+    Write-Host "FAIL post-deploy smoke: CSS/JS chunks did not load as real assets" -ForegroundColor Red
 }
 foreach ($f in @("/logo.png", "/manifest.webmanifest", "/sw.js")) {
     $total++

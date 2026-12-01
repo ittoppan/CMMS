@@ -452,7 +452,7 @@ function ar_trend_asset(PDO $pdo, int $assetId, int $months = 12): array {
     $rows = $st->fetchAll(PDO::FETCH_ASSOC) ?: [];
     // 2) cost ต่อ repair (aggregate แยกตาราง แล้ว join)
     $costById = [];
-    $stC = $pdo->prepare("SELECT vmc.repair_id, COALESCE(SUM(vmc.cost_parts_snapshot + vmc.cost_labor_recorded + vmc.cost_outsource_recorded),0) AS c
+    $stC = $pdo->prepare("SELECT vmc.repair_id, COALESCE(SUM(vmc.parts_cost + vmc.cost_labor_recorded + vmc.cost_outsource_recorded),0) AS c
             FROM v_maintenance_cost vmc
             WHERE vmc.asset_id = ? AND vmc.completed_at >= ?
             GROUP BY vmc.repair_id");
@@ -524,8 +524,8 @@ function ar_cost_asset(PDO $pdo, int $assetId, ?array $range = null): array {
     list($rangeSql, $params) = [$range ? kpi_range_sql($range, 'vmc.completed_at') : '', []];
     $script = "SELECT
             COUNT(*) AS wos,
-            COALESCE(SUM(cost_parts_snapshot + cost_labor_recorded + cost_outsource_recorded),0) AS total_cost,
-            COALESCE(SUM(cost_parts_snapshot),0) AS parts_cost,
+            COALESCE(SUM(parts_cost + cost_labor_recorded + cost_outsource_recorded),0) AS total_cost,
+            COALESCE(SUM(parts_cost),0) AS parts_cost,
             COALESCE(SUM(cost_labor_recorded),0) AS labor_cost,
             COALESCE(SUM(cost_outsource_recorded),0) AS outsource_cost,
             SUM(is_breakdown) AS breakdown_wos

@@ -62,7 +62,7 @@ INSERT INTO `repair` (`id`, `asset_id`, `assigned_to`, `created_by`, `priority`,
 (3, 5, 4, 2, 'medium', 'in_progress', 'น้ำมันรั่วที่กระบอกไฮดรอลิค', 'รถโฟล์คลิฟท์มีน้ำมันไฮดรอลิครั่ว', '2026-03-15 10:00:00', NULL, 0, 1500.00, 'รออะไหล่ซีลกระบอกไฮดรอลิค');
 
 -- repair_spare_parts
-INSERT INTO `repair_spare_parts` (`repair_id`, `spare_part_id`, `quantity_used`, `unit_price`) VALUES
+INSERT IGNORE INTO `repair_spare_parts` (`repair_id`, `spare_part_id`, `quantity_used`, `unit_price`) VALUES
 (1, 1, 2, 250.00),
 (1, 4, 1, 85.00);
 

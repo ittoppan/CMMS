@@ -286,6 +286,7 @@ CREATE TABLE `repair_spare_parts` (
   `spare_part_id` INT UNSIGNED NOT NULL,
   `quantity_used` DECIMAL(10,2) NOT NULL DEFAULT 1,
   `unit_price`    DECIMAL(12,2) NULL,
+  UNIQUE KEY `uk_rsp_repair_part` (`repair_id`, `spare_part_id`),
   KEY `fk_rsp_repair_id` (`repair_id`),
   KEY `fk_rsp_spare_part_id` (`spare_part_id`),
   CONSTRAINT `fk_rsp_repair` FOREIGN KEY (`repair_id`) REFERENCES `repair`(`id`)
