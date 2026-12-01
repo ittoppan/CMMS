@@ -188,13 +188,13 @@ export default function BatchSchedulePage() {
               <div className="space-y-4">
                 <Input
                   required
-                  label="ชื่อแผน PM *"
+                  label="ชื่อแผน PM"
                   placeholder="เช่น PM ประจำเดือน: ตรวจสอบสายพานลำเลียง"
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 />
                 <div className="space-y-1.5">
-                  <Label htmlFor="batch-frequency">รอบความถี่ *</Label>
+                  <Label htmlFor="batch-frequency">รอบความถี่ <span aria-hidden="true">*</span></Label>
                   <Select value={formData.frequency} onValueChange={(v) => setFormData({ ...formData, frequency: v })}>
                     <SelectTrigger id="batch-frequency" aria-label="รอบความถี่" aria-required="true">
                       <SelectValue />
@@ -209,7 +209,8 @@ export default function BatchSchedulePage() {
                   </Select>
                 </div>
                 <Input
-                  label="วันที่เริ่มทำ PM ครั้งแรก *"
+                  required
+                  label="วันที่เริ่มทำ PM ครั้งแรก"
                   placeholder="ปปปป-ดด-วว (เช่น 2026-08-01)"
                   value={formData.startDate}
                   onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}

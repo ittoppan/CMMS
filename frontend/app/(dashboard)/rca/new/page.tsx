@@ -267,7 +267,7 @@ export default function RcaNewPage() {
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">รายละเอียดเหตุการณ์ *</span>
+            <span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">รายละเอียดเหตุการณ์ <span className="text-destructive" aria-hidden="true">*</span></span>
             <textarea required value={desc} onChange={(e) => setDesc(e.target.value)} rows={4} placeholder="เล่าตามลำดับเหตุจริง: เกิดอะไรขึ้น ก่อน/ระหว่าง/หลัง ใครพบเห็น" className="w-full resize-none rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg)] px-3 py-2 text-sm outline-none transition-colors focus-visible:border-[var(--cmms-border-focus)] focus-visible:ring-2 focus-visible:ring-[var(--cmms-border-focus)]" />
           </label>
 

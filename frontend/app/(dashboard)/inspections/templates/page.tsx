@@ -266,9 +266,9 @@ export default function InspectionTemplatesPage() {
             )}
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Input required label="รหัส Template * (เช่น CHK-CCTV-D)" placeholder="CHK-CCTV-D" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
+            <Input required label="รหัส Template (เช่น CHK-CCTV-D)" placeholder="CHK-CCTV-D" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
             <div className="space-y-1.5">
-              <span className="text-sm font-medium text-[var(--cmms-text-primary)]">ความถี่ *</span>
+              <span className="text-sm font-medium text-[var(--cmms-text-primary)]">ความถี่ <span aria-hidden="true">*</span></span>
               <Select value={form.frequency} onValueChange={(v) => setForm({ ...form, frequency: v })}>
                 <SelectTrigger aria-label="ความถี่" aria-required="true">
                   <SelectValue />
@@ -281,7 +281,7 @@ export default function InspectionTemplatesPage() {
               </Select>
             </div>
           </div>
-          <Input label="ชื่อ Template * (เช่น ใบตรวจเช็ค CCTV ประจำวัน)" placeholder="ใบตรวจเช็ค CCTV ประจำวัน" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+          <Input required label="ชื่อ Template (เช่น ใบตรวจเช็ค CCTV ประจำวัน)" placeholder="ใบตรวจเช็ค CCTV ประจำวัน" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input label="หมวดหมู่" placeholder="สาธารณูปโภค / เครื่องจักร / ความปลอดภัย…" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} />
             <Input label="คำอธิบาย" placeholder="เทียบเอกสาร F-EN-xx…" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
