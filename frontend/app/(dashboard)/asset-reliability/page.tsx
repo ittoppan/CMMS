@@ -139,7 +139,7 @@ export default function AssetReliabilityPage() {
                 <CardTitle>การแจกแจงตามความสำคัญ (A-D)</CardTitle>
                 <CardDescription>จาก asset_registry.criticality — เกณฑ์ทบทวนผ่านหน้าตั้งค่า</CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent role="img" aria-label="กราฟแท่งการแจกแจงตามความสำคัญ A ถึง D">
                 {(["A", "B", "C", "D"] as const).map((l) => {
                   const n = data.by_criticality?.[l] ?? 0;
                   const pct = data.total_assets > 0 ? Math.round((n / data.total_assets) * 100) : 0;

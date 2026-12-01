@@ -495,13 +495,13 @@ export default function DocumentsPage() {
                           </td>
                           <td className="px-4 py-3 text-muted-foreground">{docTypeLabel(doc.doc_type, types)}</td>
                           <td className="px-4 py-3">
-                            <AndonBadge tone={lampTone(tone)}>{docStatusLabel(doc.status)}</AndonBadge>
+                            <AndonBadge tone={lampTone(tone)} style={doc.status === "active" ? { color: "var(--cmms-success-dark)" } : undefined}>{docStatusLabel(doc.status)}</AndonBadge>
                           </td>
                           <td className="px-4 py-3">
                             {doc.effective_revision_no ? (
                               <span className="inline-flex items-center gap-2 text-xs">
                                 <AndonLamp status="ok" size="sm" showLabel />
-                                <span className="font-bold text-[var(--cmms-success)]">rev {doc.effective_revision_no}</span>
+                                <span className="font-bold text-[var(--cmms-success-dark)]">rev {doc.effective_revision_no}</span>
                                 <span className="text-muted-foreground">{fmtDocDate(doc.effective_date)}</span>
                               </span>
                             ) : (

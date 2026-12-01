@@ -3,7 +3,6 @@
 import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePageHero, t, useLang } from "@/lib/i18n";
-import { useResponsiveView } from "@/lib/use-responsive-view";
 import { PageHeader } from "@/components/layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -97,8 +96,6 @@ export default function AuditLogPage() {
   const [userId, setUserId] = useState("__all__");
   const [resource, setResource] = useState("__all__");
   const [page, setPage] = useState(1);
-  // ฝั่งที่ซ่อนด้วย CSS ต้องไม่ถูก SR/keyboard เข้าถึง — เติม inert + aria-hidden ให้ชัดเจน
-  const view = useResponsiveView(768);
 
   const [options, setOptions] = useState<FilterOptions>({
     actions: [],
@@ -352,8 +349,6 @@ export default function AuditLogPage() {
               {/* desktop table */}
               <div
                 className="hidden overflow-hidden rounded-md border md:block"
-                inert={view.hydrated && !view.isWide}
-                aria-hidden={view.hydrated && !view.isWide ? true : undefined}
               >
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[720px] text-sm">
@@ -403,8 +398,6 @@ export default function AuditLogPage() {
               {/* mobile cards */}
               <div
                 className="space-y-2 md:hidden"
-                inert={view.hydrated && view.isWide}
-                aria-hidden={view.hydrated && view.isWide ? true : undefined}
               >
                 {items.map((row) => (
                   <button

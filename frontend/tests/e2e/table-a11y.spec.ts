@@ -75,4 +75,29 @@ test.describe("DataTable — automated a11y", () => {
       expect(name, `button แถวที่ ${i} ต้องมีชื่อ`).not.toBe("");
     }
   });
+
+  test("/repair/view table has no axe violations and valid header scope", async ({ page }) => {
+    const res = await page.request.get("/api/v1/repair.php?limit=10");
+    expect(res.ok()).toBeTruthy();
+    const body = await res.json();
+    const items = Array.isArray(body?.items) ? body.items : Array.isArray(body) ? body : [];
+    const id = items.map((it: { id?: number }) => Number(it?.id)).find((n: number) => n > 0);
+    expect(id, "ต้องมีใบงานใน seed").toBeTruthy();
+
+    await page.goto(`/repair/view?id=${id}`);
+    await page.waitForLoadState("networkidle");
+
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa"])
+      .analyze();
+    expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+
+    // ทุก th ในตารางต้องมี scope="col"
+    const headers = page.locator("table th");
+    const hCount = await headers.count();
+    for (let i = 0; i < hCount; i++) {
+      const scope = await headers.nth(i).getAttribute("scope");
+      expect(scope, `th ที่ ${i} ต้องมี scope=col`).toBe("col");
+    }
+  });
 });

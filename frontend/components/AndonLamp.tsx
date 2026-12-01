@@ -35,10 +35,9 @@ export default function AndonLamp({
   return (
     <span
       className={`cmms-andon lit-${status}`}
-      role={decorative ? undefined : "img"}
-      aria-label={decorative ? undefined : `สถานะ: ${text}`}
-      aria-hidden={decorative || undefined}
-      title={decorative ? undefined : text}
+      role={decorative || showLabel ? undefined : "img"}
+      aria-label={decorative || showLabel ? undefined : `สถานะ: ${text}`}
+      aria-hidden={decorative || showLabel || undefined}
       style={showLabel ? { flexDirection: "row", alignItems: "center", gap: 8, padding: "4px 10px 4px 6px" } : undefined}
     >
       <span

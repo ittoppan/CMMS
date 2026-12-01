@@ -20,6 +20,13 @@ export function cn(...inputs: ClassValue[]) {
  * กันเวลา render บนหน้า sub-route (เช่น /repair/view) เบราว์เซอร์ resolve
  * กลายเป็น /repair/uploads/... แล้ว 404
  */
+const UNASSIGNED_LABELS = new Set(["ยังไม่มอบหมาย", "ยังไม่มอบหมายช่าง"]);
+
+export function normalizeAssignee(value: unknown): string {
+  const name = String(value ?? "").trim();
+  return name && !UNASSIGNED_LABELS.has(name) ? name : "";
+}
+
 export function assetUrl(path: string | null | undefined): string {
   if (!path) return path ?? "";
   if (

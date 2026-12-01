@@ -314,6 +314,8 @@ export default function AnalyticsDashboardPage() {
             <h3 className="font-bold">งานซ่อมรายเดือน (ปี {year})</h3>
             <p className="text-sm text-[var(--cmms-text-secondary)]">รวม {monthlyData.totalRepair} ใบงาน (เสร็จ + แจ้งซ่อม)</p>
           </div>
+          <div role="img" aria-label={`กราฟแท่งงานซ่อมรายเดือน ปี ${year} รวม ${monthlyData.totalRepair} ใบงาน`} aria-describedby="monthly-chart-summary">
+            <p id="monthly-chart-summary" className="sr-only">{monthlyData.rows.map((m) => `${m.month}: ${m.completed + m.breakdown} ใบงาน`).join(", ")}</p>
           {/* 12 คอลัมน์ → บนมือถือบีบ gap/ซ่อนตัวเลขบนแท่ง เพื่อให้ครบปีในกรอบการ์ด */}
           <div className="flex items-end justify-between gap-1 sm:gap-2" style={{ minHeight: 180, height: "100%" }}>
             {monthlyData.rows.length > 0 ? (
@@ -345,6 +347,7 @@ export default function AnalyticsDashboardPage() {
               <p className="text-[var(--cmms-text-secondary)]">ไม่มีข้อมูล</p>
             )}
           </div>
+          </div>
         </CardContent>
       </Card>
 
@@ -352,6 +355,7 @@ export default function AnalyticsDashboardPage() {
       <Card>
         <CardContent className="space-y-4">
           <h3 className="font-bold">แนวโน้ม MTBF / MTTR รายเดือน (ปี {year})</h3>
+          <p className="sr-only" role="img" aria-label={`กราฟเปรียบเทียบ MTBF และ MTTR รายเดือน ปี ${year}`}>{monthlyData.rows.map((m) => `${m.month}: MTBF ${m.mtbf} ชม., MTTR ${m.mttr} ชม.`).join("; ")}</p>
           <div className="flex flex-col gap-2">
             {monthlyData.rows.map((m) => (
               <div key={m.monthNum} className="grid items-center gap-2.5" style={{ gridTemplateColumns: "56px 1fr 90px" }}>
@@ -381,6 +385,7 @@ export default function AnalyticsDashboardPage() {
       <Card>
         <CardContent className="space-y-4">
           <h3 className="font-bold">ค่าใช้จ่ายซ่อมรายเดือน (ปี {year}) — หน่วย: หมื่นบาท</h3>
+          <p className="sr-only" role="img" aria-label={`กราฟแท่งค่าใช้จ่ายซ่อมรายเดือน ปี ${year} หน่วยหมื่นบาท`}>{monthlyData.rows.map((m) => `${m.month}: ${m.cost} หมื่นบาท`).join(", ")}</p>
           <div className="flex items-end justify-between gap-1 sm:gap-2" style={{ minHeight: 150 }}>
             {monthlyData.rows.length > 0 ? (
               monthlyData.rows.map((m) => {

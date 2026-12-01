@@ -267,7 +267,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     const timer = window.setTimeout(() => {
       const h = document.querySelector("h1:not(.cmms-mobile-app-bar-title), h2");
       const heading = h?.textContent?.trim();
-      document.title = `${heading || "CMMS-TOPPAN"} · CMMS-TOPPAN`;
+      document.title =
+        heading && heading !== "CMMS-TOPPAN"
+          ? `${heading} · CMMS-TOPPAN`
+          : "CMMS-TOPPAN";
     }, 200);
     return () => window.clearTimeout(timer);
   }, [pathname, pageTitle, lang]);

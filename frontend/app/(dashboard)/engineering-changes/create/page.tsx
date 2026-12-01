@@ -23,9 +23,9 @@ import { newClientActionId } from "@/lib/document";
 import { FormErrorSummary } from "@/components/ui/form-error-summary";
 import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
 
-const Field = ({ label, required, hint, children }: { label: string; required?: boolean; hint?: string; children: React.ReactNode }) => (
+const Field = ({ label, required, hint, htmlFor, children }: { label: string; required?: boolean; hint?: string; htmlFor?: string; children: React.ReactNode }) => (
   <div className="space-y-1">
-    <label className="text-xs font-semibold">{label}{required ? <span className="text-destructive" aria-hidden="true"> *</span> : null}</label>
+    <label htmlFor={htmlFor} className="text-xs font-semibold">{label}{required ? <span className="text-destructive" aria-hidden="true"> *</span> : null}</label>
     {children}
     {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
   </div>
@@ -175,9 +175,9 @@ export default function CreateEngineeringChangePage() {
             />
           </div>
 
-          <Field label="ประเภทการเปลี่ยนแปลง" required>
+          <Field label="ประเภทการเปลี่ยนแปลง" required htmlFor="ecr-change-type">
             <Select value={f.change_type} onValueChange={(v) => setF({ ...f, change_type: v })}>
-              <SelectTrigger className="w-full" aria-required="true"><SelectValue placeholder="เลือกประเภท" /></SelectTrigger>
+              <SelectTrigger id="ecr-change-type" className="w-full" aria-required="true"><SelectValue placeholder="เลือกประเภท" /></SelectTrigger>
               <SelectContent>
                 {Object.entries(changeTypes).map(([k, v]) => <SelectItem key={k} value={k}>{v}</SelectItem>)}
               </SelectContent>

@@ -236,7 +236,13 @@ export default function WorkPermitPage() {
                         <Badge variant={statusBadgeTone(p.status)} dot>{p.status_label || statusLabel(p.status)}</Badge>
                       </td>
                       <td className="px-3 py-2.5 text-right">
-                        <Link href={PATHS.detail(p.id)} className="text-xs font-medium text-[var(--cmms-primary)]">เปิด</Link>
+                        <Link
+                          href={PATHS.detail(p.id)}
+                          className="text-xs font-medium text-[var(--cmms-primary)]"
+                          aria-label={`เปิดใบอนุญาตทำงาน ${p.permit_no || `#${p.id}`}`}
+                        >
+                          เปิด
+                        </Link>
                       </td>
                     </tr>
                   ))}

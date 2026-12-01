@@ -152,7 +152,7 @@ export default function WorkforceCrewsPage() {
           header: "รหัส",
           renderCell: (c) => (
             <span className="inline-flex items-center gap-1.5 text-xs">
-              <AndonLamp status="idle" size="sm" />
+              <AndonLamp status="idle" size="sm" decorative />
               <span>{c.code}</span>
             </span>
           ),
@@ -196,7 +196,7 @@ export default function WorkforceCrewsPage() {
           key: "is_active",
           header: "สถานะ",
           renderCell: (c) =>
-            c.is_active ? <AndonLamp status="ok" size="sm" showLabel /> : <AndonLamp status="idle" size="sm" showLabel />,
+            c.is_active ? <AndonLamp status="ok" size="sm" showLabel label="ใช้งาน" /> : <AndonLamp status="idle" size="sm" showLabel label="ปิดใช้งาน" />,
         },
     {
       key: "actions",

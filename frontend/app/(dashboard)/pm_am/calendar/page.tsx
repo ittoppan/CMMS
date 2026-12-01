@@ -500,7 +500,7 @@ export default function PMCalendarPage() {
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Card className="cmms-kpi-card red">
           <CardContent className="flex items-center gap-3 p-4">
-            <AndonLamp status="down" size="sm" />
+            <AndonLamp status="down" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">งานเลยกำหนด (ค้าง)</p>
               <p className="cmms-kpi-value">{overdueCount} <span className="cmms-kpi-unit">งาน</span></p>
@@ -509,7 +509,7 @@ export default function PMCalendarPage() {
         </Card>
         <Card className="cmms-kpi-card amber">
           <CardContent className="flex items-center gap-3 p-4">
-            <AndonLamp status="warn" size="sm" />
+            <AndonLamp status="warn" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">งานที่ต้องทำวันนี้</p>
               <p className="cmms-kpi-value">{todayCount} <span className="cmms-kpi-unit">งาน</span></p>
@@ -518,7 +518,7 @@ export default function PMCalendarPage() {
         </Card>
         <Card className="cmms-kpi-card green">
           <CardContent className="flex items-center gap-3 p-4">
-            <AndonLamp status="ok" size="sm" />
+            <AndonLamp status="ok" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">เสร็จแล้ว (กำหนดวันนี้)</p>
               <p className="cmms-kpi-value">{completedTodayCount} <span className="cmms-kpi-unit">งาน</span></p>
@@ -527,7 +527,7 @@ export default function PMCalendarPage() {
         </Card>
         <Card className="cmms-kpi-card cyan">
           <CardContent className="flex items-center gap-3 p-4">
-            <AndonLamp status="idle" size="sm" />
+            <AndonLamp status="idle" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">กำลังดำเนินการโดยช่าง</p>
               <p className="cmms-kpi-value">{activeTechCount} <span className="cmms-kpi-unit">คน</span></p>
@@ -548,10 +548,10 @@ export default function PMCalendarPage() {
           <Card>
             <CardContent className="space-y-3 p-4">
               <h2 className="font-bold">สัญลักษณ์ (Legend)</h2>
-              <div className="flex items-center gap-2"><AndonLamp status="down" size="sm" /><span className="text-sm">เกินกำหนด (Overdue)</span></div>
-              <div className="flex items-center gap-2"><AndonLamp status="warn" size="sm" /><span className="text-sm">ถึงกำหนด / กำลังทำ</span></div>
-              <div className="flex items-center gap-2"><AndonLamp status="idle" size="sm" /><span className="text-sm">รอดำเนินการ</span></div>
-              <div className="flex items-center gap-2"><AndonLamp status="ok" size="sm" /><span className="text-sm">เสร็จสิ้น</span></div>
+              <div className="flex items-center gap-2"><AndonLamp status="down" size="sm" decorative /><span className="text-sm">เกินกำหนด (Overdue)</span></div>
+              <div className="flex items-center gap-2"><AndonLamp status="warn" size="sm" decorative /><span className="text-sm">ถึงกำหนด / กำลังทำ</span></div>
+              <div className="flex items-center gap-2"><AndonLamp status="idle" size="sm" decorative /><span className="text-sm">รอดำเนินการ</span></div>
+              <div className="flex items-center gap-2"><AndonLamp status="ok" size="sm" decorative /><span className="text-sm">เสร็จสิ้น</span></div>
             </CardContent>
           </Card>
 

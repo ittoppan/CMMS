@@ -133,7 +133,8 @@ export default function WorkforceSkillsPage() {
         </div>
       ),
     },
-    { key: "category", header: "หมวด", renderCell: (s) => <span className="inline-flex items-center gap-1.5 text-xs"><AndonLamp status="idle" size="sm" /><span>{s.category}</span></span> },
+    { key: "category", header: "หมวด", renderCell: (s) => <span className="inline-flex items-center gap-1.5 text-xs"><AndonLamp status="idle" size="sm" decorative />
+                    <span>{s.category}</span></span> },
     {
       key: "min_level",
       header: "ขั้นต่ำ",
@@ -148,7 +149,7 @@ export default function WorkforceSkillsPage() {
           {s.is_certification_required ? (
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs">
-                <AndonLamp status="warn" size="sm" />
+                <AndonLamp status="warn" size="sm" decorative />
                 <span>ใบรับรอง</span>
               </span>{" "}
               <span className="text-muted-foreground">
@@ -159,7 +160,7 @@ export default function WorkforceSkillsPage() {
           {s.is_authorization_required ? (
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs">
-                <AndonLamp status="warn" size="sm" />
+                <AndonLamp status="warn" size="sm" decorative />
                 <span>สิทธิ์</span>
               </span>{" "}
               <span className="text-muted-foreground">
@@ -170,7 +171,7 @@ export default function WorkforceSkillsPage() {
           {s.require_any_of ? (
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs">
-                <AndonLamp status="idle" size="sm" />
+                <AndonLamp status="idle" size="sm" decorative />
                 <span>ผ่านทั้งทีมเพียงพอ</span>
               </span>
             </div>

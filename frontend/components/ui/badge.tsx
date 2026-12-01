@@ -18,7 +18,7 @@ const badgeVariants = cva(
         success: "bg-[var(--cmms-success-light)] text-[var(--cmms-success-dark)]",
         warning: "bg-[var(--cmms-warning-light)] text-[var(--cmms-warning-dark)]",
         danger: "bg-[var(--cmms-danger-light)] text-[var(--cmms-danger-dark)]",
-        info: "bg-[var(--cmms-info-light)] text-[var(--cmms-info)]",
+        info: "bg-[var(--cmms-info-light)] text-[var(--cmms-info-dark)]",
       },
     },
     defaultVariants: {

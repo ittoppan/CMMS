@@ -236,13 +236,13 @@ export default function SupervisorReviewPage() {
                         {canReview && m.status === "open" && (
                           <>
                             <Button size="sm" onClick={() => (setDetailId(m.id), openApprove(m))}>อนุมัติ</Button>
-                            <Button size="sm" variant="danger" aria-label="ไม่อนุมัติคำขอนี้" title="ไม่อนุมัติ" onClick={() => { setDetailId(m.id); setRejectReason(""); setRejectErr(null); setRejectOpen(true); }}>
+                            <Button size="sm" variant="danger" aria-label={`ไม่อนุมัติคำขอ ${m.request_code}`} title="ไม่อนุมัติ" onClick={() => { setDetailId(m.id); setRejectReason(""); setRejectErr(null); setRejectOpen(true); }}>
                               <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
                             </Button>
                           </>
                         )}
                         {canReview && ["open", "in_progress", "waiting_parts", "waiting_approval"].includes(m.status) && (
-                          <Button size="sm" variant="ghost" onClick={() => cancel(m)} title="ยกเลิกคำขอ"><Ban className="h-3.5 w-3.5" /></Button>
+                          <Button size="sm" variant="ghost" onClick={() => cancel(m)} aria-label={`ยกเลิกคำขอ ${m.request_code}`} title="ยกเลิกคำขอ"><Ban className="h-3.5 w-3.5" aria-hidden="true" /></Button>
                         )}
                       </div>
                     </td>

@@ -25,7 +25,7 @@ import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-a
 import { sendOrEnqueueDetailed } from "@/lib/offlineQueue";
 import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
-import { WORKFORCE_API, type Course, type Skill, type TrainingRecord } from "@/lib/workforce";
+import { WORKFORCE_API, TRAINING_STATUS_LABEL, type Course, type Skill, type TrainingRecord } from "@/lib/workforce";
 import AndonLamp from "@/components/AndonLamp";
 
 /**
@@ -43,14 +43,6 @@ interface Person {
   employee_code: string | null;
 }
 
-const TRAINING_STATUS_LABEL: Record<string, string> = {
-  planned: "วางแผน",
-  in_progress: "กำลังอบรม",
-  passed: "ผ่าน",
-  failed: "ไม่ผ่าน",
-  expired: "หมดอายุ",
-  cancelled: "ยกเลิก",
-};
 
 const TRAINING_STATUS_ANDON: Record<string, "ok" | "warn" | "down" | "idle"> = {
   planned: "idle",
@@ -240,9 +232,9 @@ export default function WorkforceTrainingPage() {
           align: "center",
           renderCell: (r) =>
             r.granted ? (
-              <AndonLamp status="ok" size="sm" showLabel />
+              <AndonLamp status="ok" size="sm" showLabel label="ออกหลักฐานแล้ว" />
             ) : r.status === "passed" ? (
-              <AndonLamp status="warn" size="sm" showLabel />
+              <AndonLamp status="warn" size="sm" showLabel label="ยังไม่ออกหลักฐาน" />
             ) : (
               <span className="text-muted-foreground">—</span>
             ),
@@ -286,7 +278,7 @@ export default function WorkforceTrainingPage() {
       renderCell: (c) =>
         c.grants_skill_name ? (
           <span className="inline-flex items-center gap-1.5 text-xs">
-            <AndonLamp status="idle" size="sm" />
+            <AndonLamp status="idle" size="sm" decorative />
             <span>{c.grants_skill_name} (ระดับ {c.grants_level ?? 1})</span>
           </span>
         ) : (
@@ -297,7 +289,7 @@ export default function WorkforceTrainingPage() {
       key: "is_mandatory",
       header: "บังคับ",
       align: "center",
-      renderCell: (c) => (c.is_mandatory ? <AndonLamp status="warn" size="sm" showLabel /> : "—"),
+      renderCell: (c) => (c.is_mandatory ? <AndonLamp status="warn" size="sm" showLabel label="บังคับ" /> : "—"),
     },
   ];
 

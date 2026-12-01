@@ -345,6 +345,7 @@ export default function KnowledgeReviewsPage() {
                           <Link
                             href={`/knowledge/articles/${s.article_id}`}
                             className={buttonVariants({ variant: "ghost", size: "sm" })}
+                            aria-label={`เปิดบทความ ${s.title || s.article_key || `#${s.article_id}`}`}
                           >
                             เปิด <ArrowRight size={13} aria-hidden="true" />
                           </Link>

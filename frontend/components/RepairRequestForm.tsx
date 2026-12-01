@@ -66,6 +66,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import RepairAiAdvice from "@/components/RepairAiAdvice";
 
 /* =========================================================
    ฟอร์มแจ้งซ่อม MAINTENANCE JOB REQUEST (F-EN-03)
@@ -1513,6 +1514,12 @@ const flushQueue = async (notifyOnAuthFail = false) => {
               <p className="text-2xs text-[var(--cmms-text-secondary)] mt-1">
                 {form.symptoms.length} ตัวอักษร (ขั้นต่ำ 5)
               </p>
+              <RepairAiAdvice
+                symptoms={form.symptoms}
+                machineName={selectedAsset ? `${selectedAsset.code} — ${selectedAsset.name}` : form.machineOther.trim() || undefined}
+                jobDescription={jobDescriptionOptions.find((j) => j.value === form.jobDescription)?.label}
+                machineStatus={machineStatusOptions.find((s) => s.value === form.machineStatus)?.label}
+              />
             </div>
 
             <div>

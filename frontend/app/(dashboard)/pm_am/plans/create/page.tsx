@@ -356,9 +356,9 @@ export default function PMPlanFormPage() {
           {error && <Alert variant="danger" description={error} />}
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Input label="รหัสแผน (PM Code) *" placeholder="เช่น PM-PUMP-001" value={form.code}
+            <Input required label="รหัสแผน (PM Code)" placeholder="เช่น PM-PUMP-001" value={form.code}
               onChange={(e) => setForm({ ...form, code: e.target.value })} />
-            <Input label="ชื่อแผน *" placeholder="เช่น ตรวจเช็คปั๊มน้ำประจำเดือน" value={form.name}
+            <Input required label="ชื่อแผน" placeholder="เช่น ตรวจเช็คปั๊มน้ำประจำเดือน" value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })} />
           </div>
 
@@ -401,7 +401,7 @@ export default function PMPlanFormPage() {
                 </SelectContent>
               </Select>
             </div>
-            <Input label={isMeter ? "ช่วงตามมิเตอร์ (ทุกกี่หน่วย) *" : "จำนวนรอบ (Interval) *"}
+            <Input required label={isMeter ? "ช่วงตามมิเตอร์ (ทุกกี่หน่วย)" : "จำนวนรอบ (Interval)"}
               type="number" min={1} step={isMeter ? "any" : 1} value={isMeter ? (form.meter_interval || "") : form.frequency_interval}
               onChange={(e) => isMeter
                 ? setForm({ ...form, meter_interval: e.target.value })
@@ -452,7 +452,7 @@ export default function PMPlanFormPage() {
                   ))}
                   <Button type="button" variant={!["kWh","m³","ชั่วโมง"].includes(form.meter_unit)?"ghost":"secondary"} size="sm" onClick={()=>setForm({...form, meter_unit:"", meter_id: ""})}>กำหนดเอง</Button>
                 </div>
-                <Input label="หน่วยมิเตอร์ *" placeholder="เช่น kWh, m³, ชั่วโมง, กม., รอบ" value={form.meter_unit}
+                <Input required label="หน่วยมิเตอร์" placeholder="เช่น kWh, m³, ชั่วโมง, กม., รอบ" value={form.meter_unit}
                   onChange={(e) => setForm({ ...form, meter_unit: e.target.value, meter_id: "" })}
                   hint="ใช้จับคู่ค่าบันทึกมิเตอร์ของเครื่อง (parameter/หน่วย) และเป็น fallback เสมอ — แนะนำ ไฟฟ้า kWh, น้ำ m³" />
                 {form.meter_id && meterSchema?.plan_link_ready && (

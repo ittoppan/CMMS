@@ -1008,6 +1008,19 @@ export function assignWorkOrder(payload: AssignWorkOrderPayload, clientActionId?
 
 /* ─────────────────────────── formatting ─────────────────────────── */
 
+/* ─────────────────────────── shared constants ─────────────────────────── */
+
+/** สถานะงานอบรม — แสดงเป็นคำไทย ไม่ใช่รหัสดิบ */
+export const TRAINING_STATUS_LABEL: Record<string, string> = {
+  planned: "วางแผน",
+  in_progress: "กำลังอบรม",
+  passed: "ผ่าน",
+  failed: "ไม่ผ่าน",
+  expired: "หมดอายุ",
+  cancelled: "ยกเลิก",
+  completed: "เสร็จสิ้น",
+};
+
 export function fmtMinutes(total: number | null | undefined): string {
   if (total === null || total === undefined) return "—";
   const m = Math.max(0, Math.round(total));

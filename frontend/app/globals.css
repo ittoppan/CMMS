@@ -111,7 +111,6 @@
   contain-intrinsic-size: auto 400px;
 }
 
-
 @layer reset, theme, base, components, utilities;
 
 @import "tailwindcss/theme.css" layer(theme);
@@ -190,7 +189,6 @@ body {
   height: 100%;
 }
 
-
 :root {
   /* === TOPPAN Brand Theme ===
      สีจากเว็บ holdings.toppan.com — TOPPAN Blue #0068B5
@@ -243,6 +241,7 @@ body {
   --cmms-warning-dark: #b45309;
   --cmms-success-dark: #15803d;
   --cmms-success-deep: #14532d;
+  --cmms-info-dark: #1e40af;
 
   /* === Surface Colors === */
   --cmms-bg-page: var(--color-background-body);
@@ -351,7 +350,6 @@ html, body {
     font-family: 'Sarabun', sans-serif !important;
   }
 }
-
 
 /* ================================================
    Scrollbar
@@ -707,18 +705,9 @@ html, body {
   .cmms-login-container { grid-template-columns: 1.15fr 1fr; }
 }
 
-/* Tablet / mobile: center the login panel like a card */
-@media (max-width: 1023px) {
-  .cmms-login-container {
-    justify-items: center;
-    align-items: center;
-    padding: 1.25rem;
-  }
-  .cmms-login-panel {
-    width: 100%;
-    max-width: 460px;
-    margin-inline: auto;
-  }
+/* Tablet / mobile: inset the band like a card */
+@media (max-width: 1023.98px) {
+  .cmms-login-container { padding: 1.25rem; }
   .cmms-login-band { width: 100%; max-width: 460px; margin-inline: auto; }
 }
 
@@ -802,9 +791,9 @@ html, body {
 /* ---- Form panel ---- */
 .cmms-login-panel {
   display: flex; flex-direction: column; justify-content: center;
-  min-height: 100vh; padding: 40px 22px; background: var(--cmms-bg-page);
+  padding: 40px 22px; background: var(--cmms-bg-page);
 }
-@media (min-width: 1024px) { .cmms-login-panel { padding: 48px 56px; } }
+@media (min-width: 1024px) { .cmms-login-panel { min-height: 100vh; padding: 48px 56px; } }
 .cmms-login-panel ::selection { background: color-mix(in srgb, var(--cmms-primary) 26%, transparent); }
 .cmms-login-form {
   width: 100%; max-width: 404px; margin: 0 auto;
@@ -1510,7 +1499,7 @@ html.cmms-no-anim *::after {
 
 /* Mobile tweaks (F-EN-03) */
 @media (max-width: 768px) {
-  .cmms-stepper { padding: 11px 10px; 
+  .cmms-stepper { padding: 11px 10px; }
   .cmms-liff-hero { margin: 12px 12px 0; padding: 16px 15px 22px; border-radius: 22px; }
   .cmms-liff-title { font-size: 1.28rem; }
   .cmms-liff-identity-name { font-size: 0.86rem; }
@@ -1522,7 +1511,7 @@ html.cmms-no-anim *::after {
   .cmms-liff-title { font-size: 1.3rem; }
   .cmms-success-card { padding: 32px 20px; margin: 0 16px; }
   .cmms-success-card [class*="HStack"] { flex-direction: column; align-items: stretch; }
-}
+
 
 /* Avatar (LINE profile) */
 .cmms-avatar {
@@ -1560,7 +1549,6 @@ html.cmms-no-anim *::after {
   color: var(--cmms-primary);
 }
 .cmms-photo-add:active { background: var(--cmms-bg-wash); transform: scale(0.97); }
-
 
 /* Repair refresh (merged) */
 .cmms-liff-orbit {
@@ -2034,7 +2022,6 @@ html, body {
   }
 }
 
-
 /* ================================================
    Mobile Form & Card Redesign (< 768px)
    ================================================ */
@@ -2147,7 +2134,7 @@ html, body {
 .cmms-toast.info    .cmms-toast-icon { background: var(--cmms-primary-light); }
 .cmms-toast-body { min-width: 0; flex: 1; }
 .cmms-toast-title { font-weight: 700; font-size: 13px; }
-.cmms-toast-msg { font-size: 12px; color: var(--cmms-text-secondary, #475569); margin-top: 1px; }
+.cmms-toast-msg { font-size: 12px; color: var(--cmms-text-primary, #1c2536); margin-top: 1px; }
 .cmms-toast-close {
   margin-left: auto;
   border: none;
@@ -2345,7 +2332,7 @@ body {
     display: none !important;
   }
   #cmms-main-scroll > div { display: block !important; height: auto !important; }
-  
+
 }
 
 /* ---- Reduced motion ---- */
@@ -2359,7 +2346,7 @@ body {
     scroll-behavior: auto !important;
   }
   .cmms-skeleton::after { animation: none; }
-  
+
 }
 /* ================================================
    Fix: next-route-announcer (ฉีดโดย Next.js สำหรับ screen reader)
@@ -3065,6 +3052,7 @@ next-route-announcer {
   --cmms-warning-dark: #b45309;
   --cmms-info: #0284c7;
   --cmms-info-light: #e0f2fe;
+  --cmms-info-dark: #1e40af;
   --cmms-bg-sidebar: #ffffff;
   --cmms-bg-sidebar-hover: #f0f4fa;
   --cmms-bg-sidebar-active: #0068b5;
@@ -3083,7 +3071,6 @@ next-route-announcer {
   --cmms-shadow-focus: 0 0 0 3px rgba(0, 104, 181, 0.18);
   --radius: 0.75rem;
 }
-
 
 /* ================================================================
    v3 MOTION — Radix state animations (no plugin dependency)
@@ -3262,7 +3249,6 @@ html.cmms-no-anim *::after {
   min-height: 2.5rem;
   padding-block: 0.375rem;
 }
-
 
 /* Global scan shortcut FAB (ทุกหน้า dashboard) — สแกนบาร์โค้ดเพื่อทำ PM หรือแจ้งซ่อม */
 .cmms-global-scan-fab {
@@ -3460,7 +3446,7 @@ html.cmms-no-anim *::after {
 @media (max-width: 1023.98px) {
   .cmms-login-3d-canvas { opacity: 0.55; }
   .cmms-login-panel--neo { background: transparent; }
-  .cmms-login-form--glass { margin: 12px 0; }
+  .cmms-login-form--glass { margin-block: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cmms-login-spin-slow { animation: none; }
@@ -3834,8 +3820,55 @@ html.cmms-no-anim *::after {
   }
 }
 
-@media (max-width: 1023px) {
-  .cmms-login-container--neo .cmms-login-hero { display: none !important; }
-  .cmms-login-container--neo .cmms-login-panel { max-width: 100%; }
-  .cmms-login-submit-neo { position: sticky; bottom: 0; }
+
+@theme inline {
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  @keyframes shimmer-slide {
+  to {
+    transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+  @keyframes spin-around {
+  0% {
+    transform: translateZ(0) rotate(0);
+    }
+  15%, 35% {
+    transform: translateZ(0) rotate(90deg);
+    }
+  65%, 85% {
+    transform: translateZ(0) rotate(270deg);
+    }
+  100% {
+    transform: translateZ(0) rotate(360deg);
+    }
+  }
+}
+
+/* Mobile/tablet (≤1023.98px): ซ่อน wrapper min-w-0 space-y-2 ทั้งระบบ
+   ใช้เป็นตัวห่อหัวเรื่อง/รายละเอียดของ PageHeader-DetailHeader และแถวเวลาบน pm_am calendar
+   ต้องการยกคืนเฉพาะจุด ให้แก้ที่จุดนั้นก่อนกฎนี้ หรือลบบล็อกนี้ทิ้ง */
+@media (max-width: 1023.98px) {
+  [class~="min-w-0"][class~="space-y-2"] {
+    display: none !important;
+  }
+}
+/* ── Scroll offset for fixed mobile app bar / bottom nav ── */
+/* ให้ anchor/skip-link scroll ไม่ถูกแถบหัว/แถบล่างบัง */
+html {
+  scroll-padding-top: calc(56px + env(safe-area-inset-top, 0px));
+  scroll-padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+}
+
+#cmms-main-scroll {
+  scroll-padding-top: calc(56px + env(safe-area-inset-top, 0px));
+  scroll-padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  html,
+  #cmms-main-scroll {
+    scroll-padding-top: 0;
+    scroll-padding-bottom: 0;
+  }
 }

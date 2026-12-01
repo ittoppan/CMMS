@@ -9,7 +9,7 @@ export const viewport: Viewport = {
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-6 py-12 text-center">
+    <div id="cmms-main-scroll" tabIndex={-1} className="flex min-h-screen flex-col items-center justify-center px-6 py-12 text-center">
       <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-[var(--cmms-bg-muted,#f1f5f9)] text-[var(--cmms-text-muted,#64748b)]">
         <span className="text-2xl font-semibold" aria-hidden="true">?</span>
       </div>

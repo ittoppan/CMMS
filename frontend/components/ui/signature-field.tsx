@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { cn } from "@/lib/cn";
 
 export interface SignatureFieldProps {
@@ -52,19 +52,13 @@ export function SignatureField({
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const drawingRef = useRef(false);
-  const lastPointRef = useRef<{ x: number; y: number } | null>(null);
+  const strokeDrawnRef = useRef(false);
   const lastEmitRef = useRef("");
+  const typedDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [status, setStatus] = useState(value ? "ลงนามแล้ว" : "ยังไม่ได้ลงนาม");
   const [typedName, setTypedName] = useState("");
 
   const describedBy = [hintId, errorId, statusId].filter(Boolean).join(" ");
-
-  const clearCanvas = useCallback(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-  }, []);
 
   // แสดงลายเซ็นเดิมเมื่อ value ถูกโหลดจากภายนอก และล้าง canvas เมื่อ value ว่าง
   useEffect(() => {
@@ -95,6 +89,13 @@ export function SignatureField({
     img.src = value;
   }, [value]);
 
+  // ล้าง debounce timer เมื่อ unmount
+  useEffect(() => {
+    return () => {
+      if (typedDebounceRef.current) clearTimeout(typedDebounceRef.current);
+    };
+  }, []);
+
   const pointFromEvent = (event: ReactPointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
@@ -114,6 +115,11 @@ export function SignatureField({
     event.preventDefault();
     canvas.setPointerCapture(event.pointerId);
     drawingRef.current = true;
+    strokeDrawnRef.current = false;
+    if (typedDebounceRef.current) {
+      clearTimeout(typedDebounceRef.current);
+      typedDebounceRef.current = null;
+    }
     if (typedName) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       setTypedName("");
@@ -129,7 +135,6 @@ export function SignatureField({
     const point = pointFromEvent(event);
     ctx.beginPath();
     ctx.moveTo(point.x, point.y);
-    lastPointRef.current = point;
     setStatus("กำลังลงนาม…");
   };
 
@@ -142,17 +147,28 @@ export function SignatureField({
     const point = pointFromEvent(event);
     ctx.lineTo(point.x, point.y);
     ctx.stroke();
+    strokeDrawnRef.current = true;
     ctx.beginPath();
     ctx.moveTo(point.x, point.y);
-    lastPointRef.current = point;
   };
 
   const finishDrawing = () => {
     if (!drawingRef.current) return;
+    if (typedDebounceRef.current) {
+      clearTimeout(typedDebounceRef.current);
+      typedDebounceRef.current = null;
+    }
+    const hadStroke = strokeDrawnRef.current;
     drawingRef.current = false;
-    lastPointRef.current = null;
+    strokeDrawnRef.current = false;
     const canvas = canvasRef.current;
     if (!canvas) return;
+
+    // ต้องมีเส้นจริงก่อนจึงถือว่าลงนามแล้วและส่ง data URL
+    if (!hadStroke) {
+      setStatus(value ? "ลงนามแล้ว" : "ยังไม่ได้ลงนาม");
+      return;
+    }
 
     const dataUrl = canvas.toDataURL("image/png");
     lastEmitRef.current = dataUrl;
@@ -161,9 +177,14 @@ export function SignatureField({
   };
 
   const clearSignature = () => {
-    clearCanvas();
+    if (typedDebounceRef.current) {
+      clearTimeout(typedDebounceRef.current);
+      typedDebounceRef.current = null;
+    }
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (canvas && ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
     lastEmitRef.current = "";
-    lastPointRef.current = null;
     setTypedName("");
     onChange("");
     setStatus("ล้างลายเซ็นแล้ว");
@@ -177,11 +198,13 @@ export function SignatureField({
     if (!canvas || !ctx) return;
 
     const trimmed = name.trim();
+    if (typedDebounceRef.current) clearTimeout(typedDebounceRef.current);
     if (!trimmed) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       lastEmitRef.current = "";
       onChange("");
       setStatus("ยังไม่ได้ลงนาม");
+      typedDebounceRef.current = null;
       return;
     }
 
@@ -196,7 +219,10 @@ export function SignatureField({
     const dataUrl = canvas.toDataURL("image/png");
     lastEmitRef.current = dataUrl;
     onChange(dataUrl);
-    setStatus(`พิมพ์ชื่อแล้ว: ${trimmed}`);
+    // ประกาศสถานะแบบ debounce เพื่อไม่ให้ screen reader พูดซ้ำทุกตัวอักษรขณะพิมพ์
+    typedDebounceRef.current = setTimeout(() => {
+      setStatus(`พิมพ์ชื่อแล้ว: ${trimmed}`);
+    }, 400);
   };
 
   return (

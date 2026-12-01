@@ -322,7 +322,7 @@ function EditPMContent() {
 
               {isOutsource && (
                 <div className="space-y-3 rounded-[10px] border p-4" style={{ borderColor: "var(--cmms-border)", background: "var(--cmms-bg-wash)" }}>
-                  <Input label="ชื่อบริษัท/ผู้รับเหมา *" placeholder="เช่น บริษัท ไฮโดรเทสต์ จำกัด" value={outsourceBy} onChange={(e) => setOutsourceBy(e.target.value)} />
+                  <Input required label="ชื่อบริษัท/ผู้รับเหมา" placeholder="เช่น บริษัท ไฮโดรเทสต์ จำกัด" value={outsourceBy} onChange={(e) => setOutsourceBy(e.target.value)} />
                   <Input label="ค่าใช้จ่าย (บาท)" type="number" min={0} placeholder="เช่น 25000" value={costOutsource} onChange={(e) => setCostOutsource(e.target.value)} />
                 </div>
               )}

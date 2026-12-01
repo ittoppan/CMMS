@@ -133,16 +133,7 @@ function hasRequiredMarker(text: string): boolean {
 }
 
 function isControlTag(tag: string): boolean {
-  return [
-    "Input",
-    "Textarea",
-    "SelectTrigger",
-    "Checkbox",
-    "input",
-    "select",
-    "textarea",
-    "canvas",
-  ].includes(tag);
+  return ["Input", "Textarea", "SelectTrigger", "Checkbox", "input", "select", "textarea"].includes(tag);
 }
 
 function isControlRequired(node: JsxNode): boolean {

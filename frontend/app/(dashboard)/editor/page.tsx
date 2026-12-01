@@ -17,7 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -246,8 +246,8 @@ export default function InteractiveStylePageEditor() {
                   <TabsTrigger value="text" className="flex-1">ข้อความ</TabsTrigger>
                   <TabsTrigger value="layout" className="flex-1">จัดวาง Layout</TabsTrigger>
                 </TabsList>
-              </Tabs>
 
+              <TabsContent value="colors">
               {/* TAB 1: CLICKABLE COLOR PALETTES */}
               {sidebarTab === "colors" && (
                 <div className="space-y-4">
@@ -303,7 +303,9 @@ export default function InteractiveStylePageEditor() {
                   </div>
                 </div>
               )}
+              </TabsContent>
 
+              <TabsContent value="formatting">
               {/* TAB 2: FORMATTING & STYLES */}
               {sidebarTab === "formatting" && (
                 <div className="space-y-4">
@@ -352,7 +354,9 @@ export default function InteractiveStylePageEditor() {
                   </div>
                 </div>
               )}
+              </TabsContent>
 
+              <TabsContent value="text">
               {/* TAB 3: TEXT OVERRIDES */}
               {sidebarTab === "text" && (
                 <div className="space-y-4">
@@ -378,7 +382,9 @@ export default function InteractiveStylePageEditor() {
                   </div>
                 </div>
               )}
+              </TabsContent>
 
+              <TabsContent value="layout">
               {/* TAB 4: LAYOUT (Drag & Drop) */}
               {sidebarTab === "layout" && (
                 <div className="space-y-4">
@@ -404,6 +410,8 @@ export default function InteractiveStylePageEditor() {
                   />
                 </div>
               )}
+              </TabsContent>
+              </Tabs>
 
               <Separator className="mt-auto" />
 

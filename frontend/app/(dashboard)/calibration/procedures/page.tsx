@@ -71,7 +71,7 @@ export default function CalibrationProceduresPage() {
     {
       key: "is_current",
       header: "ปัจจุบัน",
-      renderCell: (p) => (p.is_current ? <span className="inline-flex items-center gap-1.5"><AndonLamp status="ok" size="sm" /><span className="text-sm">ใช้อยู่</span></span> : <Badge variant="neutral">เวอร์ชันเก่า</Badge>),
+      renderCell: (p) => (p.is_current ? <span className="inline-flex items-center gap-1.5"><AndonLamp status="ok" size="sm" decorative /><span className="text-sm">ใช้อยู่</span></span> : <Badge variant="neutral">เวอร์ชันเก่า</Badge>),
     },
     { key: "rev_note", header: "หมายเหตุแก้ไข", renderCell: (p) => p.rev_note || "-" },
     {
@@ -121,8 +121,8 @@ export default function CalibrationProceduresPage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <Input label="รหัสขั้นตอน *" value={form.procedure_code || ""} onChange={(e) => set("procedure_code", e.target.value)} placeholder="e.g. CALP-THERM-01" />
-            <Input label="ชื่อขั้นตอน *" value={form.procedure_name || ""} onChange={(e) => set("procedure_name", e.target.value)} placeholder="Thermometer calibration procedure" />
+            <Input required label="รหัสขั้นตอน" value={form.procedure_code || ""} onChange={(e) => set("procedure_code", e.target.value)} placeholder="e.g. CALP-THERM-01" />
+            <Input required label="ชื่อขั้นตอน" value={form.procedure_name || ""} onChange={(e) => set("procedure_name", e.target.value)} placeholder="Thermometer calibration procedure" />
             <Input label="ประเภทเครื่องมือ" value={form.instrument_category || ""} onChange={(e) => set("instrument_category", e.target.value)} />
             <Input label="หมายเหตุแก้ไข (rev note)" value={form.rev_note || ""} onChange={(e) => set("rev_note", e.target.value)} />
             <div className="sm:col-span-2">

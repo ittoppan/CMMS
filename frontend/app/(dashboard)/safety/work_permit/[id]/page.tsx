@@ -149,7 +149,7 @@ export default function PermitDetailPage() {
             <span className="font-mono text-primary">{p?.permit_no || `#${id}`}</span>
             {p?.status && (
               <span className="inline-flex items-center gap-1.5">
-                <AndonLamp status={permAndon(p.status)} size="sm" />
+                <AndonLamp status={permAndon(p.status)} size="sm" decorative />
                 <Badge variant={permTone(p.status)} dot>{p.status_label || statusLabel(p.status)}</Badge>
               </span>
             )}
@@ -815,8 +815,8 @@ function Modals({ modal, setModal, p, cfg, opts, run, users, userById, canRunWor
         <Dialog open onClose={onClose} title="เพิ่มจุดตัดพลังงาน (LOTO)">
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <span className="text-sm font-medium text-[var(--cmms-text-primary)]">จุดตัดพลังงาน *</span>
-              <Input value={ln} onChange={(e) => setLn(e.target.value)} placeholder="เช่น สวิตช์จ่ายไฟหลักไลน์ 1" aria-label="จุดตัดพลังงาน *" />
+              <span className="text-sm font-medium text-[var(--cmms-text-primary)]">จุดตัดพลังงาน <span className="text-destructive" aria-hidden="true">*</span></span>
+              <Input required value={ln} onChange={(e) => setLn(e.target.value)} placeholder="เช่น สวิตช์จ่ายไฟหลักไลน์ 1" aria-label="จุดตัดพลังงาน" />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1.5">
@@ -858,11 +858,18 @@ function Modals({ modal, setModal, p, cfg, opts, run, users, userById, canRunWor
       return (
         <Dialog open onClose={onClose} title="ล็อกจุดตัดพลังงาน">
           <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-1.5"><span className="text-sm font-medium text-[var(--cmms-text-primary)]">Lock เลข *</span><Input value={lock} onChange={(e) => setLock(e.target.value)} aria-label="Lock เลข *" /></div>
-              <div className="space-y-1.5"><span className="text-sm font-medium text-[var(--cmms-text-primary)]">Tag เลข *</span><Input value={tag} onChange={(e) => setTag(e.target.value)} aria-label="Tag เลข *" /></div>
-            </div>
-            <p className="text-xs text-[var(--cmms-text-secondary)]">ต้องระบุ Lock หรือ Tag อย่างน้อยหนึ่งรายการ — backend บังคับ</p>
+            <fieldset className="m-0 min-w-0 space-y-2 border-0 p-0">
+              <legend className="text-sm font-medium text-[var(--cmms-text-primary)]">
+                Lock เลข / Tag เลข
+                <span className="text-destructive" aria-hidden="true"> *</span>
+                <span className="sr-only"> (จำเป็นอย่างน้อยหนึ่งรายการ)</span>
+              </legend>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1.5"><span className="text-sm font-medium text-[var(--cmms-text-primary)]">Lock เลข</span><Input value={lock} onChange={(e) => setLock(e.target.value)} aria-label="Lock เลข" aria-describedby="loto-lock-requirement" /></div>
+                <div className="space-y-1.5"><span className="text-sm font-medium text-[var(--cmms-text-primary)]">Tag เลข</span><Input value={tag} onChange={(e) => setTag(e.target.value)} aria-label="Tag เลข" aria-describedby="loto-lock-requirement" /></div>
+              </div>
+              <p id="loto-lock-requirement" className="text-xs text-[var(--cmms-text-secondary)]">ต้องระบุ Lock หรือ Tag อย่างน้อยหนึ่งรายการ — backend บังคับ</p>
+            </fieldset>
             <div className="flex justify-end gap-2 border-t border-border pt-4">
               <Button variant="secondary" onClick={onClose}>ยกเลิก</Button>
               <Button onClick={() => wrap(() => run("loto_lock", { point_id: pointId, lock_no: lock || undefined, tag_no: tag || undefined }, "ล็อกจุดแล้ว"))} disabled={!lock.trim() && !tag.trim()}>ล็อก</Button>
@@ -1054,7 +1061,7 @@ function Modals({ modal, setModal, p, cfg, opts, run, users, userById, canRunWor
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-1.5"><span className="text-sm font-medium text-[var(--cmms-text-primary)]">รายละเอียด *</span><Textarea rows={2} value={reason} onChange={(e) => setReason(e.target.value)} aria-label="รายละเอียด *" /></div>
+            <div className="space-y-1.5"><span className="text-sm font-medium text-[var(--cmms-text-primary)]">รายละเอียด <span className="text-destructive" aria-hidden="true">*</span></span><Textarea required rows={2} value={reason} onChange={(e) => setReason(e.target.value)} aria-label="รายละเอียด" /></div>
             <div className="flex justify-end gap-2 border-t border-border pt-4">
               <Button variant="secondary" onClick={onClose}>ยกเลิก</Button>
               <Button disabled={!reason.trim()} onClick={() => wrap(() => run("suspend", { id, reason_type: reasonType, reason: reason.trim() }, "ระงับงานแล้ว"))}>ระงับ</Button>
@@ -1085,7 +1092,7 @@ function Modals({ modal, setModal, p, cfg, opts, run, users, userById, canRunWor
       return (
         <Dialog open onClose={onClose} title="ยกเลิกใบอนุญาต">
           <div className="space-y-4">
-            <div className="space-y-1.5"><span className="text-sm font-medium text-[var(--cmms-text-primary)]">เหตุผล *</span><Textarea rows={2} value={reason} onChange={(e) => setReason(e.target.value)} aria-label="เหตุผล *" /></div>
+            <div className="space-y-1.5"><span className="text-sm font-medium text-[var(--cmms-text-primary)]">เหตุผล <span className="text-destructive" aria-hidden="true">*</span></span><Textarea required rows={2} value={reason} onChange={(e) => setReason(e.target.value)} aria-label="เหตุผล" /></div>
             <div className="flex justify-end gap-2 border-t border-border pt-4">
               <Button variant="secondary" onClick={onClose}>กลับ</Button>
               <Button variant="danger" disabled={!reason.trim()} onClick={() => wrap(() => run("cancel", { id, reason: reason.trim() }, "ยกเลิกใบอนุญาตแล้ว"))}>ยกเลิกใบอนุญาต</Button>
@@ -1111,7 +1118,7 @@ function Modals({ modal, setModal, p, cfg, opts, run, users, userById, canRunWor
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-1.5"><span className="text-sm font-medium text-[var(--cmms-text-primary)]">เหตุผล *</span><Textarea rows={2} value={reason} onChange={(e) => setReason(e.target.value)} aria-label="เหตุผล *" /></div>
+            <div className="space-y-1.5"><span className="text-sm font-medium text-[var(--cmms-text-primary)]">เหตุผล <span className="text-destructive" aria-hidden="true">*</span></span><Textarea required rows={2} value={reason} onChange={(e) => setReason(e.target.value)} aria-label="เหตุผล" /></div>
             <div className="space-y-1.5"><span className="text-sm font-medium text-[var(--cmms-text-primary)]">สภาพ/ข้อมูลเพิ่มเติม</span><Textarea rows={2} value={cond} onChange={(e) => setCond(e.target.value)} aria-label="สภาพ/ข้อมูลเพิ่มเติม" /></div>
             <div className="flex justify-end gap-2 border-t border-border pt-4">
               <Button variant="secondary" onClick={onClose}>ยกเลิก</Button>
@@ -1159,7 +1166,7 @@ function Modals({ modal, setModal, p, cfg, opts, run, users, userById, canRunWor
       return (
         <Dialog open onClose={onClose} title="เพิ่ม Safety Action">
           <div className="space-y-4">
-            <div className="space-y-1.5"><span className="text-sm font-medium text-[var(--cmms-text-primary)]">รายละเอียด *</span><Textarea rows={2} value={desc} onChange={(e) => setDesc(e.target.value)} aria-label="รายละเอียด *" /></div>
+            <div className="space-y-1.5"><span className="text-sm font-medium text-[var(--cmms-text-primary)]">รายละเอียด <span className="text-destructive" aria-hidden="true">*</span></span><Textarea required rows={2} value={desc} onChange={(e) => setDesc(e.target.value)} aria-label="รายละเอียด" /></div>
             <div className="grid grid-cols-3 gap-3">
               <div className="space-y-1.5">
                 <span className="text-sm font-medium text-[var(--cmms-text-primary)]">ระดับ</span>

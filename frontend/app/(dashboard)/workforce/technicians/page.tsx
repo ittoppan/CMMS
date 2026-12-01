@@ -85,25 +85,25 @@ export default function WorkforceTechniciansPage() {
 {
           key: "role_name",
           header: "บทบาท",
-          renderCell: (r) => <span className="inline-flex items-center gap-1.5 text-xs"><AndonLamp status="idle" size="sm" /><span>{r.role_name ?? "—"}</span></span>,
+          renderCell: (r) => <span className="inline-flex items-center gap-1.5 text-xs"><AndonLamp status="idle" size="sm" decorative /><span>{r.role_name ?? "—"}</span></span>,
         },
         {
           key: "top_skills",
           header: "ทักษะ",
           renderCell: (r) =>
             r.skill_count === 0 ? (
-              <AndonLamp status="warn" size="sm" showLabel />
+              <AndonLamp status="warn" size="sm" showLabel label="ไม่มีทักษะ" />
             ) : (
               <div className="flex flex-wrap gap-1">
                 {(r.top_skills ?? []).map((s) => (
                   <span key={s} className="inline-flex items-center gap-1.5 text-xs">
-                    <AndonLamp status="idle" size="sm" />
+                    <AndonLamp status="idle" size="sm" decorative />
                     <span>{s}</span>
                   </span>
                 ))}
                 {r.skill_count > (r.top_skills?.length ?? 0) && (
                   <span className="inline-flex items-center gap-1.5 text-xs">
-                    <AndonLamp status="idle" size="sm" />
+                    <AndonLamp status="idle" size="sm" decorative />
                     <span>+{r.skill_count - (r.top_skills?.length ?? 0)}</span>
                   </span>
                 )}
@@ -122,7 +122,7 @@ export default function WorkforceTechniciansPage() {
           align: "right",
           renderCell: (r) =>
             r.expired_cert_count > 0 ? (
-              <AndonLamp status="down" size="sm" showLabel />
+              <AndonLamp status="down" size="sm" showLabel label="หมดอายุ" />
             ) : (
               <span className="text-muted-foreground">0</span>
             ),
@@ -139,9 +139,9 @@ export default function WorkforceTechniciansPage() {
           align: "center",
           renderCell: (r) =>
             r.has_shift ? (
-              <AndonLamp status="ok" size="sm" showLabel />
+              <AndonLamp status="ok" size="sm" showLabel label="มีกะ" />
             ) : (
-              <AndonLamp status="down" size="sm" showLabel />
+              <AndonLamp status="down" size="sm" showLabel label="ไม่มีกะ" />
             ),
         },
   ];

@@ -170,14 +170,15 @@ export default function PMCreatePage() {
           {error && <Alert variant="danger" description={error} />}
 
           <Input
-            label="ชื่องาน PM *"
+            required
+            label="ชื่องาน PM"
             placeholder="เช่น ตรวจเช็คสายพานมอเตอร์ประจำเดือน"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
 
           <div className="space-y-1.5">
-            <label htmlFor="pm-create-asset" className="text-sm font-medium text-[var(--cmms-text-primary)]">เครื่องจักรเป้าหมาย *</label>
+            <label htmlFor="pm-create-asset" className="text-sm font-medium text-[var(--cmms-text-primary)]">เครื่องจักรเป้าหมาย <span className="text-destructive" aria-hidden="true">*</span></label>
             <Select value={assetId || "__none__"} onValueChange={(v) => setAssetId(v === "__none__" ? "" : v)}>
               <SelectTrigger id="pm-create-asset" aria-label="เครื่องจักรเป้าหมาย" aria-required="true">
                 <SelectValue placeholder="เลือกเครื่องจักร…" />
@@ -192,7 +193,7 @@ export default function PMCreatePage() {
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="pm-create-assignee" className="text-sm font-medium text-[var(--cmms-text-primary)]">ผู้รับผิดชอบ (ช่าง) *</label>
+            <label htmlFor="pm-create-assignee" className="text-sm font-medium text-[var(--cmms-text-primary)]">ผู้รับผิดชอบ (ช่าง) <span className="text-destructive" aria-hidden="true">*</span></label>
             <Select value={assignedTo || "__none__"} onValueChange={(v) => setAssignedTo(v === "__none__" ? "" : v)}>
               <SelectTrigger id="pm-create-assignee" aria-label="ผู้รับผิดชอบ" aria-required="true">
                 <SelectValue placeholder="เลือกช่างที่รับผิดชอบงาน PM นี้…" />
@@ -231,7 +232,7 @@ export default function PMCreatePage() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <label htmlFor="pm-create-frequency" className="text-sm font-medium text-[var(--cmms-text-primary)]">รอบความถี่ *</label>
+              <label htmlFor="pm-create-frequency" className="text-sm font-medium text-[var(--cmms-text-primary)]">รอบความถี่ <span className="text-destructive" aria-hidden="true">*</span></label>
               <Select value={frequency} onValueChange={(v) => setFrequency(v)}>
                 <SelectTrigger id="pm-create-frequency" aria-label="รอบความถี่" aria-required="true">
                   <SelectValue />
@@ -260,7 +261,7 @@ export default function PMCreatePage() {
 
           {(frequency === "meter_based" || meterUnit || meterReading) && (
             <div className="space-y-3 rounded-[10px] border p-4" style={{ borderColor: "var(--cmms-border)", background: "var(--cmms-bg-wash)" }}>
-              <p className="text-sm font-semibold">ข้อมูลตามมิเตอร์ {frequency === "meter_based" ? "*" : "(ถ้ามี)"}</p>
+              <p className="text-sm font-semibold">ข้อมูลตามมิเตอร์{frequency === "meter_based" ? "" : " (ถ้ามี)"}</p>
               <div className="space-y-1.5">
                 <span className="text-sm font-medium text-[var(--cmms-text-primary)]">ประเภทมิเตอร์ (preset)</span>
                 <div className="flex flex-wrap gap-2">
@@ -278,6 +279,7 @@ export default function PMCreatePage() {
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Input
+                  required={frequency === "meter_based"}
                   label="หน่วยมิเตอร์"
                   placeholder="เช่น kWh, m³, ชั่วโมง, กม., รอบ"
                   value={meterUnit}
@@ -311,7 +313,8 @@ export default function PMCreatePage() {
           {isOutsource && (
             <div className="space-y-3 rounded-[10px] border p-4" style={{ borderColor: "var(--cmms-border)", background: "var(--cmms-bg-wash)" }}>
               <Input
-                label="ชื่อบริษัท/ผู้รับเหมา *"
+                required
+                label="ชื่อบริษัท/ผู้รับเหมา"
                 placeholder="เช่น บริษัท ไฮโดรเทสต์ จำกัด"
                 value={outsourceBy}
                 onChange={(e) => setOutsourceBy(e.target.value)}
@@ -335,7 +338,7 @@ export default function PMCreatePage() {
           />
 
           <Input
-            label={frequency === "meter_based" ? "กำหนดตรวจครั้งแรก (วันที่อ้างอิง)" : "กำหนดการทำครั้งแรก *"}
+            label={frequency === "meter_based" ? "กำหนดตรวจครั้งแรก (วันที่อ้างอิง)" : "กำหนดการทำครั้งแรก"}
             type="date"
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}

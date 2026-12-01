@@ -318,8 +318,8 @@ export default function PMChecklistsPage() {
           <div ref={templateDialogRef} role="dialog" aria-modal="true" aria-labelledby="checklist-template-dialog-title" tabIndex={-1} className="w-full max-w-md space-y-4 rounded-[var(--cmms-radius)] bg-[var(--cmms-bg-card)] p-6 shadow-2xl">
             <h3 id="checklist-template-dialog-title" className="text-lg font-bold">{formEditId ? "แก้ไข Template" : "สร้าง Template ใหม่"}</h3>
             <div className="space-y-3">
-              <Input label="รหัส Template *" placeholder="เช่น CHK-PUMP-01" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
-              <Input label="ชื่อ Template *" placeholder="เช่น เช็คชีทปั๊มน้ำประจำเดือน" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+              <Input required label="รหัส Template" placeholder="เช่น CHK-PUMP-01" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} />
+              <Input required label="ชื่อ Template" placeholder="เช่น เช็คชีทปั๊มน้ำประจำเดือน" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
               <div className="space-y-1.5">
                 <span className="text-sm font-medium">หมวดหมู่</span>
                 <select
@@ -356,7 +356,7 @@ export default function PMChecklistsPage() {
           <div ref={itemDialogRef} role="dialog" aria-modal="true" aria-labelledby="checklist-item-dialog-title" tabIndex={-1} className="max-h-[85vh] w-full max-w-lg space-y-4 overflow-y-auto rounded-[var(--cmms-radius)] bg-[var(--cmms-bg-card)] p-6 shadow-2xl">
             <h3 id="checklist-item-dialog-title" className="text-lg font-bold">{itemEditId ? "แก้ไขรายการตรวจ" : "เพิ่มรายการตรวจ"}</h3>
             <div className="space-y-3">
-              <Input label="รายการตรวจ *" placeholder="เช่น เช็ครอยรั่วของวาล์ว" value={itemForm.description} onChange={(e) => setItemForm({ ...itemForm, description: e.target.value })} />
+              <Input required label="รายการตรวจ" placeholder="เช่น เช็ครอยรั่วของวาล์ว" value={itemForm.description} onChange={(e) => setItemForm({ ...itemForm, description: e.target.value })} />
               <div className="space-y-1.5">
                 <span className="text-sm font-medium">ประเภทรายการ</span>
                 <select

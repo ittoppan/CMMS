@@ -125,7 +125,7 @@ export default function PMDashboardPage() {
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Card className="cmms-kpi-card red">
           <CardContent className="flex items-center gap-3 p-4">
-            <AndonLamp status="down" size="sm" />
+            <AndonLamp status="down" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">งานเลยกำหนด</p>
               <p className="cmms-kpi-value">{stats.overdue} <span className="cmms-kpi-unit">งาน</span></p>
@@ -135,7 +135,7 @@ export default function PMDashboardPage() {
 
         <Card className="cmms-kpi-card amber">
           <CardContent className="flex items-center gap-3 p-4">
-            <AndonLamp status="warn" size="sm" />
+            <AndonLamp status="warn" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">กำหนดวันนี้</p>
               <p className="cmms-kpi-value">{stats.dueToday} <span className="cmms-kpi-unit">งาน</span></p>
@@ -145,7 +145,7 @@ export default function PMDashboardPage() {
 
         <Card className="cmms-kpi-card green">
           <CardContent className="flex items-center gap-3 p-4">
-            <AndonLamp status="ok" size="sm" />
+            <AndonLamp status="ok" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">เสร็จสิ้นแล้ว</p>
               <p className="cmms-kpi-value">{stats.completed} <span className="cmms-kpi-unit">งาน</span></p>
@@ -155,7 +155,7 @@ export default function PMDashboardPage() {
 
         <Card className="cmms-kpi-card cyan">
           <CardContent className="flex items-center gap-3 p-4">
-            <AndonLamp status="idle" size="sm" />
+            <AndonLamp status="idle" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">กำลังจะครบกำหนด (7 วัน)</p>
               <p className="cmms-kpi-value">{stats.upcoming} <span className="cmms-kpi-unit">งาน</span></p>

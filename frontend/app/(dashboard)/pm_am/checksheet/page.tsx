@@ -758,7 +758,8 @@ export default function PMChecksheetPage() {
                             <p className="font-semibold" style={{ color: "var(--cmms-danger)" }}>พบความผิดปกติ (NG) — ระบุรายละเอียด</p>
                           </div>
                           <Textarea
-                            label="สาเหตุที่พบ / หมายเหตุ *"
+                            required
+                            label="สาเหตุที่พบ / หมายเหตุ"
                             placeholder="อธิบายอาการผิดปกติที่พบ…"
                             value={item.note}
                             onChange={(e) => handleNote(item.id, e.target.value)}

@@ -5,7 +5,7 @@ import { DetailHeader } from "@/components/layout";
 import { useState, useEffect, useCallback } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
@@ -156,7 +156,7 @@ export default function AnalyticsAdvancedPage() {
         eyebrow={<p className="cmms-eyebrow">{hero.eyebrow}</p>}
         title={hero.title}
         description={hero.desc}
-        status={<span className="cmms-andon-chip"><AndonLamp status="ok" size="sm" /> ข้อมูลจริง</span>}
+        status={<span className="cmms-andon-chip"><AndonLamp status="ok" size="sm" decorative /> ข้อมูลจริง</span>}
         actions={[
           <Select key="year" value={String(year)} onValueChange={(v) => setYear(Number(v))}>
             <SelectTrigger aria-label="ปี" className="h-10 w-auto border-white/20 bg-white/10 text-sm text-white">
@@ -197,23 +197,42 @@ export default function AnalyticsAdvancedPage() {
             </TabsTrigger>
           ))}
         </TabsList>
-      </Tabs>
 
-      <div className="space-y-6">
-        {loading ? (
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-24 w-full" />)}
-          </div>
-        ) : tab === "downtime" ? <DowntimeTab d={data?.downtime} />
-        : tab === "cost" ? <CostTab d={data?.cost} />
-        : tab === "sla" ? <SlaTab d={data?.sla} />
-        : tab === "pm_breakdown" ? <PmBreakdownTab d={data?.pm_breakdown} />
-        : tab === "stock" ? <StockTab d={data?.stock} />
-        : tab === "tech" ? <TechTab d={data?.tech} />
-        : tab === "inspection" ? <InspectionTab d={data?.inspection} />
-        : tab === "calibration" ? <CalibrationTab d={data?.calibration} />
-        : null}
-      </div>
+        <div className="mt-6 space-y-6">
+          {loading ? (
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-24 w-full" />)}
+            </div>
+          ) : (
+            <>
+              <TabsContent value="downtime" className="mt-0">
+                {tab === "downtime" ? <DowntimeTab d={data?.downtime} /> : null}
+              </TabsContent>
+              <TabsContent value="cost" className="mt-0">
+                {tab === "cost" ? <CostTab d={data?.cost} /> : null}
+              </TabsContent>
+              <TabsContent value="sla" className="mt-0">
+                {tab === "sla" ? <SlaTab d={data?.sla} /> : null}
+              </TabsContent>
+              <TabsContent value="pm_breakdown" className="mt-0">
+                {tab === "pm_breakdown" ? <PmBreakdownTab d={data?.pm_breakdown} /> : null}
+              </TabsContent>
+              <TabsContent value="stock" className="mt-0">
+                {tab === "stock" ? <StockTab d={data?.stock} /> : null}
+              </TabsContent>
+              <TabsContent value="tech" className="mt-0">
+                {tab === "tech" ? <TechTab d={data?.tech} /> : null}
+              </TabsContent>
+              <TabsContent value="inspection" className="mt-0">
+                {tab === "inspection" ? <InspectionTab d={data?.inspection} /> : null}
+              </TabsContent>
+              <TabsContent value="calibration" className="mt-0">
+                {tab === "calibration" ? <CalibrationTab d={data?.calibration} /> : null}
+              </TabsContent>
+            </>
+          )}
+        </div>
+      </Tabs>
     </div>
   );
 }

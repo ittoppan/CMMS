@@ -223,46 +223,62 @@ export default function FormRunPage() {
       case "checkbox-group":
         return (
           <div key={i} className="cmms-form-block">
-            {label}
-            <div className="space-y-1.5">
-              {(f.values || []).map((opt, oi) => {
-                const arr = (values[name] ?? []) as string[];
-                return (
-                  <label key={oi} className="flex items-center gap-2 text-sm text-foreground">
-                    <input
-                      type="checkbox"
-                      checked={arr.includes(opt.value)}
-                      onChange={(e) => {
-                        const next = e.target.checked ? [...arr, opt.value] : arr.filter((v) => v !== opt.value);
-                        setValue(name, next);
-                      }}
-                    />
-                    {opt.label}
-                  </label>
-                );
-              })}
-            </div>
+            <fieldset className="m-0 min-w-0 border-0 p-0">
+              {f.label && (
+                <legend className="mb-1.5 block text-sm font-medium text-foreground">
+                  {f.label}
+                  {required}
+                  {f.required && <span className="sr-only"> (จำเป็น)</span>}
+                </legend>
+              )}
+              <div className="space-y-1.5">
+                {(f.values || []).map((opt, oi) => {
+                  const arr = (values[name] ?? []) as string[];
+                  return (
+                    <label key={oi} className="flex items-center gap-2 text-sm text-foreground">
+                      <input
+                        type="checkbox"
+                        checked={arr.includes(opt.value)}
+                        onChange={(e) => {
+                          const next = e.target.checked ? [...arr, opt.value] : arr.filter((v) => v !== opt.value);
+                          setValue(name, next);
+                        }}
+                      />
+                      {opt.label}
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
           </div>
         );
       case "radio-group":
         return (
           <div key={i} className="cmms-form-block">
-            {label}
-            <div className="space-y-1.5">
-              {(f.values || []).map((opt, oi) => (
-                <label key={oi} className="flex items-center gap-2 text-sm text-foreground">
-                  <input
-                    type="radio"
-                    required={f.required}
-                    name={name}
-                    value={opt.value}
-                    checked={value === opt.value}
-                    onChange={(e) => setValue(name, e.target.value)}
-                  />
-                  {opt.label}
-                </label>
-              ))}
-            </div>
+            <fieldset className="m-0 min-w-0 border-0 p-0">
+              {f.label && (
+                <legend className="mb-1.5 block text-sm font-medium text-foreground">
+                  {f.label}
+                  {required}
+                  {f.required && <span className="sr-only"> (จำเป็น)</span>}
+                </legend>
+              )}
+              <div className="space-y-1.5">
+                {(f.values || []).map((opt, oi) => (
+                  <label key={oi} className="flex items-center gap-2 text-sm text-foreground">
+                    <input
+                      type="radio"
+                      required={f.required}
+                      name={name}
+                      value={opt.value}
+                      checked={value === opt.value}
+                      onChange={(e) => setValue(name, e.target.value)}
+                    />
+                    {opt.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           </div>
         );
       case "file":

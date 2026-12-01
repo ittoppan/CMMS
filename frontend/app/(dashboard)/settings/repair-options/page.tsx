@@ -396,7 +396,7 @@ function RepairOptionsSection() {
 
       <AnimatedDialog open={showAddDialog} onClose={() => setShowAddDialog(false)}>
         <div className="space-y-4 p-5">
-          <h2 className="text-lg font-semibold">เพิ่ม{currentMeta?.label}</h2>
+          <AnimatedDialog.Title className="text-lg font-semibold">เพิ่ม{currentMeta?.label}</AnimatedDialog.Title>
           <Input label="ค่า (Value)" placeholder="เช่น PROD, Machinery, breakdown" value={form.option_value} onChange={(e) => setForm((f) => ({ ...f, option_value: e.target.value }))} />
           <Input label="ชื่อ (Label)" placeholder="เช่น ฝ่ายผลิต, เครื่องจักร" value={form.option_label} onChange={(e) => setForm((f) => ({ ...f, option_label: e.target.value }))} />
           <Input label="ชื่ออังกฤษ (Label EN)" placeholder="เช่น Production, Machinery" value={form.option_label_en} onChange={(e) => setForm((f) => ({ ...f, option_label_en: e.target.value }))} />
@@ -414,7 +414,7 @@ function RepairOptionsSection() {
 
       <AnimatedDialog open={showEditDialog} onClose={() => setShowEditDialog(false)}>
         <div className="space-y-4 p-5">
-          <h2 className="text-lg font-semibold">แก้ไข{currentMeta?.label}</h2>
+          <AnimatedDialog.Title className="text-lg font-semibold">แก้ไข{currentMeta?.label}</AnimatedDialog.Title>
           <Input label="ค่า (Value)" value={form.option_value} onChange={(e) => setForm((f) => ({ ...f, option_value: e.target.value }))} />
           <Input label="ชื่อ (Label)" value={form.option_label} onChange={(e) => setForm((f) => ({ ...f, option_label: e.target.value }))} />
           <Input label="ชื่ออังกฤษ (Label EN)" value={form.option_label_en} onChange={(e) => setForm((f) => ({ ...f, option_label_en: e.target.value }))} />
@@ -432,7 +432,7 @@ function RepairOptionsSection() {
 
       <AnimatedDialog open={showDeleteDialog} onClose={() => setShowDeleteDialog(false)}>
         <div className="space-y-4 p-5">
-          <h2 className="text-lg font-semibold">ยืนยันการลบ</h2>
+          <AnimatedDialog.Title className="text-lg font-semibold">ยืนยันการลบ</AnimatedDialog.Title>
           <div style={{ textAlign: "center", padding: "20px 0" }}>
             <p className="font-bold">ต้องการลบตัวเลือก "{selectedOption?.option_label}" ใช่หรือไม่?</p>
             <p className="mt-2 text-sm text-muted-foreground">การดำเนินการนี้ไม่สามารถย้อนกลับได้</p>
@@ -622,7 +622,7 @@ function MasterEntitySection({ entityKey }: { entityKey: "departments" | "locati
 
       <AnimatedDialog open={dialogOpen} onClose={() => setDialogOpen(false)}>
         <div className="space-y-4 p-5">
-          <h2 className="text-base font-bold">{editing ? "แก้ไขข้อมูล" : "เพิ่มรายการ"} — {def.label}</h2>
+          <AnimatedDialog.Title className="text-base font-bold">{editing ? "แก้ไขข้อมูล" : "เพิ่มรายการ"} — {def.label}</AnimatedDialog.Title>
           {def.fields.map((f) => (
             <div key={f.key} className="space-y-1.5">
               {f.type === "bool" ? (

@@ -53,17 +53,17 @@ function WoRow({ w, showInfo }: { w: PlanningWo; showInfo?: boolean }) {
           ) : null}
           {w.sla_risk === "at_risk" && (
             <span className="inline-flex items-center gap-1 text-[var(--cmms-andon-warn)]">
-              <AndonLamp status="warn" size="sm" />SLA เสี่ยง
+              <AndonLamp status="warn" size="sm" decorative />SLA เสี่ยง
             </span>
           )}
           {w.sla_risk === "breached" && (
             <span className="inline-flex items-center gap-1 text-[var(--cmms-andon-down)]">
-              <AndonLamp status="down" size="sm" />SLA เกินกำหนด
+              <AndonLamp status="down" size="sm" decorative />SLA เกินกำหนด
             </span>
           )}
           {w.overdue && (
             <span className="inline-flex items-center gap-1 text-[var(--cmms-andon-down)]">
-              <AndonLamp status="down" size="sm" />เกินกำหนด
+              <AndonLamp status="down" size="sm" decorative />เกินกำหนด
             </span>
           )}
         </div>

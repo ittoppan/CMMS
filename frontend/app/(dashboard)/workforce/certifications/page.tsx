@@ -50,10 +50,10 @@ const CERT_STATUS = [
 ];
 
 function ExpiryBadge({ days, expired }: { days: number; expired: boolean }) {
-  if (expired) return <AndonLamp status="down" size="sm" showLabel />;
-  if (days <= 0) return <AndonLamp status="down" size="sm" showLabel />;
-  if (days <= 30) return <AndonLamp status="warn" size="sm" showLabel />;
-  return <AndonLamp status="ok" size="sm" showLabel />;
+  if (expired) return <AndonLamp status="down" size="sm" showLabel label="หมดอายุ" />;
+  if (days <= 0) return <AndonLamp status="down" size="sm" showLabel label="หมดอายุ" />;
+  if (days <= 30) return <AndonLamp status="warn" size="sm" showLabel label="ใกล้หมดอายุ" />;
+  return <AndonLamp status="ok" size="sm" showLabel label="ปกติ" />;
 }
 
 export default function WorkforceCertificationsPage() {

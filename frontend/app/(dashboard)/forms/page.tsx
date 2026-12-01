@@ -386,7 +386,7 @@ export default function FormsPage() {
       {/* ═══ Dialog อัปโหลดแบบฟอร์มใหม่ ═══ */}
       <AnimatedDialog open={uploadOpen} onClose={() => setUploadOpen(false)}>
         <div className="border-b border-border p-5">
-          <h2 className="text-base font-semibold">อัปโหลดแบบฟอร์มใหม่</h2>
+          <AnimatedDialog.Title className="text-base font-semibold">อัปโหลดแบบฟอร์มใหม่</AnimatedDialog.Title>
         </div>
         <div className="space-y-4 p-5">
           <p className="text-sm text-muted-foreground">
@@ -422,6 +422,7 @@ export default function FormsPage() {
               <Label htmlFor="upTitle">ชื่อแบบฟอร์ม (จำเป็นเมื่อระบุรหัส)</Label>
               <Input
                 id="upTitle"
+                required={!!upCode.trim()}
                 placeholder="เช่น ใบตรวจเช็คเครื่องจักรประจำวัน"
                 value={upTitle}
                 onChange={(e) => setUpTitle(e.target.value)}

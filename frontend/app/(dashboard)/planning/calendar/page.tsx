@@ -300,9 +300,9 @@ export default function PlanningCalendarPage() {
             วันนี้
           </Button>
           <div className="ml-auto flex flex-wrap items-center gap-3 text-xs text-[var(--cmms-text-muted)]">
-            <span className="flex items-center gap-1"><AndonLamp status="ok" size="sm" />พร้อม</span>
-            <span className="flex items-center gap-1"><AndonLamp status="warn" size="sm" />พร้อมบางส่วน</span>
-            <span className="flex items-center gap-1"><AndonLamp status="down" size="sm" />ไม่พร้อม</span>
+            <span className="flex items-center gap-1"><AndonLamp status="ok" size="sm" decorative />พร้อม</span>
+            <span className="flex items-center gap-1"><AndonLamp status="warn" size="sm" decorative />พร้อมบางส่วน</span>
+            <span className="flex items-center gap-1"><AndonLamp status="down" size="sm" decorative />ไม่พร้อม</span>
             <span className="flex items-center gap-1">
               <span className="inline-block h-3 w-4 rounded border border-dashed border-[var(--cmms-text-muted)]" /> PM ครบกำหนด (ยังไม่เปิดใบงาน)
             </span>
@@ -454,7 +454,7 @@ export default function PlanningCalendarPage() {
                 {conflicts.map((c, i) => (
                   <div key={i} className="rounded-lg border border-border px-3 py-2 text-sm">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5"><AndonLamp status="warn" size="sm" />{c.type}</span>
+                      <span className="inline-flex items-center gap-1.5"><AndonLamp status="warn" size="sm" decorative />{c.type}</span>
                       <span className="font-bold">{c.user_name || "—"}</span>
                       <span className="text-[var(--cmms-text-muted)]">×</span>
                       <span className="font-semibold">{c.wo?.work_order_no || c.wo_no || (c.wo?.id ?? "")}</span>
@@ -552,16 +552,16 @@ export default function PlanningCalendarPage() {
                         <span className="font-bold">{uns?.work_order_no || `WO ${r.id}`}</span>
                         {"success" in r && r.success ? (
                           <span className="inline-flex items-center gap-1.5">
-                            <AndonLamp status="ok" size="sm" />จะวางแผนได้
+                            <AndonLamp status="ok" size="sm" decorative />จะวางแผนได้
                           </span>
                         ) : "preview" in r && r.preview ? (
                           <span className="inline-flex items-center gap-1.5">
-                            <AndonLamp status={r.conflicts.length > 0 ? "warn" : "ok"} size="sm" />
+                            <AndonLamp status={r.conflicts.length > 0 ? "warn" : "ok"} size="sm" decorative />
                             {r.conflicts.length > 0 ? `ขัดแย้ง ${r.conflicts.length}` : "พร้อม"}
                           </span>
                         ) : "error" in r ? (
                           <span className="inline-flex items-center gap-1.5">
-                            <AndonLamp status="down" size="sm" />ไม่สามารถวางแผนได้
+                            <AndonLamp status="down" size="sm" decorative />ไม่สามารถวางแผนได้
                           </span>
                         ) : null}
                       </div>

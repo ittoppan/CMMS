@@ -76,7 +76,7 @@ export default function CalibrationSchedulePage() {
       key: "status",
       header: "สถานะ",
       renderCell: (s) => {
-        if (s.source === "plan") return <span className="inline-flex items-center gap-1.5"><AndonLamp status="warn" size="sm" /><span className="text-sm">รอสร้างรอบ</span></span>;
+        if (s.source === "plan") return <span className="inline-flex items-center gap-1.5"><AndonLamp status="warn" size="sm" decorative /><span className="text-sm">รอสร้างรอบ</span></span>;
         const map: Record<string, [string, AndonStatus]> = {
           approved: ["อนุมัติแล้ว", "ok"],
           completed: ["เสร็จสิ้น", "ok"],
@@ -87,10 +87,10 @@ export default function CalibrationSchedulePage() {
           cancelled: ["ยกเลิก", "idle"],
         };
         const [label, lamp] = map[s.status || ""] ?? [s.status || "-", "idle"];
-        return <span className="inline-flex items-center gap-1.5"><AndonLamp status={lamp} size="sm" /><span className="text-sm">{label}</span></span>;
+        return <span className="inline-flex items-center gap-1.5"><AndonLamp status={lamp} size="sm" decorative /><span className="text-sm">{label}</span></span>;
       },
     },
-    { key: "result", header: "ผล", renderCell: (s) => (s.result ? <span className="inline-flex items-center gap-1.5"><AndonLamp status={s.result === "pass" ? "ok" : "down"} size="sm" /><span className="text-sm">{s.result}</span></span> : "-") },
+    { key: "result", header: "ผล", renderCell: (s) => (s.result ? <span className="inline-flex items-center gap-1.5"><AndonLamp status={s.result === "pass" ? "ok" : "down"} size="sm" decorative /><span className="text-sm">{s.result}</span></span> : "-") },
     { key: "certificate_number", header: "ใบรับรอง", renderCell: (s) => s.certificate_number || "-" },
     {
       key: "action",

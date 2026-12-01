@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
@@ -307,7 +307,7 @@ export default function IntelligencePage() {
         eyebrow={<p className="cmms-eyebrow">{hero.eyebrow}</p>}
         title={hero.title}
         description={hero.desc}
-        status={<span className="cmms-andon-chip"><AndonLampDefault status="ok" size="sm" /> ข้อมูลจริง ไม่มีการพยากรณ์</span>}
+        status={<span className="cmms-andon-chip"><AndonLampDefault status="ok" size="sm" decorative /> ข้อมูลจริง ไม่มีการพยากรณ์</span>}
         actions={[
           <button key="refresh" type="button" onClick={() => fetchAll()} className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-[background-color,border-color,color] duration-300 hover:bg-white/20">
             <RefreshCw size={16} strokeWidth={1.75} aria-hidden="true" /> รีเฟรช
@@ -426,6 +426,7 @@ export default function IntelligencePage() {
             </TabsList>
           </div>
 
+          <TabsContent value="overview" className="mt-0">
           {/* ═══════════ OVERVIEW ═══════════ */}
           {tab === "overview" && overview && (
             <div className="space-y-6 pt-4">
@@ -491,7 +492,9 @@ export default function IntelligencePage() {
               </ChartCard>
             </div>
           )}
+          </TabsContent>
 
+          <TabsContent value="reliability" className="mt-0">
           {/* ═══════════ RELIABILITY ═══════════ */}
           {tab === "reliability" && reliability && (
             <div className="space-y-4 pt-4">
@@ -544,7 +547,9 @@ export default function IntelligencePage() {
               </Card>
             </div>
           )}
+          </TabsContent>
 
+          <TabsContent value="assets" className="mt-0">
           {/* ═══════════ ASSET HEALTH ═══════════ */}
           {tab === "assets" && assetHealth && (
             <div className="space-y-4 pt-4">
@@ -593,7 +598,9 @@ export default function IntelligencePage() {
               </Tbl>
             </div>
           )}
+          </TabsContent>
 
+          <TabsContent value="repeat" className="mt-0">
           {/* ═══════════ REPEAT FAILURES ═══════════ */}
           {tab === "repeat" && repeat && (
             <div className="space-y-4 pt-4">
@@ -653,7 +660,9 @@ export default function IntelligencePage() {
               {repeat.detail && repeat.detail.length === 0 && <EmptyBlock msg="เครื่องนี้ไม่มีใบงานในช่วงที่เลือก" />}
             </div>
           )}
+          </TabsContent>
 
+          <TabsContent value="downtime" className="mt-0">
           {/* ═══════════ DOWNTIME PARETO ═══════════ */}
           {tab === "downtime" && pareto && (
             <div className="space-y-4 pt-4">
@@ -694,7 +703,9 @@ export default function IntelligencePage() {
               </Tbl>
             </div>
           )}
+          </TabsContent>
 
+          <TabsContent value="pm" className="mt-0">
           {/* ═══════════ PM ═══════════ */}
           {tab === "pm" && pm && (
             <div className="space-y-4 pt-4">
@@ -725,7 +736,9 @@ export default function IntelligencePage() {
               </Card>
             </div>
           )}
+          </TabsContent>
 
+          <TabsContent value="workload" className="mt-0">
           {/* ═══════════ WORKLOAD ═══════════ */}
           {tab === "workload" && techs && (
             <div className="space-y-4 pt-4">
@@ -757,7 +770,9 @@ export default function IntelligencePage() {
               {techs.technicians.length === 0 && <EmptyBlock msg="ยังไม่มีข้อมูลช่างในช่วงที่เลือก" />}
             </div>
           )}
+          </TabsContent>
 
+          <TabsContent value="spare" className="mt-0">
           {/* ═══════════ SPARE ═══════════ */}
           {tab === "spare" && spare && (
             <div className="space-y-4 pt-4">
@@ -802,7 +817,9 @@ export default function IntelligencePage() {
               </div>
             </div>
           )}
+          </TabsContent>
 
+          <TabsContent value="cost" className="mt-0">
           {/* ═══════════ COST ═══════════ */}
           {tab === "cost" && cost && (
             <div className="space-y-4 pt-4">
@@ -831,7 +848,9 @@ export default function IntelligencePage() {
               )}
             </div>
           )}
+          </TabsContent>
 
+          <TabsContent value="priority" className="mt-0">
           {/* ═══════════ PRIORITY / AGING ═══════════ */}
           {tab === "priority" && priority && (
             <div className="space-y-4 pt-4">
@@ -900,6 +919,7 @@ export default function IntelligencePage() {
               </Card>
             </div>
           )}
+          </TabsContent>
         </Tabs>
       )}
     </div>

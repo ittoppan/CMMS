@@ -31,7 +31,7 @@ export default async function RepairRequestPage({
   const isTracking = view === "track" || view === "my-repairs" || view === "my";
 
   return (
-    <main className="min-h-screen cmms-liff-page" style={{ padding: "20px 16px 0" }}>
+    <main id="cmms-main-scroll" tabIndex={-1} className="min-h-screen cmms-liff-page" style={{ padding: "20px 16px 0" }}>
       <LiffBridge />
       {isTracking ? (
         <MyRepairs />

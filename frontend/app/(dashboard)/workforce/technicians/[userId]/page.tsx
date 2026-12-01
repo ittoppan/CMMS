@@ -26,6 +26,7 @@ import { usePageHero } from "@/lib/i18n";
 import {
   WORKFORCE_API,
   fmtMinutes,
+  TRAINING_STATUS_LABEL,
   type Authorization,
   type Certification,
   type Skill,
@@ -52,6 +53,7 @@ const SKILL_LEVELS = [
   { v: 3, label: "3 — ทำเองได้" },
   { v: 4, label: "4 — สอนผู้อื่นได้" },
 ];
+
 
 function CertBadge({ c }: { c: Certification }) {
   if (c.expired) return <AndonLamp status="down" size="sm" showLabel label="หมดอายุ" />;
@@ -201,14 +203,14 @@ export default function TechnicianDetailPage({
     {
       key: "level_label",
       header: "ระดับ",
-      renderCell: (s) => <span className="inline-flex items-center gap-1.5 text-xs"><AndonLamp status="idle" size="sm" /><span>{s.level_label}</span></span>,
+      renderCell: (s) => <span className="inline-flex items-center gap-1.5 text-xs"><AndonLamp status="idle" size="sm" decorative /><span>{s.level_label}</span></span>,
     },
     {
       key: "valid_until",
       header: "ใช้ได้ถึง",
       renderCell: (s) =>
         s.expired ? (
-          <AndonLamp status="down" size="sm" showLabel />
+          <AndonLamp status="down" size="sm" showLabel label="หมดอายุ" />
         ) : s.valid_until ? (
           s.valid_until
         ) : (
@@ -220,8 +222,8 @@ export default function TechnicianDetailPage({
       header: "เงื่อนไขกำกับ",
       renderCell: (s) => (
         <div className="flex flex-wrap gap-1">
-          {s.cert_required ? <span className="inline-flex items-center gap-1.5 text-xs"><AndonLamp status="idle" size="sm" /><span>ต้องมีใบรับรอง</span></span> : null}
-          {s.auth_required ? <span className="inline-flex items-center gap-1.5 text-xs"><AndonLamp status="idle" size="sm" /><span>ต้องมีสิทธิ์</span></span> : null}
+          {s.cert_required ? <span className="inline-flex items-center gap-1.5 text-xs"><AndonLamp status="idle" size="sm" decorative /><span>ต้องมีใบรับรอง</span></span> : null}
+          {s.auth_required ? <span className="inline-flex items-center gap-1.5 text-xs"><AndonLamp status="idle" size="sm" decorative /><span>ต้องมีสิทธิ์</span></span> : null}
           {!s.cert_required && !s.auth_required ? (
             <span className="text-muted-foreground">—</span>
           ) : null}
@@ -278,7 +280,7 @@ export default function TechnicianDetailPage({
       header: "ใช้ได้ถึง",
       renderCell: (a) =>
         a.expired ? (
-          <AndonLamp status="down" size="sm" showLabel />
+          <AndonLamp status="down" size="sm" showLabel label="หมดอายุ" />
         ) : a.valid_until ? (
           a.valid_until
         ) : (
@@ -290,11 +292,11 @@ export default function TechnicianDetailPage({
       header: "สถานะ",
       renderCell: (a) =>
         a.expired ? (
-          <AndonLamp status="down" size="sm" showLabel />
+          <AndonLamp status="down" size="sm" showLabel label="หมดอายุ" />
         ) : a.status === "active" ? (
-          <AndonLamp status="ok" size="sm" showLabel />
+          <AndonLamp status="ok" size="sm" showLabel label="ใช้งานได้" />
         ) : (
-          <AndonLamp status="idle" size="sm" showLabel />
+          <AndonLamp status="idle" size="sm" showLabel label="ไม่ใช้งาน" />
         ),
     },
   ];
@@ -309,7 +311,7 @@ export default function TechnicianDetailPage({
     {
       key: "status",
       header: "สถานะ",
-      renderCell: (t) => <AndonLamp status={t.status === "completed" ? "ok" : "idle"} size="sm" showLabel label={t.status} />,
+      renderCell: (t) => <AndonLamp status={t.status === "completed" ? "ok" : "idle"} size="sm" showLabel label={TRAINING_STATUS_LABEL[t.status] ?? t.status} />,
     },
     {
       key: "score",
@@ -322,7 +324,7 @@ export default function TechnicianDetailPage({
       header: "ทักษะที่ได้รับ",
       renderCell: (t) =>
         t.granted ? (
-          <AndonLamp status="ok" size="sm" showLabel />
+          <AndonLamp status="ok" size="sm" showLabel label="ได้รับทักษะ" />
         ) : (
           <span className="text-muted-foreground">—</span>
         ),
@@ -377,7 +379,7 @@ export default function TechnicianDetailPage({
                       </div>
                     </Alert>
                   ) : (
-                    <AndonLamp status="ok" size="sm" showLabel />
+                    <AndonLamp status="ok" size="sm" showLabel label="มีกะ" />
                   )}
                   {shiftEff.basis && (
                     <p className="text-xs text-muted-foreground">{shiftEff.basis}</p>
@@ -429,7 +431,7 @@ export default function TechnicianDetailPage({
                       >
                         {m.crew_name}
                       </Link>
-                      {m.member_role === "lead" && <AndonLamp status="idle" size="sm" showLabel />}
+                      {m.member_role === "lead" && <AndonLamp status="idle" size="sm" showLabel label="หัวหน้าทีม" />}
                     </li>
                   ))}
                 </ul>
@@ -553,7 +555,7 @@ function SummaryLine({
     <div className="flex items-center justify-between">
       <span className="text-muted-foreground">{label}</span>
       {tone === "danger" && value > 0 ? (
-        <AndonLamp status="down" size="sm" showLabel />
+        <AndonLamp status="down" size="sm" showLabel label="มี" />
       ) : (
         <span className="font-medium">{value}</span>
       )}

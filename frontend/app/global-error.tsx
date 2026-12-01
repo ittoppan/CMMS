@@ -27,7 +27,7 @@ export default function GlobalError({
   return (
     <html lang="th">
       <body className="flex min-h-dvh items-center justify-center bg-background p-6">
-        <div className="w-full max-w-md space-y-4 rounded-xl border border-border bg-card p-6 text-center shadow-sm">
+        <div id="cmms-main-scroll" tabIndex={-1} className="w-full max-w-md space-y-4 rounded-xl border border-border bg-card p-6 text-center shadow-sm">
           <h1 className="text-lg font-semibold text-foreground">เกิดข้อผิดพลาด</h1>
           <p className="text-sm text-muted-foreground">
             ระบบพบปัญหาที่ไม่คาดคิด กรุณาลองใหม่อีกครั้ง

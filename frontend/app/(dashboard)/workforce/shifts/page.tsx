@@ -23,6 +23,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
 import { sendOrEnqueueDetailed } from "@/lib/offlineQueue";
 import { useApiQuery } from "@/lib/api";
+
+interface HolidayRow {
+  id: number;
+  holiday_date: string;
+  name: string;
+  is_recurring: number | boolean;
+  description?: string | null;
+}
 import { usePageHero } from "@/lib/i18n";
 import {
   WORKFORCE_API,
@@ -67,6 +75,10 @@ const LEAVE_STATUS: Array<{ v: LeaveRow["status"]; label: string }> = [
   { v: "rejected", label: "ไม่อนุมัติ" },
   { v: "cancelled", label: "ยกเลิก" },
 ];
+
+const LEAVE_STATUS_LABEL: Record<string, string> = Object.fromEntries(
+  LEAVE_STATUS.map((s) => [s.v, s.label])
+);
 
 const LEAVE_STATUS_ANDON: Record<
   LeaveRow["status"],
@@ -146,6 +158,16 @@ export default function WorkforceShiftsPage() {
   const { data: leaveData, isLoading: leaveLoading } = useApiQuery<{
     leave: LeaveRow[];
   }>(["workforce", "leave", from, to], `${WORKFORCE_API}?action=leave&from=${from}&to=${to}`);
+
+  const { data: holidayData, isLoading: holidaysLoading } = useApiQuery<HolidayRow[]>(
+    ["holidays"],
+    "/api/v1/master_data.php?entity=holidays"
+  );
+
+  const holidays = useMemo(() => {
+    const rows = Array.isArray(holidayData) ? holidayData : [];
+    return [...rows].sort((a, b) => (a.holiday_date ?? "").localeCompare(b.holiday_date ?? ""));
+  }, [holidayData]);
 
   const canManage = cfg?.can.manage === true;
   const requireReason = cfg?.config.require_reason === 1 || cfg?.config.require_reason === true;
@@ -251,7 +273,7 @@ export default function WorkforceShiftsPage() {
               <div className="flex flex-wrap gap-1">
                 {DOW.map((d) => (
                   <span key={d.v} className="inline-flex items-center gap-1.5 text-xs">
-                    <AndonLamp status={days.includes(d.v) ? "ok" : "idle"} size="sm" />
+                    <AndonLamp status={days.includes(d.v) ? "ok" : "idle"} size="sm" label={days.includes(d.v) ? "วันทำงาน" : "วันหยุด"} />
                     <span>{d.label}</span>
                   </span>
                 ))}
@@ -264,7 +286,7 @@ export default function WorkforceShiftsPage() {
           header: "ล่วงเวลา",
           align: "center",
           renderCell: (r) =>
-            r.overtime_allowed ? <AndonLamp status="ok" size="sm" showLabel /> : <AndonLamp status="idle" size="sm" showLabel />,
+            r.overtime_allowed ? <AndonLamp status="ok" size="sm" showLabel label="อนุญาต OT" /> : <AndonLamp status="idle" size="sm" showLabel label="ไม่อนุญาต OT" />,
         },
     {
       key: "effective",
@@ -281,7 +303,7 @@ export default function WorkforceShiftsPage() {
           header: "ที่มา",
           renderCell: (r) => (
             <span className="inline-flex items-center gap-1.5 text-xs">
-              <AndonLamp status="idle" size="sm" />
+              <AndonLamp status="idle" size="sm" decorative />
               <span>กะรายบุคคล</span>
             </span>
           ),
@@ -332,7 +354,7 @@ export default function WorkforceShiftsPage() {
           header: "สถานะ",
           renderCell: (r) => (
             <div className="space-y-1">
-              <AndonLamp status={LEAVE_STATUS_ANDON[r.status]} size="sm" showLabel label={r.status} />
+                             <AndonLamp status={LEAVE_STATUS_ANDON[r.status]} size="sm" showLabel label={LEAVE_STATUS_LABEL[r.status] ?? r.status} />
               {r.reduces_capacity ? (
                 <div className="text-xs text-muted-foreground">หักความจุ</div>
               ) : r.status === "planned" ? (
@@ -454,6 +476,44 @@ export default function WorkforceShiftsPage() {
               emptyTitle="ยังไม่มีกะรายบุคคล"
               emptyDescription="ทุกช่างกำลังใช้ค่าเริ่มต้นจากตั้งค่าแผนงาน"
             />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base">
+              <CalendarClock className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
+              วันหยุดนักขัตฤกษ์
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <p className="text-sm text-muted-foreground">
+              วันเหล่านี้ถือเป็นวันไม่ทำงาน (นอกเหนือจากวันหยุดรายสัปดาห์) — กะ/ความจุ/การมอบหมายงานจะข้ามวันเหล่านี้
+            </p>
+            {holidaysLoading ? (
+              <p className="text-sm text-muted-foreground">กำลังโหลด…</p>
+            ) : holidays.length === 0 ? (
+              <p className="text-sm text-muted-foreground">ยังไม่มีวันหยุดนักขัตฤกษ์ที่บันทึกไว้</p>
+            ) : (
+              <ul className="divide-y divide-border">
+                {holidays.map((h) => (
+                  <li key={h.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                    <div>
+                      <div className="font-medium">{h.name}</div>
+                      {h.description && (
+                        <div className="text-xs text-muted-foreground">{h.description}</div>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {h.is_recurring && (
+                        <span className="text-xs text-muted-foreground">ทุกปี</span>
+                      )}
+                      <span className="font-mono text-sm">{h.holiday_date}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
           </CardContent>
         </Card>
 

@@ -319,7 +319,7 @@ export default function KnowledgePage() {
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-muted-foreground">บทความที่ผูกกับเครื่อง/งาน</span>
                     <span className="inline-flex items-center gap-1 font-semibold tabular-nums text-[var(--cmms-success)]">
-                      <AndonLamp status="ok" size="sm" />
+                      <AndonLamp status="ok" size="sm" decorative />
                       {trace.published_with_relation}/{cat?.published_articles ?? 0}
                     </span>
                   </div>

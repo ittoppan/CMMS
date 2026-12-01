@@ -2,9 +2,9 @@
 
 import { ModuleGuide } from "@/components/dashboard/module-guide";
 
-// spare_parts — migrate ui kit (PageShell, ui/Card, ui/Input, ui/Select, ui/Tabs, ui/Dialog,
+// spare_parts — migrate ui kit (PageShell, ui/Card, ui/Input, ui/Select, ui/Dialog,
 // ui/Pagination, ui/Badge, Lucide, MiniBar progressbar)
-// business logic ครบเดิม: batch image upload, Sage 300 sync, tab filter, side panel สรุปคลัง
+// business logic ครบเดิม: batch image upload, Sage 300 sync, status filter, side panel สรุปคลัง
 
 import { useState, useEffect, useMemo, useCallback, type CSSProperties } from "react";
 import { usePageHero, t } from "@/lib/i18n";
@@ -204,14 +204,14 @@ function PanelContent({ parts, summary }: { parts: SparePart[]; summary?: StockS
           <div className="flex items-center justify-between gap-3">
             <dt className="text-muted-foreground">ใกล้หมด (Min Stock)</dt>
             <dd className="flex items-center gap-2 font-semibold tabular-nums text-[var(--cmms-warning-dark)]">
-              <AndonLamp status="warn" size="sm" />
+              <AndonLamp status="warn" size="sm" decorative />
               {kpis.lowCount}
             </dd>
           </div>
           <div className="flex items-center justify-between gap-3">
             <dt className="text-muted-foreground">หมดคลัง (Out of Stock)</dt>
             <dd className="flex items-center gap-2 font-semibold tabular-nums text-destructive">
-              <AndonLamp status="down" size="sm" />
+              <AndonLamp status="down" size="sm" decorative />
               {kpis.outCount}
             </dd>
           </div>
@@ -1089,12 +1089,10 @@ export default function SparePartsPage() {
     }
   };
 
-  // Tabs ควบคุม stockFilter: all → ทุกสถานะ, low/out → เฉพาะสถานะ (sub-pages เป็นลิงก์แยก)
-  const handleTabChange = (value: string) => {
-    if (value === "all" || value === "low" || value === "out") {
-      setActiveTab(value);
-      setPage(1);
-    }
+  // ตัวกรองสถานะควบคุม stockFilter: all → ทุกสถานะ, low/out → เฉพาะสถานะ (sub-pages เป็นลิงก์แยก)
+  const handleTabChange = (value: "all" | "low" | "out") => {
+    setActiveTab(value);
+    setPage(1);
   };
 
   // Filter / KPIs (server-paged: API ส่ง summary และกรอง stock_status แล้ว)
@@ -1181,7 +1179,7 @@ export default function SparePartsPage() {
         </div>
       )}
 
-      {/* Tabs + quick links + panel toggle */}
+      {/* Status filter + quick links + panel toggle */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
           <div

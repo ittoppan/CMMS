@@ -265,7 +265,8 @@ export default function SagePOReceiptPage() {
         <CardContent className="space-y-4 p-5">
           <h4 className="text-base font-bold tracking-tight">ข้อมูลใบสั่งซื้อ (PO)</h4>
           <Input
-            label="เลขที่ใบสั่งซื้อ (PO Number) *"
+            required
+            label="เลขที่ใบสั่งซื้อ (PO Number)"
             placeholder="เช่น PO-2026-9901"
             value={poNumber}
             onChange={(e) => setPoNumber(e.target.value)}

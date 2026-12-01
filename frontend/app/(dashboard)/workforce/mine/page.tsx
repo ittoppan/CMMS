@@ -36,9 +36,9 @@ function isoToday(): string {
 }
 
 function CertState({ expired, expiringSoon }: { expired: boolean; expiringSoon?: boolean }) {
-  if (expired) return <AndonLamp status="down" size="sm" showLabel />;
-  if (expiringSoon) return <AndonLamp status="warn" size="sm" showLabel />;
-  return <AndonLamp status="ok" size="sm" showLabel />;
+  if (expired) return <AndonLamp status="down" size="sm" showLabel label="หมดอายุ" />;
+  if (expiringSoon) return <AndonLamp status="warn" size="sm" showLabel label="ใกล้หมดอายุ" />;
+  return <AndonLamp status="ok" size="sm" showLabel label="ปกติ" />;
 }
 
 export default function MyWorkforcePage() {
@@ -190,9 +190,9 @@ export default function MyWorkforcePage() {
                 <>
                   <div>
                     {availability.available ? (
-                      <AndonLamp status="ok" size="sm" showLabel />
+                      <AndonLamp status="ok" size="sm" showLabel label="พร้อม" />
                     ) : (
-                      <AndonLamp status="down" size="sm" showLabel />
+                      <AndonLamp status="down" size="sm" showLabel label="ไม่พร้อม" />
                     )}
                   </div>
                   {(availability.reasons ?? []).length > 0 && (
@@ -248,7 +248,7 @@ export default function MyWorkforcePage() {
                       </div>
                     </Alert>
                   ) : (
-                    <AndonLamp status="ok" size="sm" showLabel />
+                    <AndonLamp status="ok" size="sm" showLabel label="มีกะ" />
                   )}
                 </>
               ) : (
@@ -280,11 +280,11 @@ export default function MyWorkforcePage() {
                       </div>
                     </div>
                     {s.expired ? (
-                      <AndonLamp status="down" size="sm" showLabel />
+                      <AndonLamp status="down" size="sm" showLabel label="หมดอายุ" />
                     ) : s.cert_required ? (
-                      <AndonLamp status="idle" size="sm" showLabel />
+                      <AndonLamp status="idle" size="sm" showLabel label="ต้องมีใบรับรอง" />
                     ) : (
-                      <AndonLamp status="ok" size="sm" showLabel />
+                      <AndonLamp status="ok" size="sm" showLabel label="ผ่าน" />
                     )}
                   </li>
                 ))}
@@ -347,6 +347,13 @@ export default function MyWorkforcePage() {
                         }
                         size="sm"
                         showLabel
+                        label={
+                          t.status === "passed"
+                            ? "ผ่าน"
+                            : t.status === "failed"
+                              ? "ไม่ผ่าน"
+                              : "รอดำเนินการ"
+                        }
                       />
                     </li>
                   ))}

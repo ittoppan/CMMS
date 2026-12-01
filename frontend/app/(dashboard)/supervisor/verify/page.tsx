@@ -2,7 +2,7 @@
 
 import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { useEffect, useState, useCallback } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
 import { getQueue, type QueueItem } from "@/lib/supervisor";
 import { StatusChip, PriorityChip, fmtDT } from "@/components/supervisor/StatusChip";
@@ -17,6 +17,7 @@ import { PageHeader } from "@/components/layout";
 export default function SupervisorVerifyPage() {
   const hero = usePageHero("supervisor/verify");
   const params = useSearchParams();
+  const router = useRouter();
   const [pending, setPending] = useState<QueueItem[]>([]);
   const [done, setDone] = useState<QueueItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -70,8 +71,8 @@ export default function SupervisorVerifyPage() {
         <div className="flex flex-wrap gap-1">
           <Button size="sm" variant="outline" onClick={() => window.location.assign(`/repair/view?id=${it.ref_id}`)}>ดู</Button>
           {["completed", "pending_verification", "resolved"].includes(it.status) && (
-            <Button size="sm" onClick={() => setDialog({ verify: `wo-${it.ref_id}` })}>
-              <CheckCircle2 className="h-3.5 w-3.5" /> ตรวจรับ
+            <Button size="sm" onClick={() => setDialog({ verify: `wo-${it.ref_id}` })} aria-label={`ตรวจรับงาน ${it.code}`}>
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> ตรวจรับ
             </Button>
           )}
           {it.status === "in_progress" && <ResumeButton id={it.ref_id} onDone={load} />}

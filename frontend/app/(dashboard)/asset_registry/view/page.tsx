@@ -1087,7 +1087,7 @@ export default function AssetRegistryViewPage() {
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <Input label="พารามิเตอร์/ประเภท" value={measForm.parameter} onChange={(e) => setMeasForm({ ...measForm, parameter: e.target.value })} hint="ใช้จับคู่กับแผน PM ตามมิเตอร์/ทะเบียน (fallback: parameter/unit)" />
-                <Input label="ค่าที่อ่านได้ *" type="number" step="any" value={measForm.value} onChange={(e) => setMeasForm({ ...measForm, value: e.target.value })} placeholder="เช่น 1250.5" />
+                <Input required label="ค่าที่อ่านได้" type="number" step="any" value={measForm.value} onChange={(e) => setMeasForm({ ...measForm, value: e.target.value })} placeholder="เช่น 1250.5" />
                 <Input label="หน่วย" value={measForm.unit} onChange={(e) => setMeasForm({ ...measForm, unit: e.target.value })} placeholder="เช่น kWh, m³, ชั่วโมง" hint="ควรตรงกับหน่วยมิเตอร์/แผน (meter_unit)" />
                 <Input label="วัน-เวลาที่วัด" type="datetime-local" value={measForm.measured_at} onChange={(e) => setMeasForm({ ...measForm, measured_at: e.target.value })} />
               </div>

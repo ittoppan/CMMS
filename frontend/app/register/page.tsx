@@ -217,7 +217,7 @@ function RegisterContent() {
 
   if (done && boundUser) {
     return (
-      <main className="cmms-gate-page">
+      <main id="cmms-main-scroll" tabIndex={-1} className="cmms-gate-page">
         <div className="cmms-gate-wrap cmms-reg-wrap">
           <SuccessDialog
             title="ผูกบัญชีสำเร็จ!"
@@ -258,7 +258,7 @@ function RegisterContent() {
   }
 
   return (
-    <main className="cmms-gate-page">
+    <main id="cmms-main-scroll" tabIndex={-1} className="cmms-gate-page">
       <div className="cmms-gate-wrap cmms-reg-wrap">
         <section className="cmms-reg-hero">
           <div className="flex items-center gap-3">

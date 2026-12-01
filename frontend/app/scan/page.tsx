@@ -110,7 +110,7 @@ export default function ScanLandingPage() {
   const spare = result?.type === "spare" ? result.data?.spare : null;
 
   return (
-    <main className="min-h-screen" style={{ position: "relative" }}>
+    <main id="cmms-main-scroll" tabIndex={-1} className="min-h-screen" style={{ position: "relative" }}>
       <div style={{ position: "fixed", top: 12, right: 12, zIndex: 60 }}>
         <LiffLangToggle />
       </div>

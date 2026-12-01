@@ -93,7 +93,7 @@ export default function CalibrationInstrumentsPage() {
       header: "สภาพ",
       renderCell: (r) => (
         <span className="inline-flex items-center gap-1.5">
-          <AndonLamp status={r.condition === "good" ? "ok" : r.condition === "fair" ? "warn" : "down"} size="sm" />
+          <AndonLamp status={r.condition === "good" ? "ok" : r.condition === "fair" ? "warn" : "down"} size="sm" decorative />
           <span className="text-sm">{condLabel[r.condition || "good"] || "ดี"}</span>
         </span>
       ),
@@ -110,7 +110,7 @@ export default function CalibrationInstrumentsPage() {
         const s = r.cal_status || "RED";
         return (
           <span className="inline-flex items-center gap-1.5">
-            <AndonLamp status={s === "GREEN" ? "ok" : s === "AMBER" ? "warn" : "down"} size="sm" />
+            <AndonLamp status={s === "GREEN" ? "ok" : s === "AMBER" ? "warn" : "down"} size="sm" decorative />
             <span className="text-sm">{s}</span>
           </span>
         );

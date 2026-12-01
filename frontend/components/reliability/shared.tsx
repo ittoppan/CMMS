@@ -104,7 +104,7 @@ export function RelLamp({
   const code = showStatusCode ? ` (${String(status ?? "—")})` : "";
   return (
     <span className={cn("inline-flex items-center gap-1.5", className)}>
-      <AndonLamp status={lamp} size={size} />
+      <AndonLamp status={lamp} size={size} decorative />
       <span className="text-xs font-medium text-muted-foreground">
         {label}
         {code}

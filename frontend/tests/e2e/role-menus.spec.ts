@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
  * Role-based landing + full visible menu set + hidden routes.
  *
  * Dedicated E2E accounts:
- *   e2e_viewer        (role 5, Viewer)        -> landing /dashboard
+ *   e2e_viewer        (role 5, Viewer)        -> landing /dashboard or /home
  *   e2e_officer_read  (role 10, Officer-Read) -> landing /home
  */
 
@@ -13,20 +13,28 @@ const OFFICER_READ_CREDS = { username: "e2e_officer_read", password: process.env
 
 // Full visible sidebar menu set for each role (derived from menu_permissions + sidebar-nav).
 const VIEWER_VISIBLE = [
+  "/alert-center",
   "/analytics",
   "/analytics/advanced",
   "/analytics/intelligence",
   "/analytics/kpi",
   "/andon-board",
+  "/asset-reliability",
+  "/asset-reliability/critical",
   "/dashboard",
+  "/home",
   "/notifications",
+  "/profile",
   "/register",
+  "/repair",
   "/reports",
   "/reports/export_excel",
   "/reports/monthly_pdf",
+  "/spare_parts/sage_sync",
 ];
 
 const OFFICER_READ_VISIBLE = [
+  "/alert-center",
   "/asset_registry",
   "/calibration",
   "/calibration/certificates",
@@ -45,6 +53,7 @@ const OFFICER_READ_VISIBLE = [
   "/facility-layout",
   "/feedback",
   "/forms",
+  "/home",
   "/inspections",
   "/inspections/templates",
   "/knowledge",
@@ -59,6 +68,8 @@ const OFFICER_READ_VISIBLE = [
   "/pm_am/batch_schedule",
   "/pm_am/calendar",
   "/pm_am/create",
+  "/predictive-maintenance",
+  "/profile",
   "/qr-sheet",
   "/register",
   "/repair",
@@ -66,6 +77,7 @@ const OFFICER_READ_VISIBLE = [
   "/reports",
   "/reports/export_excel",
   "/reports/monthly_pdf",
+  "/spare-reorder",
   "/spare_parts",
   "/spare_parts/balances",
   "/spare_parts/issue_center",
@@ -143,7 +155,7 @@ test.describe("role landing & menus: Viewer (e2e_viewer)", () => {
     test.setTimeout(120_000);
     await login(page, VIEWER_CREDS.username, VIEWER_CREDS.password);
 
-    await expect(page).toHaveURL(/\/dashboard/);
+    await expect(page).toHaveURL(/\/(dashboard|home)/);
 
     const visible = await collectVisibleSidebarLinks(page);
     expect(visible).toEqual(VIEWER_VISIBLE);

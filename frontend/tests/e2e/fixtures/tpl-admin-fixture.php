@@ -12,8 +12,8 @@ if ($cmd === 'up') {
     $pw = $argv[3] ?? 'x';
     $pdo->prepare("DELETE FROM users WHERE username = ?")->execute([$user]);
     $hash = password_hash($pw, PASSWORD_BCRYPT);
-    $pdo->prepare("INSERT INTO users (role_id, role, username, email, password, full_name, is_active, must_change_password) VALUES (1,'admin',?,'e2e_tpl_a11y@cmms.local',?,'E2E Template A11y',1,0)")
-        ->execute([$user, $hash]);
+    $pdo->prepare("INSERT INTO users (role_id, role, username, email, password, full_name, is_active, must_change_password) VALUES (1,'admin',?,CONCAT(?,'@cmms.local'),?,'E2E Template A11y',1,0)")
+        ->execute([$user, $user, $hash]);
     echo "up:" . $user;
 } elseif ($cmd === 'down') {
     $code = $argv[3] ?? '';

@@ -137,7 +137,7 @@ export default function InstrumentDetailPage() {
       header: "สถานะแผน",
       renderCell: (p) => (
         <span className="inline-flex items-center gap-1.5">
-          <AndonLamp status={p.status === "active" ? "ok" : p.status === "suspended" ? "warn" : "idle"} size="sm" />
+          <AndonLamp status={p.status === "active" ? "ok" : p.status === "suspended" ? "warn" : "idle"} size="sm" decorative />
           <span className="text-sm">{p.status === "active" ? "ใช้งาน" : p.status || "draft"}</span>
         </span>
       ),
@@ -180,12 +180,12 @@ export default function InstrumentDetailPage() {
       renderCell: (r) => (
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5">
-            <AndonLamp status={statusLamp[r.status] || "idle"} size="sm" />
+            <AndonLamp status={statusLamp[r.status] || "idle"} size="sm" decorative />
             <span className="text-sm">{statusLabel[r.status] || r.status}</span>
           </span>
           {r.result ? (
             <span className="inline-flex items-center gap-1.5">
-              <AndonLamp status={r.result === "pass" ? "ok" : "down"} size="sm" />
+              <AndonLamp status={r.result === "pass" ? "ok" : "down"} size="sm" decorative />
               <span className="text-sm">{r.result}</span>
             </span>
           ) : null}
@@ -235,7 +235,7 @@ export default function InstrumentDetailPage() {
             <Card className="p-4">
               <p className="text-sm text-muted-foreground">สถานะสอบเทียบ</p>
               <span className="mt-1 inline-flex items-center gap-1.5">
-                <AndonLamp status={status === "GREEN" ? "ok" : status === "AMBER" ? "warn" : "down"} size="sm" />
+                <AndonLamp status={status === "GREEN" ? "ok" : status === "AMBER" ? "warn" : "down"} size="sm" decorative />
                 <span className="text-sm">{status === "GREEN" ? "GREEN — พร้อมใช้" : status === "AMBER" ? "AMBER — ใกล้กำหนด" : "RED — เกินกำหนด/ไม่มีรอบ"}</span>
               </span>
             </Card>

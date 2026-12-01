@@ -4,7 +4,7 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { usePageHero } from "@/lib/i18n";
 // notifications — Phase 16 Notification Center
 // ข้อมูลจริงจาก /api/v1/notifications.php (ตาราง notifications ผ่าน NotificationCenterService)
-// + tabs all/unread/read + กรองประเภท + ค้นหา + mark read/all read (บันทึกจริง)
+// + ตัวกรองสถานะ all/unread/read + กรองประเภท + ค้นหา + mark read/all read (บันทึกจริง)
 // + ประวัติการส่งแจ้งเตือน (notification_logs)
 
 import { useState, useEffect, useMemo, useCallback } from "react";
@@ -277,7 +277,7 @@ export default function NotificationCenterPage() {
           ))}
         </Grid>
 
-        {/* Tabs + Filters */}
+        {/* Status filter + search filters */}
         <Card>
           <CardContent className="space-y-3 p-4">
             <div
@@ -287,7 +287,7 @@ export default function NotificationCenterPage() {
             >
               {([
                 { v: "all", label: "ทั้งหมด" },
-                { v: "unread", label: `ยังไม่อ่าน${unread > 0 ? ` (${unread})` : ""}` },
+                { v: "unread", label: unread > 0 ? `ยังไม่อ่าน (${unread})` : "ยังไม่อ่าน" },
                 { v: "read", label: "อ่านแล้ว" },
               ] as const).map((opt) => (
                 <button

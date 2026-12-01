@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
@@ -9,12 +9,14 @@ import { cn } from "@/lib/cn";
 export default function AndonBadge({
   tone,
   children,
+  style,
 }: {
   tone: string | undefined;
   children: ReactNode;
+  style?: CSSProperties;
 }) {
   return (
-    <span className={cn("cmms-status", tone)}>
+    <span className={cn("cmms-status", tone)} style={style}>
       <span className="cmms-status-dot" aria-hidden="true" />
       {children}
     </span>

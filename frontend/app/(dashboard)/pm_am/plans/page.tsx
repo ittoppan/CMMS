@@ -228,7 +228,7 @@ export default function PMPlansPage() {
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-5">
         <Card className="cmms-kpi-card blue">
           <CardContent className="flex items-center gap-3 p-4">
-            <AndonLamp status="idle" size="sm" />
+            <AndonLamp status="idle" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">แผนทั้งหมด</p>
               <p className="cmms-kpi-value">{plans.length} <span className="cmms-kpi-unit">แผน</span></p>
@@ -237,7 +237,7 @@ export default function PMPlansPage() {
         </Card>
         <Card className="cmms-kpi-card green">
           <CardContent className="flex items-center gap-3 p-4">
-            <AndonLamp status="ok" size="sm" />
+            <AndonLamp status="ok" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">เปิดใช้งาน</p>
               <p className="cmms-kpi-value">{activeCount} <span className="cmms-kpi-unit">แผน</span></p>
@@ -246,7 +246,7 @@ export default function PMPlansPage() {
         </Card>
         <Card className="cmms-kpi-card amber">
           <CardContent className="flex items-center gap-3 p-4">
-            <AndonLamp status="warn" size="sm" />
+            <AndonLamp status="warn" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">ครบกำหนดภายใน 7 วัน</p>
               <p className="cmms-kpi-value">{dueSoonCount} <span className="cmms-kpi-unit">แผน</span></p>
@@ -255,7 +255,7 @@ export default function PMPlansPage() {
         </Card>
         <Card className="cmms-kpi-card red">
           <CardContent className="flex items-center gap-3 p-4">
-            <AndonLamp status={overduePlanCount > 0 ? "down" : "idle"} size="sm" />
+            <AndonLamp status={overduePlanCount > 0 ? "down" : "idle"} size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">รอบถัดไปเลยกำหนด (แผนใช้งาน)</p>
               <p className="cmms-kpi-value">{overduePlanCount} <span className="cmms-kpi-unit">แผน</span></p>
@@ -264,7 +264,7 @@ export default function PMPlansPage() {
         </Card>
         <Card className="cmms-kpi-card cyan">
           <CardContent className="flex items-center gap-3 p-4">
-            <AndonLamp status="warn" size="sm" />
+            <AndonLamp status="warn" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">รอบที่สร้างแล้ว</p>
               <p className="cmms-kpi-value">{plans.reduce((s, p) => s + (p.cycle_count || 0), 0)} <span className="cmms-kpi-unit">รอบ</span></p>

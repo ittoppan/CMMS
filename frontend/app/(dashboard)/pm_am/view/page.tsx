@@ -232,7 +232,7 @@ export default function PMDetailPage() {
                 <CardContent className="space-y-2 p-5">
                   <h2 className="font-bold">สถานะ</h2>
                   <div className="flex items-center gap-3">
-                    <AndonLamp status={pm.status === "completed" ? "ok" : pm.status === "overdue" ? "down" : pm.status === "in_progress" ? "warn" : "idle"} />
+                    <AndonLamp status={pm.status === "completed" ? "ok" : pm.status === "overdue" ? "down" : pm.status === "in_progress" ? "warn" : "idle"} decorative />
                     <span className="font-bold">{statusLabel[pm.status] || pm.status}</span>
                     {pm.is_outsource === 1 && <span className="cmms-andon-chip" style={{ background: "var(--cmms-warning-light)", color: "var(--cmms-warning-dark)" }}>จ้างภายนอก: {pm.outsource_by || "-"}</span>}
                   </div>

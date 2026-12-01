@@ -109,7 +109,7 @@ export default function QrSheetPage() {
   };
 
   return (
-    <div style={{ fontFamily: "'Sarabun', sans-serif", padding: 24, background: "#fff", color: "#111" }}>
+    <div id="cmms-main-scroll" tabIndex={-1} style={{ fontFamily: "'Sarabun', sans-serif", padding: 24, background: "#fff", color: "#111" }}>
       <style>{`
         .qr-sheet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
         .qr-sheet-card { text-align: center; break-inside: avoid; }

@@ -11,7 +11,13 @@ import { cn } from "@/lib/cn";
  * ตอนนี้: Radix คุม lifecycle เองผ่าน data-state (CSS keyframes ใน globals.css
  * `.cmms-dlg-*`) จึงเหลือแค่ pass-through ที่คง public API เดิมไว้:
  *
- *   <AnimatedDialog open={x} onClose={() => setX(false)}>...</AnimatedDialog>
+ *   <AnimatedDialog open={x} onClose={() => setX(false)}>
+ *     <AnimatedDialog.Title>...</AnimatedDialog.Title>
+ *     ...
+ *   </AnimatedDialog>
+ *
+ * AnimatedDialog.Title คือ heading ที่ผู้ใช้เห็น และเป็น accessible name ของ dialog
+ * โดยตรง (Radix ผูก aria-labelledby ให้อัตโนมัติ) — ไม่ต้องส่งชื่อซ้ำเป็น prop
  *
  * หมายเหตุ: props ของ Astryx Dialog เดิม (variant/width/position) ไม่รองรับแล้ว —
  * หน้าที่ยังส่ง props เหล่านั้นต้องย้ายมาใช้ utility classes ตอน convert
@@ -30,7 +36,14 @@ export type AnimatedDialogProps = {
   children?: React.ReactNode;
 };
 
-export default function AnimatedDialog({
+/** Visible dialog heading. Radix uses this element as the dialog's accessible name. */
+export const AnimatedDialogTitle = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Title>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
+>((props, ref) => <DialogPrimitive.Title ref={ref} {...props} />);
+AnimatedDialogTitle.displayName = "AnimatedDialog.Title";
+
+function AnimatedDialogRoot({
   open,
   onClose,
   className,
@@ -55,10 +68,13 @@ export default function AnimatedDialog({
             className
           )}
         >
-          <DialogPrimitive.Title className="sr-only">dialog</DialogPrimitive.Title>
           <div className="max-h-[85dvh] overflow-y-auto">{children}</div>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>
   );
 }
+
+const AnimatedDialog = Object.assign(AnimatedDialogRoot, { Title: AnimatedDialogTitle });
+
+export default AnimatedDialog;

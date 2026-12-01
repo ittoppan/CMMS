@@ -143,19 +143,19 @@ export default function WorkforceCapacityPage() {
             <div className="flex flex-wrap gap-1">
               {r.approved_leave_days > 0 && (
                 <span className="inline-flex items-center gap-1.5 text-xs">
-                  <AndonLamp status="idle" size="sm" />
+                  <AndonLamp status="idle" size="sm" decorative />
                   <span>ลา {r.approved_leave_days} วัน</span>
                 </span>
               )}
               {r.training_days > 0 && (
                 <span className="inline-flex items-center gap-1.5 text-xs">
-                  <AndonLamp status="idle" size="sm" />
+                  <AndonLamp status="idle" size="sm" decorative />
                   <span>อบรม {r.training_days} วัน</span>
                 </span>
               )}
               {r.pending_leave_days > 0 && (
                 <span className="inline-flex items-center gap-1.5 text-xs">
-                  <AndonLamp status="warn" size="sm" />
+                  <AndonLamp status="warn" size="sm" decorative />
                   <span>ลาวางแผน {r.pending_leave_days} วัน</span>
                 </span>
               )}
@@ -172,13 +172,13 @@ export default function WorkforceCapacityPage() {
             <div className="flex flex-wrap gap-1">
               {r.capacity_at_risk && (
                 <span className="inline-flex items-center gap-1.5 text-xs">
-                  <AndonLamp status="warn" size="sm" />
+                  <AndonLamp status="warn" size="sm" decorative />
                   <span>เสี่ยงเกิน</span>
                 </span>
               )}
               {!r.has_shift_data && (
                 <span className="inline-flex items-center gap-1.5 text-xs">
-                  <AndonLamp status="down" size="sm" />
+                  <AndonLamp status="down" size="sm" decorative />
                   <span>ไม่มีข้อมูลกะ</span>
                 </span>
               )}

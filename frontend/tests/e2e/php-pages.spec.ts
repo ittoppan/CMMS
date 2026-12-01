@@ -17,7 +17,7 @@ const NEXT_BASE = `http://localhost:${NEXTJS_PORT}`;
 const PHP_BASE = process.env.E2E_PHP_BASE_URL ?? "http://localhost:8081";
 
 const STUB_MAP: Array<[string, string]> = [
-  ["/index.php", "/dashboard"],
+  ["/index.php", "/home"],
   ["/pages/repair/index.php", "/repair"],
   ["/pages/repair/view.php?id=1", "/repair/view?id=1"],
   ["/pages/pm_am/index.php", "/pm_am"],

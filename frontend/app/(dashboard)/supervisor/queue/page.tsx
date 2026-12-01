@@ -2,7 +2,6 @@
 
 import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
-import { useResponsiveView } from "@/lib/use-responsive-view";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { usePageHero } from "@/lib/i18n";
@@ -83,8 +82,6 @@ export default function SupervisorQueuePage() {
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [technicians, setTechnicians] = useState<TechnicianRow[]>([]);
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  // ฝั่งที่ซ่อนด้วย CSS ต้องไม่ถูก SR/keyboard เข้าถึง — เติม inert + aria-hidden ให้ชัดเจน
-  const view = useResponsiveView(1024);
 
   // เก็บค่าล่าสุดของช่องค้นหาไว้ใน ref เพื่อ flush ตอน blur (closure ใน effect อาจ stale)
   const searchInputRef = useRef(searchInput);
@@ -209,6 +206,8 @@ export default function SupervisorQueuePage() {
   };
 
   const go = (path: string) => router.push(path);
+  const detailHref = (it: QueueItem) =>
+    it.kind === "workorder" ? `/repair/view?id=${it.ref_id}` : `/supervisor/review?id=${it.ref_id}`;
 
   const clearFilters = () => {
     setGroup("");
@@ -223,21 +222,21 @@ export default function SupervisorQueuePage() {
   const renderActions = (it: QueueItem) => {
     if (it.kind !== "workorder") {
       return (
-        <Button size="sm" variant="outline" onClick={() => go(`/supervisor/review?id=${it.ref_id}`)}>
+        <Button size="sm" variant="outline" onClick={() => go(detailHref(it))}>
           ไปทบทวน
         </Button>
       );
     }
     return (
       <>
-        <Button size="sm" variant="outline" onClick={() => go(`/repair/view?id=${it.ref_id}`)}>ดู</Button>
+        <Button size="sm" variant="outline" onClick={() => go(detailHref(it))}>ดู</Button>
         {can.plan && ["open", "acknowledged", "draft", "pending_approval", "approved", "assigned", "accepted"].includes(it.status) && (
           <Button size="sm" variant="outline" onClick={() => setActiveDialogs({ assign: `wo-${it.ref_id}` })}>มอบหมาย</Button>
         )}
         {["in_progress", "paused", "waiting_parts", "waiting_external", "waiting_approval"].includes(it.status) && (
           it.status === "in_progress" ? (
-            <Button size="sm" variant="outline" onClick={() => setActiveDialogs({ pause: `wo-${it.ref_id}` })} title="หยุดพักงาน">
-              <Pause className="h-3.5 w-3.5" />
+            <Button size="sm" variant="outline" onClick={() => setActiveDialogs({ pause: `wo-${it.ref_id}` })} aria-label={`หยุดพักงาน ${it.code}`} title="หยุดพักงาน">
+              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
             </Button>
           ) : (
             <ResumeButton id={it.ref_id} onDone={load} />
@@ -247,15 +246,15 @@ export default function SupervisorQueuePage() {
           <Button size="sm" onClick={() => go(`/repair/edit?id=${it.ref_id}`)}>วางแผน/แก้</Button>
         )}
         {["completed", "pending_verification", "resolved"].includes(it.status) && can.verify && (
-          <Button size="sm" onClick={() => setActiveDialogs({ verify: `wo-${it.ref_id}` })}>
-            <CheckCircle2 className="h-3.5 w-3.5" /> ตรวจรับ
+          <Button size="sm" onClick={() => setActiveDialogs({ verify: `wo-${it.ref_id}` })} aria-label={`ตรวจรับงาน ${it.code}`}>
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> ตรวจรับ
           </Button>
         )}
         {it.status === "verified" && can.verify && (
           <div className="flex gap-1">
             <CloseButton id={it.ref_id} code={it.code} onDone={load} />
-            <Button size="sm" variant="ghost" onClick={() => setActiveDialogs({ reopen: `wo-${it.ref_id}` })} title="เปิดงานใหม่">
-              <Undo2 className="h-3.5 w-3.5" />
+            <Button size="sm" variant="ghost" onClick={() => setActiveDialogs({ reopen: `wo-${it.ref_id}` })} aria-label={`เปิดงานใหม่ ${it.code}`} title="เปิดงานใหม่">
+              <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
             </Button>
           </div>
         )}
@@ -399,8 +398,6 @@ export default function SupervisorQueuePage() {
       {/* Desktop table */}
       <Card
         className="hidden overflow-hidden lg:block"
-        inert={view.hydrated && !view.isWide}
-        aria-hidden={view.hydrated && !view.isWide ? true : undefined}
       >
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
@@ -450,7 +447,7 @@ export default function SupervisorQueuePage() {
                         <div className="min-w-0">
                           <button
                             className="inline-flex min-h-10 max-w-[260px] items-center truncate py-1 font-bold text-left hover:underline"
-                            onClick={() => go(it.kind === "workorder" ? `/repair/view?id=${it.ref_id}` : `/supervisor/review?id=${it.ref_id}`)}
+                            onClick={() => go(detailHref(it))}
                           >
                             {it.code}
                             {it.kind === "request" && <span className="ml-1 text-xs font-normal text-[var(--cmms-text-muted)]">(คำขอ)</span>}
@@ -488,8 +485,6 @@ export default function SupervisorQueuePage() {
       {/* Mobile cards — อ่านได้โดยไม่ต้อง scroll แนวนอน */}
       <div
         className="space-y-2 lg:hidden"
-        inert={view.hydrated && view.isWide}
-        aria-hidden={view.hydrated && view.isWide ? true : undefined}
       >
         {loading ? (
           <Card className="overflow-hidden"><QueueSkeleton /></Card>
@@ -511,7 +506,7 @@ export default function SupervisorQueuePage() {
                     <AndonLamp status={it.kind === "workorder" ? andonOf(it.status, Boolean(it.overdue)) : it.overdue ? "down" : "idle"} />
                     <button
                       className="min-h-10 truncate text-left font-bold hover:underline"
-                      onClick={() => go(it.kind === "workorder" ? `/repair/view?id=${it.ref_id}` : `/supervisor/review?id=${it.ref_id}`)}
+                      onClick={() => go(detailHref(it))}
                     >
                       {it.code}
                       {it.kind === "request" && <span className="ml-1 text-xs font-normal text-[var(--cmms-text-muted)]">(คำขอ)</span>}

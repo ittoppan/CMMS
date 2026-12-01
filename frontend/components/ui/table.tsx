@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   type ColumnDef,
   type RowData,
@@ -136,6 +136,10 @@ export function DataTable<TData extends RowData>({
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
   const [runningAction, setRunningAction] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
+  const tableRef = useRef<HTMLDivElement>(null);
+  const prevDataLenRef = useRef(data.length);
+  const prevPageIndexRef = useRef(0);
 
   const table = useTable<TFeatures, TData>({
     features,
@@ -169,6 +173,36 @@ export function DataTable<TData extends RowData>({
 
   const pageCount = table.getPageCount();
   const pageIndex = table.state.pagination.pageIndex;
+
+  // ── Announce + focus control after pagination / data change ──
+  useEffect(() => {
+    if (prevPageIndexRef.current !== pageIndex) {
+      prevPageIndexRef.current = pageIndex;
+      const msg = `หน้า ${pageIndex + 1} จาก ${pageCount}`;
+      setAnnouncement(msg);
+      // focus the table container so screen reader announces the new page
+      const el = tableRef.current;
+      if (el) {
+        el.focus({ preventScroll: true });
+      }
+    }
+  }, [pageIndex, pageCount]);
+
+  useEffect(() => {
+    if (prevDataLenRef.current !== data.length) {
+      const diff = data.length - prevDataLenRef.current;
+      prevDataLenRef.current = data.length;
+      if (diff < 0) {
+        setAnnouncement(`ลบ ${Math.abs(diff)} รายการแล้ว เหลือ ${data.length} รายการ`);
+      } else {
+        setAnnouncement(`แสดง ${data.length} รายการ`);
+      }
+      const el = tableRef.current;
+      if (el) {
+        el.focus({ preventScroll: true });
+      }
+    }
+  }, [data.length]);
 
   /* ── การเลือกแถว (คงอยู่ข้ามหน้า เพราะเก็บด้วย row id) ── */
   const pageRowIds = rows.map((row) => row.id);
@@ -310,7 +344,18 @@ export function DataTable<TData extends RowData>({
           )}
         </div>
       )}
-      <div className={cn("w-full overflow-x-auto rounded-xl border border-border bg-card shadow-sm", className)}>
+      <div
+        ref={tableRef}
+        tabIndex={-1}
+        role="region"
+        aria-label="ตารางข้อมูล"
+        className={cn("w-full overflow-x-auto rounded-xl border border-border bg-card shadow-sm", className)}
+        onKeyDown={(e) => {
+          const el = e.currentTarget;
+          if (e.key === "ArrowRight") { el.scrollLeft += 80; e.preventDefault(); }
+          if (e.key === "ArrowLeft") { el.scrollLeft -= 80; e.preventDefault(); }
+        }}
+      >
       <table className={variant === "cards" ? "cmms-card-table" : "cmms-ui-table"}>
         {caption ? (
           <caption>{caption}</caption>
@@ -465,6 +510,9 @@ export function DataTable<TData extends RowData>({
           onPageChange={(p) => table.setPageIndex(p - 1)}
         />
       )}
+      </div>
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
+        {announcement}
       </div>
     </div>
   );

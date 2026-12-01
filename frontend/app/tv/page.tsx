@@ -116,6 +116,8 @@ export default function TvRotatePage() {
       onMouseMove={pokeHud}
       onClick={pokeHud}
       onKeyDown={pokeHud}
+      id="cmms-main-scroll"
+      tabIndex={-1}
       role="application"
       aria-label="TV Dashboard Rotation"
     >

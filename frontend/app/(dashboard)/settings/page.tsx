@@ -25,6 +25,7 @@ import { useCan } from "@/lib/useCan";
 import AnimatedDialog from "@/components/AnimatedDialog";
 import ThemeSettingsPanel from "../../../components/ThemeSettingsPanel";
 import { usePageLayout } from "@/lib/pageLayout";
+import selectOptionsData from "@/lib/settings-select-options.json";
 import {
   CheckCircle2 as CheckCircleIcon,
   Building2 as BuildingOffice2Icon,
@@ -342,126 +343,8 @@ const COLOR_KEYS = new Set(["theme_primary_hex", "theme_secondary_hex"]);
 // คีย์ที่เป็นอีเมล
 const EMAIL_KEYS = new Set(["smtp_from_email", "support_email"]);
 
-// คีย์ที่เป็นตัวเลือกจำกัด (dropdown) — ค่าในลิสต์เดียวกับหน้า PHP เก่า
-const SELECT_OPTIONS: Record<string, { value: string; label: string }[]> = {
-  date_format: [
-    { value: "d/m/Y", label: "DD/MM/YYYY (25/07/2026)" },
-    { value: "Y-m-d", label: "YYYY-MM-DD (2026-07-25)" },
-    { value: "d-m-Y", label: "DD-MM-YYYY (25-07-2026)" },
-    { value: "m/d/Y", label: "MM/DD/YYYY (07/25/2026)" },
-  ],
-  system_mode: [
-    { value: "online", label: "ออนไลน์ปกติ (Online)" },
-    { value: "maintenance", label: "ปิดปรับปรุงระบบ (Maintenance)" },
-  ],
-  theme_font_family: [
-    { value: "Sarabun", label: "Sarabun (ทางการ ISO — แนะนำ)" },
-    { value: "Prompt", label: "Prompt (โมเดิร์นทันสมัย)" },
-    { value: "Kanit", label: "Kanit (กลมมนหนาเด่น)" },
-  ],
-  lang_default: [
-    { value: "th", label: "ไทย (Thai)" },
-    { value: "en", label: "English" },
-  ],
-  log_retention_days: [
-    { value: "30", label: "30 วัน (1 เดือน)" },
-    { value: "60", label: "60 วัน (2 เดือน)" },
-    { value: "90", label: "90 วัน (3 เดือน)" },
-    { value: "180", label: "180 วัน (6 เดือน)" },
-    { value: "365", label: "365 วัน (1 ปี)" },
-  ],
-  border_radius_style: [
-    { value: "rounded-xl", label: "Rounded Modern (12px)" },
-    { value: "rounded-md", label: "Minimal Sharp (6px)" },
-    { value: "rounded-2xl", label: "Pill Curved (20px)" },
-  ],
-  sidebar_style: [
-    { value: "dark_slate", label: "Cruip Dark Slate (เข้ม)" },
-    { value: "midnight_navy", label: "Midnight Navy (น้ำเงินเข้ม)" },
-    { value: "pure_light", label: "Pure White Light (ขาว)" },
-  ],
-  topbar_style: [
-    { value: "clean_white", label: "สะอาดขาว (Clean White)" },
-    { value: "dark_slate", label: "เข้ม Slate (Dark)" },
-  ],
-  logo_position: [
-    { value: "both", label: "ทั้งมุมซ้าย & มุมขวา (แนะนำ)" },
-    { value: "header_only", label: "มุมขวาบน (Header Corner)" },
-    { value: "sidebar_only", label: "มุมซ้ายบน (Sidebar Only)" },
-  ],
-  login_card_position: [
-    { value: "center", label: "กลางจอ (Center)" },
-    { value: "left", label: "ซ้าย (Left)" },
-    { value: "right", label: "ขวา (Right)" },
-  ],
-  notification_sound: [
-    { value: "chime", label: "Chime Bell (นุ่มนวล)" },
-    { value: "pop", label: "Pop Alert" },
-    { value: "mute", label: "ปิดเสียง (Mute)" },
-  ],
-  smtp_encryption: [
-    { value: "none", label: "ไม่เข้ารหัส (None)" },
-    { value: "tls", label: "TLS (แนะนำ)" },
-    { value: "ssl", label: "SSL" },
-  ],
-  session_timeout_mins: [
-    { value: "30", label: "30 นาที" },
-    { value: "60", label: "60 นาที (แนะนำ)" },
-    { value: "120", label: "120 นาที" },
-    { value: "0", label: "ไม่หมดอายุ (ปิด timeout)" },
-  ],
-  max_login_attempts: [
-    { value: "3", label: "3 ครั้ง" },
-    { value: "5", label: "5 ครั้ง (แนะนำ)" },
-    { value: "10", label: "10 ครั้ง" },
-  ],
-  default_repair_priority: [
-    { value: "low", label: "ต่ำ (Low)" },
-    { value: "medium", label: "ปานกลาง (Medium)" },
-    { value: "high", label: "ด่วน (High)" },
-    { value: "critical", label: "วิกฤต (ต้องซ่อมทันที)" },
-  ],
-  default_pm_frequency: [
-    { value: "daily", label: "รายวัน (Daily)" },
-    { value: "weekly", label: "รายสัปดาห์ (Weekly)" },
-    { value: "monthly", label: "รายเดือน (Monthly — แนะนำ)" },
-    { value: "quarterly", label: "รายไตรมาส (Quarterly)" },
-    { value: "yearly", label: "รายปี (Yearly)" },
-  ],
-  spare_approval_level: [
-    { value: "1", label: "ระดับ 1 — หัวหน้าช่าง" },
-    { value: "2", label: "ระดับ 2 — หัวหน้าแผนก" },
-    { value: "3", label: "ระดับ 3 — ผู้จัดการ" },
-  ],
-  andon_refresh_sec: [
-    { value: "15", label: "15 วินาที (เรียลไทม์)" },
-    { value: "30", label: "30 วินาที (แนะนำ)" },
-    { value: "60", label: "60 วินาที" },
-    { value: "120", label: "120 วินาที (ประหยัดโหลด)" },
-  ],
-  calendar_view_default: [
-    { value: "month", label: "รายเดือน (Month)" },
-    { value: "week", label: "รายสัปดาห์ (Week)" },
-    { value: "day", label: "รายวัน (Day)" },
-    { value: "agenda", label: "รายการ (Agenda)" },
-  ],
-  currency_symbol: [
-    { value: "฿", label: "บาท (฿)" },
-    { value: "$", label: "ดอลลาร์สหรัฐ ($)" },
-    { value: "€", label: "ยูโร (€)" },
-    { value: "£", label: "ปอนด์ (£)" },
-    { value: "¥", label: "เยน (¥)" },
-    { value: "RM", label: "ริงกิตมาเลเซีย (RM)" },
-  ],
-  timezone: [
-    { value: "Asia/Bangkok", label: "Asia/Bangkok (ไทย, UTC+7)" },
-    { value: "Asia/Tokyo", label: "Asia/Tokyo (ญี่ปุ่น, UTC+9)" },
-    { value: "Asia/Singapore", label: "Asia/Singapore (UTC+8)" },
-    { value: "Asia/Ho_Chi_Minh", label: "Asia/Ho_Chi_Minh (เวียดนาม, UTC+7)" },
-    { value: "Asia/Jakarta", label: "Asia/Jakarta (อินโดนีเซีย, UTC+7)" },
-    { value: "Etc/UTC", label: "UTC (เวลาสากล)" },
-  ],
-};
+// คีย์ที่เป็นตัวเลือกจำกัด (dropdown) — อ่านจากไฟล์เดียวกับที่ scripts/check_settings_select_options.php ตรวจ
+const SELECT_OPTIONS: Record<string, { value: string; label: string }[]> = selectOptionsData;
 
 // ลิงก์หน้าย่อยตั้งค่า
 const SUB_PAGES = [
@@ -833,10 +716,10 @@ export default function SettingsPage() {
 
       {/* ═══ HEADER ═══ */}
       <div style={layoutStyle("header")}>
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative min-w-0 flex-1 sm:min-w-[220px]">
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl border bg-[var(--cmms-bg-card)] p-3 shadow-sm">
+          <div className="relative min-w-0 flex-1 sm:min-w-[280px]">
             <MagnifyingGlassIcon
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--cmms-text-muted)]"
+              className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--cmms-text-muted)]"
               strokeWidth={1.75}
               aria-hidden="true"
             />
@@ -847,25 +730,25 @@ export default function SettingsPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               hint={searchQuery.trim() ? `พบ ${searchRows?.length ?? 0} รายการจากทุกกลุ่ม` : undefined}
-              className="pl-9"
+              className="h-11 pl-11 text-base"
             />
           </div>
           {searchQuery && (
-            <Button variant="secondary" onClick={() => setSearchQuery("")}>ล้าง</Button>
+            <Button variant="secondary" size="sm" onClick={() => setSearchQuery("")}>ล้างการค้นหา</Button>
           )}
         </div>
       </div>
 
       {/* ═══ ลิงก์หน้าย่อยตั้งค่า ═══ */}
       <div style={layoutStyle("subpages")}>
-      <Grid columns={{ minWidth: 180, repeat: "fit" }} gap={3}>
+      <Grid columns={{ minWidth: 240, repeat: "fit" }} gap={4}>
         {SUB_PAGES.map((p) => (
           <Card
             key={p.href}
             role="button"
             tabIndex={0}
             aria-label={`เปิดหน้าย่อย ${p.label}`}
-            className="cursor-pointer transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]"
+            className="group cursor-pointer overflow-hidden rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]"
             onClick={() => router.push(p.href)}
             onKeyDown={(e) => {
               if (e.key !== "Enter" && e.key !== " ") return;
@@ -873,15 +756,15 @@ export default function SettingsPage() {
               router.push(p.href);
             }}
           >
-            <CardContent className="flex items-center gap-3 p-4">
-              <div className="rounded-lg p-2.5" style={{ background: "var(--cmms-primary-light)", color: "var(--cmms-primary)" }}>
-                <p.icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            <CardContent className="flex items-center gap-4 p-5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-110" style={{ background: "var(--cmms-primary-light)", color: "var(--cmms-primary)" }}>
+                <p.icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold">{p.label}</p>
-                <p className="text-sm text-muted-foreground">{p.desc}</p>
+                <p className="text-sm font-bold leading-tight">{p.label}</p>
+                <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
               </div>
-              <ArrowRightIcon className="h-4 w-4 shrink-0 text-[var(--cmms-text-disabled)]" strokeWidth={1.75} aria-hidden="true" />
+              <ArrowRightIcon className="h-5 w-5 shrink-0 text-[var(--cmms-text-disabled)] transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
             </CardContent>
           </Card>
         ))}
@@ -955,7 +838,7 @@ export default function SettingsPage() {
               )}
             </HStack>
 
-            <Grid columns={{ minWidth: 260, repeat: "fit" }} gap={4}>
+            <Grid columns={{ minWidth: 280, repeat: "fit" }} gap={5}>
               {Object.entries(TOPICS).map(([topicId, topic]) => {
                 const topicSettings = settings.filter((s) => topic.groups.includes(s.setting_group));
                 const dirtyCount = topicDirtyCount[topicId] || 0;
@@ -967,8 +850,11 @@ export default function SettingsPage() {
                     role="button"
                     tabIndex={0}
                     aria-label={`เปิดกลุ่มตั้งค่า ${topic.label}`}
-                    className="cursor-pointer transition-[box-shadow,transform] hover:shadow-lg hover:-translate-y-0.5 cmms-side-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]"
-                    style={{ borderLeftColor: topic.color }}
+                    className="group cursor-pointer overflow-hidden rounded-2xl border transition-all duration-200 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]"
+                    style={{
+                      borderLeft: `4px solid ${topic.color}`,
+                      background: "var(--cmms-bg-card)",
+                    }}
                     onClick={() => {
                       if (topic.link) {
                         router.push(topic.link);
@@ -986,21 +872,25 @@ export default function SettingsPage() {
                       }
                     }}
                   >
-                    <CardContent className="space-y-3 p-5">
-                      <HStack gap={3} vAlign="center">
-                        <div className="rounded-[10px] p-3" style={{
-                          background: topic.bgColor, color: topic.color,
-                        }}>
-                          <TopicIcon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+                    <CardContent className="space-y-4 p-6">
+                      <HStack gap={4} vAlign="center">
+                        <div
+                          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:scale-110"
+                          style={{ background: topic.bgColor, color: topic.color }}
+                        >
+                          <TopicIcon className="h-7 w-7" strokeWidth={1.75} aria-hidden="true" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="font-semibold">{topic.label}</p>
-                          <p className="text-sm text-muted-foreground">{topic.hint}</p>
+                          <p className="text-base font-bold leading-tight">{topic.label}</p>
+                          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{topic.hint}</p>
                         </div>
                       </HStack>
 
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="cmms-andon-chip" style={{ background: topic.bgColor, color: topic.color }}>
+                        <span
+                          className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold"
+                          style={{ background: topic.bgColor, color: topic.color }}
+                        >
                           {topicSettings.length} รายการ
                         </span>
                         {dirtyCount > 0 && (
@@ -1012,47 +902,46 @@ export default function SettingsPage() {
                       </div>
 
                       <div style={{ borderTop: "1px solid var(--cmms-border)", paddingTop: 12, minWidth: 0 }}>
-                        <p className="text-sm text-muted-foreground">ตัวอย่างการตั้งค่า:</p>
-                        <VStack gap={1} style={{ marginTop: 8 }}>
+                        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-[var(--cmms-text-muted)]">ตัวอย่างการตั้งค่า</p>
+                        <VStack gap={2} style={{ marginTop: 4 }}>
                           {topicSettings.slice(0, 3).map((s) => {
                             const meta = KEY_META[s.setting_key] ?? { label: s.setting_key };
                             const isBool = BOOLEAN_KEYS.has(s.setting_key);
                             const value = form[s.setting_key] ?? "";
                             const display = isBool ? (value === "1" ? "เปิด" : "ปิด") : (value || "(ว่าง)");
-                            const displayShort = String(display).length > 40 ? `${String(display).slice(0, 40)}…` : String(display);
+                            const displayShort = String(display).length > 36 ? `${String(display).slice(0, 36)}…` : String(display);
                             return (
-                              <HStack key={s.id} gap={2} vAlign="center" wrap="wrap" style={{ minWidth: 0 }}>
-                                <span className="text-sm font-semibold">{meta.label}</span>
+                              <div key={s.id} className="flex items-center justify-between gap-2 rounded-lg px-2 py-1" style={{ background: "var(--cmms-bg-wash)" }}>
+                                <span className="truncate text-sm font-medium">{meta.label}</span>
                                 <span
-                                  className="cmms-andon-chip"
+                                  className="shrink-0 rounded-full px-2 py-0.5 text-xs font-medium"
                                   title={String(display)}
                                   style={{
                                     background: "var(--cmms-bg-muted)",
                                     color: "var(--cmms-text-secondary)",
-                                    maxWidth: "100%",
+                                    maxWidth: 160,
                                     overflow: "hidden",
                                     textOverflow: "ellipsis",
                                     whiteSpace: "nowrap",
-                                    display: "inline-block",
-                                    verticalAlign: "middle",
                                   }}
                                 >
                                   {displayShort}
                                 </span>
-                              </HStack>
+                              </div>
                             );
                           })}
                           {topicSettings.length > 3 && (
-                            <p className="text-sm text-muted-foreground">
+                            <p className="text-xs text-muted-foreground">
                               +{topicSettings.length - 3} รายการเพิ่มเติม…
                             </p>
                           )}
                         </VStack>
                       </div>
 
-                      <HStack hAlign="end">
-                        <ArrowRightIcon className="h-4 w-4 text-[var(--cmms-text-disabled)]" strokeWidth={1.75} aria-hidden="true" />
-                      </HStack>
+                      <div className="flex items-center justify-end gap-1 text-sm font-medium" style={{ color: topic.color }}>
+                        <span>เปิดการตั้งค่า</span>
+                        <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
+                      </div>
                     </CardContent>
                   </Card>
                 );
@@ -1071,16 +960,16 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => { setActiveTopic(null); setSearchQuery(""); }}
+                  className="flex w-full items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-[var(--cmms-bg-muted)]"
                   style={{
-                    display: "flex", alignItems: "center", gap: 8,
-                    width: "100%", padding: "10px 12px",
-                    border: "none", borderRadius: "var(--cmms-radius)",
+                    border: "1px solid var(--cmms-border)",
+                    background: "var(--cmms-bg-wash)",
+                    color: "var(--cmms-text-secondary)",
                     cursor: "pointer", textAlign: "left",
-                    background: "var(--cmms-bg-muted)", color: "var(--cmms-text-secondary)",
-                    font: "inherit", fontSize: 13, fontWeight: 600,
                   }}
                 >
-                  ← กลับไปเลือกหมวด
+                  <span className="text-base">←</span>
+                  <span>กลับไปเลือกหมวด</span>
                 </button>
 
                 {/* ชื่อ topic */}
@@ -1175,6 +1064,12 @@ export default function SettingsPage() {
                     const isSensitive = isSensitiveKey(row.setting_key);
                     const isJson = JSON_KEYS.has(row.setting_key);
                     const selectOptions = SELECT_OPTIONS[row.setting_key];
+                    const selectValueMismatch =
+                      !!selectOptions &&
+                      String(form[row.setting_key] ?? "").trim() !== "" &&
+                      !selectOptions.some((o) => o.value === String(form[row.setting_key] ?? ""))
+                        ? `ค่าที่บันทึก (${String(form[row.setting_key])}) ไม่ตรงกับตัวเลือกที่รองรับ — dropdown จะแสดง “เลือกค่า…”`
+                        : null;
                     const isTextarea = TEXTAREA_KEYS.has(row.setting_key);
                     const isColor = COLOR_KEYS.has(row.setting_key);
                     const isEmail = EMAIL_KEYS.has(row.setting_key);
@@ -1220,6 +1115,11 @@ export default function SettingsPage() {
                             {phoneWarning && (
                               <p className="flex items-center gap-1.5 text-sm" style={{ color: "var(--cmms-warning)", fontWeight: 600 }}>
                                 <TriangleAlertIcon size={14} strokeWidth={2} /> {phoneWarning}
+                              </p>
+                            )}
+                            {selectValueMismatch && (
+                              <p className="flex items-center gap-1.5 text-sm" style={{ color: "var(--cmms-danger)", fontWeight: 600 }}>
+                                <TriangleAlertIcon size={14} strokeWidth={2} /> {selectValueMismatch}
                               </p>
                             )}
                           </VStack>
@@ -1436,7 +1336,7 @@ export default function SettingsPage() {
       {/* ═══ Dialog เปรียบเทียบก่อนบันทึก ═══ */}
       <AnimatedDialog open={showDiff} onClose={() => setShowDiff(false)}>
         <div className="space-y-4 p-5">
-          <h2 className="text-lg font-semibold">เปรียบเทียบก่อนบันทึก ({diffRows.length} รายการ)</h2>
+          <AnimatedDialog.Title className="text-lg font-semibold">เปรียบเทียบก่อนบันทึก ({diffRows.length} รายการ)</AnimatedDialog.Title>
           <p className="text-sm text-muted-foreground">
             ตรวจสอบความแตกต่างระหว่างค่าปัจจุบันในฐานข้อมูล (ซ้าย แดง) กับค่าที่จะบันทึก (ขวา เขียว) ก่อนยืนยัน
           </p>
@@ -1501,7 +1401,7 @@ export default function SettingsPage() {
       {/* ═══ Dialog ประวัติการแก้ไข (audit log) ═══ */}
       <AnimatedDialog open={showAudit} onClose={() => setShowAudit(false)}>
         <div className="space-y-4 p-5">
-          <h2 className="text-lg font-semibold">ประวัติการแก้ไขการตั้งค่า ({auditRows.length} รายการ)</h2>
+          <AnimatedDialog.Title className="text-lg font-semibold">ประวัติการแก้ไขการตั้งค่า ({auditRows.length} รายการ)</AnimatedDialog.Title>
           <p className="text-sm text-muted-foreground">
             บันทึกทุกครั้งที่ค่ามีการเปลี่ยนแปลง — ใคร แก้ key ไหน เมื่อไหร่ จากค่าเดิมเป็นค่าใหม่
           </p>

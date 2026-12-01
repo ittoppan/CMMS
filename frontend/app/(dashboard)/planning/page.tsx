@@ -954,15 +954,15 @@ export default function PlanningCenterPage() {
                       <span className="font-bold">{w?.work_order_no || `WO ${r.id}`}</span>
                       {"success" in r && r.success ? (
                         <span className="inline-flex items-center gap-1.5">
-                          <AndonLamp status="ok" size="sm" />จะวางแผนได้
+                          <AndonLamp status="ok" size="sm" decorative />จะวางแผนได้
                         </span>
                       ) : "error" in r ? (
                         <span className="inline-flex items-center gap-1.5">
-                          <AndonLamp status="down" size="sm" />ไม่สามารถวางแผนได้
+                          <AndonLamp status="down" size="sm" decorative />ไม่สามารถวางแผนได้
                         </span>
                       ) : "preview" in r && r.preview ? (
                         <span className="inline-flex items-center gap-1.5">
-                          <AndonLamp status={r.conflicts.length > 0 ? "warn" : "ok"} size="sm" />
+                          <AndonLamp status={r.conflicts.length > 0 ? "warn" : "ok"} size="sm" decorative />
                           {r.conflicts.length > 0 ? `ขัดแย้ง ${r.conflicts.length}` : "พร้อม"}
                         </span>
                       ) : null}

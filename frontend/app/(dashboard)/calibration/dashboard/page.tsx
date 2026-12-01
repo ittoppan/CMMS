@@ -56,10 +56,10 @@ interface Instrument {
 }
 
 function StatusBadge({ status }: { status?: string }) {
-  if (!status) return <span className="inline-flex items-center gap-1.5"><AndonLamp status="idle" size="sm" /><span className="text-sm">ไม่ทราบ</span></span>;
-  if (status === "GREEN") return <span className="inline-flex items-center gap-1.5"><AndonLamp status="ok" size="sm" /><span className="text-sm">พร้อมใช้งาน (GREEN)</span></span>;
-  if (status === "AMBER") return <span className="inline-flex items-center gap-1.5"><AndonLamp status="warn" size="sm" /><span className="text-sm">ใกล้กำหนด (AMBER)</span></span>;
-  return <span className="inline-flex items-center gap-1.5"><AndonLamp status="down" size="sm" /><span className="text-sm">เกินกำหนด (RED)</span></span>;
+  if (!status) return <span className="inline-flex items-center gap-1.5"><AndonLamp status="idle" size="sm" decorative /><span className="text-sm">ไม่ทราบ</span></span>;
+  if (status === "GREEN") return <span className="inline-flex items-center gap-1.5"><AndonLamp status="ok" size="sm" decorative /><span className="text-sm">พร้อมใช้งาน (GREEN)</span></span>;
+  if (status === "AMBER") return <span className="inline-flex items-center gap-1.5"><AndonLamp status="warn" size="sm" decorative /><span className="text-sm">ใกล้กำหนด (AMBER)</span></span>;
+  return <span className="inline-flex items-center gap-1.5"><AndonLamp status="down" size="sm" decorative /><span className="text-sm">เกินกำหนด (RED)</span></span>;
 }
 
 export default function CalibrationDashboardPage() {

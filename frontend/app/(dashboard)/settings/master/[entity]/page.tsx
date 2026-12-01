@@ -381,7 +381,7 @@ export default function MasterDataPage() {
         onClose={() => setDialogOpen(false)}
       >
         <div className="space-y-4 p-5">
-          <h2 className="text-base font-bold">{editing ? "แก้ไขข้อมูล" : "เพิ่มรายการ"} — {def.label}</h2>
+          <AnimatedDialog.Title className="text-base font-bold">{editing ? "แก้ไขข้อมูล" : "เพิ่มรายการ"} — {def.label}</AnimatedDialog.Title>
           {def.fields.map((f) => (
             <div key={f.key} className="space-y-1.5">
               {f.type === "bool" ? (

@@ -389,15 +389,16 @@ function BudgetModal({ modal, symbol, departments, busy, onClose, onSave }: {
     }
   };
 
+  const dialogTitle =
+    modal.kind === "create"
+      ? "สร้างงบประมาณรายเดือน"
+      : `${modal.kind === "edit" ? "แก้ไขงบ" : "ปรับงบ"} ${THAI_MONTHS[base!.month]} ${base!.year}`;
+
   return (
     <AnimatedDialog open onClose={busy ? () => {} : onClose} className="max-w-md">
       <div className="space-y-4 p-5">
         <div>
-          <h2 className="text-lg font-bold">
-            {modal.kind === "create" && "สร้างงบประมาณรายเดือน"}
-            {modal.kind === "edit" && `แก้ไขงบ ${THAI_MONTHS[base!.month]} ${base!.year}`}
-            {modal.kind === "adjust" && `ปรับงบ ${THAI_MONTHS[base!.month]} ${base!.year}`}
-          </h2>
+          <AnimatedDialog.Title className="text-lg font-bold">{dialogTitle}</AnimatedDialog.Title>
           <p className="mt-1 text-xs" style={{ color: "var(--cmms-text-secondary)" }}>{modal.kind === "adjust" ? `งบสุทธิปัจจุบัน ${fmtMoney(base!.effective_budget, symbol)} · ใช้จริง ${fmtMoney(base!.actual, symbol)}` : "งบที่ตั้งไว้สำหรับการซ่อมบำรุงประจำเดือน"}</p>
         </div>
         {err && <Alert variant="danger" title="ระบุข้อมูลไม่ครบ" description={err} />}

@@ -11,7 +11,7 @@ import { Switch } from "@/components/ui/switch";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
 import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Select,
   SelectContent,
@@ -420,8 +420,8 @@ export default function NotificationsSettingsPage() {
             <TabsTrigger value="teams">Teams</TabsTrigger>
             <TabsTrigger value="ntfy">ntfy</TabsTrigger>
           </TabsList>
-        </Tabs>
 
+        <TabsContent value="overview" className="mt-5">
         {activeTab === "overview" && (
           <OverviewTab
             settings={settings}
@@ -444,7 +444,9 @@ export default function NotificationsSettingsPage() {
             onOpenTab={setActiveTab}
           />
         )}
+        </TabsContent>
 
+        <TabsContent value="line" className="mt-5">
         {activeTab === "line" && (
           <LineTab
             settings={settings}
@@ -455,11 +457,17 @@ export default function NotificationsSettingsPage() {
             onTpl={setTpl}
           />
         )}
+        </TabsContent>
 
+        <TabsContent value="email" className="mt-5">
         {activeTab === "email" && <EmailNotifySettings />}
+        </TabsContent>
 
+        <TabsContent value="push" className="mt-5">
         {activeTab === "push" && <PushTemplateEditor />}
+        </TabsContent>
 
+        <TabsContent value="telegram" className="mt-5">
         {activeTab === "telegram" && (
           <ChannelTab
             title="Telegram (แจ้งแอดมิน)"
@@ -478,7 +486,9 @@ export default function NotificationsSettingsPage() {
             notReadyLabel="ยังตั้งค่า Bot Token / Chat ID ไม่ครบ"
           />
         )}
+        </TabsContent>
 
+        <TabsContent value="teams" className="mt-5">
         {activeTab === "teams" && (
           <ChannelTab
             title="Microsoft Teams"
@@ -496,10 +506,14 @@ export default function NotificationsSettingsPage() {
             notReadyLabel="ยังไม่ได้ตั้ง Webhook URL"
           />
         )}
+        </TabsContent>
 
+        <TabsContent value="ntfy" className="mt-5">
         {activeTab === "ntfy" && (
           <NtfyTab settings={settings} onSetting={setSetting} />
         )}
+        </TabsContent>
+        </Tabs>
       </VStack>
           </div>
     </>
