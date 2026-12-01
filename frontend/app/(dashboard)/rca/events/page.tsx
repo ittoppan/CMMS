@@ -28,8 +28,10 @@ const SEV_ANDON: Record<string, "ok" | "warn" | "down" | "idle"> = {
   catastrophic: "down",
 };
 
+const SEV_LABEL: Record<string, string> = { minor: "เล็กน้อย", major: "สำคัญ", critical: "วิกฤต", catastrophic: "หายนะ" };
+
 function sevBadge(s: string) {
-  return <AndonLamp status={SEV_ANDON[s] ?? "idle"} size="sm" showLabel label={s} />;
+  return <AndonLamp status={SEV_ANDON[s] ?? "idle"} size="sm" showLabel label={SEV_LABEL[s] ?? s} />;
 }
 
 function fmtDate(v: string | null | undefined): string {

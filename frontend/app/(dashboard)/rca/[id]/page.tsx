@@ -45,6 +45,13 @@ const STATUS_ANDON: Record<string, "ok" | "warn" | "down" | "idle"> = {
   reopened: "warn",
 };
 
+const SEV_LABEL: Record<string, string> = { minor: "เล็กน้อย", major: "สำคัญ", critical: "วิกฤต", catastrophic: "หายนะ" };
+const STATUS_LABEL: Record<string, string> = {
+  open: "เปิด", investigating: "กำลังสืบสวน", root_cause_identified: "พบสาเหตุ",
+  action_in_progress: "กำลังดำเนินการ", verification: "ตรวจสอบ", closed: "ปิด",
+  cancelled: "ยกเลิก", reopened: "เปิดใหม่",
+};
+
 const inputCls = "h-10 w-full rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg)] px-3 text-sm outline-none transition-colors focus-visible:border-[var(--cmms-border-focus)] focus-visible:ring-2 focus-visible:ring-[var(--cmms-border-focus)]";
 const textareaCls = "w-full resize-none rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg)] px-3 py-2 text-sm outline-none transition-colors focus-visible:border-[var(--cmms-border-focus)] focus-visible:ring-2 focus-visible:ring-[var(--cmms-border-focus)]";
 
@@ -58,11 +65,11 @@ function fmtDate(v: string | null | undefined): string {
 const STATUS_FLOW = ["open", "investigating", "root_cause_identified", "action_in_progress", "verification", "closed"];
 
 function sevBadge(s: string) {
-  return <AndonLamp status={SEV_ANDON[s] ?? "idle"} size="sm" showLabel label={s} />;
+  return <AndonLamp status={SEV_ANDON[s] ?? "idle"} size="sm" showLabel label={SEV_LABEL[s] ?? s} />;
 }
 
 function statusBadge(s: string) {
-  return <AndonLamp status={STATUS_ANDON[s] ?? "idle"} size="sm" showLabel label={s} />;
+  return <AndonLamp status={STATUS_ANDON[s] ?? "idle"} size="sm" showLabel label={STATUS_LABEL[s] ?? s} />;
 }
 
 export default function RcaDetailPage() {
