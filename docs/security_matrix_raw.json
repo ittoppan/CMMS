@@ -1,488 +1,488 @@
 {
   "Admin": {
     "repair.php": {
-      "get": 200,
+      "get": 401,
       "post": 400
     },
     "spare_parts.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "spare_issue_request.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "stock_take.php": {
-      "get": 200,
-      "post": 200
+      "get": 401,
+      "post": 401
     },
     "inspections.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "checklist_templates.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "form_templates.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "forms.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "planning.php": {
-      "get": 400,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "supervisor.php": {
-      "get": 400,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "approval.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "sage_shipments.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "permission_diff.php": {
-      "get": 200,
-      "post": 200
+      "get": 401,
+      "post": 401
     }
   },
   "Manager": {
     "repair.php": {
-      "get": 200,
+      "get": 401,
       "post": 400
     },
     "spare_parts.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "spare_issue_request.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "stock_take.php": {
-      "get": 200,
-      "post": 200
+      "get": 401,
+      "post": 401
     },
     "inspections.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "checklist_templates.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "form_templates.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "forms.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "planning.php": {
-      "get": 400,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "supervisor.php": {
-      "get": 400,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "approval.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "sage_shipments.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "permission_diff.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     }
   },
   "Asst.Manager": {
     "repair.php": {
-      "get": 200,
+      "get": 401,
       "post": 400
     },
     "spare_parts.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "spare_issue_request.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "stock_take.php": {
-      "get": 200,
-      "post": 200
+      "get": 401,
+      "post": 401
     },
     "inspections.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "checklist_templates.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "form_templates.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "forms.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "planning.php": {
-      "get": 400,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "supervisor.php": {
-      "get": 400,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "approval.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "sage_shipments.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "permission_diff.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     }
   },
   "Foreman": {
     "repair.php": {
-      "get": 200,
+      "get": 401,
       "post": 400
     },
     "spare_parts.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "spare_issue_request.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "stock_take.php": {
-      "get": 200,
-      "post": 200
+      "get": 401,
+      "post": 401
     },
     "inspections.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "checklist_templates.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "form_templates.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "forms.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "planning.php": {
-      "get": 400,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "supervisor.php": {
-      "get": 400,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "approval.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "sage_shipments.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "permission_diff.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     }
   },
   "Operate": {
     "repair.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 400
     },
     "spare_parts.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "spare_issue_request.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "stock_take.php": {
-      "get": 200,
-      "post": 200
+      "get": 401,
+      "post": 401
     },
     "inspections.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "checklist_templates.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "form_templates.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "forms.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "planning.php": {
-      "get": 400,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "supervisor.php": {
-      "get": 400,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "approval.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "sage_shipments.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "permission_diff.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     }
   },
   "User": {
     "repair.php": {
-      "get": 200,
+      "get": 401,
       "post": 400
     },
     "spare_parts.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "spare_issue_request.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "stock_take.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "inspections.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "checklist_templates.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "form_templates.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "forms.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "planning.php": {
-      "get": 400,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "supervisor.php": {
-      "get": 400,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "approval.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "sage_shipments.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "permission_diff.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     }
   },
   "Viewer": {
     "repair.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 400
     },
     "spare_parts.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "spare_issue_request.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "stock_take.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "inspections.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "checklist_templates.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "form_templates.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "forms.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "planning.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "supervisor.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "approval.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "sage_shipments.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "permission_diff.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     }
   },
   "Officer": {
     "repair.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 400
     },
     "spare_parts.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "spare_issue_request.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "stock_take.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "inspections.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "checklist_templates.php": {
-      "get": 200,
-      "post": 400
+      "get": 401,
+      "post": 401
     },
     "form_templates.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "forms.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "planning.php": {
-      "get": 400,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "supervisor.php": {
-      "get": 400,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "approval.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "sage_shipments.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "permission_diff.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     }
   },
   "Officer-Read": {
     "repair.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 400
     },
     "spare_parts.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "spare_issue_request.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "stock_take.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "inspections.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "checklist_templates.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "form_templates.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "forms.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "planning.php": {
-      "get": 400,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "supervisor.php": {
-      "get": 400,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "approval.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "sage_shipments.php": {
-      "get": 200,
-      "post": 403
+      "get": 401,
+      "post": 401
     },
     "permission_diff.php": {
-      "get": 403,
-      "post": 403
+      "get": 401,
+      "post": 401
     }
   }
 }

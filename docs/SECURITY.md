@@ -18,8 +18,9 @@ CORS/CSRF → hardening headers → มาตรฐาน error response
    แบบกระจัดกระจาย เพิ่ม/แก้สิทธิ์ที่ `src/helpers/permissions.php`
    (ตาราง `PERMISSION_MATRIX`) แล้วเรียก `requirePerm($pdo, $module, $action)`
 4. **ห้าม commit secrets** — token/password/.env ลงใน git (ดูข้อ 5)
-5. **ห้ามเปิดเผยค่า secret ผ่าน API** — คืนค่าเป็น `••••••••` (sentinel
-   `SETTING_MASKED`) เสมอ ดูข้อ 6
+5. **ห้ามเปิดเผยค่า secret ผ่าน API** — คืนค่าเป็น `setting_value: ""` (ว่าง)
+   พร้อม flag `is_set` (true/false) และ `masked: true` (sentinel
+   `SETTING_MASKED` เก็บไว้เพื่อ backward-compat ในการข้ามการเขียนทับ) ดูข้อ 6
 6. **ห้าม CORS wildcard** (`Access-Control-Allow-Origin: *`) — ใช้
    `cmms_cors_headers()` (เฉพาะ origin ที่เชื่อถือได้)
 7. Error response มาตรฐาน: `{ "success": false, "error": "…", "code": "…" }`
@@ -122,8 +123,8 @@ CORS/CSRF → hardening headers → มาตรฐาน error response
 
 - `apiIsSecretKey($key)` — key ตรงรายการ `API_SECRET_KEYS` หรือมีคำว่า
   `token/secret/private` หรือลงท้าย `_pass/password`
-- `apiMaskSecret($value)` → sentinel `••••••••` (`SETTING_MASKED`)
-- `apiMaskSettingsRows($rows)` — สำหรับแถว settings (เพิ่ม flag `masked`)
+- `apiMaskSecret($value)` → sentinel `••••••••` (`SETTING_MASKED`) (legacy; ใช้ใน env/notif payload)
+- `apiMaskSettingsRows($rows)` — สำหรับแถว settings: secret คืน `setting_value: ""` + `is_set` + `masked: true` (ไม่ส่งค่าจริง)
 - `apiMaskSecretArray($data)` — สำหรับ payload env/notif (mask ตามชื่อคีย์)
 - **flow ฝั่ง client**: ถ้า payload ส่งค่า `••••••••` กลับมาในคีย์ลับ →
   backend **ข้าม** ไม่เขียนทับค่าเดิม (ใช้ใน settings / line_notify /

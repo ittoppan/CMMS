@@ -196,14 +196,14 @@
 | /(dashboard)/reliability/weibull | list | done | PageShell → PageHeader (2026-11-21) |
 | /(dashboard)/repair/assign | list | done | ย้าย hero → PageHeader (2026-11-20) |
 | /(dashboard)/repair/create | form | done | ย้าย sr-only eyebrow → PageHeader (2026-11-20) |
-| /(dashboard)/repair/edit | form | done | ย้าย PageShell → PageHeader (2026-11-20) · 2026-11-28 ทำ avatar/สื่อให้ null-safe · แสดงชื่อ/รูปอะไหล่จาก spare_parts + ค่าจ้างภายนอกในสรุปค่าใช้จ่าย |
+| /(dashboard)/repair/edit | form | done | ย้าย PageShell → PageHeader (2026-11-20) · 2026-11-28 ทำ avatar/สื่อให้ null-safe · แสดงชื่อ/รูปอะไหล่จาก spare_parts + ค่าจ้างภายนอกในสรุปค่าใช้จ่าย · 2026-11-30 ย้ายแกลเลอรีสื่ออ่านอย่างเดียวไปหน้า view เหลือเฉพาะตัวอัปโหลดรูปหลังซ่อม · **repair_attachments (repair_attachment.php) ไม่แสดงบนหน้านี้โดยเจตนา — /repair/view คือ evidence hub หลัก; การเพิ่ม gallery บน edit เป็น feature แยกต่างหาก ไม่ใช่ bug** |
 | /(dashboard)/repair/history | list | done | ย้าย hero → PageHeader (2026-11-20) |
 | /(dashboard)/repair/kanban | list | done | ย้าย hero → PageHeader (kanban พิเศษ: เฉพาะ header/spacing) (2026-11-20) |
 | /(dashboard)/repair/my_tasks | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
-| /(dashboard)/repair | list | done | ต้นแบบ (PageShell + Kpi + toolbar) — เสร็จแล้ว · 2026-11-28 ตัดคอลัมน์/แกลเลอรีสื่อซ้ำออก ใช้หลักฐานในหน้า edit |
+| /(dashboard)/repair | list | done | ต้นแบบ (PageShell + Kpi + toolbar) — เสร็จแล้ว · 2026-11-28 ตัดคอลัมน์/แกลเลอรีสื่อซ้ำออก · 2026-11-30 ใช้หลักฐานรวมที่หน้า view |
 | /(dashboard)/repair/print | detail | done | ย้าย screen header → PageHeader (print document ไม่แตะ) (2026-11-20) |
 | /(dashboard)/repair/tracking | list | done | ย้าย hero → PageHeader (2026-11-20) |
-| /(dashboard)/repair/view | detail | done | ย้าย PageShell → DetailHeader (2026-11-20) |
+| /(dashboard)/repair/view | detail | done | ย้าย PageShell → DetailHeader (2026-11-20) · 2026-11-30 ใช้ RepairMediaGallery ร่วมแสดงก่อน/หลัง/วิดีโอ/ไฟล์แนบ |
 | /(dashboard)/repair/workload | dashboard | done | ย้าย hero → PageHeader (2026-11-20) |
 | /(dashboard)/reports/assets | dashboard | done | PageHeader/DetailHeader (report-page) (2026-11-20) |
 | /(dashboard)/reports/cost | dashboard | done | PageHeader/DetailHeader (report-page) (2026-11-20) |
@@ -283,7 +283,7 @@
 | /(dashboard)/workforce/training | list | done | a11y forms/labels/aria (2026-11-28) |
 | /change-password | form | done | outside shell — auth gate (standalone); ไม่ใช้ PageShell/cmms-page-hero/ui/page-header; PageHeader ไม่เหมาะกับ gate layout |
 | /install | form | done | outside shell — public PWA install page (standalone); ไม่ใช้ PageShell/cmms-page-hero/ui/page-header |
-| /login | form | done | outside shell — full-screen auth (standalone); ไม่ใช้ PageShell/cmms-page-hero/ui/page-header; tablet/mobile panel center (2026-11-28) |
+| /login | form | done | outside shell — full-screen auth (standalone); ไม่ใช้ PageShell/cmms-page-hero/ui/page-header; tablet/mobile panel center (2026-11-28); form auto-center preserved (2026-11-30) |
 | /my-repairs | list | done | outside shell — standalone component (MyRepairs); ไม่ใช้ PageShell/cmms-page-hero/ui/page-header |
 | / | redirect | skipped | redirect/re-export — ข้าม |
 | /qr-sheet | detail | done | outside shell — print page (standalone); ลบ usePageHero ที่ไม่ได้ใช้; ไม่ใช้ PageShell/cmms-page-hero/ui/page-header |

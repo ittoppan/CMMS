@@ -1,100 +1,100 @@
 {
   "Admin": {
     "cost": {
-      "status": 200,
-      "size": 877
+      "status": 401,
+      "size": 78
     },
     "kpi_dashboard": {
-      "status": 200,
-      "size": 1444
+      "status": 401,
+      "size": 78
     },
     "analytics_advanced": {
-      "status": 200,
-      "size": 16369
+      "status": 401,
+      "size": 78
     },
     "analytics_monthly": {
-      "status": 200,
-      "size": 6006
+      "status": 401,
+      "size": 78
     },
     "reports": {
-      "status": 200,
-      "size": 2693
+      "status": 401,
+      "size": 78
     },
     "workload": {
-      "status": 200,
-      "size": 32326
+      "status": 401,
+      "size": 78
     },
     "notifications_log": {
-      "status": 200,
-      "size": 65572
+      "status": 401,
+      "size": 78
     },
     "global_search": {
-      "status": 200,
-      "size": 57
+      "status": 401,
+      "size": 78
     },
     "dashboard": {
-      "status": 200,
-      "size": 9347
+      "status": 401,
+      "size": 78
     },
     "intelligence": {
-      "status": 200,
-      "size": 4970
+      "status": 401,
+      "size": 78
     },
     "predictive_maintenance": {
-      "status": 200,
-      "size": 13355
+      "status": 401,
+      "size": 78
     },
     "pm_reminders": {
-      "status": 200,
-      "size": 287
+      "status": 401,
+      "size": 78
     },
     "pm_ical": {
-      "status": 200,
-      "size": 952
+      "status": 401,
+      "size": 78
     },
     "inspection_dashboard": {
-      "status": 200,
-      "size": 330
+      "status": 401,
+      "size": 78
     },
     "inspection_history": {
-      "status": 200,
-      "size": 47
+      "status": 401,
+      "size": 78
     },
     "spare_usage": {
-      "status": 400,
-      "size": 50
+      "status": 401,
+      "size": 78
     },
     "asset_stats": {
-      "status": 400,
-      "size": 35
+      "status": 401,
+      "size": 78
     },
     "report_schedule": {
-      "status": 200,
-      "size": 1019
+      "status": 401,
+      "size": 78
     },
     "feedback": {
-      "status": 200,
-      "size": 52
+      "status": 401,
+      "size": 78
     },
     "departments": {
-      "status": 200,
-      "size": 2964
+      "status": 401,
+      "size": 78
     },
     "machine_bom": {
-      "status": 200,
-      "size": 30
+      "status": 401,
+      "size": 78
     },
     "sage_items": {
-      "status": 400,
-      "size": 32
+      "status": 401,
+      "size": 78
     },
     "iot": {
-      "status": 200,
-      "size": 1538
+      "status": 401,
+      "size": 78
     },
     "repair_options": {
       "status": 200,
-      "size": 12203
+      "size": 14877
     },
     "asset_hub": {
       "status": 400,
@@ -104,31 +104,31 @@
   "Manager": {
     "cost": {
       "status": 200,
-      "size": 877
+      "size": 878
     },
     "kpi_dashboard": {
       "status": 200,
-      "size": 1444
+      "size": 1396
     },
     "analytics_advanced": {
       "status": 200,
-      "size": 16369
+      "size": 5947
     },
     "analytics_monthly": {
       "status": 200,
-      "size": 6006
+      "size": 5825
     },
     "reports": {
       "status": 200,
-      "size": 2697
+      "size": 2691
     },
     "workload": {
       "status": 200,
-      "size": 32326
+      "size": 784
     },
     "notifications_log": {
       "status": 200,
-      "size": 65572
+      "size": 73789
     },
     "global_search": {
       "status": 200,
@@ -136,15 +136,15 @@
     },
     "dashboard": {
       "status": 200,
-      "size": 9353
+      "size": 4311
     },
     "intelligence": {
       "status": 200,
-      "size": 4974
+      "size": 4951
     },
     "predictive_maintenance": {
       "status": 200,
-      "size": 13355
+      "size": 1053
     },
     "pm_reminders": {
       "status": 200,
@@ -152,7 +152,7 @@
     },
     "pm_ical": {
       "status": 200,
-      "size": 952
+      "size": 1689
     },
     "inspection_dashboard": {
       "status": 200,
@@ -180,7 +180,7 @@
     },
     "departments": {
       "status": 200,
-      "size": 2964
+      "size": 2652
     },
     "machine_bom": {
       "status": 200,
@@ -206,99 +206,99 @@
   "Asst.Manager": {
     "cost": {
       "status": 200,
-      "size": 877
+      "size": 876
     },
     "kpi_dashboard": {
       "status": 200,
-      "size": 1444
+      "size": 521
     },
     "analytics_advanced": {
-      "status": 200,
-      "size": 16369
+      "status": 401,
+      "size": 100
     },
     "analytics_monthly": {
-      "status": 200,
-      "size": 6006
+      "status": 401,
+      "size": 100
     },
     "reports": {
-      "status": 200,
-      "size": 2707
+      "status": 401,
+      "size": 100
     },
     "workload": {
-      "status": 200,
-      "size": 32326
+      "status": 401,
+      "size": 100
     },
     "notifications_log": {
-      "status": 200,
-      "size": 65572
+      "status": 401,
+      "size": 100
     },
     "global_search": {
-      "status": 200,
-      "size": 57
+      "status": 401,
+      "size": 100
     },
     "dashboard": {
-      "status": 200,
-      "size": 9363
+      "status": 401,
+      "size": 100
     },
     "intelligence": {
-      "status": 200,
-      "size": 4984
+      "status": 401,
+      "size": 100
     },
     "predictive_maintenance": {
-      "status": 200,
-      "size": 13355
+      "status": 401,
+      "size": 100
     },
     "pm_reminders": {
-      "status": 200,
-      "size": 287
+      "status": 401,
+      "size": 100
     },
     "pm_ical": {
-      "status": 200,
-      "size": 952
+      "status": 401,
+      "size": 100
     },
     "inspection_dashboard": {
-      "status": 200,
-      "size": 330
+      "status": 401,
+      "size": 100
     },
     "inspection_history": {
-      "status": 200,
-      "size": 47
+      "status": 401,
+      "size": 100
     },
     "spare_usage": {
-      "status": 400,
-      "size": 50
+      "status": 401,
+      "size": 100
     },
     "asset_stats": {
-      "status": 400,
-      "size": 35
+      "status": 401,
+      "size": 100
     },
     "report_schedule": {
-      "status": 200,
-      "size": 1019
+      "status": 401,
+      "size": 100
     },
     "feedback": {
-      "status": 200,
-      "size": 52
+      "status": 401,
+      "size": 100
     },
     "departments": {
-      "status": 200,
-      "size": 2964
+      "status": 401,
+      "size": 100
     },
     "machine_bom": {
-      "status": 200,
-      "size": 30
+      "status": 401,
+      "size": 100
     },
     "sage_items": {
-      "status": 400,
-      "size": 32
+      "status": 401,
+      "size": 100
     },
     "iot": {
-      "status": 403,
-      "size": 87
+      "status": 401,
+      "size": 100
     },
     "repair_options": {
-      "status": 200,
-      "size": 12203
+      "status": 401,
+      "size": 100
     },
     "asset_hub": {
       "status": 400,
@@ -307,100 +307,100 @@
   },
   "Foreman": {
     "cost": {
-      "status": 403,
-      "size": 162
+      "status": 401,
+      "size": 100
     },
     "kpi_dashboard": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "analytics_advanced": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "analytics_monthly": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "reports": {
-      "status": 403,
-      "size": 91
+      "status": 401,
+      "size": 100
     },
     "workload": {
-      "status": 200,
-      "size": 32326
+      "status": 401,
+      "size": 100
     },
     "notifications_log": {
-      "status": 403,
+      "status": 401,
       "size": 100
     },
     "global_search": {
-      "status": 200,
-      "size": 57
+      "status": 401,
+      "size": 100
     },
     "dashboard": {
-      "status": 200,
-      "size": 9355
+      "status": 401,
+      "size": 100
     },
     "intelligence": {
-      "status": 403,
-      "size": 96
+      "status": 401,
+      "size": 100
     },
     "predictive_maintenance": {
-      "status": 403,
-      "size": 96
+      "status": 401,
+      "size": 100
     },
     "pm_reminders": {
-      "status": 200,
-      "size": 287
+      "status": 401,
+      "size": 100
     },
     "pm_ical": {
-      "status": 200,
-      "size": 952
+      "status": 401,
+      "size": 100
     },
     "inspection_dashboard": {
-      "status": 200,
-      "size": 330
+      "status": 401,
+      "size": 100
     },
     "inspection_history": {
-      "status": 200,
-      "size": 47
+      "status": 401,
+      "size": 100
     },
     "spare_usage": {
-      "status": 400,
-      "size": 50
+      "status": 401,
+      "size": 100
     },
     "asset_stats": {
-      "status": 400,
-      "size": 35
+      "status": 401,
+      "size": 100
     },
     "report_schedule": {
-      "status": 403,
-      "size": 71
+      "status": 401,
+      "size": 100
     },
     "feedback": {
-      "status": 403,
-      "size": 92
+      "status": 401,
+      "size": 100
     },
     "departments": {
-      "status": 200,
-      "size": 2964
+      "status": 401,
+      "size": 100
     },
     "machine_bom": {
-      "status": 403,
-      "size": 95
+      "status": 401,
+      "size": 100
     },
     "sage_items": {
-      "status": 400,
-      "size": 32
+      "status": 401,
+      "size": 100
     },
     "iot": {
-      "status": 403,
-      "size": 87
+      "status": 401,
+      "size": 100
     },
     "repair_options": {
-      "status": 200,
-      "size": 12203
+      "status": 401,
+      "size": 100
     },
     "asset_hub": {
       "status": 400,
@@ -409,100 +409,100 @@
   },
   "Operate": {
     "cost": {
-      "status": 403,
-      "size": 162
+      "status": 401,
+      "size": 100
     },
     "kpi_dashboard": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "analytics_advanced": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "analytics_monthly": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "reports": {
-      "status": 403,
-      "size": 91
+      "status": 401,
+      "size": 100
     },
     "workload": {
-      "status": 403,
-      "size": 92
+      "status": 401,
+      "size": 100
     },
     "notifications_log": {
-      "status": 403,
+      "status": 401,
       "size": 100
     },
     "global_search": {
-      "status": 200,
-      "size": 57
+      "status": 401,
+      "size": 100
     },
     "dashboard": {
-      "status": 200,
-      "size": 7964
+      "status": 401,
+      "size": 100
     },
     "intelligence": {
-      "status": 403,
-      "size": 96
+      "status": 401,
+      "size": 100
     },
     "predictive_maintenance": {
-      "status": 403,
-      "size": 96
+      "status": 401,
+      "size": 100
     },
     "pm_reminders": {
-      "status": 200,
-      "size": 287
+      "status": 401,
+      "size": 100
     },
     "pm_ical": {
-      "status": 200,
-      "size": 169
+      "status": 401,
+      "size": 100
     },
     "inspection_dashboard": {
-      "status": 200,
-      "size": 330
+      "status": 401,
+      "size": 100
     },
     "inspection_history": {
-      "status": 200,
-      "size": 47
+      "status": 401,
+      "size": 100
     },
     "spare_usage": {
-      "status": 400,
-      "size": 50
+      "status": 401,
+      "size": 100
     },
     "asset_stats": {
-      "status": 400,
-      "size": 35
+      "status": 401,
+      "size": 100
     },
     "report_schedule": {
-      "status": 403,
-      "size": 71
+      "status": 401,
+      "size": 100
     },
     "feedback": {
-      "status": 403,
-      "size": 92
+      "status": 401,
+      "size": 100
     },
     "departments": {
-      "status": 200,
-      "size": 2964
+      "status": 401,
+      "size": 100
     },
     "machine_bom": {
-      "status": 403,
-      "size": 95
+      "status": 401,
+      "size": 100
     },
     "sage_items": {
-      "status": 400,
-      "size": 32
+      "status": 401,
+      "size": 100
     },
     "iot": {
-      "status": 403,
-      "size": 87
+      "status": 401,
+      "size": 100
     },
     "repair_options": {
-      "status": 200,
-      "size": 12203
+      "status": 401,
+      "size": 100
     },
     "asset_hub": {
       "status": 400,
@@ -511,100 +511,100 @@
   },
   "User": {
     "cost": {
-      "status": 403,
-      "size": 90
+      "status": 401,
+      "size": 100
     },
     "kpi_dashboard": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "analytics_advanced": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "analytics_monthly": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "reports": {
-      "status": 403,
-      "size": 91
+      "status": 401,
+      "size": 100
     },
     "workload": {
-      "status": 403,
-      "size": 92
+      "status": 401,
+      "size": 100
     },
     "notifications_log": {
-      "status": 403,
+      "status": 401,
       "size": 100
     },
     "global_search": {
-      "status": 200,
-      "size": 57
+      "status": 401,
+      "size": 100
     },
     "dashboard": {
-      "status": 200,
-      "size": 9041
+      "status": 401,
+      "size": 100
     },
     "intelligence": {
-      "status": 403,
-      "size": 96
+      "status": 401,
+      "size": 100
     },
     "predictive_maintenance": {
-      "status": 403,
-      "size": 96
+      "status": 401,
+      "size": 100
     },
     "pm_reminders": {
-      "status": 403,
-      "size": 89
+      "status": 401,
+      "size": 100
     },
     "pm_ical": {
-      "status": 200,
-      "size": 169
+      "status": 401,
+      "size": 100
     },
     "inspection_dashboard": {
-      "status": 403,
-      "size": 94
+      "status": 401,
+      "size": 100
     },
     "inspection_history": {
-      "status": 403,
-      "size": 94
+      "status": 401,
+      "size": 100
     },
     "spare_usage": {
-      "status": 400,
-      "size": 50
+      "status": 401,
+      "size": 100
     },
     "asset_stats": {
-      "status": 400,
-      "size": 35
+      "status": 401,
+      "size": 100
     },
     "report_schedule": {
-      "status": 403,
-      "size": 90
+      "status": 401,
+      "size": 100
     },
     "feedback": {
-      "status": 403,
-      "size": 92
+      "status": 401,
+      "size": 100
     },
     "departments": {
-      "status": 200,
-      "size": 2964
+      "status": 401,
+      "size": 100
     },
     "machine_bom": {
-      "status": 403,
-      "size": 95
+      "status": 401,
+      "size": 100
     },
     "sage_items": {
-      "status": 400,
-      "size": 32
+      "status": 401,
+      "size": 100
     },
     "iot": {
-      "status": 403,
-      "size": 87
+      "status": 401,
+      "size": 100
     },
     "repair_options": {
-      "status": 200,
-      "size": 12203
+      "status": 401,
+      "size": 100
     },
     "asset_hub": {
       "status": 400,
@@ -613,100 +613,100 @@
   },
   "Viewer": {
     "cost": {
-      "status": 403,
-      "size": 162
+      "status": 401,
+      "size": 100
     },
     "kpi_dashboard": {
-      "status": 200,
-      "size": 1444
+      "status": 401,
+      "size": 100
     },
     "analytics_advanced": {
-      "status": 200,
-      "size": 16369
+      "status": 401,
+      "size": 100
     },
     "analytics_monthly": {
-      "status": 200,
-      "size": 6006
+      "status": 401,
+      "size": 100
     },
     "reports": {
-      "status": 200,
-      "size": 2617
+      "status": 401,
+      "size": 100
     },
     "workload": {
-      "status": 200,
-      "size": 32326
+      "status": 401,
+      "size": 100
     },
     "notifications_log": {
-      "status": 403,
+      "status": 401,
       "size": 100
     },
     "global_search": {
-      "status": 200,
-      "size": 57
+      "status": 401,
+      "size": 100
     },
     "dashboard": {
-      "status": 200,
-      "size": 9051
+      "status": 401,
+      "size": 100
     },
     "intelligence": {
-      "status": 200,
-      "size": 4973
+      "status": 401,
+      "size": 100
     },
     "predictive_maintenance": {
-      "status": 200,
-      "size": 13355
+      "status": 401,
+      "size": 100
     },
     "pm_reminders": {
-      "status": 200,
-      "size": 287
+      "status": 401,
+      "size": 100
     },
     "pm_ical": {
-      "status": 200,
-      "size": 169
+      "status": 401,
+      "size": 100
     },
     "inspection_dashboard": {
-      "status": 200,
-      "size": 330
+      "status": 401,
+      "size": 100
     },
     "inspection_history": {
-      "status": 200,
-      "size": 47
+      "status": 401,
+      "size": 100
     },
     "spare_usage": {
-      "status": 400,
-      "size": 50
+      "status": 401,
+      "size": 100
     },
     "asset_stats": {
-      "status": 400,
-      "size": 35
+      "status": 401,
+      "size": 100
     },
     "report_schedule": {
-      "status": 403,
-      "size": 71
+      "status": 401,
+      "size": 100
     },
     "feedback": {
-      "status": 403,
-      "size": 92
+      "status": 401,
+      "size": 100
     },
     "departments": {
-      "status": 200,
-      "size": 2964
+      "status": 401,
+      "size": 100
     },
     "machine_bom": {
-      "status": 403,
-      "size": 95
+      "status": 401,
+      "size": 100
     },
     "sage_items": {
-      "status": 400,
-      "size": 32
+      "status": 401,
+      "size": 100
     },
     "iot": {
-      "status": 403,
-      "size": 87
+      "status": 401,
+      "size": 100
     },
     "repair_options": {
-      "status": 403,
-      "size": 90
+      "status": 401,
+      "size": 100
     },
     "asset_hub": {
       "status": 400,
@@ -715,100 +715,100 @@
   },
   "Officer": {
     "cost": {
-      "status": 403,
-      "size": 162
+      "status": 401,
+      "size": 100
     },
     "kpi_dashboard": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "analytics_advanced": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "analytics_monthly": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "reports": {
-      "status": 200,
-      "size": 2603
+      "status": 401,
+      "size": 100
     },
     "workload": {
-      "status": 403,
-      "size": 92
+      "status": 401,
+      "size": 100
     },
     "notifications_log": {
-      "status": 403,
+      "status": 401,
       "size": 100
     },
     "global_search": {
-      "status": 200,
-      "size": 57
+      "status": 401,
+      "size": 100
     },
     "dashboard": {
-      "status": 200,
-      "size": 9054
+      "status": 401,
+      "size": 100
     },
     "intelligence": {
-      "status": 403,
-      "size": 96
+      "status": 401,
+      "size": 100
     },
     "predictive_maintenance": {
-      "status": 403,
-      "size": 96
+      "status": 401,
+      "size": 100
     },
     "pm_reminders": {
-      "status": 200,
-      "size": 287
+      "status": 401,
+      "size": 100
     },
     "pm_ical": {
-      "status": 200,
-      "size": 169
+      "status": 401,
+      "size": 100
     },
     "inspection_dashboard": {
-      "status": 200,
-      "size": 330
+      "status": 401,
+      "size": 100
     },
     "inspection_history": {
-      "status": 200,
-      "size": 47
+      "status": 401,
+      "size": 100
     },
     "spare_usage": {
-      "status": 400,
-      "size": 50
+      "status": 401,
+      "size": 100
     },
     "asset_stats": {
-      "status": 400,
-      "size": 35
+      "status": 401,
+      "size": 100
     },
     "report_schedule": {
-      "status": 403,
-      "size": 71
+      "status": 401,
+      "size": 100
     },
     "feedback": {
-      "status": 200,
-      "size": 52
+      "status": 401,
+      "size": 100
     },
     "departments": {
-      "status": 200,
-      "size": 2964
+      "status": 401,
+      "size": 100
     },
     "machine_bom": {
-      "status": 403,
-      "size": 95
+      "status": 401,
+      "size": 100
     },
     "sage_items": {
-      "status": 400,
-      "size": 32
+      "status": 401,
+      "size": 100
     },
     "iot": {
-      "status": 403,
-      "size": 87
+      "status": 401,
+      "size": 100
     },
     "repair_options": {
-      "status": 200,
-      "size": 12203
+      "status": 401,
+      "size": 100
     },
     "asset_hub": {
       "status": 400,
@@ -817,100 +817,100 @@
   },
   "Officer-Read": {
     "cost": {
-      "status": 403,
-      "size": 162
+      "status": 401,
+      "size": 100
     },
     "kpi_dashboard": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "analytics_advanced": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "analytics_monthly": {
-      "status": 403,
-      "size": 93
+      "status": 401,
+      "size": 100
     },
     "reports": {
-      "status": 200,
-      "size": 2614
+      "status": 401,
+      "size": 100
     },
     "workload": {
-      "status": 403,
-      "size": 92
+      "status": 401,
+      "size": 100
     },
     "notifications_log": {
-      "status": 403,
+      "status": 401,
       "size": 100
     },
     "global_search": {
-      "status": 200,
-      "size": 57
+      "status": 401,
+      "size": 100
     },
     "dashboard": {
-      "status": 200,
-      "size": 9065
+      "status": 401,
+      "size": 100
     },
     "intelligence": {
-      "status": 403,
-      "size": 96
+      "status": 401,
+      "size": 100
     },
     "predictive_maintenance": {
-      "status": 403,
-      "size": 96
+      "status": 401,
+      "size": 100
     },
     "pm_reminders": {
-      "status": 200,
-      "size": 287
+      "status": 401,
+      "size": 100
     },
     "pm_ical": {
-      "status": 200,
-      "size": 169
+      "status": 401,
+      "size": 100
     },
     "inspection_dashboard": {
-      "status": 200,
-      "size": 330
+      "status": 401,
+      "size": 100
     },
     "inspection_history": {
-      "status": 200,
-      "size": 47
+      "status": 401,
+      "size": 100
     },
     "spare_usage": {
-      "status": 400,
-      "size": 50
+      "status": 401,
+      "size": 100
     },
     "asset_stats": {
-      "status": 400,
-      "size": 35
+      "status": 401,
+      "size": 100
     },
     "report_schedule": {
-      "status": 403,
-      "size": 71
+      "status": 401,
+      "size": 100
     },
     "feedback": {
-      "status": 200,
-      "size": 52
+      "status": 401,
+      "size": 100
     },
     "departments": {
-      "status": 200,
-      "size": 2964
+      "status": 401,
+      "size": 100
     },
     "machine_bom": {
-      "status": 403,
-      "size": 95
+      "status": 401,
+      "size": 100
     },
     "sage_items": {
-      "status": 400,
-      "size": 32
+      "status": 401,
+      "size": 100
     },
     "iot": {
-      "status": 403,
-      "size": 87
+      "status": 401,
+      "size": 100
     },
     "repair_options": {
-      "status": 200,
-      "size": 12203
+      "status": 401,
+      "size": 100
     },
     "asset_hub": {
       "status": 400,

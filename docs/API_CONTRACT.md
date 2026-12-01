@@ -110,10 +110,11 @@ decode เป็น JSON object ถ้าเป็น JSON ที่ถูกต
 ## 5. Settings
 
 ### `GET/PUT /api/v1/settings.php`
-- GET: ต้อง login; ค่าลับคืนเป็น `"••••••••"` + flag `masked: true`
+- GET: ต้อง login; ค่าลับคืนเป็น `setting_value: ""` (ว่าง) + `is_set: true/false`
+  + flag `masked: true` (ไม่ส่งค่าจริงออกทาง API)
 - POST/PUT: ต้อง `settings:manage` (admin เท่านั้นตาม matrix) มิฉะนั้น 403
   `PERMISSION_DENIED`
-- ค่าลับที่ส่งกลับมาเป็น `"••••••••"` → backend **ข้าม** ไม่เขียนทับ
+- ค่าลับที่ส่งกลับมาเป็นว่าง (หรือ `"••••••••"`) → backend **ข้าม** ไม่เขียนทับ
 - บันทึก `SETTING_CHANGE`/`SETTING_ADD`
 
 ### `GET/PUT /api/v1/line_notify.php`, `GET/PUT /api/v1/email_notify.php`
