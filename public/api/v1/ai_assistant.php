@@ -37,6 +37,7 @@ header('X-Content-Type-Options: nosniff');
 $pdo = getDb();
 $user = requireLogin($pdo);
 $userId = (int)$user['id'];
+$roleId = (int)($user['role_id'] ?? 0);
 
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 

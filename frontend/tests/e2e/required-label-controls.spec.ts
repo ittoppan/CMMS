@@ -14,7 +14,7 @@ import { expect, test } from "@playwright/test";
  *
  * กติกาที่ตรวจ:
  * - <label>/<Label>/<legend> หรือ span ที่เป็น label (font-medium) ที่มี marker
- * - <Input label="... *"> / <Textarea label="... จำเป็น"> / aria-label ที่มี marker
+ * - <Input label="… *"> / <Textarea label="… จำเป็น"> / aria-label ที่มี marker
  * - control ต้องมี required หรือ aria-required (รวมแบบ dynamic เช่น required={cond})
  * - legend ที่เป็น group (fieldset) ต้องมี control อยู่ในกลุ่มอย่างน้อยหนึ่งตัว
  * - label ใน component wrapper ที่ตามด้วย {children} (เช่น Field) ไม่ใช่ label จริง
