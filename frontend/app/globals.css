@@ -3251,7 +3251,9 @@ html.cmms-no-anim *::after {
 }
 
 /* Global scan shortcut FAB (ทุกหน้า dashboard) — สแกนบาร์โค้ดเพื่อทำ PM หรือแจ้งซ่อม */
-.cmms-global-scan-fab {
+.cmms-global-scan-fab,
+/* Global AI Chatbot FAB (ทุกหน้า dashboard) */
+.cmms-global-ai-fab {
   position: fixed;
   right: 16px;
   bottom: calc(84px + env(safe-area-inset-bottom));
@@ -3266,20 +3268,26 @@ html.cmms-no-anim *::after {
   background: var(--cmms-primary);
   color: #fff;
   text-decoration: none;
+  border: none;
+  cursor: pointer;
   box-shadow: 0 8px 20px rgba(0,0,0,0.18);
   font-size: 13px;
   font-weight: 700;
   line-height: 1;
 }
+.cmms-global-ai-fab:hover,
 .cmms-global-scan-fab:hover { filter: brightness(1.03); }
+.cmms-global-ai-fab:active,
 .cmms-global-scan-fab:active { transform: translateY(1px); }
 .cmms-global-scan-fab-label { white-space: nowrap; }
 @media (min-width: 1024px) {
+  .cmms-global-ai-fab,
   .cmms-global-scan-fab {
     bottom: 24px;
   }
 }
 @media (max-width: 479.98px) {
+  .cmms-global-ai-fab,
   .cmms-global-scan-fab {
     padding: 0;
     width: 52px;
@@ -3287,6 +3295,87 @@ html.cmms-no-anim *::after {
     min-height: 52px;
   }
   .cmms-global-scan-fab-label { display: none; }
+}
+
+/* AI Chat panel */
+.cmms-ai-chat-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(0,0,0,0.35);
+}
+.cmms-ai-chat-panel {
+  position: fixed;
+  z-index: 60;
+  right: 16px;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  width: min(380px, calc(100vw - 32px));
+  height: min(560px, calc(100vh - 120px));
+  max-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  background: var(--background, #fff);
+  color: var(--foreground, #111);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+@media (min-width: 1024px) {
+  .cmms-ai-chat-panel {
+    bottom: 24px;
+  }
+}
+@media (max-width: 639.98px) {
+  .cmms-ai-chat-panel {
+    right: 0;
+    left: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 85vh;
+    max-height: 85vh;
+    border-radius: 16px 16px 0 0;
+  }
+  .cmms-ai-chat-backdrop { background: rgba(0,0,0,0.45); }
+}
+.cmms-ai-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+  background: var(--muted, #f3f4f6);
+}
+.cmms-ai-chat-scope {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+}
+.cmms-ai-chat-scope label { white-space: nowrap; }
+.cmms-ai-chat-messages {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cmms-ai-chat-history {
+  padding: 4px 12px;
+  border-top: 1px solid var(--border, #e5e7eb);
+}
+.cmms-ai-chat-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border, #e5e7eb);
+}
+
+@keyframes border-beam-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 /* =========================

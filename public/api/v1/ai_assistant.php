@@ -228,6 +228,54 @@ function ai_build_reply(PDO $pdo, string $scope, string $message, int $technicia
     return implode("\n", $lines);
 }
 
+function ai_gemini_reply(PDO $pdo, int $userId, int $roleId, string $scope, string $message, int $technicianId): ?string {
+    $key = getenv('GEMINI_API_KEY');
+    if (!$key && isset($_ENV['GEMINI_API_KEY'])) $key = $_ENV['GEMINI_API_KEY'];
+    if (!$key) return null;
+
+    $contextParts = [];
+    $ml = mb_strtolower($message, 'UTF-8');
+    if ($scope === 'technician' || str_contains($ml, 'สรุป') || str_contains($ml, 'งาน')) {
+        $sum = ai_technician_summary($pdo, $technicianId);
+        $contextParts[] = 'Technician #' . $technicianId . ' summary: open=' . $sum['open'] . ', overdue=' . $sum['overdue'];
+        foreach ($sum['counts'] as $st => $c) $contextParts[] = $st . '=' . $c;
+    }
+    if ($scope === 'workload') {
+        try {
+            $st = $pdo->query("SELECT COUNT(*) AS c FROM repair WHERE status NOT IN ('completed','cancelled','closed')");
+            $contextParts[] = 'System open repairs=' . (int)$st->fetchColumn();
+        } catch (Throwable $e) { /* ignore */ }
+    }
+
+    $system = "You are an AI assistant for a CMMS (maintenance management system). "
+        . "Answer in Thai. Be helpful, concise, and practical. "
+        . "Scope=" . $scope . ". "
+        . implode('; ', $contextParts);
+
+    $url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' . urlencode($key);
+    $payload = [
+        'contents' => [
+            ['role' => 'user', 'parts' => [['text' => $system . "\n\nUser question: " . $message]]],
+        ],
+        'generationConfig' => ['temperature' => 0.7, 'maxOutputTokens' => 1024],
+    ];
+    $ch = curl_init($url);
+    if ($ch === false) return null;
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload, JSON_UNESCAPED_UNICODE));
+    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+    $resp = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $err = curl_error($ch);
+    curl_close($ch);
+    if ($resp === false || $code !== 200 || $err !== '') return null;
+    $json = json_decode($resp, true);
+    $text = $json['candidates'][0]['content']['parts'][0]['text'] ?? null;
+    return is_string($text) ? trim($text) : null;
+}
+
 function ai_stream(string $text): void {
     while (ob_get_level() > 0) {
         ob_end_flush();
@@ -353,7 +401,13 @@ if ($action === 'send') {
     $st = $pdo->prepare('INSERT INTO ai_chat_messages (session_id, role, content) VALUES (?,?,?)');
     $st->execute([$sid, 'user', $message]);
 
-    $reply = ai_build_reply($pdo, $scope, $message, $techId);
+    $reply = null;
+    if (getenv('GEMINI_API_KEY') || isset($_ENV['GEMINI_API_KEY'])) {
+        $reply = ai_gemini_reply($pdo, $userId, $roleId, $scope, $message, $techId);
+    }
+    if ($reply === null) {
+        $reply = ai_build_reply($pdo, $scope, $message, $techId);
+    }
 
     // Persist assistant message before/while streaming (content already known).
     $st = $pdo->prepare('INSERT INTO ai_chat_messages (session_id, role, content) VALUES (?,?,?)');
