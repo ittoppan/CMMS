@@ -290,7 +290,7 @@ export default function MyDashboardPage() {
             </div>
             <div className="relative hidden overflow-hidden rounded-r-xl sm:block sm:w-64">
               <img src={heroImage} alt="" className="h-full w-full object-cover" aria-hidden="true" />
-              <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 to-transparent p-3">
+              <div className="absolute inset-0 flex items-end bg-black/50 p-3">
                 <p className="text-xs font-semibold text-white">Maintenance Today... A Better Tomorrow</p>
               </div>
             </div>
@@ -319,7 +319,6 @@ export default function MyDashboardPage() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </CardContent>
-              {c.key === "overdue" && overdue > 0 && <BorderBeam size={80} duration={8} colorFrom="#dc2626" colorTo="#f87171" />}
             </Card>
           ))}
         </div>
