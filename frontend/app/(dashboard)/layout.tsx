@@ -46,6 +46,7 @@ import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbS
 import { EmployeeAvatar } from "../../components/ui/employee-avatar";
 import { useMenuPermission } from "../../lib/useMenuPermission";
 import { useUnreadCount } from "../../lib/notifications";
+import AiChatbotFab from "../../components/AiChatbotFab";
 import { t, useLang, setUserLang, tPage, tSection, applyUserLang } from "../../lib/i18n";
 import { ConnectivityProvider } from "../../lib/offline/connectivity";
 import { ConnectivityStatus } from "../../components/ConnectivityStatus";
@@ -587,18 +588,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </SheetContent>
           </Sheet>
 
-          {/* Global scan shortcut (ทุกหน้าใน dashboard) — สแกนบาร์โค้ดเพื่อทำ PM หรือแจ้งซ่อม */}
-          <nav aria-label="ทางลัดสแกน">
-            <Link
-              href="/scan"
-              className="cmms-global-scan-fab"
-              aria-label="สแกนบาร์โค้ดเพื่อทำ PM หรือแจ้งซ่อม"
-              title="สแกนบาร์โค้ดเพื่อทำ PM หรือแจ้งซ่อม"
-            >
-              <Scan size={22} strokeWidth={2} aria-hidden="true" />
-              <span className="cmms-global-scan-fab-label">สแกน</span>
-            </Link>
-          </nav>
+          {/* Global AI Chatbot FAB (ทุกหน้าใน dashboard) — ผู้ช่วย AI */}
+          <AiChatbotFab />
 
           {/* ═══════════ MOBILE BOTTOM NAVIGATION BAR (<1024px) ═══════════ */}
           {/* label ต่างจาก sidebar ("เมนูหลัก") — ไม่งั้นมี landmark ชื่อซ้ำกันสองอันให้ screen reader เลือก */}
