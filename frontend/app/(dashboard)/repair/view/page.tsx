@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { useResponsiveView } from "@/lib/use-responsive-view";
 import { t, statusText, priorityText } from "@/lib/i18n";
 import { usePageHero } from "@/lib/i18n";
 import { assetUrl } from "@/lib/utils";
@@ -36,7 +35,10 @@ import {
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import WorkOrderClosureDocument, { WorkOrderPart } from "../../../../components/WorkOrderClosureDocument";
+import RepairMediaGallery from "@/components/repair/RepairMediaGallery";
 import AndonLamp from "@/components/AndonLamp";
+import RepairAiAdvice from "@/components/RepairAiAdvice";
+import { COST_COMPONENT_LABELS, COST_AVAILABILITY_LABELS, costAvailabilityLabel, fetchRepairCostBreakdown, type CostWorkOrderBreakdown } from "@/lib/cost";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -59,6 +61,12 @@ interface PartRow {
   remaining?: number;
   request_status?: string;
   sage_doc_no?: string;
+  can_remove?: boolean;
+}
+
+function isPartIssued(row: Pick<PartRow, "issued_qty" | "request_status">): boolean {
+  return Number(row.issued_qty || 0) > 0
+    || ["Issued", "Returned", "partial"].includes(String(row.request_status || ""));
 }
 
 /** อ่าน requested_parts JSON ที่ผู้แจ้งกรอกมาตอนแจ้งซ่อม [{code,name,qty}] */
@@ -111,9 +119,7 @@ interface WorkOrderDetail {
   requestedParts: { code: string; name: string; qty: number }[];
   rootCause: string;
   solution: string;
-  costParts: number;
-  costLabor: number;
-  costOutsource: number;
+  costBreakdown: CostWorkOrderBreakdown | null;
   downtimeMinutes: number;
   spareApprovalStatus: string;
   spareApprovedBy: string;
@@ -157,7 +163,7 @@ const statusLabel = (s: string) => statusText(s, s || "—");
 const requestStatusLabel = (s: string) => {
   const m: Record<string, string> = {
     pending: "Pending Issue — รอคลังจัดของ", Requested: "รออนุมัติ", Approved: "อนุมัติแล้ว", "Waiting Issue": "รอจ่ายของ",
-    Issued: "จ่ายของแล้ว", Returned: "คืนอะไหล่แล้ว", rejected: "ตีกลับ", Cancelled: "ยกเลิก",
+    Issued: "จ่ายของแล้ว", Returned: "คืนอะไหล่แล้ว", partial: "จ่ายบางส่วน", rejected: "ตีกลับ", Cancelled: "ยกเลิก",
   };
   return m[String(s || "")] || (String(s || "") ? String(s) : "Pending Issue");
 };
@@ -303,8 +309,6 @@ export default function RepairViewDetailsPage() {
   const photoInputRef = useRef<HTMLInputElement>(null);
   // โหมด offline — แสดง banner + เวลา "ข้อมูล ณ" จาก snapshot (IndexedDB)
   const [offline, setOffline] = useState(false);
-  // ตาราง desktop กับการ์ด mobile ซ่อนกันด้วย CSS — ปิดฝั่งที่มองไม่เห็นจาก SR/keyboard ด้วย inert
-  const view = useResponsiveView(768);
   const [snapshotTime, setSnapshotTime] = useState<number | null>(null);
   const [retryMsg, setRetryMsg] = useState("");
   // เพิ่งกลับมามีเน็ต — ยังไม่ refresh ข้อมูล (คง banner ไว้ให้กด "โหลดข้อมูลใหม่")
@@ -336,9 +340,7 @@ export default function RepairViewDetailsPage() {
     requestedParts: [],
     rootCause: "-",
     solution: "-",
-    costParts: 0,
-    costLabor: 0,
-    costOutsource: 0,
+    costBreakdown: null,
     downtimeMinutes: 0,
     spareApprovalStatus: "none",
     spareApprovedBy: "",
@@ -356,7 +358,7 @@ export default function RepairViewDetailsPage() {
     }
     setWoId(idParam);
 
-    fetch(`/api/v1/repair.php?id=${idParam}`)
+    fetch(`/api/v1/repair.php?id=${idParam}&_=${Date.now()}`, { cache: "no-store" })
       .then(res => res.json())
       .then(row => {
         if (row && row.id) {
@@ -369,7 +371,8 @@ export default function RepairViewDetailsPage() {
             status: row.status || "",
             priority: row.priority || "",
             assignedName: row.assigned_name || "-",
-            receiverName: row.creator_name || row.receiver_name || "-",
+            // ลายเซ็นในเอกสารคือผู้รับมอบงาน — ต้องใช้ receiver_name ก่อน creator_name
+            receiverName: row.receiver_name || row.creator_name || "-",
             beforeImg: row.before_image_path || "",
             videoPath: row.video_path || "",
             attachmentPath: row.attachment_path || "",
@@ -380,9 +383,7 @@ export default function RepairViewDetailsPage() {
             requestedParts: parseRequestedParts(row.requested_parts),
             rootCause: row.root_cause || "-",
             solution: row.solution || row.resolution || "-",
-            costParts: Number(row.cost_parts || 0),
-            costLabor: Number(row.cost_labor || 0),
-            costOutsource: Number(row.cost_outsource || 0),
+            costBreakdown: row.cost_breakdown ?? null,
             downtimeMinutes: Number(row.downtime_minutes || 0),
             spareApprovalStatus: String(row.spare_approval_status || "none"),
             spareApprovedBy: String(row.spare_approved_by || ""),
@@ -544,12 +545,17 @@ export default function RepairViewDetailsPage() {
           remaining: Number(p.remaining) || 0,
           request_status: String(p.request_status || ""),
           sage_doc_no: p.sage_doc_no || "",
+          can_remove: Boolean(p.can_remove),
         }));
         setParts(mapped.map((m) => ({ code: m.code, name: m.name, quantity_used: m.quantity_used, unit_price: m.unit_price })));
         setPartRows(mapped);
         setLastStockInfo({
           last_synced_at: json.last_synced_at || (json.parts as any[]).find((x) => x.last_synced_at)?.last_synced_at || undefined,
-          request_count: (json.parts as any[]).filter((x) => x.request_id).length,
+          request_count: new Set(
+            (json.parts as any[])
+              .map((p) => p.request_id)
+              .filter((id) => id != null && id !== "" && Number(id) > 0)
+          ).size,
           request_status: String((json.parts as any[]).find((x) => x.request_status)?.request_status || ""),
         });
         setPartsMsg(null);
@@ -559,6 +565,12 @@ export default function RepairViewDetailsPage() {
       console.error("Fetch WO usage error", e);
       return null;
     }
+  };
+
+  // หลังเพิ่ม/ลบ/แก้จำนวนอะไหล่ ให้ดึง breakdown ต้นทุนจาก API ใหม่ (สูตรเดียวกับ /cost)
+  const refreshCostBreakdown = async (idParam: string) => {
+    const breakdown = await fetchRepairCostBreakdown(idParam);
+    if (breakdown) setWo((prev) => ({ ...prev, costBreakdown: breakdown }));
   };
 
   const addSagePart = async (item: any, qtyOverride?: number) => {
@@ -583,6 +595,7 @@ export default function RepairViewDetailsPage() {
         setSageQuery("");
         setSageResults([]);
         await loadParts(String(woId));
+        await refreshCostBreakdown(String(woId));
       } else {
         setPartsMsg({ kind: "err", text: json.error || "เพิ่มอะไหล่ไม่สำเร็จ" });
       }
@@ -619,6 +632,7 @@ export default function RepairViewDetailsPage() {
       if (json.success) {
         setPartRows(partRows.filter((r) => r.id !== rowId));
         await loadParts(String(woId));
+        await refreshCostBreakdown(String(woId));
       } else {
         setPartsMsg({ kind: "err", text: json.error || "ลบรายการไม่สำเร็จ" });
       }
@@ -629,18 +643,28 @@ export default function RepairViewDetailsPage() {
   };
 
   const updateQty = async (rowId: number, qty: number) => {
-    if (!rowId || qty <= 0) return;
+    if (!rowId || qty <= 0 || !woId) return;
+    const idParam = String(woId);
     try {
       const csrf = await (await fetch("/api/v1/csrf.php", { credentials: "include" })).json();
-      await fetch("/api/v1/spare_usage.php", {
+      const res = await fetch("/api/v1/spare_usage.php", {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf.csrf_token },
-        body: JSON.stringify({ action: "set_qty", id: rowId, qty }),
+        body: JSON.stringify({ action: "set_qty", work_order_id: Number(woId), id: rowId, qty }),
       });
-      loadParts(String(woId));
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) {
+        await loadParts(idParam);
+        setPartsMsg({ kind: "err", text: json.error || "อัปเดตจำนวนไม่สำเร็จ" });
+        return;
+      }
+      await loadParts(idParam);
+      await refreshCostBreakdown(idParam);
     } catch (e) {
       console.error(e);
+      await loadParts(idParam);
+      setPartsMsg({ kind: "err", text: "ไม่สามารถอัปเดตจำนวนได้ (เน็ตหลุด?)" });
     }
   };
 
@@ -751,7 +775,15 @@ export default function RepairViewDetailsPage() {
     return () => clearTimeout(t);
   }, [sageQuery]);
 
-  const partsTotal = partRows.reduce((a, r) => a + r.quantity_used * r.unit_price, 0);
+  // ยอดที่แสดงต้องมาจาก canonical breakdown เดียวกับ /cost (ไม่บวก cost_parts/cost_labor/cost_outsource เอง)
+  const costBreakdown = wo.costBreakdown;
+  const costParts = costBreakdown?.parts.total ?? 0;
+  const costLabor = costBreakdown?.labor.value ?? 0;
+  const costOutsource = costBreakdown?.external.value ?? 0;
+  const costTotal = costBreakdown?.total ?? 0;
+  const costIncomplete = !!costBreakdown && (!costBreakdown.parts.available || !costBreakdown.labor.available || !costBreakdown.external.available);
+  const pendingLocalAtts = localAtts.filter((a) => a.status === "pending");
+  const hasAttachmentGrid = pendingLocalAtts.length > 0 || serverAtts.length > 0;
   // ผลประเมินล่าสุดจากผู้แจ้ง (0 = ยังไม่ประเมิน → ไม่แสดงการ์ด)
   const ratingScore = Math.max(0, Math.min(5, Math.round(Number(wo.ratingScore ?? 0))));
   const aging = woAging({
@@ -868,7 +900,7 @@ export default function RepairViewDetailsPage() {
         <Card className="mb-6">
           <CardHeader className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-4 flex-wrap">
-              <AndonLamp status={andonOf(wo.status)} size="lg" />
+              <AndonLamp status={andonOf(wo.status)} size="lg" decorative />
               <div className="space-y-1 min-w-0">
                 <StatusChip status={wo.status} overdue={aging.overdueDays > 0} />
                 <h2 className="text-xl font-bold tracking-tight text-foreground tabular-nums md:text-2xl">
@@ -912,7 +944,13 @@ export default function RepairViewDetailsPage() {
                 },
                 { label: "วันที่ปิด", value: wo.completedAt && wo.completedAt !== "-" ? fmtDT(wo.completedAt) : "—" },
                 { label: "Downtime", value: wo.downtimeMinutes ? `${wo.downtimeMinutes.toLocaleString()} นาที` : "—" },
-                { label: "ค่าใช้จ่ายรวม", value: `฿${(wo.costParts + wo.costLabor + wo.costOutsource).toLocaleString()}` },
+                {
+                  label: "ค่าใช้จ่ายรวม",
+                  value: costBreakdown
+                    ? `฿${costTotal.toLocaleString("th-TH", { minimumFractionDigits: 2 })}${costIncomplete ? ` · ${COST_AVAILABILITY_LABELS.incomplete}` : ""}`
+                    : "—",
+                  tone: costBreakdown ? (costIncomplete ? "warn" : "ok") : "idle",
+                },
                 { label: "ผลตรวจการปนเปื้อน", value: contamLabel[wo.contaminateChecking || "not_checked"] ?? "ยังไม่ตรวจ", tone: contamTone(wo.contaminateChecking || "") },
                 { label: "ผู้รับเหมาภายนอก", value: wo.outsourceBy || "—", tone: wo.outsourceBy ? "warn" : "idle" },
               ] as { label: string; value: string; tone?: "ok" | "warn" | "down" | "idle" }[]).map((f) => (
@@ -932,6 +970,24 @@ export default function RepairViewDetailsPage() {
                 </div>
               ))}
             </dl>
+          </CardContent>
+        </Card>
+
+        {/* ── คำแนะนำเบื้องต้นจาก description ของใบงาน ── */}
+        <Card className="mb-6">
+          <CardHeader>
+            <CardTitle className="text-base">คำแนะนำเบื้องต้นสำหรับการแจ้งซ่อม</CardTitle>
+            <p className="text-xs text-muted-foreground">
+              วิเคราะห์จากรายละเอียดปัญหาที่ผู้แจ้งระบุไว้ในใบงานนี้ด้วยกฎในเครื่อง (rule-based)
+              ไม่ได้ใช้โมเดล AI/LLM — ใช้เป็นแนวทางก่อนเริ่มตรวจซ่อม
+            </p>
+          </CardHeader>
+          <CardContent>
+            <RepairAiAdvice
+              symptoms={wo.description}
+              machineName={wo.assetName !== "-" ? wo.assetName : undefined}
+              jobDescription={wo.title !== "-" ? wo.title : undefined}
+            />
           </CardContent>
         </Card>
 
@@ -1065,16 +1121,14 @@ export default function RepairViewDetailsPage() {
             <CardContent>
               <div
                 className="hidden overflow-x-auto rounded-xl border border-border md:block"
-                inert={view.hydrated && !view.isWide}
-                aria-hidden={view.hydrated && !view.isWide ? true : undefined}
               >
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="bg-muted/60 text-left border-b border-border">
-                      <th className="p-3 text-xs font-semibold text-muted-foreground">รหัส</th>
-                      <th className="p-3 text-xs font-semibold text-muted-foreground">ชื่ออะไหล่</th>
-                      <th className="p-3 text-xs font-semibold text-muted-foreground">จำนวนที่ขอ</th>
-                      <th className="p-3 text-right text-xs font-semibold text-muted-foreground">จัดการ</th>
+                      <th scope="col" className="p-3 text-xs font-semibold text-muted-foreground">รหัส</th>
+                      <th scope="col" className="p-3 text-xs font-semibold text-muted-foreground">ชื่ออะไหล่</th>
+                      <th scope="col" className="p-3 text-xs font-semibold text-muted-foreground">จำนวนที่ขอ</th>
+                      <th scope="col" className="p-3 text-right text-xs font-semibold text-muted-foreground">จัดการ</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
@@ -1107,8 +1161,6 @@ export default function RepairViewDetailsPage() {
               {/* Mobile cards — อ่านได้โดยไม่ต้อง scroll แนวนอน */}
               <div
                 className="space-y-2 md:hidden"
-                inert={view.hydrated && view.isWide}
-                aria-hidden={view.hydrated && view.isWide ? true : undefined}
               >
                 {wo.requestedParts.map((p, i) => (
                   <div key={`m-${p.code}-${p.name}-${i}`} className="rounded-xl border border-border p-3">
@@ -1163,7 +1215,13 @@ export default function RepairViewDetailsPage() {
                 <Badge variant="info">คืนอะไหล่แล้ว</Badge>
               )}
               <span className="text-muted-foreground">
-                รวม {partsTotal.toLocaleString()} บาท · สต็อกอ้างอิงรายการ: <span className="font-semibold text-foreground">Sage 300 (Last known)</span>
+                {COST_COMPONENT_LABELS.parts} {costBreakdown ? costParts.toLocaleString("th-TH", { minimumFractionDigits: 2 }) : "—"} บาท
+                {costBreakdown && !costBreakdown.parts.available && (
+                  <span className="ml-1 inline-flex items-center gap-1">
+                    <AndonLamp status="warn" size="sm" decorative /> {costAvailabilityLabel(false)}
+                  </span>
+                )}
+                {" · "}สต็อกอ้างอิงรายการ: <span className="font-semibold text-foreground">Sage 300 (Last known)</span>
                 {lastStockInfo.last_synced_at ? ` · ข้อมูล ณ ${String(lastStockInfo.last_synced_at).slice(0, 16)}` : partRows.length ? " (ยังไม่เคยซิงก์)" : " · ยังไม่มีการเบิกในใบนี้"}
               </span>
             </div>
@@ -1182,8 +1240,6 @@ export default function RepairViewDetailsPage() {
             ) : (
               <div
                 className="hidden overflow-x-auto rounded-xl border border-border md:block"
-                inert={view.hydrated && !view.isWide}
-                aria-hidden={view.hydrated && !view.isWide ? true : undefined}
               >
                 <table className="w-full text-sm">
                   <thead>
@@ -1230,7 +1286,7 @@ export default function RepairViewDetailsPage() {
                               setPartRows(partRows.map((x) => (x.id === r.id ? { ...x, quantity_used: Math.max(1, Number(e.target.value) || 1) } : x)))
                             }
                             onBlur={(e) => updateQty(r.id, Math.max(1, Number(e.target.value) || 1))}
-                            disabled={Number(r.issued_qty) > 0}
+                            disabled={isPartIssued(r)}
                             className="w-20 px-2 py-1 rounded-lg border border-input bg-card text-sm disabled:opacity-50"
                           />
                         </td>
@@ -1247,16 +1303,17 @@ export default function RepairViewDetailsPage() {
                           {r.sage_doc_no && <span className="block mt-0.5 text-xs text-muted-foreground tabular-nums">อ้างอิง {r.sage_doc_no}</span>}
                         </td>
                         <td className="p-3 text-right">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            aria-label={`นำอะไหล่ ${r.code} ออก`}
-                            onClick={() => removePart(r.id)}
-                            disabled={Number(r.issued_qty) > 0}
-                            className="text-destructive hover:bg-destructive/10 hover:text-destructive disabled:opacity-40"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
+                          {r.can_remove && (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              aria-label={`นำอะไหล่ ${r.code} ออก`}
+                              onClick={() => removePart(r.id)}
+                              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          )}
                         </td>
                       </tr>
                     ))}
@@ -1268,8 +1325,6 @@ export default function RepairViewDetailsPage() {
             {/* Mobile cards — อ่านได้โดยไม่ต้อง scroll แนวนอน */}
             <div
               className="space-y-2 md:hidden"
-              inert={view.hydrated && view.isWide}
-              aria-hidden={view.hydrated && view.isWide ? true : undefined}
             >
               {partRows.map((r) => (
                 <div key={`m-${r.id}-${r.code}`} className="space-y-2 rounded-xl border border-border p-3">
@@ -1297,7 +1352,7 @@ export default function RepairViewDetailsPage() {
                             setPartRows(partRows.map((x) => (x.id === r.id ? { ...x, quantity_used: Math.max(1, Number(e.target.value) || 1) } : x)))
                           }
                           onBlur={(e) => updateQty(r.id, Math.max(1, Number(e.target.value) || 1))}
-                          disabled={Number(r.issued_qty) > 0}
+                          disabled={isPartIssued(r)}
                           className="h-9 w-20 rounded-lg border border-input bg-card px-2 text-sm disabled:opacity-50"
                         />
                         <span className="text-xs text-muted-foreground tabular-nums">
@@ -1305,16 +1360,17 @@ export default function RepairViewDetailsPage() {
                         </span>
                       </div>
                     </div>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      aria-label={`นำอะไหล่ ${r.code} ออก`}
-                      onClick={() => removePart(r.id)}
-                      disabled={Number(r.issued_qty) > 0}
-                      className="text-destructive hover:bg-destructive/10 hover:text-destructive disabled:opacity-40"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
+                    {r.can_remove && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        aria-label={`นำอะไหล่ ${r.code} ออก`}
+                        onClick={() => removePart(r.id)}
+                        className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    )}
                   </div>
                   <div className="text-xs">
                     {r.request_status === "Issued" ? (
@@ -1459,41 +1515,23 @@ export default function RepairViewDetailsPage() {
 
             {photoMsg && <p className="text-xs font-medium text-emerald-600">{photoMsg}</p>}
 
-            {wo.videoPath && (
-              <div className="rounded-lg border border-border p-2">
-                <p className="mb-1 text-xs font-medium text-muted-foreground">วิดีโอจุดชำรุด (จากใบแจ้งซ่อม)</p>
-                <video
-                  src={assetUrl(wo.videoPath)}
-                  controls
-                  preload="metadata"
-                  playsInline
-                  className="max-h-72 w-full rounded bg-black"
-                />
-              </div>
-            )}
+            <RepairMediaGallery
+              beforePaths={wo.beforeImg}
+              afterPaths={wo.afterImg}
+              videoPath={wo.videoPath}
+              attachmentPaths={wo.attachmentPath}
+              beforeLabel="ก่อนซ่อม"
+              afterLabel="หลังซ่อม"
+              emptyText={
+                hasAttachmentGrid
+                  ? undefined
+                  : "ยังไม่มีหลักฐานภาพถ่าย — กด “แนบรูปหลักฐาน” เพื่อถ่าย/เลือกภาพของงานครั้งนี้"
+              }
+            />
 
-            {wo.attachmentPath && (
-              <div className="flex items-center justify-between gap-3 rounded-lg border border-border p-3">
-                <div className="flex items-center gap-2 min-w-0">
-                  <FileDown className="h-4 w-4 shrink-0" />
-                  <span className="truncate text-xs font-medium">ไฟล์เอกสารแนบ (จากใบแจ้งซ่อม)</span>
-                </div>
-                <a
-                  href={assetUrl(wo.attachmentPath)}
-                  download
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-input bg-background px-3 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  ดาวน์โหลดไฟล์
-                </a>
-              </div>
-            )}
-
-            {(localAtts.length > 0 || serverAtts.length > 0) ? (
+            {hasAttachmentGrid && (
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
-                {localAtts.filter((a) => a.status === "pending").map((a) => (
+                {pendingLocalAtts.map((a) => (
                   <div key={a.id} className="relative rounded-lg border border-dashed border-amber-400/60 bg-amber-400/5 p-1">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img decoding="async" src={a.data} alt={a.file_name} width={160} height={80} className="cmms-img-thumb" />
@@ -1516,9 +1554,8 @@ export default function RepairViewDetailsPage() {
                   </div>
                 ))}
               </div>
-            ) : (
-              <p className="text-xs text-muted-foreground">ยังไม่มีหลักฐานภาพถ่าย — กด “แนบรูปหลักฐาน” เพื่อถ่าย/เลือกภาพของงานครั้งนี้</p>
             )}
+
           </CardContent>
         </Card>
 
@@ -1662,9 +1699,7 @@ export default function RepairViewDetailsPage() {
             createdDate: wo.createdDate,
             rootCause: wo.rootCause,
             solution: wo.solution,
-            costParts: wo.costParts,
-            costLabor: wo.costLabor,
-            costOutsource: wo.costOutsource || 0,
+            costBreakdown,
             downtimeMinutes: wo.downtimeMinutes,
             contaminateChecking: wo.contaminateChecking,
             outsourceBy: wo.outsourceBy,
@@ -1696,9 +1731,9 @@ export default function RepairViewDetailsPage() {
         className="max-w-3xl"
       >
         <div className="flex items-start justify-between gap-3 border-b border-border px-6 pb-4 pt-5">
-          <h2 className="text-base font-semibold">
+          <AnimatedDialog.Title className="text-base font-semibold">
             ดูตัวอย่าง PDF — {wo.workOrderNo}
-          </h2>
+          </AnimatedDialog.Title>
         </div>
         <div className="p-4 space-y-4">
           {previewUrl && (

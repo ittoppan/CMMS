@@ -26,16 +26,20 @@ import { PageHeader } from "@/components/layout";
 import SuccessDialog from "@/components/SuccessDialog";
 import SagePartAddModal from "@/components/spare/SagePartAddModal";
 import { EmployeeAvatar } from "@/components/ui/employee-avatar";
-import { assetUrl } from "@/lib/utils";
+import RepairMediaGallery from "@/components/repair/RepairMediaGallery";
+import { assetUrl, normalizeAssignee } from "@/lib/utils";
+import {
+  COST_COMPONENT_LABELS,
+  costAvailabilityLabel,
+  costLaborLabel,
+  fetchRepairCostBreakdown,
+  type CostWorkOrderBreakdown,
+} from "@/lib/cost";
 import { useInlineValidation } from "@/lib/use-inline-validation";
 import { SignatureField } from "@/components/ui/signature-field";
 
 function splitPaths(value: string | null | undefined): string[] {
   return (value ?? "").split("|").map((path) => path.trim()).filter(Boolean);
-}
-
-function isVideoPath(path: string): boolean {
-  return /^data:video\//i.test(path) || /\.(mp4|m4v|mov|ogv|webm)(?:[?#].*)?$/i.test(path);
 }
 
 /* ============================================================
@@ -49,7 +53,6 @@ function isVideoPath(path: string): boolean {
    - Spare Parts (อะไหล่ที่เปลี่ยน)
    - Start/Finish Date/Time
    - Downtime
-   - Cost
    - After Image (รูปหลังซ่อม)
    ============================================================ */
 
@@ -81,9 +84,7 @@ interface RepairData {
   downtime_start: string;
   downtime_end: string;
   downtime_minutes: number;
-  cost_parts: number;
-  cost_labor: number;
-  cost_outsource: number;
+  cost_breakdown?: CostWorkOrderBreakdown | null;
   before_image_path: string | null;
   after_image_path: string | null;
   actual_start_at: string;
@@ -121,9 +122,6 @@ function EditWorkOrderContent() {
   const [downtimeStart, setDowntimeStart] = useState("");
   const [downtimeEnd, setDowntimeEnd] = useState("");
   const [downtimeMinutes, setDowntimeMinutes] = useState(0);
-  const [costParts, setCostParts] = useState(0);
-  const [costLabor, setCostLabor] = useState(0);
-  const [costOutsource, setCostOutsource] = useState(0);
   const [afterImages, setAfterImages] = useState<string[]>([]);
   const [spareModalOpen, setSpareModalOpen] = useState(false);
   const [partRows, setPartRows] = useState<any[]>([]);
@@ -179,9 +177,6 @@ function EditWorkOrderContent() {
           setDowntimeStart(json.downtime_start || "");
           setDowntimeEnd(json.downtime_end || "");
           setDowntimeMinutes(json.downtime_minutes || 0);
-          setCostParts(Number(json.cost_parts) || 0);
-          setCostLabor(Number(json.cost_labor) || 0);
-          setCostOutsource(Number(json.cost_outsource) || 0);
           setActualStartAt(json.actual_start_at || "");
           setCompletedAt(json.completed_at || "");
           setReceiverName(json.receiver_name || "");
@@ -246,6 +241,12 @@ function EditWorkOrderContent() {
     }
   };
 
+  const refreshCostBreakdown = async () => {
+    if (!woId) return;
+    const breakdown = await fetchRepairCostBreakdown(woId);
+    if (breakdown) setWoData((prev) => (prev ? { ...prev, cost_breakdown: breakdown } : prev));
+  };
+
   const addAfterImages = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
     const next = [...afterImages];
@@ -291,12 +292,10 @@ function EditWorkOrderContent() {
         status,
         priority,
         contaminate_checking: contaminateChecking,
-        outsource_by: outsourceBy || null,
+        outsource_by: outsourceBy.trim(),
         downtime_minutes: downtimeMinutes || null,
-        cost_parts: costParts || 0,
-        cost_labor: costLabor || 0,
-        cost_outsource: costOutsource || 0,
         after_image_path: afterImages.length > 0 ? afterImages.join("|") : null,
+        cost_parts: costBreakdown?.parts?.total ?? null,
       };
       if (receiverName) payload.receiver_name = receiverName;
       if (receiverSignature) payload.receiver_signature_path = receiverSignature;
@@ -332,21 +331,25 @@ function EditWorkOrderContent() {
     );
   }
 
-  const assigneeName = woData?.assigned_name?.trim() || "";
+  const assigneeName = normalizeAssignee(woData?.assigned_name);
   const assigneePhoto = woData?.assigned_avatar || woData?.assigned_avatar_legacy || null;
-  const beforeImages = splitPaths(woData?.before_image_path);
-  const attachments = splitPaths(woData?.attachment_path);
-  const rawVideoPath = woData?.video_path?.trim() || "";
-  const videoSrc = isVideoPath(rawVideoPath) ? rawVideoPath : "";
-  const hasBeforeEvidence = beforeImages.length > 0 || attachments.length > 0 || !!videoSrc;
-
+  const costBreakdown = woData?.cost_breakdown ?? null;
+  const costComponents = costBreakdown
+    ? [
+        { key: "parts", label: COST_COMPONENT_LABELS.parts, value: costBreakdown.parts.total, available: costBreakdown.parts.available },
+        { key: "labor", label: costLaborLabel(costBreakdown.labor.base), value: costBreakdown.labor.value, available: costBreakdown.labor.available },
+        { key: "external", label: COST_COMPONENT_LABELS.external, value: costBreakdown.external.value, available: costBreakdown.external.available },
+      ]
+    : [];
+  const costIncomplete = costComponents.some((component) => !component.available);
+  const fmtBaht = (value?: number) => (value === undefined ? "—" : `${value.toLocaleString()} บาท`);
   return (
     <>
       <PageHeader
         breadcrumbs={[{ label: "หน้าแรก", href: "/dashboard" }, { label: "งานซ่อม", href: "/repair" }, { label: "บันทึกข้อมูลซ่อม" }]}
         eyebrow={<p className="cmms-eyebrow">REPAIR ORDER · CMMS-TOPPAN</p>}
         title={woData?.work_order_no ? `${woData.work_order_no} — ${woData.asset_name || woData.asset_code || ""}` : `WO-${woId}`}
-        description="กรอกข้อมูลสาเหตุ ผลการซ่อม เวลาหยุดเครื่อง และค่าใช้จ่ายในการซ่อม"
+        description="กรอกข้อมูลสาเหตุ ผลการซ่อม เวลาหยุดเครื่อง และดูสรุปค่าใช้จ่ายในการซ่อม"
       />
       <div className="max-w-4xl space-y-6">
       {loadingData ? (
@@ -381,6 +384,22 @@ function EditWorkOrderContent() {
                 <InfoRow label="Lot No." value={woData?.product_lot_no || "-"} />
               </div>
 
+              {/* หลักฐานจากผู้แจ้ง (อ่านอย่างเดียว) — ใช้ gallery กลาง ไม่ซ้ำกับ uploader รูปหลังซ่อมด้านล่าง */}
+              <div className="mt-4">
+                <RepairMediaGallery
+                  beforePaths={woData?.before_image_path}
+                  videoPath={woData?.video_path}
+                  attachmentPaths={woData?.attachment_path}
+                  beforeLabel="ก่อนซ่อม"
+                  afterLabel="หลังซ่อม"
+                  emptyText="ยังไม่มีหลักฐานจากผู้แจ้ง"
+                />
+              </div>
+
+              {/* หมายเหตุ: หลักฐานที่อัปโหลดผ่าน repair_attachment.php (repair_attachments)
+                  ไม่แสดงบนหน้านี้โดยเจตนา — /repair/view คือ evidence hub หลัก
+                  การเพิ่ม gallery บนหน้านี้เป็น feature แยกต่างหาก (ดู docs/UI_MIGRATION.md) */}
+
               {/* ผู้รับผิดชอบ (assigned) + รูป */}
               <div className="mt-4 flex items-center gap-3 rounded-xl border border-border bg-muted/40 p-3">
                 {assigneeName ? (
@@ -400,47 +419,6 @@ function EditWorkOrderContent() {
                 </div>
               </div>
 
-              {/* รูป/วิดีโอที่ผู้แจ้งแจ้งมาก่อนซ่อม */}
-              {hasBeforeEvidence && (
-                <div className="mt-4 space-y-2">
-                  <p className="text-sm font-semibold">หลักฐานก่อนซ่อม (จากผู้แจ้ง)</p>
-                  {beforeImages.length > 0 && (
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-                      {beforeImages.map((path, index) => (
-                        <div key={`before-${index}`} className="group relative aspect-square overflow-hidden rounded-xl border border-border bg-muted">
-                          <img loading="lazy" decoding="async" src={assetUrl(path)} alt={`รูปก่อนซ่อม ${index + 1}`} className="cmms-img-fill" />
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                  {attachments.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
-                      {attachments.map((path, index) => (
-                        <a
-                          key={`attachment-${index}`}
-                          href={assetUrl(path)}
-                          download
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-input bg-background px-3 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
-                        >
-                          <FileText className="h-4 w-4" />
-                          ไฟล์แนบ {index + 1}
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                  {videoSrc && (
-                    <video
-                      controls
-                      preload="metadata"
-                      playsInline
-                      className="max-h-72 w-full rounded-xl border border-border bg-black"
-                      src={assetUrl(videoSrc)}
-                    />
-                  )}
-                </div>
-              )}
             </CardContent>
           </Card>
 
@@ -569,12 +547,12 @@ function EditWorkOrderContent() {
             </CardContent>
           </Card>
 
-          {/* ── ส่วนที่ 3: เวลาและค่าใช้จ่าย ── */}
+          {/* ── ส่วนที่ 3: เวลาหยุดเครื่อง ── */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <Clock className="w-5 h-5 text-sky-600" />
-                <span>เวลาและค่าใช้จ่าย</span>
+                <span>เวลาหยุดเครื่อง</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-5">
@@ -595,30 +573,12 @@ function EditWorkOrderContent() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Input
                   type="number"
                   label="BD. Time (เวลาหยุดเครื่อง — นาที)"
                   value={downtimeMinutes || ""}
                   onChange={(e) => setDowntimeMinutes(Number(e.target.value) || 0)}
-                />
-                <Input
-                  type="number"
-                  label="Cost Parts (ค่าอะไหล่ — บาท)"
-                  value={costParts || ""}
-                  onChange={(e) => setCostParts(Number(e.target.value) || 0)}
-                />
-                <Input
-                  type="number"
-                  label="Cost Labor (ค่าแรง — บาท)"
-                  value={costLabor || ""}
-                  onChange={(e) => setCostLabor(Number(e.target.value) || 0)}
-                />
-                <Input
-                  type="number"
-                  label="Cost Outsource (ค่าจ้างภายนอก — บาท)"
-                  value={costOutsource || ""}
-                  onChange={(e) => setCostOutsource(Number(e.target.value) || 0)}
                 />
               </div>
             </CardContent>
@@ -718,41 +678,47 @@ function EditWorkOrderContent() {
                       </div>
                     </div>
                   ))}
-                  <div className="flex items-center justify-between border-t border-border pt-2 text-sm font-semibold">
-                    <span>รวมค่าอะไหล่</span>
-                    <span>{partRows.reduce((a, r) => a + r.quantity_used * r.unit_price, 0).toLocaleString()} บาท</span>
-                  </div>
                 </div>
               )}
             </CardContent>
           </Card>
 
-          {/* ── สรุปค่าใช้จ่ายสุดท้าย ── */}
+          {/* ── สรุปค่าใช้จ่าย (อ่านอย่างเดียว) ── */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <Clock className="w-5 h-5 text-sky-600" />
-                <span>สรุปค่าใช้จ่ายสุดท้าย</span>
+                <span>สรุปค่าใช้จ่าย</span>
+                <span className="text-xs font-normal text-muted-foreground">(อ่านอย่างเดียว)</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
-              <div className="flex items-center justify-between">
-                <span>ค่าอะไหล่</span>
-                <span className="tabular-nums">{Number(costParts || 0).toLocaleString()} บาท</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span>ค่าแรง</span>
-                <span className="tabular-nums">{Number(costLabor || 0).toLocaleString()} บาท</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span>ค่าจ้างภายนอก</span>
-                <span className="tabular-nums">{Number(costOutsource || 0).toLocaleString()} บาท</span>
-              </div>
-              <div className="flex items-center justify-between border-t border-border pt-2 font-semibold">
-                <span>รวมทั้งสิ้น</span>
-                <span className="tabular-nums">{(Number(costParts || 0) + Number(costLabor || 0) + Number(costOutsource || 0)).toLocaleString()} บาท</span>
-              </div>
-              <p className="text-xs text-muted-foreground">* Downtime {downtimeMinutes || 0} นาที</p>
+              {costBreakdown ? (
+                <>
+                  {costComponents.map((component) => (
+                    <div key={component.key} className="flex items-center justify-between gap-3">
+                      <span>{component.label}</span>
+                      <span className="tabular-nums text-right">
+                        {fmtBaht(component.value)}
+                        {!component.available && (
+                          <span className="ml-2 text-xs font-medium text-[var(--cmms-warning)]">
+                            {costAvailabilityLabel(false)}
+                          </span>
+                        )}
+                      </span>
+                    </div>
+                  ))}
+                  <div className="flex items-center justify-between border-t border-border pt-2 font-semibold">
+                    <span>{COST_COMPONENT_LABELS.total}</span>
+                    <span className="tabular-nums">{fmtBaht(costBreakdown.total)}</span>
+                  </div>
+                  {costIncomplete && (
+                    <p className="text-xs text-[var(--cmms-warning)]">ข้อมูลต้นทุนบางส่วนยังไม่ครบถ้วน</p>
+                  )}
+                </>
+              ) : (
+                <p className="text-sm text-muted-foreground">ยังไม่มีข้อมูลต้นทุนจากระบบกลาง</p>
+              )}
             </CardContent>
           </Card>
 
@@ -830,7 +796,11 @@ function EditWorkOrderContent() {
         onClose={() => setSpareModalOpen(false)}
         workOrderId={woData?.id ?? (woId ? Number(woId) : null)}
         woNumber={woData?.work_order_no}
-        onAdded={() => { void loadParts(); setPartsMsg({ kind: "ok", text: "เพิ่มอะไหล่แล้ว" }); }}
+        onAdded={() => {
+          void loadParts();
+          void refreshCostBreakdown();
+          setPartsMsg({ kind: "ok", text: "เพิ่มอะไหล่แล้ว" });
+        }}
       />
     </>
   );

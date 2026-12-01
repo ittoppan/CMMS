@@ -5,7 +5,7 @@ import { DetailHeader } from "@/components/layout";
 import { useState, useEffect, useCallback } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import AndonLamp from "@/components/AndonLamp";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -21,12 +21,13 @@ import {
 } from "lucide-react";
 import {
   CostSummary, CostTrendRow, CostTypeItem, DeptRow, AssetCostRow, PartCostRow,
-  CostFiltersOptions, CostFilterParam,
+  CostFiltersOptions, CostFilterParam, CostWorkOrderDetail,
   ForecastResponse, DataQualityResponse,
   MAINTENANCE_TYPE_LABELS,
+  COST_COMPONENT_LABELS, COST_AVAILABILITY_LABELS, costLaborLabel, costAvailabilityLabel,
   fetchCostSummary, fetchCostTrend, fetchCostByType, fetchCostByDepartment, fetchCostByAsset,
   fetchHighAssets, fetchCostParts, fetchRepeatParts, fetchPm, fetchBreakdown, fetchEmergency,
-  fetchForecast, fetchDataQuality, fetchCostFilters, fmtMoney, fmtMoneyShort,
+  fetchForecast, fetchDataQuality, fetchCostFilters, fetchCostWorkOrder, fmtMoney, fmtMoneyShort,
 } from "@/lib/cost";
 
 type Filters = Required<Omit<CostFilterParam, "range_start" | "range_end">>;
@@ -41,18 +42,6 @@ const DEFAULT_FILTERS: Filters = {
   status: "",
   maintenance_type: "",
 };
-
-interface WoBreakdown {
-  work_order_no: string;
-  asset: { code: string; name: string };
-  maintenance_type: string;
-  parts: { lines: any[]; total: number; available: boolean };
-  labor: { value: number; available: boolean; base: string };
-  external: { value: number; available: boolean; outsource_by: string };
-  other: { value: number; available: boolean };
-  total: number;
-  unavailable_components: string[];
-}
 
 const PERCENT_COLORS = ["var(--cmms-primary)", "var(--cmms-success)", "var(--cmms-warning)", "var(--cmms-danger)", "var(--cmms-accent)", "var(--cmms-info)"];
 
@@ -90,7 +79,7 @@ export default function CostPage() {
   const [forecast, setForecast] = useState<ForecastResponse | null>(null);
   const [dq, setDq] = useState<DataQualityResponse | null>(null);
   const [woQuery, setWoQuery] = useState("");
-  const [woDetail, setWoDetail] = useState<WoBreakdown | null>(null);
+  const [woDetail, setWoDetail] = useState<CostWorkOrderDetail | null>(null);
   const [woErr, setWoErr] = useState("");
   const [woBusy, setWoBusy] = useState(false);
 
@@ -150,12 +139,10 @@ export default function CostPage() {
     setWoErr("");
     setWoDetail(null);
     try {
-      const r = await fetch(`/api/v1/cost.php?action=work-order&id=${id}`, { credentials: "include" });
-      const j = await r.json();
-      if (j?.error) setWoErr(j.error);
-      else setWoDetail(j.work_order);
-    } catch {
-      setWoErr("ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง");
+      const { work_order } = await fetchCostWorkOrder(id);
+      setWoDetail(work_order);
+    } catch (e) {
+      setWoErr(e instanceof Error && e.message ? e.message : "ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง");
     } finally {
       setWoBusy(false);
     }
@@ -246,7 +233,7 @@ export default function CostPage() {
               {(
                 [
                   { label: "ค่าแรง", value: fmtMoneyShort(summary.labor), detail: `${summary.availability.labor.wos_from_time} ใบจากเวลา · ${summary.availability.labor.wos_from_recorded} ใบบันทึกตรง`, icon: <Clock size={18} aria-hidden="true" />, tone: "blue" },
-                  { label: "ส่วนประกอบ (อะไหล่)", value: fmtMoneyShort(summary.parts), detail: `อะไหล่จริง ${fmtMoneyShort(summary.parts_from_spare_usage)} · คู่มือ ${fmtMoneyShort(summary.parts_from_manual_record)}`, icon: <Package size={18} aria-hidden="true" />, tone: "cyan" },
+                  { label: "ส่วนประกอบ (อะไหล่)", value: fmtMoneyShort(summary.parts), icon: <Package size={18} aria-hidden="true" />, tone: "cyan" },
                   { label: "ค่าจ้างภายนอก", value: fmtMoneyShort(summary.external), detail: "จากใบสั่งซ่อม (wo_response)", icon: <Wrench size={18} aria-hidden="true" />, tone: "amber" },
                   { label: "ค่าใช้จ่ายอื่น", value: "ไม่นับ", detail: "ยังไม่มีช่องบันทึก — Not Available", icon: <Wallet size={18} aria-hidden="true" />, tone: "grey" },
                   { label: "รวมทั้งสิ้น", value: fmtMoneyShort(summary.total), detail: `เฉลี่ย ${fmtMoney(summary.avg_per_wo, symbol)} / ใบ`, icon: <CircleDollarSign size={18} aria-hidden="true" />, tone: "red" },
@@ -291,6 +278,7 @@ export default function CostPage() {
               <TabsTrigger value="wo">ตรวจสอบใบสั่งซ่อม</TabsTrigger>
             </TabsList>
 
+            <TabsContent value="summary" className="mt-0">
             {/* ภาพรวม */}
             {activeTab === "summary" && (
               <div className="space-y-4">
@@ -389,7 +377,9 @@ export default function CostPage() {
                 </div>
               </div>
             )}
+            </TabsContent>
 
+            <TabsContent value="trend" className="mt-0">
             {/* แนวโน้ม */}
             {activeTab === "trend" && (
               <Card>
@@ -413,7 +403,9 @@ export default function CostPage() {
                 </CardContent>
               </Card>
             )}
+            </TabsContent>
 
+            <TabsContent value="pm" className="mt-0">
             {/* PM */}
             {activeTab === "pm" && (
               <div className="grid gap-4 lg:grid-cols-3">
@@ -459,7 +451,9 @@ export default function CostPage() {
                 </Card>
               </div>
             )}
+            </TabsContent>
 
+            <TabsContent value="breakdown" className="mt-0">
             {/* งานเสีย */}
             {activeTab === "breakdown" && (
               <div className="space-y-4">
@@ -493,7 +487,9 @@ export default function CostPage() {
                 </Card>
               </div>
             )}
+            </TabsContent>
 
+            <TabsContent value="parts" className="mt-0">
             {/* อะไหล่ */}
             {activeTab === "parts" && (
               <div className="grid gap-4 lg:grid-cols-2">
@@ -542,7 +538,9 @@ export default function CostPage() {
                 </Card>
               </div>
             )}
+            </TabsContent>
 
+            <TabsContent value="high" className="mt-0">
             {/* เครื่องต้นทุนสูง */}
             {activeTab === "high" && (
               <Card>
@@ -567,7 +565,9 @@ export default function CostPage() {
                 </CardContent>
               </Card>
             )}
+            </TabsContent>
 
+            <TabsContent value="forecast" className="mt-0">
             {/* พยากรณ์ */}
             {activeTab === "forecast" && forecast && (
               <div className="space-y-4">
@@ -580,7 +580,9 @@ export default function CostPage() {
                 <Alert variant="info" title="วิธีคำนวณ" description="พยากรณ์อิงข้อมูลจริงรายเดือนเฉลี่ยเท่านั้น (ไม่ใช่เส้นแนวโน้ม) — ตัวเลขเหมาะต่อการเตรียมงบประมาณ ไม่ใช่การคาดเดาแม่นยำ" />
               </div>
             )}
+            </TabsContent>
 
+            <TabsContent value="wo" className="mt-0">
             {/* ตรวจสอบใบสั่งซ่อม */}
             {activeTab === "wo" && (
               <Card>
@@ -610,23 +612,23 @@ export default function CostPage() {
                           <OsTHead><OsRow><OsHeadCell>คอมโพเนนต์</OsHeadCell><OsHeadCell right>ค่าใช้จ่าย</OsHeadCell><OsHeadCell>สถานะ</OsHeadCell></OsRow></OsTHead>
                           <OsTBody>
                             {[
-                              { name: "อะไหล่ (จากอะไหล่ที่เบิก)", value: woDetail.parts.total, available: woDetail.parts.available },
-                              { name: `ค่าแรง (${woDetail.labor.base === "recorded" ? "บันทึกตรง" : "เวลา × อัตรา"})`, value: woDetail.labor.value, available: woDetail.labor.available },
-                              { name: "ค่าจ้างภายนอก", value: woDetail.external.value, available: woDetail.external.available },
-                              { name: "ค่าใช้จ่ายอื่น", value: woDetail.other.value, available: woDetail.other.available },
+                              { name: COST_COMPONENT_LABELS.parts, value: woDetail.parts.total, available: woDetail.parts.available },
+                              { name: costLaborLabel(woDetail.labor.base), value: woDetail.labor.value, available: woDetail.labor.available },
+                              { name: COST_COMPONENT_LABELS.external, value: woDetail.external.value, available: woDetail.external.available },
+                              { name: COST_COMPONENT_LABELS.other, value: woDetail.other.value, available: woDetail.other.available },
                             ].map((c) => (
                               <OsRow key={c.name}>
                                 <OsCell>{c.name}</OsCell>
                                 <OsCell right className="font-semibold tabular-nums">{fmtMoney(c.value, symbol)}</OsCell>
                                 <OsCell>
-                                  {c.available ? <span className="inline-flex items-center gap-1.5"><AndonLamp status="ok" size="sm" />แสดงค่าได้</span> : <span className="inline-flex items-center gap-1.5"><AndonLamp status="warn" size="sm" />Not Available</span>}
+                                  {c.available ? <span className="inline-flex items-center gap-1.5"><AndonLamp status="ok" size="sm" decorative />{costAvailabilityLabel(true)}</span> : <span className="inline-flex items-center gap-1.5"><AndonLamp status="warn" size="sm" decorative />{costAvailabilityLabel(false)}</span>}
                                 </OsCell>
                               </OsRow>
                             ))}
                             <OsRow>
-                              <OsCell className="font-semibold">รวมทั้งสิ้น</OsCell>
+                              <OsCell className="font-semibold">{COST_COMPONENT_LABELS.total}</OsCell>
                               <OsCell right className="font-bold tabular-nums">{fmtMoney(woDetail.total, symbol)}</OsCell>
-                              <OsCell>{(woDetail.unavailable_components ?? []).length === 0 ? <span className="inline-flex items-center gap-1.5"><AndonLamp status="ok" size="sm" />ครบถ้วน</span> : <span className="inline-flex items-center gap-1.5"><AndonLamp status="warn" size="sm" />ไม่ครบถ้วน</span>}</OsCell>
+                              <OsCell>{(woDetail.unavailable_components ?? []).length === 0 ? <span className="inline-flex items-center gap-1.5"><AndonLamp status="ok" size="sm" decorative />{COST_AVAILABILITY_LABELS.complete}</span> : <span className="inline-flex items-center gap-1.5"><AndonLamp status="warn" size="sm" decorative />{COST_AVAILABILITY_LABELS.incomplete}</span>}</OsCell>
                             </OsRow>
                           </OsTBody>
                         </OsTable>
@@ -636,12 +638,12 @@ export default function CostPage() {
                           <OsTable>
                             <OsTHead><OsRow><OsHeadCell>รายการอะไหล่</OsHeadCell><OsHeadCell right>จำนวน</OsHeadCell><OsHeadCell right>ราคา/หน่วย</OsHeadCell><OsHeadCell right>รวม</OsHeadCell></OsRow></OsTHead>
                             <OsTBody>
-                              {(woDetail.parts.lines ?? []).map((l: any) => (
+                              {(woDetail.parts.lines ?? []).map((l) => (
                                 <OsRow key={l.id}>
                                   <OsCell><span className="font-medium">{l.description}</span><span className="block text-xs" style={{ color: "var(--cmms-text-muted)" }}>{l.item_code}</span></OsCell>
                                   <OsCell right className="tabular-nums">{l.qty} {l.unit}</OsCell>
                                   <OsCell right className="tabular-nums">{l.cost_missing ? "ไม่ระบุ" : fmtMoney(l.unit_price, symbol)}</OsCell>
-                                  <OsCell right className="tabular-nums">{l.cost_missing ? <span className="inline-flex items-center gap-1.5"><AndonLamp status="warn" size="sm" />ไม่มีราคา</span> : fmtMoney(l.cost, symbol)}</OsCell>
+                                  <OsCell right className="tabular-nums">{l.cost_missing ? <span className="inline-flex items-center gap-1.5"><AndonLamp status="warn" size="sm" decorative />ไม่มีราคา</span> : fmtMoney(l.cost, symbol)}</OsCell>
                                 </OsRow>
                               ))}
                             </OsTBody>
@@ -656,6 +658,7 @@ export default function CostPage() {
                 </CardContent>
               </Card>
             )}
+            </TabsContent>
           </Tabs>
         </>
       )}

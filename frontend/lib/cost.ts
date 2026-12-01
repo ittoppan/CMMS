@@ -12,14 +12,96 @@ export interface CostAvailability {
   [k: string]: unknown;
 }
 
+export interface CostPartLine {
+  id: number;
+  spare_part_id: number | null;
+  item_code: string;
+  description: string;
+  unit: string;
+  qty: number;
+  unit_price: number;
+  cost: number;
+  cost_missing: boolean;
+  created_at: string;
+}
+
+/** breakdown ต้นทุนของใบงาน (canonical — ใช้ร่วมกับ repair detail และ /cost) */
+export interface CostWorkOrderBreakdown {
+  parts: {
+    lines: CostPartLine[];
+    total: number;
+    lines_count: number;
+    missing_price_lines: number;
+    available: boolean;
+  };
+  labor: {
+    value: number;
+    available: boolean;
+    reason: string[];
+    base: string;
+  };
+  external: {
+    value: number;
+    available: boolean;
+    reason: string[];
+    outsource_by: string;
+  };
+  other: {
+    value: number;
+    available: boolean;
+    reason: string[];
+  };
+  total: number;
+  unavailable_components: string[];
+  unavailable: boolean;
+}
+
+/** ผลลัพธ์เต็มของ /api/v1/cost.php?action=work-order */
+export interface CostWorkOrderDetail extends CostWorkOrderBreakdown {
+  repair_id: number;
+  work_order_no: string;
+  asset: { id: number | null; code: string; name: string };
+  department: { id: number | null; name: string };
+  maintenance_type: string;
+  is_breakdown: boolean;
+  status: string;
+  created_at: string;
+  completed_at: string | null;
+  downtime_minutes: number;
+  repair_time_minutes: number;
+  config: { labor_rate: number; labor_enabled: boolean; currency_symbol: string };
+}
+
+export const COST_COMPONENT_LABELS = {
+  parts: "อะไหล่ (จากอะไหล่ที่เบิก)",
+  labor: "ค่าแรง",
+  external: "ค่าจ้างภายนอก",
+  other: "ค่าใช้จ่ายอื่น",
+  total: "รวมทั้งสิ้น",
+} as const;
+
+export const COST_AVAILABILITY_LABELS = {
+  available: "แสดงค่าได้",
+  unavailable: "Not Available",
+  complete: "ครบถ้วน",
+  incomplete: "ไม่ครบถ้วน",
+} as const;
+
+export function costLaborLabel(base: string | null | undefined): string {
+  const source = base === "recorded" ? "บันทึกตรง" : base === "minutes" ? "เวลา × อัตรา" : "ยังไม่มีข้อมูล";
+  return `${COST_COMPONENT_LABELS.labor} (${source})`;
+}
+
+export function costAvailabilityLabel(available: boolean): string {
+  return available ? COST_AVAILABILITY_LABELS.available : COST_AVAILABILITY_LABELS.unavailable;
+}
+
 export interface CostSummary {
   currency: string;
   wo_count: number;
   wo_completed: number;
   wo_with_cost: number;
   parts: number;
-  parts_from_spare_usage: number;
-  parts_from_manual_record: number;
   labor: number;
   external: number;
   other: number;
@@ -209,6 +291,29 @@ function costApi<T>(action: string, p: object = {}): Promise<T> {
 
 export const fetchCostSummary = (p: CostFilterParam = {}) =>
   costApi<{ summary: CostSummary; range: { start: string; end: string } | null }>("summary", p);
+
+export const fetchCostWorkOrder = (id: number | string) =>
+  costApi<{ work_order: CostWorkOrderDetail }>("work-order", { id: String(id) });
+
+/**
+ * ดึง canonical breakdown ที่ฝังมากับ repair detail — ใช้กับหน้า repair ที่ผู้ใช้
+ * อาจไม่มีสิทธิ์ดู /cost โดยตรง จึงไม่เรียก cost.php ซ้ำ
+ */
+export async function fetchRepairCostBreakdown(
+  repairId: number | string
+): Promise<CostWorkOrderBreakdown | null> {
+  try {
+    const res = await fetch(`/api/v1/repair.php?id=${encodeURIComponent(String(repairId))}&_=${Date.now()}`, {
+      cache: "no-store",
+      credentials: "include",
+    });
+    if (!res.ok) return null;
+    const row = await res.json();
+    return row?.cost_breakdown ?? null;
+  } catch {
+    return null;
+  }
+}
 
 export const fetchCostTrend = (p: CostFilterParam = {}) =>
   costApi<{ trend: CostTrendRow[] }>("trend", p);

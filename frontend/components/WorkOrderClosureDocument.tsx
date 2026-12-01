@@ -1,5 +1,13 @@
 "use client";
 
+import {
+  COST_COMPONENT_LABELS,
+  COST_AVAILABILITY_LABELS,
+  costAvailabilityLabel,
+  costLaborLabel,
+  type CostWorkOrderBreakdown,
+} from "@/lib/cost";
+
 export interface WorkOrderDocData {
   id: number;
   workOrderNo: string;
@@ -17,9 +25,7 @@ export interface WorkOrderDocData {
   createdDate: string;
   rootCause: string;
   solution: string;
-  costParts: number;
-  costLabor: number;
-  costOutsource: number;
+  costBreakdown?: CostWorkOrderBreakdown | null;
   downtimeMinutes: number;
   contaminateChecking?: string;
   outsourceBy?: string;
@@ -48,11 +54,12 @@ const priorityLabels: Record<string, string> = {
 export default function WorkOrderClosureDocument({ wo }: { wo: WorkOrderDocData }) {
   const status = String(wo.status || "").toLowerCase();
   const priority = String(wo.priority || "").toLowerCase();
-  const total = (wo.costParts || 0) + (wo.costLabor || 0) + (wo.costOutsource || 0);
   const partsTotal = (wo.parts || []).reduce(
     (s, p) => s + (Number(p.quantity_used) || 0) * (Number(p.unit_price) || 0),
     0
   );
+  const cb = wo.costBreakdown;
+  const fmtCost = (value?: number) => (value === undefined ? "—" : `฿${value.toLocaleString()}`);
 
   const statusBg =
     status === "completed" || status === "closed" || status === "resolved" ? "#DCFCE7"
@@ -196,10 +203,29 @@ export default function WorkOrderClosureDocument({ wo }: { wo: WorkOrderDocData 
           </div>
         </div>
         <div style={{ display: "flex", gap: 18, marginTop: 10, paddingTop: 10, borderTop: "1px solid #94A3B8", flexWrap: "wrap" }}>
-          <div style={{ fontSize: 13 }}>ค่าอะไหล่: <b>฿{(wo.costParts || 0).toLocaleString()}</b></div>
-          <div style={{ fontSize: 13 }}>ค่าแรง: <b>฿{(wo.costLabor || 0).toLocaleString()}</b></div>
-          {wo.costOutsource > 0 && <div style={{ fontSize: 13 }}>จ้างภายนอก: <b>฿{(wo.costOutsource || 0).toLocaleString()}</b></div>}
-          <div style={{ fontSize: 13, fontWeight: 800, color: "#2563EB" }}>รวมค่าใช้จ่าย: ฿{total.toLocaleString()}</div>
+          <div style={{ fontSize: 13 }}>
+            {COST_COMPONENT_LABELS.parts}: <b>{fmtCost(cb?.parts.total)}</b>
+            {cb && !cb.parts.available && <span style={{ color: "#B45309", fontWeight: 600 }}> · {costAvailabilityLabel(false)}</span>}
+          </div>
+          <div style={{ fontSize: 13 }}>
+            {cb ? costLaborLabel(cb.labor.base) : COST_COMPONENT_LABELS.labor}: <b>{fmtCost(cb?.labor.value)}</b>
+            {cb && !cb.labor.available && <span style={{ color: "#B45309", fontWeight: 600 }}> · {costAvailabilityLabel(false)}</span>}
+          </div>
+          {cb && (
+            <div style={{ fontSize: 13 }}>
+              {COST_COMPONENT_LABELS.external}: <b>{fmtCost(cb.external.value)}</b>
+              {!cb.external.available && <span style={{ color: "#B45309", fontWeight: 600 }}> · {costAvailabilityLabel(false)}</span>}
+            </div>
+          )}
+          {cb && (
+            <div style={{ fontSize: 13 }}>
+              {COST_COMPONENT_LABELS.other}: <b>{fmtCost(cb.other.value)}</b>
+              <span style={{ color: "#B45309", fontWeight: 600 }}> · {COST_AVAILABILITY_LABELS.unavailable}</span>
+            </div>
+          )}
+          <div style={{ fontSize: 13, fontWeight: 800, color: "#2563EB" }}>
+            {COST_COMPONENT_LABELS.total}: {fmtCost(cb?.total)}
+          </div>
         </div>
       </div>
 
@@ -227,7 +253,7 @@ export default function WorkOrderClosureDocument({ wo }: { wo: WorkOrderDocData 
           <div style={{ fontSize: 12, color: "#64748B" }}>OUTSOURCE BY / ผู้รับเหมาภายนอก</div>
           <div style={{ fontWeight: 700, marginTop: 4, color: wo.outsourceBy ? "#D97706" : "#334155" }}>
             {wo.outsourceBy || "—"}
-            {wo.outsourceBy && wo.costOutsource > 0 ? ` · ฿${Number(wo.costOutsource).toLocaleString()}` : ""}
+            {wo.outsourceBy && cb && cb.external.value > 0 ? ` · ฿${cb.external.value.toLocaleString()}` : ""}
           </div>
         </div>
       </div>

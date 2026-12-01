@@ -5,6 +5,7 @@ import { t, statusText } from "@/lib/i18n";
 import { usePageHero } from "@/lib/i18n";
 import { normalizeRepairStatus } from "@/lib/repair-status";
 import AndonLamp from "@/components/AndonLamp";
+import { COST_COMPONENT_LABELS, COST_AVAILABILITY_LABELS, costAvailabilityLabel, type CostWorkOrderBreakdown } from "@/lib/cost";
 import { useRouter } from "next/navigation";
 import { type ColumnDef } from "@tanstack/react-table";
 import { Search, RefreshCw, ClipboardList } from "lucide-react";
@@ -28,9 +29,7 @@ interface HistoryWO extends Record<string, unknown> {
   requestDate: string;
   completedDate: string;
   rootCause: string;
-  costParts: number;
-  costLabor: number;
-  costOutsource: number;
+  cost: CostWorkOrderBreakdown | null;
   downtimeMinutes: number;
   outsourceBy: string;
 }
@@ -86,9 +85,8 @@ export default function RepairHistoryPage() {
             requestDate: row.created_at ? row.created_at.split(" ")[0] : "-",
             completedDate: row.completed_at ? row.completed_at.split(" ")[0] : "-",
             rootCause: row.root_cause || row.resolution || row.solution || row.diagnosis || "",
-            costParts: parseFloat(row.cost_parts) || 0,
-            costLabor: parseFloat(row.cost_labor) || 0,
-            costOutsource: parseFloat(row.cost_outsource) || 0,
+            // ใช้ canonical breakdown เดียวกับ /cost (ไม่บวก cost_parts/cost_labor/cost_outsource เอง)
+            cost: row.cost_breakdown ?? null,
             downtimeMinutes: parseInt(row.downtime_minutes) || 0,
             outsourceBy: row.outsource_by || "",
           }));
@@ -122,11 +120,29 @@ export default function RepairHistoryPage() {
   // สถิติรวมของประวัติ
   const stats = useMemo(() => {
     const total = workOrders.length;
-    const costParts = workOrders.reduce((s, w) => s + w.costParts, 0);
-    const costLabor = workOrders.reduce((s, w) => s + w.costLabor, 0);
-    const costOutsource = workOrders.reduce((s, w) => s + w.costOutsource, 0);
+    let costParts = 0;
+    let costLabor = 0;
+    let costOutsource = 0;
+    let partsAvailable = true;
+    let laborAvailable = true;
+    let externalAvailable = true;
+    for (const w of workOrders) {
+      const c = w.cost;
+      if (!c) {
+        partsAvailable = false;
+        laborAvailable = false;
+        externalAvailable = false;
+        continue;
+      }
+      costParts += Number(c.parts.total) || 0;
+      costLabor += Number(c.labor.value) || 0;
+      costOutsource += Number(c.external.value) || 0;
+      if (!c.parts.available) partsAvailable = false;
+      if (!c.labor.available) laborAvailable = false;
+      if (!c.external.available) externalAvailable = false;
+    }
     const downtime = workOrders.reduce((s, w) => s + w.downtimeMinutes, 0);
-    return { total, costParts, costLabor, costOutsource, downtime };
+    return { total, costParts, costLabor, costOutsource, partsAvailable, laborAvailable, externalAvailable, downtime };
   }, [workOrders]);
 
   const columns: ColumnDef<UiTableFeatures, HistoryWO>[] = [
@@ -185,11 +201,24 @@ export default function RepairHistoryPage() {
       header: t("tbl.cost"),
       cell: ({ row }: { row: { original: HistoryWO } }) => {
         const item = row.original;
-        const total = item.costParts + item.costLabor + item.costOutsource;
-        return total > 0 ? (
-          <span className="font-semibold">{total.toLocaleString("th-TH", { minimumFractionDigits: 2 })}</span>
-        ) : (
-          <span className="text-[var(--cmms-text-secondary)]">-</span>
+        const cost = item.cost;
+        const total = cost?.total ?? 0;
+        if (!cost) {
+          return <span className="text-[var(--cmms-text-secondary)]">—</span>;
+        }
+        if (total <= 0) {
+          return <span className="text-[var(--cmms-text-secondary)]">-</span>;
+        }
+        const incomplete = !cost.parts.available || !cost.labor.available || !cost.external.available;
+        return (
+          <span className="inline-flex items-center gap-1.5">
+            <span className="font-semibold">{total.toLocaleString("th-TH", { minimumFractionDigits: 2 })}</span>
+            {incomplete && (
+              <span title={COST_AVAILABILITY_LABELS.incomplete}>
+                <AndonLamp status="warn" size="sm" decorative />
+              </span>
+            )}
+          </span>
         );
       },
     },
@@ -210,6 +239,13 @@ export default function RepairHistoryPage() {
       {error && (
         <Alert variant="danger" title="เกิดข้อผิดพลาด" description={error} />
       )}
+      {(!stats.partsAvailable || !stats.laborAvailable || !stats.externalAvailable) && (
+        <Alert
+          variant="warning"
+          title={`ข้อมูลต้นทุนยังไม่ครบถ้วน — บางส่วนแสดงเป็น ${costAvailabilityLabel(false)}`}
+          description="ยอดรวมคำนวณจากค่าที่บันทึกไว้; คอมโพเนนต์ที่ขาดข้อมูลจะแสดงสถานะ Not Available"
+        />
+      )}
 
       {/* Header */}
       <PageHeader
@@ -229,7 +265,7 @@ export default function RepairHistoryPage() {
         <Card className="cmms-kpi-card green">
           <CardContent className="space-y-2">
             <div className="flex items-center gap-2">
-              <AndonLamp status="ok" size="sm" />
+              <AndonLamp status="ok" size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">งานที่เสร็จสิ้น</span>
             </div>
             <div className="cmms-kpi-value">
@@ -241,44 +277,47 @@ export default function RepairHistoryPage() {
         <Card className="cmms-kpi-card blue">
           <CardContent className="space-y-2">
             <div className="flex items-center gap-2">
-              <AndonLamp status="idle" size="sm" />
-              <span className="text-sm text-[var(--cmms-text-secondary)]">ค่าอะไหล่</span>
+              <AndonLamp status={stats.partsAvailable ? "ok" : "warn"} size="sm" decorative />
+              <span className="text-sm text-[var(--cmms-text-secondary)]">{COST_COMPONENT_LABELS.parts}</span>
             </div>
             <div className="cmms-kpi-value">
               {(stats.costParts).toLocaleString("th-TH", { minimumFractionDigits: 2 })}
               <span className="cmms-kpi-unit">บาท</span>
             </div>
+            <div className="text-xs text-[var(--cmms-text-secondary)]">{costAvailabilityLabel(stats.partsAvailable)}</div>
           </CardContent>
         </Card>
         <Card className="cmms-kpi-card cyan">
           <CardContent className="space-y-2">
             <div className="flex items-center gap-2">
-              <AndonLamp status="idle" size="sm" />
-              <span className="text-sm text-[var(--cmms-text-secondary)]">ค่าแรง</span>
+              <AndonLamp status={stats.laborAvailable ? "ok" : "warn"} size="sm" decorative />
+              <span className="text-sm text-[var(--cmms-text-secondary)]">{COST_COMPONENT_LABELS.labor}</span>
             </div>
             <div className="cmms-kpi-value">
               {(stats.costLabor).toLocaleString("th-TH", { minimumFractionDigits: 2 })}
               <span className="cmms-kpi-unit">บาท</span>
             </div>
+            <div className="text-xs text-[var(--cmms-text-secondary)]">{costAvailabilityLabel(stats.laborAvailable)}</div>
           </CardContent>
         </Card>
         <Card className="cmms-kpi-card amber">
           <CardContent className="space-y-2">
             <div className="flex items-center gap-2">
-              <AndonLamp status="warn" size="sm" />
-              <span className="text-sm text-[var(--cmms-text-secondary)]">ค่าจ้างภายนอก</span>
+              <AndonLamp status={stats.externalAvailable ? "ok" : "warn"} size="sm" decorative />
+              <span className="text-sm text-[var(--cmms-text-secondary)]">{COST_COMPONENT_LABELS.external}</span>
             </div>
             <div className="cmms-kpi-value">
               {(stats.costOutsource).toLocaleString("th-TH", { minimumFractionDigits: 2 })}
               <span className="cmms-kpi-unit">บาท</span>
             </div>
+            <div className="text-xs text-[var(--cmms-text-secondary)]">{costAvailabilityLabel(stats.externalAvailable)}</div>
           </CardContent>
         </Card>
         {stats.downtime > 0 && (
           <Card className="cmms-kpi-card red">
             <CardContent className="space-y-2">
               <div className="flex items-center gap-2">
-                <AndonLamp status="down" size="sm" />
+                <AndonLamp status="down" size="sm" decorative />
                 <span className="text-sm text-[var(--cmms-text-secondary)]">เวลาหยุดเครื่องรวม</span>
               </div>
               <div className="cmms-kpi-value">
