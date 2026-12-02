@@ -438,13 +438,17 @@ export default function WorkOrdersPage() {
   // Compute stats
   const stats = useMemo(() => {
     const total = workOrders.length;
+    // งานที่ปิดแล้วแต่ยังขาดรูปหลังซ่อม — เกณฑ์เดียวกับตัวกรอง after_photo=missing
+    const afterPhotoMissing = workOrders.filter(
+      (w) => ["completed", "Completed", "closed", "resolved"].includes(w.status) && (w.afterPhotoCount ?? 0) === 0
+    ).length;
     const open = workOrders.filter(w => ["open", "Open", "pending", "Overdue", "overdue"].includes(w.status)).length;
     const inprog = workOrders.filter(w => ["in_progress", "In Progress", "waiting_parts", "pending_parts"].includes(w.status)).length;
     const done = workOrders.filter(w => ["completed", "Completed", "closed", "resolved"].includes(w.status)).length;
     const overdue = workOrders.filter(w => w.overdue).length;
     const outsourceCount = workOrders.filter(w => !!w.outsourceBy).length;
     const outsourceCost = workOrders.reduce((s, w) => s + (w.costOutsource || 0), 0);
-    return { total, open, inprog, done, overdue, outsourceCount, outsourceCost };
+    return { total, open, inprog, done, overdue, outsourceCount, outsourceCost, afterPhotoMissing };
   }, [workOrders]);
 
   const totalItems = filtered.length;
@@ -990,6 +994,31 @@ export default function WorkOrdersPage() {
               <span className="cmms-kpi-unit">รายการ</span>
             </div>
           </div>
+        </Card>
+        <Card className="p-4">
+          <button
+            type="button"
+            aria-pressed={afterPhotoFilter === "missing"}
+            onClick={() => setFilters({ afterPhotoFilter: afterPhotoFilter === "missing" ? "all" : "missing" })}
+            title={
+              afterPhotoFilter === "missing"
+                ? "ยกเลิกกรองงานที่ยังไม่มีรูปหลังซ่อม"
+                : "กรองเฉพาะงานที่ปิดแล้วแต่ยังไม่มีรูปหลังซ่อม"
+            }
+            className={KPI_TOGGLE_CLASS}
+          >
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm text-muted-foreground">ไม่มีรูปหลังซ่อม</span>
+                <AndonLamp status="warn" size="sm" decorative />
+              </div>
+              <div className="cmms-kpi-value">
+                {stats.afterPhotoMissing}
+                <span className="cmms-kpi-unit">รายการ</span>
+              </div>
+              <p className="text-sm text-muted-foreground">เฉพาะงานที่ปิดแล้ว</p>
+            </div>
+          </button>
         </Card>
         <Card className="p-4">
           <button
