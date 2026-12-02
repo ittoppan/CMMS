@@ -10,6 +10,7 @@ require_once __DIR__ . '/../helpers/assignees.php';
 require_once __DIR__ . '/../helpers/sla.php';
 require_once __DIR__ . '/../helpers/settings.php';
 require_once __DIR__ . '/../helpers/repair_time.php';
+require_once __DIR__ . '/../helpers/repair_photos.php';
 require_once __DIR__ . '/../helpers/cost.php';
 
 class RepairService
@@ -165,6 +166,7 @@ class RepairService
         $stmt->execute($params);
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
         attachWorkTeams($rows, 'repair');
+        attachRepairPhotos($rows);
         if ($rows) {
             $cfg = cost_config($pdo);
             foreach ($rows as &$row) {
