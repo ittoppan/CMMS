@@ -310,6 +310,9 @@ export default function RepairAssignPage() {
     return { total: workOrders.length, unassigned, assigned, inprog };
   }, [workOrders]);
 
+  /** ช่างที่ถูกเลือกเป็นหัวหน้าชุด — ใช้โชว์รูปในช่องเลือก */
+  const selectedTechInfo = technicians.find((tech) => tech.value === selectedTech) || null;
+
   const handleAssignClick = (wo: AssignWO) => {
     setSelectedWo(wo);
     setSelectedTech(wo.assigneeId ? String(wo.assigneeId) : "");
@@ -610,14 +613,27 @@ export default function RepairAssignPage() {
               value={selectedTech || "__none__"}
               onValueChange={(v) => setSelectedTech(v === "__none__" ? "" : v)}
             >
+              {/* รูปช่างแสดงทั้งในช่องที่เลือกแล้ว (div ครอบ เพื่อไม่ให้ line-clamp ของ trigger บีบ flex) และในรายการเลือก */}
               <SelectTrigger id="assign-tech" aria-required="true">
-                <SelectValue placeholder="เลือกหัวหน้าชุด…" />
+                <div className="flex min-w-0 items-center gap-2">
+                  {selectedTechInfo && (
+                    <TechAvatar
+                      name={selectedTechInfo.label.split(" (")[0]}
+                      src={selectedTechInfo.avatar}
+                      size={22}
+                    />
+                  )}
+                  <SelectValue placeholder="เลือกหัวหน้าชุด…" />
+                </div>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="__none__">เลือกหัวหน้าชุด…</SelectItem>
                 {technicians.map((tech) => (
-                  <SelectItem key={tech.value} value={tech.value}>
-                    {tech.label}
+                  <SelectItem key={tech.value} value={tech.value} textValue={tech.label}>
+                    <span className="flex items-center gap-2">
+                      <TechAvatar name={tech.label.split(" (")[0]} src={tech.avatar} size={22} />
+                      <span>{tech.label}</span>
+                    </span>
                   </SelectItem>
                 ))}
               </SelectContent>

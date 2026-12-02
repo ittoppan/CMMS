@@ -194,7 +194,7 @@
 | /(dashboard)/reliability/studies | list | done | PageShell → PageHeader (2026-11-21) |
 | /(dashboard)/reliability/trend | list | done | PageShell → PageHeader (2026-11-21) |
 | /(dashboard)/reliability/weibull | list | done | PageShell → PageHeader (2026-11-21) |
-| /(dashboard)/repair/assign | list | done | ย้าย hero → PageHeader (2026-11-20) |
+| /(dashboard)/repair/assign | list | done | ย้าย hero → PageHeader (2026-11-20) · 2026-12-02 โชว์รูปช่างในช่องเลือก "หัวหน้าชุด" (ทั้งรายการเลือกและค่าที่เลือกแล้ว) |
 | /(dashboard)/repair/create | form | done | ย้าย sr-only eyebrow → PageHeader (2026-11-20) |
 | /(dashboard)/repair/edit | form | done | ย้าย PageShell → PageHeader (2026-11-20) · 2026-11-28 ทำ avatar/สื่อให้ null-safe · แสดงชื่อ/รูปอะไหล่จาก spare_parts + ค่าจ้างภายนอกในสรุปค่าใช้จ่าย · 2026-11-30 ย้ายแกลเลอรีสื่ออ่านอย่างเดียวไปหน้า view เหลือเฉพาะตัวอัปโหลดรูปหลังซ่อม · **repair_attachments (repair_attachment.php) ไม่แสดงบนหน้านี้โดยเจตนา — /repair/view คือ evidence hub หลัก; การเพิ่ม gallery บน edit เป็น feature แยกต่างหาก ไม่ใช่ bug** |
 | /(dashboard)/repair/history | list | done | ย้าย hero → PageHeader (2026-11-20) |
