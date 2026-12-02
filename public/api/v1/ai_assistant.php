@@ -215,6 +215,16 @@ function ai_context_overview(PDO $pdo): array {
         $st->execute();
         $ov['spare_parts'] = $st->fetchAll(PDO::FETCH_ASSOC);
     } catch (Throwable $e) { /* ignore */ }
+    // Module-level counts — ให้ AI เห็นภาพรวมสิ่งที่มีในแต่ละโมดูล
+    foreach ([
+        'maintenance_requests' => 'maintenance_requests',
+        'asset_registry' => 'asset_registry',
+        'pm_am_plans' => 'pm_am_plans',
+    ] as $key => $table) {
+        try {
+            $ov[$key] = (int)$pdo->query("SELECT COUNT(*) FROM " . $table)->fetchColumn();
+        } catch (Throwable $e) { $ov[$key] = 0; }
+    }
     return $ov;
 }
 
@@ -304,6 +314,9 @@ function ai_build_reply(PDO $pdo, string $scope, string $message, int $technicia
         foreach ($ov['job_statuses'] as $o) { $lines[] = '- สถานะงาน: ' . $o['option_label'] . ' (' . $o['option_label_en'] . ')'; }
         foreach ($ov['failure_codes'] as $o) { $lines[] = '- รหัสความผิด: ' . $o['code'] . ' ' . ($o['name'] ?? '') . ' ' . ($o['description'] ?? ''); }
         foreach ($ov['spare_parts'] as $o) { $lines[] = '- อะไหล่: ' . $o['code'] . ' ' . ($o['name'] ?? '') . ' stock=' . ($o['stock_qty'] ?? ''); }
+        foreach (['maintenance_requests', 'asset_registry', 'pm_am_plans'] as $mk) {
+            if (isset($ov[$mk])) { $lines[] = '- ข้อมูลโมดูล ' . $mk . '=' . $ov[$mk]; }
+        }
     }
 
     if ($scope === 'knowledge') {
@@ -370,6 +383,9 @@ function ai_gemini_reply(PDO $pdo, int $userId, int $roleId, string $scope, stri
         foreach ($ov['job_statuses'] as $o) { $contextParts[] = 'JobStatus: ' . $o['option_label'] . ' (' . $o['option_label_en'] . ')'; }
         foreach ($ov['failure_codes'] as $o) { $contextParts[] = 'FailureCode: ' . $o['code'] . ' ' . ($o['name'] ?? '') . ' ' . ($o['description'] ?? ''); }
         foreach ($ov['spare_parts'] as $o) { $contextParts[] = 'SparePart: ' . $o['code'] . ' ' . ($o['name'] ?? '') . ' stock=' . ($o['stock_qty'] ?? ''); }
+        foreach (['maintenance_requests', 'asset_registry', 'pm_am_plans'] as $mk) {
+            if (isset($ov[$mk])) { $contextParts[] = $mk . '=' . $ov[$mk]; }
+        }
     }
 
     $system = "You are an AI assistant for a CMMS (maintenance management system). "
