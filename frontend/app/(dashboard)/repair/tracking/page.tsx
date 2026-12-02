@@ -17,6 +17,7 @@ import { PageHeader } from "@/components/layout";
 import { DataTable, type UiTableFeatures } from "@/components/ui/table";
 import { Dialog } from "@/components/ui/dialog";
 import { ProblemPhotoThumb, ProblemPhotoDialog, type ProblemPhotoPreview } from "@/components/repair/ProblemPhoto";
+import { TeamAvatarStack, type TeamMember } from "@/components/repair/team-avatars";
 import { assetUrl } from "@/lib/utils";
 
 type TrackWO = Record<string, unknown> & {
@@ -31,6 +32,8 @@ type TrackWO = Record<string, unknown> & {
   technician?: string;
   /** รูปโปรไฟล์ช่างผู้รับผิดชอบ (มาก่อน: avatar > avatar_path) */
   techAvatar?: string | null;
+  /** ทีมซ่อมร่วม (ไม่รวมหัวหน้าชุด) — จาก work_assignees ผ่าน API */
+  team?: TeamMember[];
   /** รูปปัญหา (ก่อนซ่อม) — API เติม photo_url/photo_count ให้แล้ว */
   photoUrl?: string | null;
   photoCount?: number;
@@ -38,6 +41,19 @@ type TrackWO = Record<string, unknown> & {
   ratingScore?: number | null;
   ratingComment?: string | null;
 };
+
+/** แปลง team จาก API (work_assignees) เป็นรายชื่อทีมซ่อมร่วม — ตัดหัวหน้าชุดออกเพราะแสดงเป็น avatar หลักแล้ว */
+function mapTeamMembers(row: any): TeamMember[] {
+  const rows = Array.isArray(row?.team) ? row.team : [];
+  const leadId = Number(row?.assigned_to || 0);
+  return rows
+    .map((m: any) => ({
+      id: Number(m?.user_id ?? m?.id ?? 0),
+      name: String(m?.full_name || m?.name || "").trim(),
+      avatar: m?.avatar || m?.avatar_path || null,
+    }))
+    .filter((m: TeamMember) => m.name && Number(m.id) !== leadId);
+}
 
 export default function RepairTrackingPage() {
   const hero = usePageHero("repair/tracking");
@@ -77,6 +93,7 @@ export default function RepairTrackingPage() {
               requestDate: row.created_at || "-",
               technician: row.assigned_name || "-",
               techAvatar: row.assigned_avatar || row.assigned_avatar_legacy || null,
+              team: mapTeamMembers(row),
               photoUrl: row.photo_url || null,
               photoCount: Number(row.photo_count || 0),
               ratingScore,
@@ -206,6 +223,7 @@ export default function RepairTrackingPage() {
           <span className="flex items-center gap-2">
             <EmployeeAvatar name={name} photoUrl={assetUrl(item.techAvatar)} size={28} />
             <span className="text-sm">{name}</span>
+            <TeamAvatarStack members={item.team} />
           </span>
         );
       },

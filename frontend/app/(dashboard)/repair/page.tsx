@@ -39,6 +39,7 @@ import { DataTable, type DataTableProps } from "@/components/ui/table";
 import { useToast } from "@/components/ToastProvider";
 import { cn } from "@/lib/cn";
 import { assetUrl, normalizeAssignee } from "@/lib/utils";
+import { TeamAvatarStack, type TeamMember } from "@/components/repair/team-avatars";
 import { Dialog } from "@/components/ui/dialog";
 import {
   DropdownMenu,
@@ -65,6 +66,8 @@ interface WorkOrder extends Record<string, unknown> {
   priority: string;
   assignee: string;
   assigneeAvatar: string | null;
+  /** ทีมซ่อมร่วม (ไม่รวมหัวหน้าชุด) — จาก work_assignees ผ่าน API */
+  team?: TeamMember[];
   /** รูปก่อนซ่อม — thumbnail จาก before_photo_url / photo_url */
   beforePhotoUrl?: string | null;
   /** จำนวนรูปก่อนซ่อม สำหรับ +N badge */
@@ -80,6 +83,19 @@ interface WorkOrder extends Record<string, unknown> {
   dueSoon: boolean;
   outsourceBy: string;
   costOutsource: number;
+}
+
+/** แปลง team จาก API (work_assignees) เป็นรายชื่อทีมซ่อมร่วม — ตัดหัวหน้าชุดออกเพราะแสดงเป็น avatar หลักแล้ว */
+function mapTeamMembers(row: any): TeamMember[] {
+  const rows = Array.isArray(row?.team) ? row.team : [];
+  const leadId = Number(row?.assigned_to || 0);
+  return rows
+    .map((m: any) => ({
+      id: Number(m?.user_id ?? m?.id ?? 0),
+      name: String(m?.full_name || m?.name || "").trim(),
+      avatar: m?.avatar || m?.avatar_path || null,
+    }))
+    .filter((m: TeamMember) => m.name && Number(m.id) !== leadId);
 }
 
 const statusLabels: Record<string, string> = {
@@ -291,6 +307,7 @@ export default function WorkOrdersPage() {
           priority: row.priority || "Medium",
           assignee,
           assigneeAvatar: assignee ? row.assigned_avatar || row.assigned_avatar_legacy || null : null,
+          team: mapTeamMembers(row),
           beforePhotoUrl: row.before_photo_url || row.photo_url || null,
           beforePhotoCount: Number(row.before_photo_count ?? row.photo_count ?? 0),
           afterPhotoUrl: row.after_photo_url || null,
@@ -781,6 +798,7 @@ export default function WorkOrdersPage() {
             <span className={assignee ? "truncate text-sm" : "truncate text-sm text-muted-foreground"}>
               {assignee || "ยังไม่มอบหมาย"}
             </span>
+            <TeamAvatarStack members={row.original.team} />
           </div>
         );
       },
