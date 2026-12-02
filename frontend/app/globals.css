@@ -287,7 +287,8 @@ body {
   --cmms-sidebar-width: 260px;
   --cmms-sidebar-collapsed: 68px;
   --cmms-topnav-height: 56px;
-  /* Max width of the dashboard content shell on desktop (was 72rem/1152px). */
+  /* Optional cap for prose-heavy blocks. The dashboard shell itself is now
+     full-width (2026-12-02) and no longer applies this token. */
   --cmms-content-max: 1600px;
 
   /* === Transitions === */

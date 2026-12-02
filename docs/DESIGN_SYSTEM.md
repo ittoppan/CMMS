@@ -147,7 +147,7 @@ padding: p-5 (default) or p-6 (page-level primary card)
 Every page renders exactly this skeleton:
 
 ```tsx
-<div className="mx-auto w-full max-w-[var(--cmms-content-max)] space-y-6">
+<div className="w-full space-y-6">
   {/* 1) Breadcrumb */}
   <Breadcrumb>
     <BreadcrumbList>
@@ -187,9 +187,12 @@ Every page renders exactly this skeleton:
 A shared helper `components/PageShell.tsx` (breadcrumb items, title,
 description, actions) implements steps 1–2 so pages stay DRY.
 
-The content shell caps at `--cmms-content-max` (1600px) on desktop — wide enough
-for data tables and dashboards (it was 1152px before 2026-12-02). Long-form text
-that must stay readable (page descriptions, prose) still caps around 68ch inside
+The content shell runs **full width** on desktop (2026-12-02 — no cap; it was
+1152px, then 1600px before that). Side padding is responsive:
+`px-4 sm:px-6 lg:px-8 2xl:px-10`, so wide tables and dashboards use the whole
+screen beside the 260px sidebar. `--cmms-content-max` is no longer applied by the
+shell — it stays as an optional cap for prose-heavy blocks; long-form text that
+must stay readable (page descriptions, prose) still caps around 68ch inside
 `PageHeader`/`DetailHeader`.
 
 ### 5.1 One `<h1>` per page (a11y contract)

@@ -364,7 +364,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         {/* Main column */}
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Topbar */}
-          <header className="hidden h-16 shrink-0 items-center justify-between gap-4 border-b border-border bg-card/90 px-6 backdrop-blur lg:flex shadow-[0_1px_3px_rgba(15,35,75,0.04)]">
+          <header className="hidden h-16 shrink-0 items-center justify-between gap-4 border-b border-border bg-card/90 px-8 backdrop-blur lg:flex 2xl:px-10 shadow-[0_1px_3px_rgba(15,35,75,0.04)]">
             <Breadcrumb className="min-w-0" label="Breadcrumb">
               <BreadcrumbList className="text-xs text-muted-foreground">
                 <BreadcrumbItem>
@@ -432,7 +432,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               className={
                 isTower
                   ? "w-full px-4 pb-24 pt-[calc(64px+env(safe-area-inset-top)+16px)] lg:h-full lg:px-4 lg:pb-4 lg:pt-[calc(64px+env(safe-area-inset-top)+12px)]"
-                  : "mx-auto w-full max-w-[var(--cmms-content-max)] px-5 pb-24 pt-[calc(64px+env(safe-area-inset-top)+20px)] lg:px-8 lg:pb-12 lg:pt-8"
+                  : "w-full px-5 pb-24 pt-[calc(64px+env(safe-area-inset-top)+20px)] sm:px-6 lg:px-8 lg:pb-12 lg:pt-8 2xl:px-10"
               }
             >
               {routeBlocked ? (
