@@ -1221,6 +1221,15 @@ export default function WorkOrdersPage() {
                 ตัวกรองสถานะ: {statusFilter === "open" ? "งานใหม่ (Open)" : statusFilter === "in_progress" ? "กำลังซ่อม" : statusFilter === "overdue" ? "เกินกำหนด" : statusFilter === "sla_risk" ? "ใกล้ครบกำหนด SLA" : "เสร็จสิ้น"}
               </p>
             )}
+            {afterPhotoFilter === "missing" && (
+              <p
+                role="status"
+                className="flex items-center gap-2 rounded-[var(--cmms-radius)] border border-[var(--cmms-info)]/30 bg-[var(--cmms-info-light)] px-3 py-1.5 text-sm text-[var(--cmms-text-primary)]"
+              >
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--cmms-info)]" />
+                กำลังแสดงเฉพาะงานที่ปิดแล้วซึ่งยังไม่มีรูปหลังซ่อม — งานที่ยังเปิดอยู่จะไม่แสดงในมุมมองนี้
+              </p>
+            )}
           </div>
         </CardHeader>
         <CardContent>
