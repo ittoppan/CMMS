@@ -93,8 +93,7 @@ function asset_hub_payload(PDO $pdo, array $asset, array $viewer, bool $isStaff 
     $lastPmAt = $lastPmSt->fetchColumn() ?: null;
 
     $activeSt = $pdo->prepare(
-        "SELECT id, work_order_no, title, status, priority, assigned_to, created_at
-         FROM repair
+        repair_base_select('id, work_order_no, title, status, priority, assigned_to, created_at') . "
          WHERE asset_id = ? AND status NOT IN ('completed','verified','closed','cancelled','rejected','done','skipped')
          ORDER BY created_at DESC LIMIT 5"
     );
@@ -104,9 +103,8 @@ function asset_hub_payload(PDO $pdo, array $asset, array $viewer, bool $isStaff 
     $history = [];
     if ($isStaff) {
         $historySt = $pdo->prepare(
-            "SELECT r.work_order_no, r.title, r.status, r.created_at, r.completed_at, r.closed_at,
-                    r.downtime_minutes, r.resolution, r.root_cause, u.full_name AS technician
-             FROM repair r LEFT JOIN users u ON u.id = r.assigned_to
+            repair_with_assignees('r.work_order_no, r.title, r.status, r.created_at, r.completed_at, r.closed_at,
+                    r.downtime_minutes, r.resolution, r.root_cause, u.full_name AS technician') . "
              WHERE r.asset_id = ? AND r.status IN ('completed','verified','closed')
              ORDER BY COALESCE(r.closed_at, r.completed_at, r.updated_at) DESC
              LIMIT 10"

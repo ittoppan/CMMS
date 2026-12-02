@@ -26,6 +26,7 @@ require_once __DIR__ . '/../../../src/helpers/api.php';
 require_once __DIR__ . '/../../../src/helpers/permissions.php';
 require_once __DIR__ . '/../../../src/helpers/liff.php';
 require_once __DIR__ . '/../../../src/helpers/asset_hub.php';
+require_once __DIR__ . '/../../../src/helpers/repair_queries.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
