@@ -216,8 +216,9 @@ check('replace=true wipes prior rows then inserts 1', countRsp($pdo, $woId) === 
 check('replace deduplicates to single row set', $r['rows'] === 1, json_encode($r));
 
 $stockBefore = stockOf($pdo, $sp3);
-saveRepairSpareParts($pdo, $woId, [['spare_part_id' => $sp3, 'quantity_used' => 5]]);
-check('stock clamps at 0 (1 - 5)', abs(stockOf($pdo, $sp3) - 0.0) < 0.001, (string)stockOf($pdo, $sp3));
+$r = saveRepairSpareParts($pdo, $woId, [['spare_part_id' => $sp3, 'quantity_used' => 5]]);
+check('insufficient stock rejected (1 < 5)', $r['rows'] === 0 && !empty($r['error']), json_encode($r));
+check('stock unchanged on rejection', abs(stockOf($pdo, $sp3) - $stockBefore) < 0.001, (string)stockOf($pdo, $sp3));
 
 $stockB = stockOf($pdo, $sp1);
 setSetting($pdo, 'spare_deduct_stock', '0');
