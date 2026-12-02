@@ -133,12 +133,15 @@ const REPAIR_VIEW_VERSION = 1 as const;
 
 type RepairOutsource = "all" | "in" | "out";
 type RepairEvidence = "all" | "has" | "none";
+/** ตัวกรอง "ยังไม่มีรูปหลังซ่อม" — ใช้ตามเก็บหลักฐานของงานที่ปิดแล้ว */
+type RepairAfterPhoto = "all" | "missing";
 type RepairFilterState = {
   search: string;
   statusFilter: string;
   priorityFilter: string;
   outsourceFilter: RepairOutsource;
   evidenceFilter: RepairEvidence;
+  afterPhotoFilter: RepairAfterPhoto;
 };
 
 // คำค้นหา sync ลง URL เฉพาะตอน blur/กด Enter (ไม่เขียนตอนพิมพ์ทุกตัวอักษร)
@@ -152,7 +155,8 @@ function readRepairFilters(sp: URLSearchParams): RepairFilterState {
   const outsource: RepairOutsource = outRaw === "in" || outRaw === "out" ? outRaw : "all";
   const evidenceRaw = (sp.get("evidence") || "all").trim();
   const evidence: RepairEvidence = evidenceRaw === "has" || evidenceRaw === "none" ? evidenceRaw : "all";
-  return { search, statusFilter: status, priorityFilter: priority, outsourceFilter: outsource, evidenceFilter: evidence };
+  const afterPhoto: RepairAfterPhoto = (sp.get("after_photo") || "all").trim() === "missing" ? "missing" : "all";
+  return { search, statusFilter: status, priorityFilter: priority, outsourceFilter: outsource, evidenceFilter: evidence, afterPhotoFilter: afterPhoto };
 }
 
 function buildRepairParams(state: RepairFilterState, base?: URLSearchParams) {
@@ -164,6 +168,7 @@ function buildRepairParams(state: RepairFilterState, base?: URLSearchParams) {
   if (state.priorityFilter) sp.set("priority", state.priorityFilter); else sp.delete("priority");
   if (state.outsourceFilter && state.outsourceFilter !== "all") sp.set("outsource", state.outsourceFilter); else sp.delete("outsource");
   if (state.evidenceFilter && state.evidenceFilter !== "all") sp.set("evidence", state.evidenceFilter); else sp.delete("evidence");
+  if (state.afterPhotoFilter && state.afterPhotoFilter !== "all") sp.set("after_photo", state.afterPhotoFilter); else sp.delete("after_photo");
   return sp;
 }
 
@@ -186,6 +191,7 @@ export default function WorkOrdersPage() {
   const [priorityFilter, setPriorityFilter] = useState(initialFilters.priorityFilter);
   const [outsourceFilter, setOutsourceFilter] = useState<RepairOutsource>(initialFilters.outsourceFilter);
   const [evidenceFilter, setEvidenceFilter] = useState<RepairEvidence>(initialFilters.evidenceFilter);
+  const [afterPhotoFilter, setAfterPhotoFilter] = useState<RepairAfterPhoto>(initialFilters.afterPhotoFilter);
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [rawMap, setRawMap] = useState<Record<number, any>>({});
   const [pdfBuilding, setPdfBuilding] = useState(false);
@@ -204,12 +210,12 @@ export default function WorkOrdersPage() {
   const appliedSnapshotRef = useRef<string>("");
 
   const currentFilterState = useMemo<RepairFilterState>(
-    () => ({ search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter }),
-    [search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter]
+    () => ({ search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter, afterPhotoFilter }),
+    [search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter, afterPhotoFilter]
   );
 
   const snapshotOf = useCallback((s: RepairFilterState) => {
-    return JSON.stringify({ q: s.search.trim(), status: s.statusFilter || "", priority: s.priorityFilter || "", outsource: s.outsourceFilter || "all", evidence: s.evidenceFilter || "all" });
+    return JSON.stringify({ q: s.search.trim(), status: s.statusFilter || "", priority: s.priorityFilter || "", outsource: s.outsourceFilter || "all", evidence: s.evidenceFilter || "all", after_photo: s.afterPhotoFilter || "all" });
   }, []);
 
   // เขียน URL ตรงกับ history (ไม่ผ่าน router) — หน้านี้ใช้ state เป็นหลัก
@@ -224,14 +230,15 @@ export default function WorkOrdersPage() {
   }, [pathname]);
 
   const setFilters = useCallback((patch: Partial<RepairFilterState>) => {
-    const next = { search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter, ...patch };
+    const next = { search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter, afterPhotoFilter, ...patch };
     setSearch(next.search);
     setStatusFilter(next.statusFilter);
     setPriorityFilter(next.priorityFilter);
     setOutsourceFilter(next.outsourceFilter);
     setEvidenceFilter(next.evidenceFilter);
+    setAfterPhotoFilter(next.afterPhotoFilter);
     syncUrl(next, "replace");
-  }, [evidenceFilter, outsourceFilter, priorityFilter, search, statusFilter, syncUrl]);
+  }, [afterPhotoFilter, evidenceFilter, outsourceFilter, priorityFilter, search, statusFilter, syncUrl]);
 
 
   useEffect(() => {
@@ -240,8 +247,8 @@ export default function WorkOrdersPage() {
 
   // ช่องค้นหา: ตารางกรองทันทีที่พิมพ์ แต่เขียน URL เฉพาะตอน blur หรือกด Enter
   const commitSearch = useCallback(() => {
-    syncUrl({ search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter }, "replace");
-  }, [evidenceFilter, outsourceFilter, priorityFilter, search, statusFilter, syncUrl]);
+    syncUrl({ search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter, afterPhotoFilter }, "replace");
+  }, [afterPhotoFilter, evidenceFilter, outsourceFilter, priorityFilter, search, statusFilter, syncUrl]);
 
   useEffect(() => {
     const fromUrl = readRepairFilters(new URLSearchParams(searchParams.toString()));
@@ -250,9 +257,10 @@ export default function WorkOrdersPage() {
     setPriorityFilter(fromUrl.priorityFilter);
     setOutsourceFilter(fromUrl.outsourceFilter);
     setEvidenceFilter(fromUrl.evidenceFilter);
+    setAfterPhotoFilter(fromUrl.afterPhotoFilter);
   }, [searchParams]);
 
-  const dirty = snapshotOf(currentFilterState) !== (appliedSnapshotRef.current || snapshotOf({ search: "", statusFilter: "", priorityFilter: "", outsourceFilter: "all", evidenceFilter: "all" }));
+  const dirty = snapshotOf(currentFilterState) !== (appliedSnapshotRef.current || snapshotOf({ search: "", statusFilter: "", priorityFilter: "", outsourceFilter: "all", evidenceFilter: "all", afterPhotoFilter: "all" }));
 
   const fetchWO = async () => {
     setLoading(true);
@@ -311,8 +319,8 @@ export default function WorkOrdersPage() {
 
   const applyViewState = useCallback((view: SavedView | null) => {
     if (!view) {
-      const next: RepairFilterState = { search: "", statusFilter: "", priorityFilter: "", outsourceFilter: "all", evidenceFilter: "all" };
-      setSearch(next.search); setStatusFilter(next.statusFilter); setPriorityFilter(next.priorityFilter); setOutsourceFilter(next.outsourceFilter); setEvidenceFilter(next.evidenceFilter);
+      const next: RepairFilterState = { search: "", statusFilter: "", priorityFilter: "", outsourceFilter: "all", evidenceFilter: "all", afterPhotoFilter: "all" };
+      setSearch(next.search); setStatusFilter(next.statusFilter); setPriorityFilter(next.priorityFilter); setOutsourceFilter(next.outsourceFilter); setEvidenceFilter(next.evidenceFilter); setAfterPhotoFilter(next.afterPhotoFilter);
       appliedSnapshotRef.current = snapshotOf(next);
       setActiveViewId("");
       syncUrl(next, "replace");
@@ -325,8 +333,9 @@ export default function WorkOrdersPage() {
       priorityFilter: typeof f.priority === "string" ? f.priority : "",
       outsourceFilter: (f.outsource === "in" || f.outsource === "out") ? f.outsource : "all",
       evidenceFilter: (f.evidence === "has" || f.evidence === "none") ? f.evidence : "all",
+      afterPhotoFilter: f.after_photo === "missing" ? "missing" : "all",
     };
-    setSearch(next.search); setStatusFilter(next.statusFilter); setPriorityFilter(next.priorityFilter); setOutsourceFilter(next.outsourceFilter); setEvidenceFilter(next.evidenceFilter);
+    setSearch(next.search); setStatusFilter(next.statusFilter); setPriorityFilter(next.priorityFilter); setOutsourceFilter(next.outsourceFilter); setEvidenceFilter(next.evidenceFilter); setAfterPhotoFilter(next.afterPhotoFilter);
     appliedSnapshotRef.current = snapshotOf(next);
     setActiveViewId(view.id);
     syncUrl(next, "replace");
@@ -352,7 +361,7 @@ export default function WorkOrdersPage() {
   const handleSaveView = () => {
     const input = {
       name: saveViewName,
-      filters: { status: statusFilter, priority: priorityFilter, outsource: outsourceFilter, evidence: evidenceFilter } as Record<string, string>,
+      filters: { status: statusFilter, priority: priorityFilter, outsource: outsourceFilter, evidence: evidenceFilter, after_photo: afterPhotoFilter } as Record<string, string>,
       search,
       isDefault: saveAsDefault,
     };
@@ -403,9 +412,11 @@ export default function WorkOrdersPage() {
       const matchPriority = !priorityFilter || wo.priority === priorityFilter;
       const matchOutsource = outsourceFilter === "all" || (outsourceFilter === "out" ? !!wo.outsourceBy : !wo.outsourceBy);
       const matchEvidence = evidenceFilter === "all" || (evidenceFilter === "has" ? wo.evidenceCount > 0 : wo.evidenceCount === 0);
-      return matchSearch && matchStatus && matchPriority && matchOutsource && matchEvidence;
+      // "ยังไม่มีรูปหลังซ่อม" — นับเฉพาะงานที่ปิดแล้ว (completed/closed/resolved) แต่ยังขาดรูปหลังซ่อม
+      const matchAfterPhoto = afterPhotoFilter === "all" || (statusGroup(wo.status) === "completed" && (wo.afterPhotoCount ?? 0) === 0);
+      return matchSearch && matchStatus && matchPriority && matchOutsource && matchEvidence && matchAfterPhoto;
     });
-  }, [search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter, workOrders]);
+  }, [search, statusFilter, priorityFilter, outsourceFilter, evidenceFilter, afterPhotoFilter, workOrders]);
 
   // Compute stats
   const stats = useMemo(() => {
@@ -841,7 +852,7 @@ export default function WorkOrdersPage() {
   });
 
   // ตัวกรองเปลี่ยน → remount DataTable (reset sorting/pagination)
-  const tableKey = `${search}|${statusFilter}|${priorityFilter}|${outsourceFilter}|${evidenceFilter}`;
+  const tableKey = `${search}|${statusFilter}|${priorityFilter}|${outsourceFilter}|${evidenceFilter}|${afterPhotoFilter}`;
 
   return (
     <>
@@ -1061,6 +1072,18 @@ export default function WorkOrdersPage() {
               <SelectItem value="all">หลักฐานทั้งหมด</SelectItem>
               <SelectItem value="has">มีหลักฐาน</SelectItem>
               <SelectItem value="none">ไม่มีหลักฐาน</SelectItem>
+            </SelectContent>
+          </Select>
+          <Select
+            value={afterPhotoFilter}
+            onValueChange={(v) => setFilters({ afterPhotoFilter: v as RepairAfterPhoto })}
+          >
+            <SelectTrigger aria-label="รูปหลังซ่อม" className="w-full sm:w-52">
+              <SelectValue placeholder="รูปหลังซ่อมทั้งหมด" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">รูปหลังซ่อมทั้งหมด</SelectItem>
+              <SelectItem value="missing">ยังไม่มีรูปหลังซ่อม (งานปิดแล้ว)</SelectItem>
             </SelectContent>
           </Select>
           <div className="inline-flex items-center gap-1 rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-wash)] p-1">
