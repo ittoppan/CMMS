@@ -4,17 +4,64 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
 import { apiJson, getCsrfToken } from "@/lib/api";
 import { cn } from "@/lib/cn";
+import { swalConfirm } from "@/lib/swal";
+import { Trash2 } from "lucide-react";
 
 interface Scope { key: string; allowed: boolean; }
 interface Session { id: number; title: string; scope: string; created_at: string; updated_at: string; }
 interface Msg { id: number; role: "user" | "assistant" | "system"; content: string; created_at?: string; }
+
+/** scope ของ API → ป้ายภาษาไทย + คำอธิบายสั้น (เดิมโชว์คีย์ดิบเช่น spare_parts) */
+const SCOPE_META: Record<string, { label: string; hint: string }> = {
+  general: { label: "ทั่วไป", hint: "ถาม-ตอบงานซ่อมบำรุงทั่วไป" },
+  repair: { label: "งานซ่อม", hint: "สถานะ/รายละเอียดใบงานซ่อม" },
+  workload: { label: "ภาระงานช่าง", hint: "คิวและปริมาณงานของช่าง" },
+  knowledge: { label: "ฐานความรู้", hint: "คู่มือและขั้นตอนการซ่อม" },
+  technician: { label: "ข้อมูลช่าง", hint: "ผลงานและสถิติรายช่าง" },
+  spare_parts: { label: "อะไหล่", hint: "สต็อกและการเบิกอะไหล่" },
+};
+
+const scopeLabel = (key: string) => SCOPE_META[key]?.label || key;
+
+/** คำถามตัวอย่าง — เปลี่ยนตาม scope ที่เลือก ให้กดแล้วถามได้ทันที */
+const QUICK_PROMPTS: Record<string, string[]> = {
+  general: [
+    "สรุปงานซ่อมที่ยังไม่เสร็จวันนี้",
+    "งานไหนเกินกำหนด SLA บ้าง",
+    "เครื่องจักรไหนเสียบ่อยที่สุดเดือนนี้",
+  ],
+  repair: [
+    "ใบงานที่ยังรออะไหล่อยู่มีอะไรบ้าง",
+    "สรุปสาเหตุเสียที่พบบ่อย 5 อันดับ",
+    "งานซ่อมวันนี้เสร็จไปกี่ใบ",
+  ],
+  workload: [
+    "ช่างคนไหนรับงานมากที่สุดสัปดาห์นี้",
+    "ใครยังไม่มีงานในมือบ้าง",
+    "ภาระงานคงค้างแยกตามแผนก",
+  ],
+  knowledge: [
+    "ขั้นตอนการซ่อมปั๊มน้ำมีอะไรบ้าง",
+    "วิธีตรวจสอบมอเตอร์ร้อนผิดปกติ",
+    "-checklist งาน PM รายเดือน",
+  ],
+  technician: [
+    "สรุปผลงานของฉันเดือนนี้",
+    "งานของฉันที่ใกล้ครบกำหนดมีอะไร",
+    "ค่าเฉลี่ยเวลาซ่อมของฉันเท่าไร",
+  ],
+  spare_parts: [
+    "อะไหล่ตัวไหนใกล้หมดสต็อก",
+    "อะไหล่ที่ใช้บ่อยที่สุด 10 รายการ",
+    "รายการเบิกอะไหล่ที่ยังรออนุมัติ",
+  ],
+};
 
 export default function AiAssistantPage() {
   const hero = usePageHero("ai-assistant");
@@ -28,7 +75,9 @@ export default function AiAssistantPage() {
   const [error, setError] = useState("");
   const [summary, setSummary] = useState("");
   const [technicianId, setTechnicianId] = useState<number | null>(null);
+  const [sessionsLoading, setSessionsLoading] = useState(true);
   const bottomRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const initialAskRef = useRef(false);
 
   const loadScopes = useCallback(async () => {
@@ -44,11 +93,14 @@ export default function AiAssistantPage() {
   }, []);
 
   const loadSessions = useCallback(async () => {
+    setSessionsLoading(true);
     try {
       const data = await apiJson<{ sessions: Session[] }>("/api/v1/ai_assistant.php?action=sessions");
       setSessions(data.sessions || []);
     } catch (e: any) {
       setError(e?.message || "โหลดประวัติไม่สำเร็จ");
+    } finally {
+      setSessionsLoading(false);
     }
   }, []);
 
@@ -68,6 +120,14 @@ export default function AiAssistantPage() {
 
   useEffect(() => { loadScopes(); loadSessions(); }, [loadScopes, loadSessions]);
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, streaming]);
+
+  // textarea ยืดหยุ่นตามจำนวนบรรทัด (สูงสุด ~6 บรรทัด)
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 140)}px`;
+  }, [input]);
 
   const newChat = () => {
     setCurrentId(null);
@@ -176,6 +236,31 @@ export default function AiAssistantPage() {
     void send(ask, tid > 0 ? tid : null);
   }, [send]);
 
+  const deleteSession = async (s: Session) => {
+    const ok = await swalConfirm({
+      title: "ลบประวัติแชทนี้?",
+      text: `“${s.title}” และข้อความทั้งหมดในแชทจะถูกลบถาวร`,
+      destructive: true,
+      confirmText: "ลบแชท",
+    });
+    if (!ok) return;
+    try {
+      const token = await getCsrfToken();
+      const res = await fetch("/api/v1/ai_assistant.php?action=session_delete", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json", "X-CSRF-Token": token },
+        body: JSON.stringify({ session_id: s.id }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === false) throw new Error(json.error || `HTTP ${res.status}`);
+      if (currentId === s.id) newChat();
+      await loadSessions();
+    } catch (e: any) {
+      setError(e?.message || "ลบประวัติแชทไม่สำเร็จ");
+    }
+  };
+
   const technicianSummary = async () => {
     setError("");
     setStreaming(true);
@@ -200,6 +285,9 @@ export default function AiAssistantPage() {
     }
   };
 
+  const prompts = QUICK_PROMPTS[scope] || QUICK_PROMPTS.general;
+  const scopeHint = SCOPE_META[scope]?.hint;
+
   return (
     <div className="space-y-4">
       <PageHeader
@@ -207,7 +295,7 @@ export default function AiAssistantPage() {
         title={hero?.title || "AI Assistant"}
         description={hero?.desc || "ผู้ช่วยอัจฉริยะสำหรับงานซ่อมบำรุง"}
         actions={[
-          <Button key="new" variant="secondary" onClick={newChat}>แชทใหม่</Button>,
+          <Button key="new" variant="secondary" onClick={newChat} disabled={currentId === null && messages.length === 0}>แชทใหม่</Button>,
           <Button key="sum" variant="secondary" onClick={technicianSummary} disabled={streaming}>AI สรุป</Button>,
         ]}
       />
@@ -221,33 +309,56 @@ export default function AiAssistantPage() {
           </CardHeader>
           <CardContent className="space-y-2">
             <div className="space-y-1">
-              <label className="text-xs text-muted-foreground">Scope</label>
+              <label htmlFor="ai-scope" className="text-xs text-[var(--cmms-text-secondary)]">ขอบเขตคำตอบ</label>
               <Select value={scope} onValueChange={setScope}>
-                <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+                <SelectTrigger id="ai-scope" className="w-full"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {scopes.map((s) => (
-                    <SelectItem key={s.key} value={s.key}>{s.key}</SelectItem>
+                    <SelectItem key={s.key} value={s.key}>{scopeLabel(s.key)}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
+              {scopeHint && <p className="text-xs text-[var(--cmms-text-muted)]">{scopeHint}</p>}
             </div>
             <div className="max-h-[420px] space-y-1 overflow-auto">
+              {sessionsLoading && sessions.length === 0 && (
+                <p className="flex items-center gap-2 text-xs text-[var(--cmms-text-muted)]">
+                  <Spinner size={12} /> กำลังโหลดประวัติ…
+                </p>
+              )}
               {sessions.map((s) => (
-                <button
+                <div
                   key={s.id}
-                  type="button"
-                  onClick={() => loadMessages(s.id)}
-                  disabled={streaming}
                   className={cn(
-                    "w-full rounded-md border px-3 py-2 text-left text-sm transition-colors",
+                    "flex items-start gap-1 rounded-md border px-2 py-2 transition-colors",
                     currentId === s.id ? "border-[var(--cmms-primary)] bg-[var(--cmms-primary)]/10" : "border-border hover:bg-accent"
                   )}
                 >
-                  <div className="truncate font-medium">{s.title}</div>
-                  <div className="text-xs text-muted-foreground">{s.scope} · {s.updated_at}</div>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => loadMessages(s.id)}
+                    disabled={streaming}
+                    aria-label={`เปิดแชท ${s.title}`}
+                    className="min-w-0 flex-1 rounded text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]"
+                  >
+                    <div className="truncate text-sm font-medium">{s.title}</div>
+                    <div className="truncate text-xs text-[var(--cmms-text-muted)]">{scopeLabel(s.scope)} · {s.updated_at}</div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => deleteSession(s)}
+                    disabled={streaming}
+                    aria-label={`ลบแชท ${s.title}`}
+                    title="ลบประวัติแชท"
+                    className="shrink-0 rounded p-1 text-[var(--cmms-text-muted)] transition-colors hover:text-[var(--cmms-danger)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)] disabled:opacity-40"
+                  >
+                    <Trash2 size={14} strokeWidth={1.75} aria-hidden="true" />
+                  </button>
+                </div>
               ))}
-              {sessions.length === 0 && <p className="text-xs text-muted-foreground">ยังไม่มีประวัติ</p>}
+              {!sessionsLoading && sessions.length === 0 && (
+                <p className="text-xs text-[var(--cmms-text-muted)]">ยังไม่มีประวัติ — เริ่มถามในแชทได้เลย</p>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -257,30 +368,69 @@ export default function AiAssistantPage() {
             <CardTitle className="text-base">แชท</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-1 flex-col gap-3">
-            <div className="flex-1 space-y-3 overflow-auto rounded-md border border-border bg-muted/20 p-3">
+            <div className="flex-1 space-y-3 overflow-auto rounded-[var(--cmms-radius-sm)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)]/20 p-3">
               {messages.length === 0 && (
-                <p className="text-sm text-muted-foreground">เริ่มถามได้เลย เช่น “มอเตอร์ร้อนและเสียงดัง” หรือกด “AI สรุป”</p>
-              )}
-              {messages.map((m, i) => (
-                <div key={m.id ?? i} className={cn("flex", m.role === "user" ? "justify-end" : "justify-start")}>
-                  <div className={cn(
-                    "max-w-[85%] whitespace-pre-wrap rounded-lg px-3 py-2 text-sm",
-                    m.role === "user" ? "bg-[var(--cmms-primary)] text-white" : "bg-background border border-border"
-                  )}>
-                    {m.content || (streaming && i === messages.length - 1 ? "…" : "")}
+                <div className="space-y-3">
+                  <p className="text-sm text-[var(--cmms-text-secondary)]">
+                    เริ่มถามได้เลย หรือเลือกคำถามตัวอย่างด้านล่าง
+                    {scopeHint ? ` (โหมด: ${scopeLabel(scope)} — ${scopeHint})` : ""}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {prompts.map((p) => (
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => send(p)}
+                        disabled={streaming}
+                        className="rounded-full border border-[var(--cmms-border)] bg-[var(--cmms-bg-card)] px-3 py-1.5 text-left text-xs text-[var(--cmms-text-primary)] transition-colors hover:border-[var(--cmms-primary)] hover:text-[var(--cmms-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)] disabled:opacity-50"
+                      >
+                        {p}
+                      </button>
+                    ))}
                   </div>
                 </div>
-              ))}
+              )}
+              {messages.map((m, i) => {
+                const showTyping = m.role === "assistant" && !m.content && streaming && i === messages.length - 1;
+                return (
+                  <div key={m.id ?? i} className={cn("flex", m.role === "user" ? "justify-end" : "justify-start")}>
+                    <div className={cn(
+                      "max-w-[85%] whitespace-pre-wrap rounded-lg px-3 py-2 text-sm",
+                      m.role === "user"
+                        ? "bg-[var(--cmms-primary)] text-white"
+                        : "border border-[var(--cmms-border)] bg-[var(--cmms-bg-card)]"
+                    )}>
+                      {showTyping ? (
+                        <span className="flex items-center gap-2 text-[var(--cmms-text-secondary)]">
+                          <Spinner size={12} /> กำลังคิด…
+                        </span>
+                      ) : (
+                        m.content
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
               <div ref={bottomRef} />
             </div>
 
-            <div className="flex gap-2">
-              <Input
+            <div className="flex items-end gap-2">
+              <textarea
+                ref={inputRef}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
-                placeholder="พิมพ์ข้อความ…"
+                onKeyDown={(e) => {
+                  // Enter = ส่ง, Shift+Enter = ขึ้นบรรทัดใหม่ (ไม่ส่งตอน IME กำลังประกอบตัวอักษร)
+                  if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                    e.preventDefault();
+                    send();
+                  }
+                }}
+                rows={1}
+                placeholder="พิมพ์คำถาม… (Enter ส่ง, Shift+Enter ขึ้นบรรทัดใหม่)"
                 disabled={streaming}
+                aria-label="พิมพ์คำถามถึงผู้ช่วย AI"
+                className="max-h-[140px] min-h-10 w-full resize-none rounded-[var(--cmms-radius-sm)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-card)] px-3 py-2 text-base text-[var(--cmms-text-primary)] placeholder:text-[var(--cmms-text-muted)] transition-[border-color,box-shadow] focus-visible:border-[var(--cmms-border-focus)] focus-visible:shadow-[var(--cmms-shadow-focus)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
               />
               <Button onClick={() => send()} disabled={streaming || !input.trim()}>
                 {streaming ? <Spinner size={16} /> : "ส่ง"}
@@ -288,8 +438,8 @@ export default function AiAssistantPage() {
             </div>
 
             {summary && (
-              <div className="rounded-md border border-border bg-muted/30 p-3">
-                <p className="mb-1 text-xs font-semibold text-muted-foreground">สรุปช่าง</p>
+              <div className="rounded-[var(--cmms-radius-sm)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)]/30 p-3">
+                <p className="mb-1 text-xs font-semibold text-[var(--cmms-text-secondary)]">สรุปช่าง</p>
                 <pre className="whitespace-pre-wrap text-xs">{summary}</pre>
               </div>
             )}
