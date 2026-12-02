@@ -164,6 +164,23 @@ function ai_technician_summary(PDO $pdo, int $technicianId): array {
     ];
 }
 
+function ai_system_open_stats(PDO $pdo): array {
+    // สถานะงานที่ยังไม่ปิดของระบบทั้งหมด (status NOT IN closed-ish) + งานเกิน SLA + งานล่าสุด
+    $stats = ['open' => 0, 'overdue' => 0, 'recent' => []];
+    try {
+        $st = $pdo->query("SELECT COUNT(*) AS c FROM repair WHERE status NOT IN ('completed','cancelled','closed')");
+        $stats['open'] = (int)$st->fetchColumn();
+        $st = $pdo->query("SELECT COUNT(*) AS c FROM repair WHERE sla_due_at IS NOT NULL AND sla_due_at < NOW() AND status NOT IN ('completed','cancelled','closed')");
+        $stats['overdue'] = (int)$st->fetchColumn();
+        $st = $pdo->prepare("SELECT id, work_order_no, title, status, priority, assigned_to, created_at FROM repair WHERE status NOT IN ('completed','cancelled','closed') ORDER BY id DESC LIMIT 5");
+        $st->execute();
+        $stats['recent'] = $st->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Throwable $e) {
+        // ignore — ไม่ให้ stats helper พังทำให้ flow หลักหยุด
+    }
+    return $stats;
+}
+
 function ai_build_reply(PDO $pdo, string $scope, string $message, int $technicianId): string {
     $m = mb_strtolower($message, 'UTF-8');
     $lines = [];
@@ -185,8 +202,14 @@ function ai_build_reply(PDO $pdo, string $scope, string $message, int $technicia
         }
     }
 
+    // Intent detection: technician-specific summary vs system-wide open work.
+    // (เดิม: ถ้าพูดว่า 'งานค้าง' หรือ 'สรุป' ได้ trigger ทั้งหมด → ตอบจาก technician summary ของ user เท่านั้น
+    //   ทำให้คำถามเรื่องงานที่ยังไม่ปิดของระบบ (general scope) ตอบ "ไม่มีงาน" ได้ถูกต้องแบบกว้าง)
+    $techIntent = ($scope === 'technician') || str_contains($m, 'technician') || str_contains($m, 'ช่าง') || str_contains($m, 'สรุปงานของ');
+    $openWorkIntent = ($scope === 'workload') || str_contains($m, 'งานค้าง') || str_contains($m, 'งานเปิด') || str_contains($m, 'งานยัง') || str_contains($m, 'งานที่ยัง') || str_contains($m, 'สรุปงาน') || str_contains($m, 'open') || str_contains($m, 'work') || str_contains($m, 'ค้าง') || str_contains($m, 'overdue') || str_contains($m, 'sla');
+
     // Technician summary intent.
-    if (str_contains($m, 'สรุป') || str_contains($m, 'งานค้าง') || str_contains($m, 'technician') || $scope === 'technician') {
+    if ($techIntent) {
         $sum = ai_technician_summary($pdo, $technicianId);
         $lines[] = '';
         $lines[] = 'สรุปงานของช่าง #' . $technicianId . ':';
@@ -204,15 +227,18 @@ function ai_build_reply(PDO $pdo, string $scope, string $message, int $technicia
         }
     }
 
-    // Scope-specific context.
-    if ($scope === 'workload') {
-        try {
-            $st = $pdo->query("SELECT COUNT(*) AS c FROM repair WHERE status NOT IN ('completed','cancelled','closed')");
-            $openAll = (int)$st->fetchColumn();
+    // System-wide open work context (general / workload scope) — ให้ AI รู้สถานะงานที่ยังไม่ปิดของระบบ
+    if ($scope === 'workload' || $openWorkIntent) {
+        if ($scope !== 'technician') {
+            $sys = ai_system_open_stats($pdo);
             $lines[] = '';
-            $lines[] = 'ภาพรวมระบบ: งานซ่อมที่ยังไม่ปิด ' . $openAll . ' รายการ';
-        } catch (Throwable $e) {
-            // ignore
+            $lines[] = 'ภาพรวมระบบ: งานซ่อมที่ยังไม่ปิดอยู่ ' . $sys['open'] . ' รายการ (งานเกิน SLA: ' . $sys['overdue'] . ')';
+            $shown = 0;
+            foreach ($sys['recent'] as $r) {
+                if ($shown >= 5) break;
+                $lines[] = '- WO ' . ($r['work_order_no'] ?? '') . ' ' . ($r['title'] ?? '') . ' [' . ($r['status'] ?? '') . '] assigned_to=' . ($r['assigned_to'] ?? '');
+                $shown++;
+            }
         }
     }
 
@@ -236,16 +262,26 @@ function ai_gemini_reply(PDO $pdo, int $userId, int $roleId, string $scope, stri
 
     $contextParts = [];
     $ml = mb_strtolower($message, 'UTF-8');
-    if ($scope === 'technician' || str_contains($ml, 'สรุป') || str_contains($ml, 'งาน')) {
+    // Intent detection: technician-specific vs system-wide open work.
+    $techIntent = ($scope === 'technician') || str_contains($ml, 'technician') || str_contains($ml, 'ช่าง') || str_contains($ml, 'สรุปงานของ');
+    $openWorkIntent = ($scope === 'workload') || str_contains($ml, 'งานค้าง') || str_contains($ml, 'งานเปิด') || str_contains($ml, 'งานยัง') || str_contains($ml, 'งานที่ยัง') || str_contains($ml, 'สรุปงาน') || str_contains($ml, 'open') || str_contains($ml, 'work') || str_contains($ml, 'ค้าง') || str_contains($ml, 'overdue') || str_contains($ml, 'sla');
+
+    if ($techIntent) {
         $sum = ai_technician_summary($pdo, $technicianId);
         $contextParts[] = 'Technician #' . $technicianId . ' summary: open=' . $sum['open'] . ', overdue=' . $sum['overdue'];
         foreach ($sum['counts'] as $st => $c) $contextParts[] = $st . '=' . $c;
+        foreach ($sum['recent'] as $r) {
+            $contextParts[] = 'Recent WO #' . $r['id'] . ' ' . ($r['work_order_no'] ?? '') . ' status=' . ($r['status'] ?? '');
+        }
     }
-    if ($scope === 'workload') {
-        try {
-            $st = $pdo->query("SELECT COUNT(*) AS c FROM repair WHERE status NOT IN ('completed','cancelled','closed')");
-            $contextParts[] = 'System open repairs=' . (int)$st->fetchColumn();
-        } catch (Throwable $e) { /* ignore */ }
+    if ($scope === 'workload' || $openWorkIntent) {
+        if ($scope !== 'technician') {
+            $sys = ai_system_open_stats($pdo);
+            $contextParts[] = 'System open repairs=' . $sys['open'] . ', overdue=' . $sys['overdue'];
+            foreach (array_slice($sys['recent'], 0, 5) as $r) {
+                $contextParts[] = 'Open WO #' . $r['id'] . ' ' . ($r['work_order_no'] ?? '') . ' ' . ($r['title'] ?? '') . ' status=' . ($r['status'] ?? '') . ' assigned_to=' . ($r['assigned_to'] ?? '');
+            }
+        }
     }
 
     $system = "You are an AI assistant for a CMMS (maintenance management system). "
