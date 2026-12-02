@@ -91,6 +91,11 @@ function attachWorkTeams(&$rows, string $refType): void {
         if (empty($r['assigned_to']) && $team) {
             foreach ($team as $m) { if ($m['role'] === 'lead') { $r['assigned_to'] = (int)$m['user_id']; break; } }
         }
+        // เติม assigned_name จาก lead ของทีม หากคอลัมน์ JOIN ว่าง (assigned_to = NULL)
+        // เพื่อให้หน้า view แสดง "ผู้รับผิดชอบ" แทนเครื่องหมาย "-"
+        if (empty($r['assigned_name']) && $team) {
+            foreach ($team as $m) { if ($m['role'] === 'lead') { $r['assigned_name'] = (string)($m['full_name'] ?? ''); break; } }
+        }
     }
     unset($r);
 }
