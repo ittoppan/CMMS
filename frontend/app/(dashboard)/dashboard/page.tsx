@@ -107,17 +107,17 @@ export default function DashboardPortalPage() {
       <div className="space-y-6">
         {/* สรุปจำนวน (hero strip) */}
         <div className="grid grid-cols-3 gap-3">
-          <div className="rounded-[var(--cmms-radius-lg)] border border-[var(--cmms-border)] bg-[var(--cmms-surface)] px-4 py-3">
+          <div className="flex items-center justify-between gap-3 rounded-[var(--cmms-radius-lg)] border border-[var(--cmms-border)] bg-[var(--cmms-surface)] px-4 py-3">
+            <div className="text-xs font-medium text-[var(--cmms-text-secondary)]">Dashboard ทั้งหมด</div>
             <div className="text-[1.5rem] font-bold tabular-nums leading-none text-[var(--cmms-text-primary)]">{visibleItems.length}</div>
-            <div className="mt-1 text-xs font-medium text-[var(--cmms-text-secondary)]">Dashboard ทั้งหมด</div>
           </div>
-          <div className="rounded-[var(--cmms-radius-lg)] border border-[var(--cmms-border)] bg-[var(--cmms-surface)] px-4 py-3">
+          <div className="flex items-center justify-between gap-3 rounded-[var(--cmms-radius-lg)] border border-[var(--cmms-border)] bg-[var(--cmms-surface)] px-4 py-3">
+            <div className="text-xs font-medium text-[var(--cmms-text-secondary)]">พร้อมใช้งาน</div>
             <div className="text-[1.5rem] font-bold tabular-nums leading-none text-[var(--cmms-success,#16a34a)]">{visibleItems.filter((d) => d.status === "ready").length}</div>
-            <div className="mt-1 text-xs font-medium text-[var(--cmms-text-secondary)]">พร้อมใช้งาน</div>
           </div>
-          <div className="rounded-[var(--cmms-radius-lg)] border border-[var(--cmms-border)] bg-[var(--cmms-surface)] px-4 py-3">
+          <div className="flex items-center justify-between gap-3 rounded-[var(--cmms-radius-lg)] border border-[var(--cmms-border)] bg-[var(--cmms-surface)] px-4 py-3">
+            <div className="text-xs font-medium text-[var(--cmms-text-secondary)]">กลุ่ม Dashboard</div>
             <div className="text-[1.5rem] font-bold tabular-nums leading-none text-[var(--cmms-text-primary)]">{DASHBOARD_GROUPS.filter((g) => dashboardsByGroup(g.key).some((d) => visibleItems.includes(d))).length}</div>
-            <div className="mt-1 text-xs font-medium text-[var(--cmms-text-secondary)]">กลุ่ม</div>
           </div>
         </div>
 

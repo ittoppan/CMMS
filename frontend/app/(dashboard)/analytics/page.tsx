@@ -307,7 +307,8 @@ export default function AnalyticsDashboardPage() {
         </Card>
       </div>
 
-      {/* Monthly bar chart (pure CSS) */}
+      {/* กราฟรายเดือน: บนจอกว้างวางคู่กัน 2 คอลัมน์ — จำนวนงานกับต้นทุนอ่านเทียบกันได้ในแถวเดียว */}
+      <div className="grid gap-6 xl:grid-cols-2">
       <Card>
         <CardContent className="space-y-4">
           <div>
@@ -351,36 +352,6 @@ export default function AnalyticsDashboardPage() {
         </CardContent>
       </Card>
 
-      {/* MTBF/MTTR Line comparison (pure CSS) */}
-      <Card>
-        <CardContent className="space-y-4">
-          <h3 className="font-bold">แนวโน้ม MTBF / MTTR รายเดือน (ปี {year})</h3>
-          <p className="sr-only" role="img" aria-label={`กราฟเปรียบเทียบ MTBF และ MTTR รายเดือน ปี ${year}`}>{monthlyData.rows.map((m) => `${m.month}: MTBF ${m.mtbf} ชม., MTTR ${m.mttr} ชม.`).join("; ")}</p>
-          <div className="flex flex-col gap-2">
-            {monthlyData.rows.map((m) => (
-              <div key={m.monthNum} className="grid items-center gap-2.5" style={{ gridTemplateColumns: "56px 1fr 90px" }}>
-                <span className="text-sm text-[var(--cmms-text-secondary)]">{m.month}</span>
-                <div className="flex flex-col gap-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="min-w-[38px] text-xs" style={{ color: "var(--cmms-info)" }}>MTBF</span>
-                    <div className="h-2 flex-1 rounded" style={{ backgroundColor: "var(--cmms-bg-muted)" }}>
-                      <div className="h-2 rounded" style={{ width: `${Math.min(100, (m.mtbf / 400) * 100)}%`, backgroundColor: "var(--cmms-info)" }} />
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="min-w-[38px] text-xs" style={{ color: "var(--cmms-warning)" }}>MTTR</span>
-                    <div className="h-2 flex-1 rounded" style={{ backgroundColor: "var(--cmms-bg-muted)" }}>
-                      <div className="h-2 rounded" style={{ width: `${Math.min(100, (m.mttr / 8) * 100)}%`, backgroundColor: "var(--cmms-warning)" }} />
-                    </div>
-                  </div>
-                </div>
-                <span className="text-right text-xs">{m.mtbf} ชม. / {m.mttr} ชม.</span>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-
       {/* Cost bar chart */}
       <Card>
         <CardContent className="space-y-4">
@@ -414,6 +385,37 @@ export default function AnalyticsDashboardPage() {
             ) : (
               <p className="text-[var(--cmms-text-secondary)]">ไม่มีข้อมูล</p>
             )}
+          </div>
+        </CardContent>
+      </Card>
+      </div>
+
+      {/* MTBF/MTTR Line comparison (pure CSS) */}
+      <Card>
+        <CardContent className="space-y-4">
+          <h3 className="font-bold">แนวโน้ม MTBF / MTTR รายเดือน (ปี {year})</h3>
+          <p className="sr-only" role="img" aria-label={`กราฟเปรียบเทียบ MTBF และ MTTR รายเดือน ปี ${year}`}>{monthlyData.rows.map((m) => `${m.month}: MTBF ${m.mtbf} ชม., MTTR ${m.mttr} ชม.`).join("; ")}</p>
+          <div className="flex flex-col gap-2">
+            {monthlyData.rows.map((m) => (
+              <div key={m.monthNum} className="grid items-center gap-2.5" style={{ gridTemplateColumns: "56px 1fr 90px" }}>
+                <span className="text-sm text-[var(--cmms-text-secondary)]">{m.month}</span>
+                <div className="flex flex-col gap-1">
+                  <div className="flex items-center gap-1.5">
+                    <span className="min-w-[38px] text-xs" style={{ color: "var(--cmms-info)" }}>MTBF</span>
+                    <div className="h-2 flex-1 rounded" style={{ backgroundColor: "var(--cmms-bg-muted)" }}>
+                      <div className="h-2 rounded" style={{ width: `${Math.min(100, (m.mtbf / 400) * 100)}%`, backgroundColor: "var(--cmms-info)" }} />
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="min-w-[38px] text-xs" style={{ color: "var(--cmms-warning)" }}>MTTR</span>
+                    <div className="h-2 flex-1 rounded" style={{ backgroundColor: "var(--cmms-bg-muted)" }}>
+                      <div className="h-2 rounded" style={{ width: `${Math.min(100, (m.mttr / 8) * 100)}%`, backgroundColor: "var(--cmms-warning)" }} />
+                    </div>
+                  </div>
+                </div>
+                <span className="text-right text-xs">{m.mtbf} ชม. / {m.mttr} ชม.</span>
+              </div>
+            ))}
           </div>
         </CardContent>
       </Card>

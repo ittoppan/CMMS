@@ -45,7 +45,7 @@
 | /(dashboard)/analytics/esg_carbon | dashboard | done |  |
 | /(dashboard)/analytics/intelligence | dashboard | done |  |
 | /(dashboard)/analytics/kpi | dashboard | done |  |
-| /(dashboard)/analytics | hub | done |  |
+| /(dashboard)/analytics | hub | done | 2026-12-02 กราฟรายเดือนวางคู่ 2 คอลัมน์บน xl |
 | /(dashboard)/analytics/tco | list | done |  |
 | /(dashboard)/andon-board | hub | done | special page (no standard header) |
 | /(dashboard)/approval/center | list | done | re-export approval/page (2026-11-20) |
@@ -100,7 +100,7 @@
 | /(dashboard)/cost | dashboard | done |  |
 | /(dashboard)/dashboard/list | list | done |  |
 | /(dashboard)/dashboard/my | dashboard | done | KPI จริง (MTTR/SLA/PM) แทน N/A, กราฟแนวโน้ม 14 วันจาก action=trend แทนข้อมูลตัวอย่าง (2026-12-02) |
-| /(dashboard)/dashboard | dashboard | skipped |  | wallboard — ใช้ tower-* layout ของตัวเอง ไม่มี PageShell/PageHeader มาตรฐาน |
+| /(dashboard)/dashboard | dashboard | skipped |  | wallboard — ใช้ tower-* layout ของตัวเอง ไม่มี PageShell/PageHeader มาตรฐาน · 2026-12-02 แถบสรุปใช้ layout แนวนอน (ป้ายซ้าย/ตัวเลขขวา) |
 | /(dashboard)/documents/[id] | detail | done | cmms-page-hero → DetailHeader (2026-11-20) |
 | /(dashboard)/documents/create | form | done | cmms-page-hero → PageHeader (2026-11-20) |
 | /(dashboard)/documents/edit | redirect | skipped | redirect/re-export — ข้าม |
@@ -168,7 +168,7 @@
 | /(dashboard)/pm_am/create | form | done | ย้าย hero → PageHeader (2026-11-20) |
 | /(dashboard)/pm_am/dashboard | dashboard | done | ย้าย hero → PageHeader (2026-11-20) |
 | /(dashboard)/pm_am/edit | form | done | ย้าย hero → DetailHeader (2026-11-20) |
-| /(dashboard)/pm_am | hub | done | ย้าย hero → DetailHeader (2026-11-20) |
+| /(dashboard)/pm_am | hub | done | ย้าย hero → DetailHeader (2026-11-20) · 2026-12-02 ตารางโปร่งขึ้นบนจอกว้าง (ผ่าน .cmms-ui-table) |
 | /(dashboard)/pm_am/plans/[id] | detail | done | ย้าย hero → DetailHeader (2026-11-20) |
 | /(dashboard)/pm_am/plans/create | form | done | ย้าย hero → PageHeader (2026-11-20) |
 | /(dashboard)/pm_am/plans | list | done | ย้าย hero → PageHeader (2026-11-20) |
@@ -200,7 +200,7 @@
 | /(dashboard)/repair/history | list | done | ย้าย hero → PageHeader (2026-11-20) |
 | /(dashboard)/repair/kanban | list | done | ย้าย hero → PageHeader (kanban พิเศษ: เฉพาะ header/spacing) (2026-11-20) |
 | /(dashboard)/repair/my_tasks | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
-| /(dashboard)/repair | list | done | ต้นแบบ (PageShell + Kpi + toolbar) — เสร็จแล้ว · 2026-11-28 ตัดคอลัมน์/แกลเลอรีสื่อซ้ำออก · 2026-11-30 ใช้หลักฐานรวมที่หน้า view · 2026-12-02 แยกคอลัมน์ "รูปก่อนซ่อม" / "รูปหลังซ่อม" ในตาราง (API เติม before_photo_* / after_photo_*) · เพิ่มตัวกรอง "ยังไม่มีรูปหลังซ่อม" เฉพาะงานปิดแล้ว (URL: `?after_photo=missing`) |
+| /(dashboard)/repair | list | done | ต้นแบบ (PageShell + Kpi + toolbar) — เสร็จแล้ว · 2026-11-28 ตัดคอลัมน์/แกลเลอรีสื่อซ้ำออก · 2026-11-30 ใช้หลักฐานรวมที่หน้า view · 2026-12-02 แยกคอลัมน์ "รูปก่อนซ่อม" / "รูปหลังซ่อม" ในตาราง (API เติม before_photo_* / after_photo_*) · เพิ่มตัวกรอง "ยังไม่มีรูปหลังซ่อม" เฉพาะงานปิดแล้ว (URL: `?after_photo=missing`) · 2026-12-02 สลับ "เกินกำหนด" ขึ้นก่อน "เสร็จสิ้น" และตารางโปร่งขึ้นบนจอกว้าง |
 | /(dashboard)/repair/print | detail | done | ย้าย screen header → PageHeader (print document ไม่แตะ) (2026-11-20) |
 | /(dashboard)/repair/tracking | list | done | ย้าย hero → PageHeader (2026-11-20) |
 | /(dashboard)/repair/view | detail | done | ย้าย PageShell → DetailHeader (2026-11-20) · 2026-11-30 ใช้ RepairMediaGallery ร่วมแสดงก่อน/หลัง/วิดีโอ/ไฟล์แนบ |

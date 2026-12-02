@@ -939,6 +939,28 @@ export default function WorkOrdersPage() {
             </div>
           </div>
         </Card>
+        {stats.overdue > 0 && (
+          <Card className="p-4">
+            <button
+              type="button"
+              aria-pressed={statusFilter === "overdue"}
+              onClick={() => setFilters({ statusFilter: statusFilter === "overdue" ? "" : "overdue" })}
+              title={statusFilter === "overdue" ? "ยกเลิกกรองงานเกินกำหนด" : "กรองเฉพาะงานเกินกำหนด"}
+              className={KPI_TOGGLE_CLASS}
+            >
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm text-muted-foreground">เกินกำหนด</span>
+                  <AndonLamp status="down" size="sm" decorative />
+                </div>
+                <div className="cmms-kpi-value">
+                  {stats.overdue}
+                  <span className="cmms-kpi-unit">รายการ</span>
+                </div>
+              </div>
+            </button>
+          </Card>
+        )}
         <Card className="p-4">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
@@ -974,28 +996,6 @@ export default function WorkOrdersPage() {
             </div>
           </button>
         </Card>
-        {stats.overdue > 0 && (
-          <Card className="p-4">
-            <button
-              type="button"
-              aria-pressed={statusFilter === "overdue"}
-              onClick={() => setFilters({ statusFilter: statusFilter === "overdue" ? "" : "overdue" })}
-              title={statusFilter === "overdue" ? "ยกเลิกกรองงานเกินกำหนด" : "กรองเฉพาะงานเกินกำหนด"}
-              className={KPI_TOGGLE_CLASS}
-            >
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm text-muted-foreground">เกินกำหนด</span>
-                  <AndonLamp status="down" size="sm" decorative />
-                </div>
-                <div className="cmms-kpi-value">
-                  {stats.overdue}
-                  <span className="cmms-kpi-unit">รายการ</span>
-                </div>
-              </div>
-            </button>
-          </Card>
-        )}
       </Grid>
       </div>
 

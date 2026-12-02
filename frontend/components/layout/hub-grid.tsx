@@ -13,7 +13,8 @@ export interface HubGridProps {
 
 export function HubGrid({ children, className }: HubGridProps) {
   return (
-    <div className={cn("grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3", className)}>
+    // 4 คอลัมน์บนจอกว้าง ≥1280px — กันการ์ดยืดเต็มความกว้างจนตัวอักษรลอยห่างกัน
+    <div className={cn("grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4", className)}>
       {children}
     </div>
   );

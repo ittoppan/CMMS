@@ -437,6 +437,34 @@ html, body {
   color: var(--cmms-text-secondary);
   padding: 8px 12px;
 }
+/* จอกว้างมาก (≥1536px): ตารางโปร่งขึ้น — เพิ่มระยะหายใจของเซลล์และบรรทัด
+   เพื่อให้อ่านแถวข้ามคอลัมน์ยาว ๆ ได้ง่ายขึ้น โดยไม่ต้องแก้ markup ของแต่ละหน้า */
+@media (min-width: 1536px) {
+  .cmms-ui-table thead th,
+  .cmms-card-table thead th {
+    padding: 13px 20px;
+  }
+  .cmms-ui-table tbody td,
+  .cmms-card-table tbody td {
+    padding: 16px 20px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .cmms-ui-table thead th:first-child,
+  .cmms-card-table thead th:first-child {
+    padding-left: 24px;
+  }
+  .cmms-ui-table tbody td:first-child,
+  .cmms-card-table tbody td:first-child {
+    padding-left: 24px;
+  }
+  .cmms-ui-table thead th:last-child,
+  .cmms-card-table thead th:last-child,
+  .cmms-ui-table tbody td:last-child,
+  .cmms-card-table tbody td:last-child {
+    padding-right: 24px;
+  }
+}
 @media (max-width: 640px) {
   .cmms-ui-table thead {
     display: none;
