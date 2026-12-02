@@ -242,6 +242,23 @@ function ai_build_reply(PDO $pdo, string $scope, string $message, int $technicia
         }
     }
 
+    // Repair job types context (กำหนดใน /settings/repair-options)
+    $jobTypeIntent = ($scope === 'repair') || str_contains($m, 'ประเภท') || str_contains($m, 'job') || str_contains($m, 'type') || str_contains($m, 'แบบ') || str_contains($m, 'category');
+    if ($jobTypeIntent) {
+        try {
+            $st = $pdo->prepare("SELECT option_value, option_label, option_label_en, option_emoji FROM repair_options WHERE option_type = 'job_type' AND is_active = 1 ORDER BY sort_order ASC");
+            $st->execute();
+            $jobOpts = $st->fetchAll(PDO::FETCH_ASSOC);
+            $lines[] = '';
+            $lines[] = 'ประเภทงานซ่อม (Job Type) ที่มีในระบบ ' . count($jobOpts) . ' ประเภท:';
+            foreach ($jobOpts as $o) {
+                $lines[] = '- ' . $o['option_label'] . ' (' . $o['option_label_en'] . ')' . ($o['option_emoji'] ? ' ' . $o['option_emoji'] : '');
+            }
+        } catch (Throwable $e) {
+            // ignore
+        }
+    }
+
     if ($scope === 'knowledge') {
         $lines[] = '';
         $lines[] = 'สำหรับค้นหาความรู้/บทความ ให้เปิดหน้า Knowledge Search เพื่อดูผลลัพธ์แบบละเอียด';
@@ -284,6 +301,19 @@ function ai_gemini_reply(PDO $pdo, int $userId, int $roleId, string $scope, stri
             }
             $contextParts[] = 'Open work orders: ' . implode('; ', $woLines);
         }
+    }
+    $jobTypeIntent = ($scope === 'repair') || str_contains($ml, 'ประเภท') || str_contains($ml, 'job') || str_contains($ml, 'type') || str_contains($ml, 'แบบ') || str_contains($ml, 'category');
+    if ($jobTypeIntent) {
+        try {
+            $st = $pdo->prepare("SELECT option_value, option_label, option_label_en, option_emoji FROM repair_options WHERE option_type = 'job_type' AND is_active = 1 ORDER BY sort_order ASC");
+            $st->execute();
+            $jobOpts = $st->fetchAll(PDO::FETCH_ASSOC);
+            $jobCtx = [];
+            foreach ($jobOpts as $o) {
+                $jobCtx[] = $o['option_label'] . ' (' . $o['option_label_en'] . ')' . ($o['option_emoji'] ? ' ' . $o['option_emoji'] : '');
+            }
+            $contextParts[] = 'Repair job types count=' . count($jobOpts) . ': ' . implode(', ', $jobCtx);
+        } catch (Throwable $e) { /* ignore */ }
     }
 
     $system = "You are an AI assistant for a CMMS (maintenance management system). "
