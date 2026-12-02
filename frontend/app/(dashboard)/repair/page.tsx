@@ -33,6 +33,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { EmployeeAvatar } from "@/components/ui/employee-avatar";
+import { ProblemPhotoThumb, ProblemPhotoDialog, type ProblemPhotoPreview } from "@/components/repair/ProblemPhoto";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { DataTable, type DataTableProps } from "@/components/ui/table";
 import { useToast } from "@/components/ToastProvider";
@@ -64,6 +65,10 @@ interface WorkOrder extends Record<string, unknown> {
   priority: string;
   assignee: string;
   assigneeAvatar: string | null;
+  /** รูปปัญหา — thumbnail จาก before_image_path / photo_url */
+  photoUrl?: string | null;
+  /** จำนวนรูปปัญหา สำหรับ +N badge */
+  photoCount?: number;
   evidenceCount: number;
   date: string;
   overdue: boolean;
@@ -183,6 +188,8 @@ export default function WorkOrdersPage() {
   const [pdfProgress, setPdfProgress] = useState("");
   const [partsForBatch, setPartsForBatch] = useState<Record<number, WorkOrderPart[]>>({});
   const [excelBuilding, setExcelBuilding] = useState(false);
+  /** พรีวิวรูปปัญหาแบบเต็มจอ (คลิกที่ thumbnail ในตาราง) */
+  const [photoPreview, setPhotoPreview] = useState<ProblemPhotoPreview | null>(null);
   const deptMapRef = useRef<Record<number, string>>({});
 
   const [savedViews, setSavedViews] = useState<SavedView[]>([]);
@@ -272,6 +279,8 @@ export default function WorkOrdersPage() {
           priority: row.priority || "Medium",
           assignee,
           assigneeAvatar: assignee ? row.assigned_avatar || row.assigned_avatar_legacy || null : null,
+          photoUrl: row.photo_url || row.before_image_path || null,
+          photoCount: Number(row.photo_count || 0),
           evidenceCount: [row.before_image_path, row.video_path, row.attachment_path]
             .filter((path) => typeof path === "string" && path.trim() !== "").length,
           date: row.created_at ? row.created_at.split(" ")[0] : "-",
@@ -653,6 +662,30 @@ export default function WorkOrdersPage() {
               {count > 0 ? count : "—"}
             </span>
           </div>
+        );
+      },
+    },
+    {
+      id: "photo",
+      header: t("tbl.problem_photo"),
+      enableSorting: false,
+      meta: { exportable: false },
+      cell: ({ row }: { row: { original: WorkOrder } }) => {
+        const item = row.original;
+        return (
+          <ProblemPhotoThumb
+            url={item.photoUrl || null}
+            label={item.woNumber}
+            count={item.photoCount ?? 0}
+            size={32}
+            onOpen={() =>
+              setPhotoPreview({
+                url: String(item.photoUrl || ""),
+                label: item.woNumber,
+                count: item.photoCount ?? 1,
+              })
+            }
+          />
         );
       },
     },
@@ -1131,6 +1164,13 @@ export default function WorkOrdersPage() {
           />
         </CardContent>
       </Card>
+
+      {/* Photo preview dialog — คลิก thumbnail ในตาราง */}
+      <ProblemPhotoDialog
+        preview={photoPreview}
+        onClose={() => setPhotoPreview(null)}
+      />
+
       </div>
       </div>
 
