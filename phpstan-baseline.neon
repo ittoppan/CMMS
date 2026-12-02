@@ -76,25 +76,25 @@ parameters:
 			message: '#^Function isWorkAssignee invoked with 3 parameters, 4 required\.$#'
 			identifier: arguments.count
 			count: 1
-			path: public/api/v1/supervisor.php
+			path: public/api/v1/supervisor_core.php
 
 		-
 			message: '#^Function wf_candidates invoked with 5 parameters, 2\-3 required\.$#'
 			identifier: arguments.count
 			count: 1
-			path: public/api/v1/supervisor.php
+			path: public/api/v1/supervisor_actions.php
 
 		-
 			message: '#^Undefined variable\: \$dur$#'
 			identifier: variable.undefined
 			count: 1
-			path: public/api/v1/supervisor.php
+			path: public/api/v1/supervisor_actions.php
 
 		-
 			message: '#^Variable \$dur in isset\(\) is never defined\.$#'
 			identifier: isset.variable
 			count: 1
-			path: public/api/v1/supervisor.php
+			path: public/api/v1/supervisor_actions.php
 
 		-
 			message: '#^Anonymous function has an unused use \$pdo\.$#'
