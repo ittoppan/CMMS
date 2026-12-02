@@ -33,7 +33,6 @@ import {
   Clock,
   Trophy,
   Target,
-  RotateCcw,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -135,6 +134,8 @@ export default function MyDashboardPage() {
   const [woTotal, setWoTotal] = useState<number | null>(null);
   const [pmJobs, setPmJobs] = useState<AnyObj[]>([]);
   const [pmTotal, setPmTotal] = useState<number | null>(null);
+  /** แนวโน้มรายวันจาก dashboard.php?action=trend (ข้อมูลจริง — ไม่ใช่ข้อมูลตัวอย่าง) */
+  const [trend, setTrend] = useState<{ day: string; created: number; completed: number }[]>([]);
   const [heroImage, setHeroImage] = useState<string>("/uploads/assets/water_pump.jpg");
   const [techImage, setTechImage] = useState<string>("/uploads/assets/cnc_lathe.jpg");
 
@@ -142,18 +143,20 @@ export default function MyDashboardPage() {
     setLoading(true);
     setError(null);
     try {
-      const [profRes, ovRes, woRes, settingsRes, pmRes] = await Promise.all([
+      const [profRes, ovRes, woRes, settingsRes, pmRes, trendRes] = await Promise.all([
         fetch("/api/v1/profile.php", { credentials: "include" }),
         fetch("/api/v1/dashboard.php?action=overview&personal=1", { credentials: "include" }),
         fetch("/api/v1/dashboard.php?action=wo&group=all&limit=5&personal=1", { credentials: "include" }),
         fetch("/api/v1/settings.php", { credentials: "include" }),
         fetch("/api/v1/dashboard.php?action=pm&group=all&limit=100&personal=1", { credentials: "include" }),
+        fetch("/api/v1/dashboard.php?action=trend&personal=1", { credentials: "include" }),
       ]);
       const profJson = await profRes.json().catch(() => null);
       const ovJson = await ovRes.json().catch(() => null);
       const woJson = await woRes.json().catch(() => null);
       const settingsJson = await settingsRes.json().catch(() => null);
       const pmJson = await pmRes.json().catch(() => null);
+      const trendJson = await trendRes.json().catch(() => null);
       if (!profRes.ok) throw new Error(profJson?.error || "โหลดโปรไฟล์ไม่สำเร็จ");
       if (!ovRes.ok) throw new Error(ovJson?.error || "โหลดภาพรวมไม่สำเร็จ");
       setProfile(profJson?.user ?? profJson ?? null);
@@ -164,6 +167,7 @@ export default function MyDashboardPage() {
       const pmItems = Array.isArray(pmJson?.items) ? pmJson.items : [];
       setPmJobs(pmItems);
       setPmTotal(typeof pmJson?.total === "number" ? pmJson.total : pmItems.length);
+      setTrend(Array.isArray(trendJson?.series) ? trendJson.series : []);
       // read image paths from settings (configurable)
       const settingsRows = Array.isArray(settingsJson) ? settingsJson : (settingsJson?.items ?? []);
       for (const s of settingsRows) {
@@ -182,6 +186,7 @@ export default function MyDashboardPage() {
   }, [load]);
 
   const counts = overview?.core?.counts || overview?.counts || {};
+  const core = overview?.core || {};
   const ovUser = overview?.user || {};
   const displayName = profile?.full_name || userFullName || ovUser?.full_name || "ผู้ใช้งาน";
   const roleName = profile?.role || ovUser?.role_name || overview?.dashboard_role || "N/A";
@@ -233,12 +238,52 @@ export default function MyDashboardPage() {
       .sort((a, b) => String(a.due_at).localeCompare(String(b.due_at)))
       .slice(0, 5);
   }, [wo]);
+  // ── ตัวชี้วัดจาก core metrics จริง (เดิมขึ้น N/A ทั้ง 3 ใบทั้งที่ API ส่งค่ามาแล้ว) ──
+  const numOrNull = (v: any) => (v === null || v === undefined || v === "" || Number.isNaN(Number(v)) ? null : Number(v));
+  const mttrHours = numOrNull(core.mttr_hours);
+  const slaPct = numOrNull(core.sla_compliance_pct);
+  const pmPct = numOrNull(core.pm_compliance_pct);
+  const completedInRange = Number(core.wo_completed_in_range ?? 0);
   const perfMetrics = [
-    { icon: <Clock className="h-4 w-4 text-blue-600" />, value: "N/A", label: tr("mydash.avg_repair"), note: tr("mydash.no_source") },
-    { icon: <Target className="h-4 w-4 text-emerald-600" />, value: "N/A", label: tr("mydash.sla"), note: tr("mydash.no_source") },
-    { icon: <Wrench className="h-4 w-4 text-amber-600" />, value: fmtNum(counts.verified ?? 0), label: tr("mydash.jobs_month"), note: tr("mydash.real_data") },
-    { icon: <RotateCcw className="h-4 w-4 text-red-600" />, value: "N/A", label: tr("mydash.rework"), note: tr("mydash.no_source") },
+    {
+      icon: <Clock className="h-4 w-4 text-blue-600" />,
+      value: mttrHours !== null ? `${mttrHours.toLocaleString("th-TH", { maximumFractionDigits: 2 })} ชม.` : "N/A",
+      label: tr("mydash.avg_repair"),
+      note: mttrHours !== null ? tr("mydash.last_30d") : tr("mydash.no_source"),
+    },
+    {
+      icon: <Target className="h-4 w-4 text-emerald-600" />,
+      value: slaPct !== null ? `${slaPct}%` : "N/A",
+      label: tr("mydash.sla"),
+      note: slaPct !== null ? tr("mydash.last_30d") : tr("mydash.no_source"),
+    },
+    {
+      icon: <Wrench className="h-4 w-4 text-amber-600" />,
+      value: fmtNum(completedInRange),
+      label: tr("mydash.jobs_month"),
+      note: tr("mydash.last_30d"),
+    },
+    {
+      icon: <ListChecks className="h-4 w-4 text-violet-600" />,
+      value: pmPct !== null ? `${pmPct}%` : "N/A",
+      label: tr("mydash.pm_compliance"),
+      note: pmPct !== null ? tr("mydash.real_data") : tr("mydash.no_source"),
+    },
   ];
+
+  // แนวโน้ม 14 วันล่าสุด (ข้อมูลจริงจาก kpi_trend) — ใช้แทนกราฟตัวอย่างที่ฮาร์ดโค้ดไว้
+  const trendChart = useMemo(
+    () =>
+      trend.slice(-14).map((p) => {
+        const parts = String(p.day || "").split("-");
+        return {
+          label: parts.length === 3 ? `${parts[2]}/${parts[1]}` : String(p.day || ""),
+          created: Number(p.created || 0),
+          completed: Number(p.completed || 0),
+        };
+      }),
+    [trend]
+  );
 
     const quickActions = [
     { icon: <Play className="h-5 w-5" />, label: "เริ่มงาน", color: "bg-blue-600 text-white", href: "/repair/my_tasks" },
@@ -450,23 +495,26 @@ export default function MyDashboardPage() {
                 ))}
               </div>
               <div className="mt-3 h-40 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={[
-                    { month: "Sep", assigned: 8, completed: 5, overdue: 1 },
-                    { month: "Oct", assigned: 10, completed: 7, overdue: 2 },
-                    { month: "Nov", assigned: 12, completed: 7, overdue: 1 },
-                  ]} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                    <XAxis dataKey="month" tick={{ fontSize: 11 }} />
-                    <YAxis tick={{ fontSize: 11 }} allowDecimals={false} />
-                    <Tooltip />
-                    <Bar dataKey="assigned" fill="var(--cmms-primary)" name="Assigned" radius={[4,4,0,0]} />
-                    <Bar dataKey="completed" fill="var(--cmms-success)" name="Completed" radius={[4,4,0,0]} />
-                    <Bar dataKey="overdue" fill="var(--cmms-danger)" name="Overdue" radius={[4,4,0,0]} />
-                  </BarChart>
-                </ResponsiveContainer>
+                {loading ? (
+                  <p className="py-6 text-sm text-[var(--cmms-text-muted)]">{tr("mydash.loading")}</p>
+                ) : trendChart.length === 0 ? (
+                  <p className="py-6 text-sm text-[var(--cmms-text-muted)]">{tr("mydash.no_trend")}</p>
+                ) : (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={trendChart} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                      <XAxis dataKey="label" tick={{ fontSize: 11 }} interval="preserveStartEnd" />
+                      <YAxis tick={{ fontSize: 11 }} allowDecimals={false} />
+                      <Tooltip formatter={(v: any) => fmtNum(v)} />
+                      <Bar dataKey="created" fill="var(--cmms-primary)" name={tr("mydash.created")} radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="completed" fill="var(--cmms-success)" name={tr("mydash.closed_jobs")} radius={[4, 4, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                )}
               </div>
-              <p className="text-xs text-[var(--cmms-text-muted)]">N/A — ข้อมูลย้อนหลังรายเดือนไม่มีแหล่งข้อมูลจริง (แสดงตัวอย่าง)</p>
+              <p className="text-xs text-[var(--cmms-text-muted)]">
+                {tr("mydash.last_14d")} · {tr("mydash.real_data")}
+              </p>
             </CardContent>
           </Card>
         </div>

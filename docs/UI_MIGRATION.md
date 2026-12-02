@@ -99,7 +99,7 @@
 | /(dashboard)/contractors/work | list | done | cmms-page-hero → DetailHeader (2026-11-20) |
 | /(dashboard)/cost | dashboard | done |  |
 | /(dashboard)/dashboard/list | list | done |  |
-| /(dashboard)/dashboard/my | dashboard | done |  |
+| /(dashboard)/dashboard/my | dashboard | done | KPI จริง (MTTR/SLA/PM) แทน N/A, กราฟแนวโน้ม 14 วันจาก action=trend แทนข้อมูลตัวอย่าง (2026-12-02) |
 | /(dashboard)/dashboard | dashboard | skipped |  | wallboard — ใช้ tower-* layout ของตัวเอง ไม่มี PageShell/PageHeader มาตรฐาน |
 | /(dashboard)/documents/[id] | detail | done | cmms-page-hero → DetailHeader (2026-11-20) |
 | /(dashboard)/documents/create | form | done | cmms-page-hero → PageHeader (2026-11-20) |
