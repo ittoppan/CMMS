@@ -677,6 +677,8 @@ const _tbl: Record<string, { th: string; en: string }> = {
   cost: { th: "ค่าใช้จ่าย", en: "Cost" },
   image: { th: "รูป", en: "Image" },
   problem_photo: { th: "รูปปัญหา", en: "Problem Photo" },
+  photo_before: { th: "รูปก่อนซ่อม", en: "Before Photo" },
+  photo_after: { th: "รูปหลังซ่อม", en: "After Photo" },
   before_after: { th: "รูปก่อน/หลังซ่อม", en: "Before / After" },
   code: { th: "รหัส", en: "Code" },
   spare_item: { th: "รหัส / รายการอะไหล่", en: "Code / Spare Part" },

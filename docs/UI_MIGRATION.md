@@ -200,7 +200,7 @@
 | /(dashboard)/repair/history | list | done | ย้าย hero → PageHeader (2026-11-20) |
 | /(dashboard)/repair/kanban | list | done | ย้าย hero → PageHeader (kanban พิเศษ: เฉพาะ header/spacing) (2026-11-20) |
 | /(dashboard)/repair/my_tasks | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
-| /(dashboard)/repair | list | done | ต้นแบบ (PageShell + Kpi + toolbar) — เสร็จแล้ว · 2026-11-28 ตัดคอลัมน์/แกลเลอรีสื่อซ้ำออก · 2026-11-30 ใช้หลักฐานรวมที่หน้า view |
+| /(dashboard)/repair | list | done | ต้นแบบ (PageShell + Kpi + toolbar) — เสร็จแล้ว · 2026-11-28 ตัดคอลัมน์/แกลเลอรีสื่อซ้ำออก · 2026-11-30 ใช้หลักฐานรวมที่หน้า view · 2026-12-02 แยกคอลัมน์ "รูปก่อนซ่อม" / "รูปหลังซ่อม" ในตาราง (API เติม before_photo_* / after_photo_*) |
 | /(dashboard)/repair/print | detail | done | ย้าย screen header → PageHeader (print document ไม่แตะ) (2026-11-20) |
 | /(dashboard)/repair/tracking | list | done | ย้าย hero → PageHeader (2026-11-20) |
 | /(dashboard)/repair/view | detail | done | ย้าย PageShell → DetailHeader (2026-11-20) · 2026-11-30 ใช้ RepairMediaGallery ร่วมแสดงก่อน/หลัง/วิดีโอ/ไฟล์แนบ |

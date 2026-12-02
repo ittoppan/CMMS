@@ -27,9 +27,14 @@ function repair_photo_url(?string $path): ?string
 }
 
 /**
- * เติม photo_url / photo_count ให้แถว repair (ผ่าน reference) ด้วย query เดียว
+ * เติมรูป "ก่อนซ่อม" และ "หลังซ่อม" ให้แถว repair (ผ่าน reference) ด้วย query เดียว
  *
- * @param array<int,array<string,mixed>> $rows แถวจาก repair (ต้องมี id, before_image_path)
+ * คีย์ที่ได้ต่อแถว:
+ *   - before_photo_url / before_photo_count : รูปก่อนซ่อม (repair_attachments failure_image|other → before_image_path)
+ *   - after_photo_url  / after_photo_count  : รูปหลังซ่อม (repair_attachments after_image → after_image_path)
+ *   - photo_url / photo_count               : alias ของ "ก่อนซ่อม" (หน้าอื่นที่ใช้อยู่เดิมไม่ต้องแก้)
+ *
+ * @param array<int,array<string,mixed>> $rows แถวจาก repair (ต้องมี id, before_image_path, after_image_path)
  */
 function attachRepairPhotos(array &$rows): void
 {
@@ -38,15 +43,19 @@ function attachRepairPhotos(array &$rows): void
     $ids = array_values(array_unique(array_map('intval', array_column($rows, 'id'))));
     if (!$ids) return;
 
-    /** @var array<int,string> $primary */
-    $primary = [];
-    /** @var array<int,int> $count */
-    $count = [];
+    /** @var array<int,string> $before รูปแรกของ "ก่อนซ่อม" */
+    $before = [];
+    /** @var array<int,string> $after รูปแรกของ "หลังซ่อม" */
+    $after = [];
+    /** @var array<int,int> $beforeCount */
+    $beforeCount = [];
+    /** @var array<int,int> $afterCount */
+    $afterCount = [];
 
     try {
         $pdo = getDb();
         $in = implode(',', $ids);
-        // เรียงให้ failure_image มาก่อน แล้วค่อย other/after_image — ตัวแรกของแต่ละใบงานคือรูปหลัก
+        // เรียงให้ failure_image มาก่อน แล้วค่อย other — ตัวแรกของแต่ละใบงานคือรูปหลัก
         $sql = "SELECT repair_id, file_path, category, file_type
                   FROM repair_attachments
                  WHERE repair_id IN ($in)
@@ -56,11 +65,14 @@ function attachRepairPhotos(array &$rows): void
                           id ASC";
         foreach ($pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC) as $att) {
             $rid = (int)$att['repair_id'];
-            $count[$rid] = ($count[$rid] ?? 0) + 1;
-            if (!isset($primary[$rid])) {
-                $url = repair_photo_url($att['file_path']);
-                if ($url) $primary[$rid] = $url;
+            $url = repair_photo_url($att['file_path']);
+            if (($att['category'] ?? '') === 'after_image') {
+                $afterCount[$rid] = ($afterCount[$rid] ?? 0) + 1;
+                if (!isset($after[$rid]) && $url) $after[$rid] = $url;
+                continue;
             }
+            $beforeCount[$rid] = ($beforeCount[$rid] ?? 0) + 1;
+            if (!isset($before[$rid]) && $url) $before[$rid] = $url;
         }
     } catch (Exception $e) {
         // ตารางยังไม่มี/สิทธิ์ไม่พอ → ใช้ฟิลด์เดิมแทน ไม่ให้รายการทั้งหน้าพัง
@@ -69,16 +81,21 @@ function attachRepairPhotos(array &$rows): void
 
     foreach ($rows as &$row) {
         $rid = (int)($row['id'] ?? 0);
-        $url = $primary[$rid] ?? null;
-        if (!$url) {
-            $legacy = repair_photo_url($row['before_image_path'] ?? null);
-            if ($legacy) {
-                $url = $legacy;
-                if (($count[$rid] ?? 0) === 0) $count[$rid] = 1;
-            }
-        }
-        $row['photo_url'] = $url;
-        $row['photo_count'] = (int)($count[$rid] ?? 0);
+
+        $beforeUrl = $before[$rid] ?? repair_photo_url($row['before_image_path'] ?? null);
+        $bCount = (int)($beforeCount[$rid] ?? 0);
+        if ($beforeUrl && $bCount === 0) $bCount = 1;
+
+        $afterUrl = $after[$rid] ?? repair_photo_url($row['after_image_path'] ?? null);
+        $aCount = (int)($afterCount[$rid] ?? 0);
+        if ($afterUrl && $aCount === 0) $aCount = 1;
+
+        $row['photo_url'] = $beforeUrl;
+        $row['photo_count'] = $bCount;
+        $row['before_photo_url'] = $beforeUrl;
+        $row['before_photo_count'] = $bCount;
+        $row['after_photo_url'] = $afterUrl;
+        $row['after_photo_count'] = $aCount;
     }
     unset($row);
 }

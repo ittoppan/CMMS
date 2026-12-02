@@ -65,10 +65,14 @@ interface WorkOrder extends Record<string, unknown> {
   priority: string;
   assignee: string;
   assigneeAvatar: string | null;
-  /** รูปปัญหา — thumbnail จาก before_image_path / photo_url */
-  photoUrl?: string | null;
-  /** จำนวนรูปปัญหา สำหรับ +N badge */
-  photoCount?: number;
+  /** รูปก่อนซ่อม — thumbnail จาก before_photo_url / photo_url */
+  beforePhotoUrl?: string | null;
+  /** จำนวนรูปก่อนซ่อม สำหรับ +N badge */
+  beforePhotoCount?: number;
+  /** รูปหลังซ่อม — thumbnail จาก after_photo_url / after_image_path */
+  afterPhotoUrl?: string | null;
+  /** จำนวนรูปหลังซ่อม สำหรับ +N badge */
+  afterPhotoCount?: number;
   evidenceCount: number;
   date: string;
   overdue: boolean;
@@ -279,8 +283,10 @@ export default function WorkOrdersPage() {
           priority: row.priority || "Medium",
           assignee,
           assigneeAvatar: assignee ? row.assigned_avatar || row.assigned_avatar_legacy || null : null,
-          photoUrl: row.photo_url || row.before_image_path || null,
-          photoCount: Number(row.photo_count || 0),
+          beforePhotoUrl: row.before_photo_url || row.photo_url || null,
+          beforePhotoCount: Number(row.before_photo_count ?? row.photo_count ?? 0),
+          afterPhotoUrl: row.after_photo_url || null,
+          afterPhotoCount: Number(row.after_photo_count ?? 0),
           evidenceCount: [row.before_image_path, row.video_path, row.attachment_path]
             .filter((path) => typeof path === "string" && path.trim() !== "").length,
           date: row.created_at ? row.created_at.split(" ")[0] : "-",
@@ -666,23 +672,51 @@ export default function WorkOrdersPage() {
       },
     },
     {
-      id: "photo",
-      header: t("tbl.problem_photo"),
+      id: "photoBefore",
+      header: t("tbl.photo_before"),
       enableSorting: false,
       meta: { exportable: false },
       cell: ({ row }: { row: { original: WorkOrder } }) => {
         const item = row.original;
         return (
           <ProblemPhotoThumb
-            url={item.photoUrl || null}
+            url={item.beforePhotoUrl || null}
             label={item.woNumber}
-            count={item.photoCount ?? 0}
+            count={item.beforePhotoCount ?? 0}
             size={32}
+            noun="รูปก่อนซ่อม"
             onOpen={() =>
               setPhotoPreview({
-                url: String(item.photoUrl || ""),
+                url: String(item.beforePhotoUrl || ""),
                 label: item.woNumber,
-                count: item.photoCount ?? 1,
+                count: item.beforePhotoCount ?? 1,
+                title: "รูปก่อนซ่อม",
+              })
+            }
+          />
+        );
+      },
+    },
+    {
+      id: "photoAfter",
+      header: t("tbl.photo_after"),
+      enableSorting: false,
+      meta: { exportable: false },
+      cell: ({ row }: { row: { original: WorkOrder } }) => {
+        const item = row.original;
+        return (
+          <ProblemPhotoThumb
+            url={item.afterPhotoUrl || null}
+            label={item.woNumber}
+            count={item.afterPhotoCount ?? 0}
+            size={32}
+            noun="รูปหลังซ่อม"
+            onOpen={() =>
+              setPhotoPreview({
+                url: String(item.afterPhotoUrl || ""),
+                label: item.woNumber,
+                count: item.afterPhotoCount ?? 1,
+                title: "รูปหลังซ่อม",
               })
             }
           />
