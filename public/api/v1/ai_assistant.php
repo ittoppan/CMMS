@@ -181,6 +181,43 @@ function ai_system_open_stats(PDO $pdo): array {
     return $stats;
 }
 
+function ai_context_overview(PDO $pdo): array {
+    // ภาพรวมข้อมูลสำคัญของระบบสำหรับ AI Assistant context
+    $ov = [
+        'open_repairs' => 0,
+        'overdue' => 0,
+        'job_types' => [],
+        'job_statuses' => [],
+        'failure_codes' => [],
+        'spare_parts' => [],
+    ];
+    try {
+        $ov['open_repairs'] = (int)$pdo->query("SELECT COUNT(*) AS c FROM repair WHERE status NOT IN ('completed','cancelled','closed')")->fetchColumn();
+        $ov['overdue'] = (int)$pdo->query("SELECT COUNT(*) AS c FROM repair WHERE sla_due_at IS NOT NULL AND sla_due_at < NOW() AND status NOT IN ('completed','cancelled','closed')")->fetchColumn();
+    } catch (Throwable $e) { /* ignore */ }
+    try {
+        $st = $pdo->prepare("SELECT option_value, option_label, option_label_en, option_emoji FROM repair_options WHERE option_type = 'job_type' AND is_active = 1 ORDER BY sort_order ASC");
+        $st->execute();
+        $ov['job_types'] = $st->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Throwable $e) { /* ignore */ }
+    try {
+        $st = $pdo->prepare("SELECT option_value, option_label, option_label_en, option_emoji FROM repair_options WHERE option_type = 'job_status' AND is_active = 1 ORDER BY sort_order ASC");
+        $st->execute();
+        $ov['job_statuses'] = $st->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Throwable $e) { /* ignore */ }
+    try {
+        $st = $pdo->prepare("SELECT id, code, name, category, description, is_active FROM failure_codes ORDER BY id ASC LIMIT 50");
+        $st->execute();
+        $ov['failure_codes'] = $st->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Throwable $e) { /* ignore */ }
+    try {
+        $st = $pdo->prepare("SELECT id, code, name, category, stock_qty, reorder_qty, unit_price FROM spare_parts ORDER BY id ASC LIMIT 50");
+        $st->execute();
+        $ov['spare_parts'] = $st->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Throwable $e) { /* ignore */ }
+    return $ov;
+}
+
 function ai_build_reply(PDO $pdo, string $scope, string $message, int $technicianId): string {
     $m = mb_strtolower($message, 'UTF-8');
     $lines = [];
@@ -259,6 +296,16 @@ function ai_build_reply(PDO $pdo, string $scope, string $message, int $technicia
         }
     }
 
+    if ($scope !== 'technician') {
+        $ov = ai_context_overview($pdo);
+        $lines[] = '';
+        $lines[] = 'ภาพรวมระบบ: งานที่ยังไม่ปิดอยู่ ' . $ov['open_repairs'] . ' รายการ (เกิน SLA: ' . $ov['overdue'] . ')';
+        foreach ($ov['job_types'] as $o) { $lines[] = '- ประเภทงาน: ' . $o['option_label'] . ' (' . $o['option_label_en'] . ')'; }
+        foreach ($ov['job_statuses'] as $o) { $lines[] = '- สถานะงาน: ' . $o['option_label'] . ' (' . $o['option_label_en'] . ')'; }
+        foreach ($ov['failure_codes'] as $o) { $lines[] = '- รหัสความผิด: ' . $o['code'] . ' ' . ($o['name'] ?? '') . ' ' . ($o['description'] ?? ''); }
+        foreach ($ov['spare_parts'] as $o) { $lines[] = '- อะไหล่: ' . $o['code'] . ' ' . ($o['name'] ?? '') . ' stock=' . ($o['stock_qty'] ?? ''); }
+    }
+
     if ($scope === 'knowledge') {
         $lines[] = '';
         $lines[] = 'สำหรับค้นหาความรู้/บทความ ให้เปิดหน้า Knowledge Search เพื่อดูผลลัพธ์แบบละเอียด';
@@ -314,6 +361,15 @@ function ai_gemini_reply(PDO $pdo, int $userId, int $roleId, string $scope, stri
             }
             $contextParts[] = 'Repair job types count=' . count($jobOpts) . ': ' . implode(', ', $jobCtx);
         } catch (Throwable $e) { /* ignore */ }
+    }
+    // System overview context — ให้ AI เห็นภาพรวมข้อมูลสำคัญของระบบ (ทุกกรณี)
+    if ($scope !== 'technician') {
+        $ov = ai_context_overview($pdo);
+        $contextParts[] = 'System overview: open_repairs=' . $ov['open_repairs'] . ', overdue=' . $ov['overdue'];
+        foreach ($ov['job_types'] as $o) { $contextParts[] = 'JobType: ' . $o['option_label'] . ' (' . $o['option_label_en'] . ')'; }
+        foreach ($ov['job_statuses'] as $o) { $contextParts[] = 'JobStatus: ' . $o['option_label'] . ' (' . $o['option_label_en'] . ')'; }
+        foreach ($ov['failure_codes'] as $o) { $contextParts[] = 'FailureCode: ' . $o['code'] . ' ' . ($o['name'] ?? '') . ' ' . ($o['description'] ?? ''); }
+        foreach ($ov['spare_parts'] as $o) { $contextParts[] = 'SparePart: ' . $o['code'] . ' ' . ($o['name'] ?? '') . ' stock=' . ($o['stock_qty'] ?? ''); }
     }
 
     $system = "You are an AI assistant for a CMMS (maintenance management system). "
