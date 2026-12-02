@@ -45,3 +45,16 @@
 - ตัวแปรลับทั้งหมดอ่านจาก `.env` (อยู่ใน .gitignore) หรือ environment variables
 - อย่าใส่ IP/URL ของเครื่อง dev ฝังตายตัวในโค้ด — ใช้ env `APP_URL` / `ALLOWED_ORIGINS` / settings table แทน
 - ทุก endpoint ที่เปลี่ยนข้อมูล (POST/PUT/DELETE) ต้องผ่าน CSRF check (`src/csrf.php`)
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues via `gh` CLI (repo: ittoppan/CMMS). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default canonical labels: needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` + `docs/adr/` at repo root (GLOSSARY.md not yet created; created lazily by `/domain-modeling`). See `docs/agents/domain.md`.
