@@ -46,6 +46,13 @@ interface Technician {
   avatar?: string | null;
 }
 
+/** ทีมซ่อมของใบงาน ที่เปิดดูรายชื่อจาก avatar ในตาราง */
+interface TeamPreviewState {
+  woNumber: string;
+  leader: { name: string; avatar?: string | null };
+  members: { id: number; name: string; avatar?: string | null }[];
+}
+
 const priorityColors: Record<string, React.CSSProperties> = {
   critical: { background: "var(--cmms-danger-light)", color: "var(--cmms-danger-dark)" },
   Critical: { background: "var(--cmms-danger-light)", color: "var(--cmms-danger-dark)" },
@@ -140,6 +147,8 @@ export default function RepairAssignPage() {
   const [statusFilter, setStatusFilter] = useState("");
   /** พรีวิวรูปปัญหาแบบเต็มจอ (คลิกที่ thumbnail ในตาราง) */
   const [photoPreview, setPhotoPreview] = useState<ProblemPhotoPreview | null>(null);
+  /** รายชื่อทีมซ่อมร่วม — เปิดเมื่อคลิก avatar ในคอลัมน์สถานะ/ผู้รับผิดชอบ */
+  const [teamPreview, setTeamPreview] = useState<TeamPreviewState | null>(null);
 
   // Dialog state
   const [assignOpen, setAssignOpen] = useState(false);
@@ -393,6 +402,19 @@ export default function RepairAssignPage() {
     setSaving(false);
   };
 
+  /** สมาชิกทีมซ่อมร่วม (ไม่รวมหัวหน้าชุด) พร้อมรูป — เรียงตาม team_ids ของใบงาน */
+  const teamMembersOf = (wo: AssignWO) =>
+    (wo.teamIds || [])
+      .filter((id) => id !== wo.assigneeId)
+      .map((id) => {
+        const tech = technicians.find((t) => t.value === String(id));
+        return {
+          id,
+          name: tech ? tech.label.split(" (")[0] : `ช่าง #${id}`,
+          avatar: tech?.avatar ?? null,
+        };
+      });
+
   const columns: ColumnDef<UiTableFeatures, AssignWO>[] = [
     {
       accessorKey: "woNumber",
@@ -455,8 +477,15 @@ export default function RepairAssignPage() {
         if (!item.assigneeId) {
           return <span className="cmms-andon-chip" style={{ background: "var(--cmms-bg-muted)", color: "var(--cmms-text-secondary)" }}>รอมอบหมายงาน</span>;
         }
+        const members = teamMembersOf(item);
+        const openTeam = () =>
+          setTeamPreview({
+            woNumber: item.woNumber,
+            leader: { name: item.assignee, avatar: item.assigneeAvatar },
+            members,
+          });
         return (
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="cmms-andon-chip" style={statusColors[item.status] || { background: "var(--cmms-bg-muted)", color: "var(--cmms-text-secondary)" }}>
               {item.status === "in_progress"
                 ? "กำลังซ่อม"
@@ -466,10 +495,36 @@ export default function RepairAssignPage() {
             </span>
             <TechAvatar name={item.assignee} src={item.assigneeAvatar} />
             <span className="text-sm">{item.assignee}</span>
-            {(item.teamIds || []).length > 1 && (
-              <span className="cmms-andon-chip" style={{ background: "var(--cmms-primary-light)", color: "var(--cmms-primary)", fontSize: "0.75rem", padding: "2px 8px" }}>
-                +{(item.teamIds || []).length - 1} ทีม
-              </span>
+            {members.length > 0 && (
+              /* ทีมซ่อมร่วม — รูปช่างต่อจากหัวหน้าชุด คลิกเพื่อดูรายชื่อ */
+              <div className="flex items-center gap-1" role="group" aria-label={`ทีมซ่อมร่วม ${members.length} คน`}>
+                <div className="flex -space-x-2">
+                  {members.slice(0, 3).map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={openTeam}
+                      title={m.name}
+                      aria-label={`ดูรายชื่อทีมซ่อมร่วม (${m.name})`}
+                      className="relative rounded-full ring-2 ring-[var(--cmms-bg-card)] transition-transform hover:z-10 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]"
+                    >
+                      <TechAvatar name={m.name} src={m.avatar} size={24} />
+                    </button>
+                  ))}
+                </div>
+                {members.length > 3 && (
+                  <button
+                    type="button"
+                    onClick={openTeam}
+                    aria-label={`ดูรายชื่อทีมซ่อมร่วมทั้งหมด ${members.length} คน`}
+                    title={`และอีก ${members.length - 3} คน`}
+                    className="cmms-andon-chip"
+                    style={{ background: "var(--cmms-primary-light)", color: "var(--cmms-primary)", fontSize: "0.75rem", padding: "2px 8px" }}
+                  >
+                    +{members.length - 3}
+                  </button>
+                )}
+              </div>
             )}
           </div>
         );
@@ -808,6 +863,35 @@ export default function RepairAssignPage() {
 
       {/* Photo preview — คลิก thumbnail ในตาราง */}
       <ProblemPhotoDialog preview={photoPreview} onClose={() => setPhotoPreview(null)} />
+
+      {/* รายชื่อทีมซ่อมของใบงาน — คลิก avatar ของทีมซ่อมร่วมในตาราง */}
+      <Dialog
+        open={!!teamPreview}
+        onClose={() => setTeamPreview(null)}
+        title={teamPreview ? `ทีมซ่อม ${teamPreview.woNumber}` : "ทีมซ่อม"}
+        footer={
+          <Button variant="outline" onClick={() => setTeamPreview(null)}>
+            ปิด
+          </Button>
+        }
+      >
+        {teamPreview && (
+          <ul className="space-y-2">
+            <li className="flex items-center gap-2">
+              <TechAvatar name={teamPreview.leader.name} src={teamPreview.leader.avatar} size={28} />
+              <span className="min-w-0 truncate text-sm font-semibold">{teamPreview.leader.name}</span>
+              <span className="ml-auto shrink-0 text-xs text-[var(--cmms-text-secondary)]">หัวหน้าชุด</span>
+            </li>
+            {teamPreview.members.map((m) => (
+              <li key={m.id} className="flex items-center gap-2">
+                <TechAvatar name={m.name} src={m.avatar} size={28} />
+                <span className="min-w-0 truncate text-sm">{m.name}</span>
+                <span className="ml-auto shrink-0 text-xs text-[var(--cmms-text-secondary)]">ทีมซ่อมร่วม</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Dialog>
     </div>
   );
 }
