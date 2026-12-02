@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/components/ToastProvider";
 import {
   SimpleDataTable,
   type SimpleColumn,
@@ -48,6 +49,7 @@ export default function ManualsPage() {
   const [data, setData] = useState<ManualRecord[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
 
   const fetchManuals = async () => {
     setLoading(true);
@@ -83,8 +85,10 @@ export default function ManualsPage() {
     try {
       await fetch(`/api/v1/manuals.php?id=${id}`, { method: "DELETE" });
       fetchManuals();
+      showToast("success", "ลบข้อมูลสำเร็จ");
     } catch (e) {
       console.error("Failed to delete manual", e);
+      showToast("error", "ไม่สามารถลบข้อมูลได้ กรุณาลองใหม่อีกครั้ง");
     }
   };
 

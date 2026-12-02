@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/components/ToastProvider";
 import {
   SimpleDataTable,
   type SimpleColumn,
@@ -55,6 +56,7 @@ export default function CalibrationPage() {
   const [data, setData] = useState<CalibrationRecord[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
 
   const fetchCalibration = async () => {
     setLoading(true);
@@ -95,8 +97,10 @@ export default function CalibrationPage() {
     try {
       await fetch(`/api/v1/calibration.php?id=${id}`, { method: "DELETE" });
       fetchCalibration();
+      showToast("success", "ลบข้อมูลสำเร็จ");
     } catch (e) {
       console.error("Failed to delete calibration", e);
+      showToast("error", "ไม่สามารถลบข้อมูลได้ กรุณาลองใหม่อีกครั้ง");
     }
   };
 

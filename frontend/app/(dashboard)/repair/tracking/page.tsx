@@ -12,9 +12,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Alert } from "@/components/ui/alert";
+import { EmployeeAvatar } from "@/components/ui/employee-avatar";
 import { PageHeader } from "@/components/layout";
 import { DataTable, type UiTableFeatures } from "@/components/ui/table";
 import { Dialog } from "@/components/ui/dialog";
+import { ProblemPhotoThumb, ProblemPhotoDialog, type ProblemPhotoPreview } from "@/components/repair/ProblemPhoto";
+import { assetUrl } from "@/lib/utils";
 
 type TrackWO = Record<string, unknown> & {
   id: string;
@@ -26,6 +29,11 @@ type TrackWO = Record<string, unknown> & {
   overdue: boolean;
   requestDate: string;
   technician?: string;
+  /** รูปโปรไฟล์ช่างผู้รับผิดชอบ (มาก่อน: avatar > avatar_path) */
+  techAvatar?: string | null;
+  /** รูปปัญหา (ก่อนซ่อม) — API เติม photo_url/photo_count ให้แล้ว */
+  photoUrl?: string | null;
+  photoCount?: number;
   etaDate?: string;
   ratingScore?: number | null;
   ratingComment?: string | null;
@@ -68,6 +76,9 @@ export default function RepairTrackingPage() {
               overdue: isRepairOverdue(row.sla_due_at || row.estimated_completion_date, row.status),
               requestDate: row.created_at || "-",
               technician: row.assigned_name || "-",
+              techAvatar: row.assigned_avatar || row.assigned_avatar_legacy || null,
+              photoUrl: row.photo_url || null,
+              photoCount: Number(row.photo_count || 0),
               ratingScore,
               ratingComment: row.rating_comment != null ? String(row.rating_comment) : null,
             };
@@ -89,6 +100,7 @@ export default function RepairTrackingPage() {
   const [selectedWo, setSelectedWo] = useState<TrackWO | null>(null);
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
+  const [photoPreview, setPhotoPreview] = useState<ProblemPhotoPreview | null>(null);
   const { showToast } = useToast();
 
     const handleEvaluate = (wo: TrackWO) => {
@@ -150,6 +162,30 @@ export default function RepairTrackingPage() {
         <strong>{row.original.woNumber}</strong>
       ),
     },
+    {
+      id: "photo",
+      header: t("tbl.problem_photo"),
+      enableSorting: false,
+      // ไม่ใส่ URL รูปใน CSV (คอลัมน์ไว้ดูบนจอเท่านั้น)
+      meta: { exportable: false },
+      cell: ({ row }: { row: { original: TrackWO } }) => {
+        const item = row.original;
+        return (
+          <ProblemPhotoThumb
+            url={item.photoUrl}
+            label={item.woNumber}
+            count={item.photoCount ?? 0}
+            onOpen={() =>
+              setPhotoPreview({
+                url: String(item.photoUrl),
+                label: item.woNumber,
+                count: item.photoCount ?? 1,
+              })
+            }
+          />
+        );
+      },
+    },
     { accessorKey: "machine", header: t("tbl.asset_full") },
     { accessorKey: "symptoms", header: t("tbl.issue_desc") },
     {
@@ -160,7 +196,19 @@ export default function RepairTrackingPage() {
     {
       accessorKey: "technician",
       header: t("tbl.tech_assignee"),
-      cell: ({ row }: { row: { original: TrackWO } }) => row.original.technician || "-",
+      cell: ({ row }: { row: { original: TrackWO } }) => {
+        const item = row.original;
+        const name = item.technician && item.technician !== "-" ? item.technician : "";
+        if (!name) {
+          return <span className="text-[var(--cmms-text-muted)]">-</span>;
+        }
+        return (
+          <span className="flex items-center gap-2">
+            <EmployeeAvatar name={name} photoUrl={assetUrl(item.techAvatar)} size={28} />
+            <span className="text-sm">{name}</span>
+          </span>
+        );
+      },
     },
     {
       accessorKey: "requestDate",
@@ -299,6 +347,9 @@ export default function RepairTrackingPage() {
           />
         </div>
       </Dialog>
+
+      {/* Photo preview — คลิก thumbnail ในตาราง */}
+      <ProblemPhotoDialog preview={photoPreview} onClose={() => setPhotoPreview(null)} />
     </div>
   );
 }

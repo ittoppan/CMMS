@@ -5,7 +5,7 @@ import { usePageHero, t } from "@/lib/i18n";
 import { useToast } from "@/components/ToastProvider";
 import { useRouter } from "next/navigation";
 import { type ColumnDef } from "@tanstack/react-table";
-import { Search, UserPlus, RefreshCw, CheckCircle2, ImageOff } from "lucide-react";
+import { Search, UserPlus, RefreshCw, CheckCircle2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,7 @@ import { Alert } from "@/components/ui/alert";
 import { PageHeader } from "@/components/layout";
 import { DataTable, type UiTableFeatures } from "@/components/ui/table";
 import { Dialog } from "@/components/ui/dialog";
+import { ProblemPhotoThumb, ProblemPhotoDialog, type ProblemPhotoPreview } from "@/components/repair/ProblemPhoto";
 import { getAssignCheck, type AssignCheckResponse } from "@/lib/planning";
 
 interface AssignWO extends Record<string, unknown> {
@@ -128,61 +129,6 @@ function normalizeAvatar(avatar?: string | null, avatarPath?: string | null): st
   return cleaned.startsWith("data:") || cleaned.startsWith("/") ? cleaned : "/" + cleaned;
 }
 
-// รูปปัญหาในตารางจ่ายงาน — thumbnail 48px คลิกเพื่อเปิดรูปเต็ม
-function ProblemThumb({
-  url,
-  woNumber,
-  count,
-  onOpen,
-}: {
-  url?: string | null;
-  woNumber: string;
-  count: number;
-  onOpen: () => void;
-}) {
-  const [failed, setFailed] = useState(false);
-  if (!url || failed) {
-    return (
-      <span
-        role="img"
-        aria-label={`ไม่มีรูปปัญหาของ ${woNumber}`}
-        title="ไม่มีรูปปัญหา"
-        className="flex h-12 w-12 items-center justify-center rounded-md border border-dashed border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)]/40 text-[var(--cmms-text-muted)]"
-      >
-        <ImageOff size={16} strokeWidth={1.75} aria-hidden="true" />
-      </span>
-    );
-  }
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      className="group relative flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-md border border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]"
-      aria-label={`ดูรูปปัญหาของ ${woNumber}${count > 1 ? ` (${count} รูป)` : ""}`}
-    >
-      {/* alt="" — ชื่อ accessible มาจาก aria-label ของปุ่ม ไม่ให้อ่านซ้ำ */}
-      <img
-        src={url}
-        alt=""
-        width={48}
-        height={48}
-        loading="lazy"
-        decoding="async"
-        onError={() => setFailed(true)}
-        className="h-full w-full object-cover transition-transform duration-150 group-hover:scale-105"
-      />
-      {count > 1 && (
-        <span
-          aria-hidden="true"
-          className="absolute bottom-0 right-0 rounded-tl-md bg-black/70 px-1 text-[10px] font-bold leading-4 text-white"
-        >
-          +{count - 1}
-        </span>
-      )}
-    </button>
-  );
-}
-
 export default function RepairAssignPage() {
   const hero = usePageHero("repair/assign");
   const router = useRouter();
@@ -193,7 +139,7 @@ export default function RepairAssignPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   /** พรีวิวรูปปัญหาแบบเต็มจอ (คลิกที่ thumbnail ในตาราง) */
-  const [photoPreview, setPhotoPreview] = useState<{ url: string; woNumber: string; count: number } | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<ProblemPhotoPreview | null>(null);
 
   // Dialog state
   const [assignOpen, setAssignOpen] = useState(false);
@@ -461,14 +407,14 @@ export default function RepairAssignPage() {
       cell: ({ row }: { row: { original: AssignWO } }) => {
         const item = row.original;
         return (
-          <ProblemThumb
+          <ProblemPhotoThumb
             url={item.photoUrl}
-            woNumber={item.woNumber}
+            label={item.woNumber}
             count={item.photoCount ?? 0}
             onOpen={() =>
               setPhotoPreview({
                 url: String(item.photoUrl),
-                woNumber: item.woNumber,
+                label: item.woNumber,
                 count: item.photoCount ?? 1,
               })
             }
@@ -845,39 +791,7 @@ export default function RepairAssignPage() {
       </Dialog>
 
       {/* Photo preview — คลิก thumbnail ในตาราง */}
-      <Dialog
-        open={!!photoPreview}
-        onClose={() => setPhotoPreview(null)}
-        title={photoPreview ? `รูปปัญหา ${photoPreview.woNumber}` : "รูปปัญหา"}
-        footer={
-          <Button variant="outline" onClick={() => setPhotoPreview(null)}>
-            ปิด
-          </Button>
-        }
-      >
-        {photoPreview && (
-          <div className="space-y-2">
-            <a
-              href={photoPreview.url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`เปิดรูปปัญหาของ ${photoPreview.woNumber} ขนาดเต็ม`}
-              className="block overflow-hidden rounded-lg border border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)]"
-            >
-              <img
-                src={photoPreview.url}
-                alt={`รูปปัญหาของ ${photoPreview.woNumber}`}
-                className="mx-auto max-h-[70vh] w-auto max-w-full object-contain"
-              />
-            </a>
-            <p className="text-sm text-[var(--cmms-text-secondary)]">
-              {photoPreview.count > 1
-                ? `มีรูปหลักฐานทั้งหมด ${photoPreview.count} รูป — คลิกรูปเพื่อเปิดขนาดเต็มในแท็บใหม่`
-                : "คลิกรูปเพื่อเปิดขนาดเต็มในแท็บใหม่"}
-            </p>
-          </div>
-        )}
-      </Dialog>
+      <ProblemPhotoDialog preview={photoPreview} onClose={() => setPhotoPreview(null)} />
     </div>
   );
 }

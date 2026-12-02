@@ -22,6 +22,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/components/ToastProvider";
 import { swalConfirm } from "@/lib/swal";
 import {
   SimpleDataTable,
@@ -61,6 +62,7 @@ export default function EquipmentBorrowingPage() {
   const [data, setData] = useState<BorrowRecord[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
 
   const fetchData = async () => {
     setLoading(true);
@@ -99,8 +101,10 @@ export default function EquipmentBorrowingPage() {
     try {
       await fetch(`/api/v1/equipment_borrowing.php?id=${id}`, { method: "DELETE" });
       fetchData();
+      showToast("success", "ลบข้อมูลสำเร็จ");
     } catch (e) {
       console.error("Failed to delete borrowing record", e);
+      showToast("error", "ไม่สามารถลบข้อมูลได้ กรุณาลองใหม่อีกครั้ง");
     }
   };
 

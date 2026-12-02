@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/components/ToastProvider";
 import {
   SimpleDataTable,
   type SimpleColumn,
@@ -48,6 +49,7 @@ export default function MtbfMttrPage() {
   const [data, setData] = useState<MtbfRecord[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
 
   const fetchData = async () => {
     setLoading(true);
@@ -82,8 +84,10 @@ export default function MtbfMttrPage() {
     try {
       await fetch(`/api/v1/mtbf_mttr.php?id=${id}`, { method: "DELETE" });
       fetchData();
+      showToast("success", "ลบข้อมูลสำเร็จ");
     } catch (e) {
       console.error("Failed to delete MTBF/MTTR", e);
+      showToast("error", "ไม่สามารถลบข้อมูลได้ กรุณาลองใหม่อีกครั้ง");
     }
   };
 

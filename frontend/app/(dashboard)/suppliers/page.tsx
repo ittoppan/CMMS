@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { useCan } from "@/lib/useCan";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/components/ToastProvider";
 import {
   Select,
   SelectContent,
@@ -74,6 +75,7 @@ export default function SuppliersPage() {
   const hero = usePageHero("suppliers");
 
   const can = useCan("supplier");
+  const { showToast } = useToast();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -240,8 +242,10 @@ export default function SuppliersPage() {
     try {
       await fetch(`/api/v1/suppliers.php?id=${id}`, { method: "DELETE" });
       fetchSuppliers();
+      showToast("success", "ลบข้อมูลสำเร็จ");
     } catch (e) {
       console.error("Failed to delete supplier", e);
+      showToast("error", "ไม่สามารถลบข้อมูลได้ กรุณาลองใหม่อีกครั้ง");
     }
   };
 

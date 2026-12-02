@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/components/ToastProvider";
 import {
   SimpleDataTable,
   type SimpleColumn,
@@ -44,6 +45,7 @@ export default function ProductionHoursPage() {
   const [data, setData] = useState<ProductionHourRecord[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
+  const { showToast } = useToast();
 
   const fetchData = async () => {
     setLoading(true);
@@ -76,8 +78,10 @@ export default function ProductionHoursPage() {
     try {
       await fetch(`/api/v1/production_hours.php?id=${id}`, { method: "DELETE" });
       fetchData();
+      showToast("success", "ลบข้อมูลสำเร็จ");
     } catch (e) {
       console.error("Failed to delete production hours", e);
+      showToast("error", "ไม่สามารถลบข้อมูลได้ กรุณาลองใหม่อีกครั้ง");
     }
   };
 
