@@ -1282,6 +1282,11 @@ function apiCloseStaleWork(PDO $pdo): void {
         echo json_encode(['error' => 'ต้องระบุเหตุผลที่ปิดงานค้าง'], JSON_UNESCAPED_UNICODE); exit;
     }
     $wo = p14_fetch_wo($pdo, $id);
+    if (empty($wo) || !is_array($wo)) {
+        http_response_code(404);
+        echo json_encode(['error' => 'ไม่พบใบสั่งงาน'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
 
     $staleDays = (int)(getSettingValue('stale_wo_close_days', '30') ?: 30);
     if ($staleDays < 1) $staleDays = 30;
