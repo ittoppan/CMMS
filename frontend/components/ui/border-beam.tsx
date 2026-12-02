@@ -20,7 +20,7 @@ export function BorderBeam({
   return (
     <div
       aria-hidden="true"
-      className={cn("pointer-events-none absolute inset-0 rounded-[inherit]", className)}
+      className={cn("cmms-border-beam pointer-events-none absolute inset-0 rounded-[inherit]", className)}
       style={{
         border: "1px solid transparent",
         background: `linear-gradient(var(--background, #fff), var(--background, #fff)) padding-box, conic-gradient(from 0deg, transparent 0%, ${colorFrom} 20%, ${colorTo} 40%, transparent 60%) border-box`,

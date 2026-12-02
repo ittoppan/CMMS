@@ -26,6 +26,9 @@ export default function AiChatbotFab() {
   const [error, setError] = useState("");
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const loadedRef = useRef(false);
+  const fabRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const wasOpenRef = useRef(false);
 
   const loadScopes = useCallback(async () => {
     try {
@@ -71,14 +74,15 @@ export default function AiChatbotFab() {
     }
     // focus input
     const t = window.setTimeout(() => {
-      const el = document.querySelector<HTMLInputElement>(".cmms-ai-chat-input");
+      const el = panelRef.current?.querySelector<HTMLInputElement>(".cmms-ai-chat-input");
       el?.focus();
     }, 50);
     return () => window.clearTimeout(t);
   }, [open, loadScopes, loadSessions]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    bottomRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   }, [messages, streaming, open]);
 
   const newChat = () => {
@@ -173,23 +177,54 @@ export default function AiChatbotFab() {
     }
   };
 
-  // close on Escape
+  // Restore focus to the FAB after closing.
+  useEffect(() => {
+    if (wasOpenRef.current && !open) fabRef.current?.focus();
+    wasOpenRef.current = open;
+  }, [open]);
+
+  // Modal keyboard behavior: Escape closes, Tab is trapped inside the panel.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusables = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.getClientRects().length > 0);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || !panel.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !panel.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
   return (
     <>
       {/* Floating button */}
       <button
+        ref={fabRef}
         type="button"
         className="cmms-global-ai-fab"
-        aria-label="เปิด AI Chatbot"
+        aria-label={open ? "ปิด AI Chatbot" : "เปิด AI Chatbot"}
+        aria-expanded={open}
+        aria-controls="cmms-ai-chat-panel"
         title="AI Chatbot"
         onClick={() => setOpen((v) => !v)}
       >
@@ -200,20 +235,25 @@ export default function AiChatbotFab() {
       {/* Chat panel */}
       {open && (
         <>
-          <div
+          <button
+            type="button"
             className="cmms-ai-chat-backdrop"
             onClick={() => setOpen(false)}
+            tabIndex={-1}
             aria-hidden="true"
           />
           <div
+            ref={panelRef}
+            id="cmms-ai-chat-panel"
             className="cmms-ai-chat-panel"
             role="dialog"
-            aria-label="AI Chatbot"
+            aria-modal="true"
+            aria-labelledby="cmms-ai-chat-title"
           >
             <div className="cmms-ai-chat-header">
               <div className="flex items-center gap-2">
                 <Bot size={18} aria-hidden="true" />
-                <span className="font-semibold text-sm">AI Assistant</span>
+                <span id="cmms-ai-chat-title" className="font-semibold text-sm">AI Assistant</span>
               </div>
               <div className="flex items-center gap-1">
                 <Button variant="ghost" size="sm" onClick={newChat} disabled={streaming} aria-label="แชทใหม่">
@@ -226,9 +266,9 @@ export default function AiChatbotFab() {
             </div>
 
             <div className="cmms-ai-chat-scope">
-              <label className="text-xs text-muted-foreground">Scope</label>
+              <label htmlFor="cmms-ai-chat-scope" className="text-xs text-muted-foreground">Scope</label>
               <Select value={scope} onValueChange={setScope}>
-                <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
+                <SelectTrigger id="cmms-ai-chat-scope" aria-label="Scope" className="h-8 text-xs"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {scopes.map((s) => (
                     <SelectItem key={s.key} value={s.key}>{s.key}</SelectItem>
@@ -239,7 +279,7 @@ export default function AiChatbotFab() {
 
             {error && <Alert variant="danger" title="ข้อผิดพลาด" description={error} />}
 
-            <div className="cmms-ai-chat-messages">
+            <div className="cmms-ai-chat-messages" role="log" aria-label="ข้อความแชท" aria-live="polite" aria-relevant="additions text" aria-busy={streaming}>
               {messages.length === 0 && (
                 <p className="text-sm text-muted-foreground">เริ่มถามได้เลย เช่น “มอเตอร์ร้อนและเสียงดัง”</p>
               )}
@@ -268,6 +308,7 @@ export default function AiChatbotFab() {
                         type="button"
                         onClick={() => loadMessages(s.id)}
                         disabled={streaming}
+                        aria-label={"เปิดประวัติแชท: " + s.title}
                         className={cn(
                           "w-full rounded-md border px-2 py-1 text-left text-xs transition-colors",
                           currentId === s.id ? "border-[var(--cmms-primary)] bg-[var(--cmms-primary)]/10" : "border-border hover:bg-accent"
@@ -284,6 +325,10 @@ export default function AiChatbotFab() {
             <div className="cmms-ai-chat-input-row">
               <Input
                 className="cmms-ai-chat-input"
+                name="ai-chat-message"
+                aria-label="พิมพ์ข้อความถึง AI"
+                autoComplete="off"
+                enterKeyHint="send"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}

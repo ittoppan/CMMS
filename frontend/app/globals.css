@@ -3302,6 +3302,10 @@ html.cmms-no-anim *::after {
   position: fixed;
   inset: 0;
   z-index: 55;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
   background: rgba(0,0,0,0.35);
 }
 .cmms-ai-chat-panel {
@@ -3376,6 +3380,12 @@ html.cmms-no-anim *::after {
 @keyframes border-beam-spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmms-border-beam,
+  [class*="border-beam"] {
+    animation: none !important;
+  }
 }
 
 /* =========================
