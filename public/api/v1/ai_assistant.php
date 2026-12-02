@@ -206,7 +206,7 @@ function ai_build_reply(PDO $pdo, string $scope, string $message, int $technicia
     // (เดิม: ถ้าพูดว่า 'งานค้าง' หรือ 'สรุป' ได้ trigger ทั้งหมด → ตอบจาก technician summary ของ user เท่านั้น
     //   ทำให้คำถามเรื่องงานที่ยังไม่ปิดของระบบ (general scope) ตอบ "ไม่มีงาน" ได้ถูกต้องแบบกว้าง)
     $techIntent = ($scope === 'technician') || str_contains($m, 'technician') || str_contains($m, 'ช่าง') || str_contains($m, 'สรุปงานของ');
-    $openWorkIntent = ($scope === 'workload') || str_contains($m, 'งานค้าง') || str_contains($m, 'งานเปิด') || str_contains($m, 'งานยัง') || str_contains($m, 'งานที่ยัง') || str_contains($m, 'สรุปงาน') || str_contains($m, 'open') || str_contains($m, 'work') || str_contains($m, 'ค้าง') || str_contains($m, 'overdue') || str_contains($m, 'sla');
+    $openWorkIntent = ($scope === 'workload') || str_contains($m, 'งานค้าง') || str_contains($m, 'งานเปิด') || str_contains($m, 'งานยัง') || str_contains($m, 'งานที่ยัง') || str_contains($m, 'สรุปงาน') || str_contains($m, 'open') || str_contains($m, 'work') || str_contains($m, 'ค้าง') || str_contains($m, 'overdue') || str_contains($m, 'sla') || str_contains($m, 'งาน');
 
     // Technician summary intent.
     if ($techIntent) {
@@ -264,7 +264,7 @@ function ai_gemini_reply(PDO $pdo, int $userId, int $roleId, string $scope, stri
     $ml = mb_strtolower($message, 'UTF-8');
     // Intent detection: technician-specific vs system-wide open work.
     $techIntent = ($scope === 'technician') || str_contains($ml, 'technician') || str_contains($ml, 'ช่าง') || str_contains($ml, 'สรุปงานของ');
-    $openWorkIntent = ($scope === 'workload') || str_contains($ml, 'งานค้าง') || str_contains($ml, 'งานเปิด') || str_contains($ml, 'งานยัง') || str_contains($ml, 'งานที่ยัง') || str_contains($ml, 'สรุปงาน') || str_contains($ml, 'open') || str_contains($ml, 'work') || str_contains($ml, 'ค้าง') || str_contains($ml, 'overdue') || str_contains($ml, 'sla');
+    $openWorkIntent = ($scope === 'workload') || str_contains($ml, 'งานค้าง') || str_contains($ml, 'งานเปิด') || str_contains($ml, 'งานยัง') || str_contains($ml, 'งานที่ยัง') || str_contains($ml, 'สรุปงาน') || str_contains($ml, 'open') || str_contains($ml, 'work') || str_contains($ml, 'ค้าง') || str_contains($ml, 'overdue') || str_contains($ml, 'sla') || str_contains($ml, 'งาน');
 
     if ($techIntent) {
         $sum = ai_technician_summary($pdo, $technicianId);
@@ -277,15 +277,20 @@ function ai_gemini_reply(PDO $pdo, int $userId, int $roleId, string $scope, stri
     if ($scope === 'workload' || $openWorkIntent) {
         if ($scope !== 'technician') {
             $sys = ai_system_open_stats($pdo);
-            $contextParts[] = 'System open repairs=' . $sys['open'] . ', overdue=' . $sys['overdue'];
-            foreach (array_slice($sys['recent'], 0, 5) as $r) {
-                $contextParts[] = 'Open WO #' . $r['id'] . ' ' . ($r['work_order_no'] ?? '') . ' ' . ($r['title'] ?? '') . ' status=' . ($r['status'] ?? '') . ' assigned_to=' . ($r['assigned_to'] ?? '');
+            $contextParts[] = 'System open repairs count=' . $sys['open'] . ', overdue count=' . $sys['overdue'];
+            $woLines = [];
+            foreach ($sys['recent'] as $r) {
+                $woLines[] = 'WO #' . $r['id'] . ' ' . ($r['work_order_no'] ?? '') . ' | ' . ($r['title'] ?? '') . ' | status=' . ($r['status'] ?? '') . ' | priority=' . ($r['priority'] ?? '') . ' | assigned_to=' . ($r['assigned_to'] ?? '');
             }
+            $contextParts[] = 'Open work orders: ' . implode('; ', $woLines);
         }
     }
 
     $system = "You are an AI assistant for a CMMS (maintenance management system). "
         . "Answer in Thai. Be helpful, concise, and practical. "
+        . "Answer strictly from the provided context data. "
+        . "When the user asks for a count of open work orders, use the exact numbers from the context. "
+        . "Do not invent numbers or statuses that are not present in the context. "
         . "Scope=" . $scope . ". "
         . implode('; ', $contextParts);
 
