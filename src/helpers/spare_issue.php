@@ -3,8 +3,9 @@
  * spare_issue.php — helpers for WO spare-part issue quantities.
  *
  * setRepairSparePartQty(): transactionally update a repair_spare_parts line's
- * quantity, sync the linked spare_issue_request item + request totals, and
- * roll up repair.cost_parts. Returns a result array; the caller emits HTTP.
+ * quantity and sync the linked spare_issue_request item + request totals.
+ * Parts cost is derived from repair_spare_parts (v_maintenance_cost).
+ * Returns a result array; the caller emits HTTP.
  */
 if (!function_exists('setRepairSparePartQty')) {
     function setRepairSparePartQty(PDO $pdo, int $id, float $qty, int $woId = 0): array {
@@ -98,8 +99,8 @@ if (!function_exists('setRepairSparePartQty')) {
 if (!function_exists('removeRepairSparePart')) {
     /**
      * Remove a repair_spare_parts line (only when not yet issued), enforcing
-     * ownership (canIssue / technician_id / assignee), cleaning up linked
-     * pending request items/requests and rolling up repair.cost_parts.
+     * ownership (canIssue / technician_id / assignee) and cleaning up linked
+     * pending request items/requests (parts cost is derived, not stored).
      *
      * @param bool|null $isAssignee  pass explicit bool to override isRepairAssignee()
      */
