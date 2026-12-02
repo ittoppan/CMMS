@@ -58,7 +58,7 @@ Index ที่สำคัญเพิ่มเติม (มีอยู่แ
 - `budget_plan` เพิ่มคอลัมน์: `status` (draft/submitted/active/closed/cancelled), `currency`, `notes`, `created_by`, `approved_by`, `approved_at`, `updated_at` — 12 แถวเดิม backfill `status='active'` (อ่านจาก `allocated_budget` ที่ `public/index.php` / `monthly_pdf.php` ยังทำงานเหมือนเดิม)
   - `budget_plan.id` เป็น **signed int** → FK/คอลัมน์อ้างอิงเป็น `INT` (ไม่ใช่ UNSIGNED)
 - `budget_adjustment` (ใหม่): `budget_id` FK → `budget_plan.id`, `adjustment_amount` (บวก/ลบ), `reason` (บังคับ), `created_by`, `created_at`
-- `v_maintenance_cost` (view ใหม่): ต่อใบสั่งซ่อม 1 แถว — คอลัมน์สำคัญ: `repair_id`, `created_at`, `maintenance_type`, `department_id/name`, `asset_id/code/name/category`, `priority/source_type/status`, `repair_time_minutes`, `parts_lines`, `parts_cost`, `cost_parts_snapshot`, `cost_labor_recorded`, `cost_outsource_recorded`, `outsource_by`
+- `v_maintenance_cost` (view ใหม่): ต่อใบสั่งซ่อม 1 แถว — คอลัมน์สำคัญ: `repair_id`, `created_at`, `maintenance_type`, `department_id/name`, `asset_id/code/name/category`, `priority/source_type/status`, `repair_time_minutes`, `parts_lines`, `parts_cost`, `cost_labor_recorded`, `cost_outsource_recorded`, `outsource_by`
 - settings ใหม่: `cost_labor_enabled`, `cost_labor_rate_source`, `cost_external_source`, `budget_warning_pct`, `budget_exceed_pct`, `budget_dept_filter_enabled`
 - notif templates: `budget:alert`, `budget:over`, `budget:approved` (ใน `notification_templates`)
 - menu_permissions: เพิ่ม `cost`, `budget` (ทุก role ตาม policy)

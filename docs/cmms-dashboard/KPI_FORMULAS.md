@@ -124,7 +124,7 @@ under_maintenance   = COUNT(status = 'under_repair')
 critical_assets     = COUNT(criticality = 'A' AND status <> 'disposed')
 repeated_failure_assets (90 วัน) = assets ที่มี breakdown > 1 ครั้ง
 high_downtime_assets  (90 วัน) = assets ที่ SUM(downtime_minutes) >= 1440
-high_cost_assets      (90 วัน) = assets ที่ SUM(cost_labor+cost_parts+cost_outsource) >= 50000
+high_cost_assets      (90 วัน) = assets ที่ SUM(cost_labor + parts_cost + cost_outsource) >= 50000
 ```
 - **หมายเหตุการตีความ:** `down` ในที่นี้หมายถึง "เครื่องที่มีใบงานค้างอยู่" ไม่ใช่สถานะเครื่องจักร
   (asset_registry มีเฉพาะ status `active`) — UI ต้องใช้คำว่า "มีงานค้าง" ไม่ใช่ "เครื่องเสีย"
@@ -134,7 +134,7 @@ high_cost_assets      (90 วัน) = assets ที่ SUM(cost_labor+cost_part
 
 ```
 downtime_minutes = SUM(COALESCE(repair.downtime_minutes,0)) ตามช่วง created_at
-cost_total       = SUM(cost_labor) + SUM(cost_parts) + SUM(cost_outsource)
+cost_total       = SUM(cost_labor) + SUM(parts_cost จาก v_maintenance_cost) + SUM(cost_outsource)
 material_cost    = SUM(repair_spare_parts.quantity_used * unit_price)
 ```
 - 0 ที่ได้จาก "ไม่มีข้อมูล" ต้องมีป้าย "ยังไม่บันทึก" กำกับ ไม่ใช่ตีความว่าไม่มีค่าใช้จ่าย

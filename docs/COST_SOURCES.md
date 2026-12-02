@@ -15,8 +15,7 @@
 | `priority` / `source_type` / `status` | `repair` | filter ตามฉุกเฉิน/กลุ่มงาน |
 | `repair_time_minutes` | `repair` | ใช้คำนวณค่าแรง (เวลา → ชม. × อัตรา) |
 | `parts_lines` | COUNT(`repair_spare_parts`) | ใบมีรายการอะไหล่กี่แถว |
-| `parts_cost` | `repair_spare_parts`: `Σ quantity_used × unit_price` | Snapshot ราคา ณ วันที่เบิก — **ไม่ดึงราคาปัจจุบันจาก Sage ทีหลัง** |
-| `cost_parts_snapshot` | `cost_parts` (ตารางตั้งเอง) | มูลค่าอะไหล่รวมของใบที่กรอกมือ (ใบเก่า/import) |
+| `parts_cost` | `repair_spare_parts`: `Σ quantity_used × unit_price` | Snapshot ราคา ณ วันที่เบิก — **ไม่ดึงราคาปัจจุบันจาก Sage ทีหลัง** (เป็นแหล่งเดียวของต้นทุนอะไหล่) |
 | `cost_labor_recorded` | คอลัมน์ในใบสั่งซ่อมที่ช่างกรอกค่าแรงตรง | ถ้า > 0 จะใช้ค่านี้ก่อน |
 | `cost_outsource_recorded` | `wo_response` (ใบสั่งซ่อมของหน่วยงานภายนอก) | ยอดค่ารับจ้างจริง |
 | `outsource_by` | ใบสั่งซ่อม | ถ้าตั้งแต่แต่ไม่มี `cost_outsource_recorded` → External Not Available |

@@ -265,7 +265,7 @@
 
 | KPI | สูตร | Source | Validation |
 |---|---|---|---|
-| Cost labor/parts/outsource | `SUM(cost_labor/parts/outsource)` | `repair.cost_labor, cost_parts, cost_outsource` | V3 |
+| Cost labor/parts/outsource | `SUM(cost_labor) + SUM(parts_cost) + SUM(cost_outsource)` | `repair.cost_labor, repair.cost_outsource`, `v_maintenance_cost.parts_cost` | V3 |
 | Cost total | `labor + parts + outsource` | derived | V3 |
 | Material cost | `SUM(repair_spare_parts.quantity_used × unit_price)` | `repair_spare_parts.*` | V3 |
 | Coverage (with_cost_gt_0) | จำนวนใบงานที่มีต้นทุน > 0 อย่างน้อย 1 ชุด | `repair.*` | ถ้า =0 → insufficient=true |

@@ -41,7 +41,7 @@ public/api/v1/<module>.php:
 - `machine_bom`, `iot_devices`, `scan_events` (Phase 24), `qr_print_log`, `asset_qr_codes`
 
 ### 3.2 Maintenance / Work Order (reuse ไม่สร้างทับ)
-- `repair` (work order): source_type `enum('breakdown','pm','modify','build')`, status flow, `downtime_start/end/minutes`, cost_parts, cost_outsource, cost_labor, `actual_start_at`, `completed_at` → แหล่งข้อมูลจริงของ MTBF/MTTR/Downtime/Cost
+- `repair` (work order): source_type `enum('breakdown','pm','modify','build')`, status flow, `downtime_start/end/minutes`, cost_outsource, cost_labor, `actual_start_at`, `completed_at` → แหล่งข้อมูลจริงของ MTBF/MTTR/Downtime/Cost (ต้นทุนอะไหล่มาจาก `repair_spare_parts` ผ่าน `v_maintenance_cost.parts_cost` — ไม่เก็บซ้ำใน `repair`)
 - `repair_spare_parts` — อะไหล่ที่ใช้จริงต่อ WO
 - `pm_am`, `pm_am_plans`, `maintenance_requests` — งาน PM
 

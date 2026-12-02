@@ -2,6 +2,11 @@
 
 > Short record so the Nov 24 reset / 150–850 baht confusion is not reopened later.
 > Read‑only scan performed 2026-12-01.
+>
+> **Update 2026-12-02:** the `repair.cost_parts` column has since been dropped
+> (`database/migration_20261201_drop_repair_cost_parts.sql`). Parts cost now comes
+> exclusively from `repair_spare_parts` via `v_maintenance_cost.parts_cost`; the
+> references to the stored column below describe the state at scan time.
 
 ## Binary‑log evidence (Nov 24 reset)
 

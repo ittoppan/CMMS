@@ -47,7 +47,7 @@ src/helpers/analytics.php (ana_*)  ──reuse──▶  src/helpers/kpi.php (kp
 | `downtime_minutes` | downtime, reliability ระดับใบงาน |
 | `repair_time_minutes` | MTTR (core), เวลาซ่อมจริง |
 | `response_time_minutes` | response time (ส่วนใหญ่ยังว่าง) |
-| `cost_labor`, `cost_parts`, `cost_outsource` | ต้นทุน |
+| `cost_labor`, `cost_outsource` | ต้นทุน (ส่วนอะไหล่มาจาก `repair_spare_parts` ผ่าน `v_maintenance_cost.parts_cost`) |
 | `failure_code_id` | ผูก `failure_codes` (คุณภาพข้อมูล) |
 | `rca_category` | RCA (คุณภาพข้อมูล) |
 

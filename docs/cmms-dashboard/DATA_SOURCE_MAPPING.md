@@ -42,7 +42,7 @@ kpi_done_statuses()   = closed, cancelled, rejected, verified, done, skipped
 | Attachments | `repair_attachments(file_path, category)` | `/api/v1/repair_attachment.php?work_order_id=` | category `failure_image` = ก่อนซ่อม | ช่างผู้รับ/หัวหน้า | 0 แถว |
 | Spare Parts stock | `spare_parts` | `/api/v1/spare_optimization.php?action=availability` | stock/min_stock/ROP ตาม helper | login | 1,870 รายการ |
 | Spare consumption | `repair_spare_parts(quantity_used, unit_price)` | `v_maintenance_cost` | `SUM(qty*price)` | login | 0 แถว |
-| Maintenance Cost | `repair.cost_labor/cost_parts/cost_outsource`, `repair_spare_parts` | `action=cost` | ผลรวม 3 ฟิลด์ (+ material) | `kpi_can_see_cost()` | 0 ทุกแถว |
+| Maintenance Cost | `repair.cost_labor/cost_outsource`, `v_maintenance_cost.parts_cost` (มาจาก `repair_spare_parts`) | `action=cost` | ผลรวม labor + parts + outsource | `kpi_can_see_cost()` | 0 ทุกแถว |
 | Failure Pareto | `repair.failure_code_id` → `failure_codes` | `action=failure` | group by failure code | login | ไม่มีใบงานที่ผูก failure code |
 | Maintenance Timeline | `repair.created_at, acknowledged_at, actual_start_at, completed_at, closed_at, status_changed_at` | `action=wo` (รายใบ) | แสดงเฉพาะ timestamp ที่มีค่า | login | มีแค่ `created_at`/`updated_at` |
 | Notifications / Alerts | `alerts` จาก overview (`sla_at_risk`, `critical_open`, ...) | `overview`, `/api/v1/notifications.php` | ตาม helper `kpi_alerts()` | login | ใช้งานได้กับข้อมูลที่มี |
