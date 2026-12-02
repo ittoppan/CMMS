@@ -235,7 +235,7 @@
 | /(dashboard)/settings/notification-prefs | settings | done |  |
 | /(dashboard)/settings/notification-rules | settings | done |  |
 | /(dashboard)/settings/notifications | settings | done |  |
-| /(dashboard)/settings | settings | done |  |
+| /(dashboard)/settings | settings | done | 2026-12-02 จัดหมวดใหม่ทั้งหน้า: หน้าย่อยแบ่ง 5 หมวด (ข้อมูลหลัก/สิทธิ์/แจ้งเตือน/แอป/ระบบ) · กลุ่มตั้งค่าแบ่ง 4 หมวด + การ์ดแบบย่อ · sidebar ในโหมดแก้ไขใช้ชื่อไทย + sticky |
 | /(dashboard)/settings/permission-diff | settings | done |  |
 | /(dashboard)/settings/push | settings | done |  |
 | /(dashboard)/settings/pwa | settings | done |  |

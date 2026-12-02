@@ -361,6 +361,38 @@ const SUB_PAGES = [
   { href: "/settings/design", label: "ปรับแต่งหน้าตาของระบบ", desc: "ธีม สี เมนู การ์ด ฟอนต์ และรายหน้า", icon: PaintBrushIcon },
 ];
 
+// ชื่อไทยของ setting_group (เดิม sidebar โชว์ id ดิบ เช่น "pm config")
+const GROUP_LABELS: Record<string, string> = {
+  company: "ข้อมูลบริษัท",
+  branding: "แบรนด์ & หน้าเข้าสู่ระบบ",
+  repair_config: "งานซ่อม",
+  repair_options: "ตัวเลือกแจ้งซ่อม",
+  pm_config: "งาน PM/AM",
+  spare_config: "อะไหล่ & สต็อก",
+  notification: "การแจ้งเตือน",
+  calibration_config: "การสอบเทียบ",
+  ERP_Integrations: "Sage 300 (ERP)",
+  general: "ทั่วไป",
+  data_retention: "ข้อมูล & ความปลอดภัย",
+};
+
+// หมวดของกลุ่มตั้งค่า (อิง id ใน TOPICS — ไม่เพิ่ม/ลบกลุ่ม แค่จัดหมวดให้หาเจอ)
+const TOPIC_SECTIONS: { id: string; title: string; hint: string; topics: string[] }[] = [
+  { id: "org", title: "องค์กร & แบรนด์", hint: "ข้อมูลบริษัท โลโก้ และข้อความบนหน้าเข้าสู่ระบบ", topics: ["company"] },
+  { id: "maintenance", title: "งานซ่อมบำรุง", hint: "ใบแจ้งซ่อม PM อะไหล่ และการสอบเทียบ", topics: ["repair", "repair_options", "pm", "spare", "calibration"] },
+  { id: "connect", title: "การแจ้งเตือน & เชื่อมต่อ", hint: "LINE / Email / Web Push และ Sage 300", topics: ["notification", "erp"] },
+  { id: "system", title: "ระบบ & ความปลอดภัย", hint: "ค่าทั่วไป ความปลอดภัย และการเก็บข้อมูล", topics: ["system"] },
+];
+
+// หมวดของหน้าย่อยตั้งค่า (อิง href ใน SUB_PAGES — คงหน้าเดิมทั้งหมด)
+const SUBPAGE_SECTIONS: { id: string; title: string; hint: string; hrefs: string[] }[] = [
+  { id: "master", title: "ข้อมูลหลัก & องค์กร", hint: "ข้อมูลเริ่มต้นก่อนใช้งาน: แผนก ที่ตั้ง และตัวเลือกฟอร์มแจ้งซ่อม", hrefs: ["/onboarding", "/settings/master/departments", "/settings/master/locations", "/settings/repair-options"] },
+  { id: "access", title: "สิทธิ์ & ความปลอดภัย", hint: "เมนูตามบทบาท และตรวจ drift สิทธิ์เมนูกับ API", hrefs: ["/settings/menus", "/settings/permission-diff"] },
+  { id: "notify", title: "การแจ้งเตือน", hint: "เทมเพลตข้อความ LINE และ Web Push", hrefs: ["/settings/notifications"] },
+  { id: "app", title: "แอป & หน้าตา", hint: "PWA ธีมสี และหน้าแนะนำการติดตั้ง", hrefs: ["/install", "/settings/pwa", "/settings/design"] },
+  { id: "ops", title: "ระบบ & ปฏิบัติการ", hint: "สถานะบริการที่รันอยู่ในเครื่องแม่ข่าย", hrefs: ["/settings/services"] },
+];
+
 export default function SettingsPage() {
   const hero = usePageHero("settings");
   const router = useRouter();
@@ -741,34 +773,53 @@ export default function SettingsPage() {
 
       {/* ═══ ลิงก์หน้าย่อยตั้งค่า ═══ */}
       <div style={layoutStyle("subpages")}>
-      <Grid columns={{ minWidth: 240, repeat: "fit" }} gap={4}>
-        {SUB_PAGES.map((p) => (
-          <Card
-            key={p.href}
-            role="button"
-            tabIndex={0}
-            aria-label={`เปิดหน้าย่อย ${p.label}`}
-            className="group cursor-pointer overflow-hidden rounded-2xl border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]"
-            onClick={() => router.push(p.href)}
-            onKeyDown={(e) => {
-              if (e.key !== "Enter" && e.key !== " ") return;
-              e.preventDefault();
-              router.push(p.href);
-            }}
-          >
-            <CardContent className="flex items-center gap-4 p-5">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-110" style={{ background: "var(--cmms-primary-light)", color: "var(--cmms-primary)" }}>
-                <p.icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+      <div className="space-y-5">
+        {SUBPAGE_SECTIONS.map((section) => {
+          const pages = section.hrefs
+            .map((h) => SUB_PAGES.find((p) => p.href === h))
+            .filter((p): p is (typeof SUB_PAGES)[number] => Boolean(p));
+          if (pages.length === 0) return null;
+          return (
+            <section key={section.id} className="space-y-3" aria-label={section.title}>
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <h3 className="text-sm font-semibold">{section.title}</h3>
+                <span className="text-xs text-muted-foreground">{section.hint}</span>
               </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold leading-tight">{p.label}</p>
-                <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
-              </div>
-              <ArrowRightIcon className="h-5 w-5 shrink-0 text-[var(--cmms-text-disabled)] transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
-            </CardContent>
-          </Card>
-        ))}
-      </Grid>
+              <Grid columns={{ minWidth: 260, repeat: "fit" }} gap={3}>
+                {pages.map((p) => {
+                  const PageIcon = p.icon;
+                  return (
+                    <Card
+                      key={p.href}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`เปิดหน้าย่อย ${p.label}`}
+                      className="group h-full cursor-pointer overflow-hidden rounded-xl border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]"
+                      onClick={() => router.push(p.href)}
+                      onKeyDown={(e) => {
+                        if (e.key !== "Enter" && e.key !== " ") return;
+                        e.preventDefault();
+                        router.push(p.href);
+                      }}
+                    >
+                      <CardContent className="flex items-start gap-3 p-4">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg" style={{ background: "var(--cmms-primary-light)", color: "var(--cmms-primary)" }}>
+                          <PageIcon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-semibold leading-snug">{p.label}</p>
+                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{p.desc}</p>
+                        </div>
+                        <ArrowRightIcon className="mt-1 h-4 w-4 shrink-0 text-[var(--cmms-text-muted)] transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </Grid>
+            </section>
+          );
+        })}
+      </div>
       </div>
 
       {/* ═══ คีย์ที่แก้ไขล่าสุด ═══ */}
@@ -838,115 +889,86 @@ export default function SettingsPage() {
               )}
             </HStack>
 
-            <Grid columns={{ minWidth: 280, repeat: "fit" }} gap={5}>
-              {Object.entries(TOPICS).map(([topicId, topic]) => {
-                const topicSettings = settings.filter((s) => topic.groups.includes(s.setting_group));
-                const dirtyCount = topicDirtyCount[topicId] || 0;
-                const TopicIcon = topic.icon;
-
+            <div className="space-y-6">
+              {TOPIC_SECTIONS.map((section) => {
+                const sectionTopics = section.topics
+                  .map((id) => [id, TOPICS[id]] as const)
+                  .filter(([, t]) => Boolean(t));
+                if (sectionTopics.length === 0) return null;
                 return (
-                  <Card
-                    key={topicId}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`เปิดกลุ่มตั้งค่า ${topic.label}`}
-                    className="group cursor-pointer overflow-hidden rounded-2xl border transition-all duration-200 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]"
-                    style={{
-                      borderLeft: `4px solid ${topic.color}`,
-                      background: "var(--cmms-bg-card)",
-                    }}
-                    onClick={() => {
-                      if (topic.link) {
-                        router.push(topic.link);
-                      } else {
-                        setActiveTopic(topicId);
-                      }
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key !== "Enter" && e.key !== " ") return;
-                      e.preventDefault();
-                      if (topic.link) {
-                        router.push(topic.link);
-                      } else {
-                        setActiveTopic(topicId);
-                      }
-                    }}
-                  >
-                    <CardContent className="space-y-4 p-6">
-                      <HStack gap={4} vAlign="center">
-                        <div
-                          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:scale-110"
-                          style={{ background: topic.bgColor, color: topic.color }}
-                        >
-                          <TopicIcon className="h-7 w-7" strokeWidth={1.75} aria-hidden="true" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-base font-bold leading-tight">{topic.label}</p>
-                          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{topic.hint}</p>
-                        </div>
-                      </HStack>
+                  <section key={section.id} className="space-y-3" aria-label={section.title}>
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                      <h3 className="text-sm font-semibold">{section.title}</h3>
+                      <span className="text-xs text-muted-foreground">{section.hint}</span>
+                    </div>
+                    <Grid columns={{ minWidth: 280, repeat: "fit" }} gap={3}>
+                      {sectionTopics.map(([topicId, topic]) => {
+                        const topicSettings = settings.filter((s) => topic.groups.includes(s.setting_group));
+                        const dirtyCount = topicDirtyCount[topicId] || 0;
+                        const TopicIcon = topic.icon;
+                        const openTopic = () => {
+                          if (topic.link) router.push(topic.link);
+                          else setActiveTopic(topicId);
+                        };
 
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold"
-                          style={{ background: topic.bgColor, color: topic.color }}
-                        >
-                          {topicSettings.length} รายการ
-                        </span>
-                        {dirtyCount > 0 && (
-                          <span className="cmms-status warn">
-                            <span className="cmms-status-dot" />
-                            {dirtyCount} ยังไม่บันทึก
-                          </span>
-                        )}
-                      </div>
-
-                      <div style={{ borderTop: "1px solid var(--cmms-border)", paddingTop: 12, minWidth: 0 }}>
-                        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-[var(--cmms-text-muted)]">ตัวอย่างการตั้งค่า</p>
-                        <VStack gap={2} style={{ marginTop: 4 }}>
-                          {topicSettings.slice(0, 3).map((s) => {
-                            const meta = KEY_META[s.setting_key] ?? { label: s.setting_key };
-                            const isBool = BOOLEAN_KEYS.has(s.setting_key);
-                            const value = form[s.setting_key] ?? "";
-                            const display = isBool ? (value === "1" ? "เปิด" : "ปิด") : (value || "(ว่าง)");
-                            const displayShort = String(display).length > 36 ? `${String(display).slice(0, 36)}…` : String(display);
-                            return (
-                              <div key={s.id} className="flex items-center justify-between gap-2 rounded-lg px-2 py-1" style={{ background: "var(--cmms-bg-wash)" }}>
-                                <span className="truncate text-sm font-medium">{meta.label}</span>
-                                <span
-                                  className="shrink-0 rounded-full px-2 py-0.5 text-xs font-medium"
-                                  title={String(display)}
-                                  style={{
-                                    background: "var(--cmms-bg-muted)",
-                                    color: "var(--cmms-text-secondary)",
-                                    maxWidth: 160,
-                                    overflow: "hidden",
-                                    textOverflow: "ellipsis",
-                                    whiteSpace: "nowrap",
-                                  }}
-                                >
-                                  {displayShort}
-                                </span>
+                        return (
+                          <Card
+                            key={topicId}
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`เปิดกลุ่มตั้งค่า ${topic.label}`}
+                            className="group h-full cursor-pointer overflow-hidden rounded-xl border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]"
+                            onClick={openTopic}
+                            onKeyDown={(e) => {
+                              if (e.key !== "Enter" && e.key !== " ") return;
+                              e.preventDefault();
+                              openTopic();
+                            }}
+                          >
+                            <CardContent className="flex items-start gap-3 p-4">
+                              <div
+                                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
+                                style={{ background: topic.bgColor, color: topic.color }}
+                              >
+                                <TopicIcon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                               </div>
-                            );
-                          })}
-                          {topicSettings.length > 3 && (
-                            <p className="text-xs text-muted-foreground">
-                              +{topicSettings.length - 3} รายการเพิ่มเติม…
-                            </p>
-                          )}
-                        </VStack>
-                      </div>
-
-                      <div className="flex items-center justify-end gap-1 text-sm font-medium" style={{ color: topic.color }}>
-                        <span>เปิดการตั้งค่า</span>
-                        <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
-                      </div>
-                    </CardContent>
-                  </Card>
+                              <div className="min-w-0 flex-1">
+                                <p className="text-sm font-semibold leading-snug">{topic.label}</p>
+                                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{topic.hint}</p>
+                                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                                  <span
+                                    className="rounded-full px-2 py-0.5 text-xs font-medium"
+                                    style={{ background: topic.bgColor, color: topic.color }}
+                                  >
+                                    {topicSettings.length} รายการ
+                                  </span>
+                                  {dirtyCount > 0 && (
+                                    <span className="cmms-status warn">
+                                      <span className="cmms-status-dot" />
+                                      {dirtyCount} ยังไม่บันทึก
+                                    </span>
+                                  )}
+                                  {topic.link && (
+                                    <span className="rounded-full bg-[var(--cmms-bg-muted)] px-2 py-0.5 text-xs text-[var(--cmms-text-secondary)]">
+                                      หน้าย่อย
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                              <ArrowRightIcon
+                                className="mt-1 h-4 w-4 shrink-0 text-[var(--cmms-text-muted)] transition-transform duration-200 group-hover:translate-x-1"
+                                strokeWidth={1.75}
+                                aria-hidden="true"
+                              />
+                            </CardContent>
+                          </Card>
+                        );
+                      })}
+                    </Grid>
+                  </section>
                 );
               })}
-            </Grid>
+            </div>
           </VStack>
         ) : (
           // ═══════════════════════════════════════════════════════════════════════════
@@ -954,7 +976,7 @@ export default function SettingsPage() {
           // ═══════════════════════════════════════════════════════════════════════════
           <Grid columns={{ minWidth: 240, repeat: "fit" }} gap={6} style={{ alignItems: "start" }}>
             {/* Sidebar: กลุ่มย่อยใน topic */}
-            <Card>
+            <Card className="lg:sticky lg:top-4">
               <CardContent className="space-y-2 p-2">
                 {/* ปุ่มกลับ */}
                 <button
@@ -987,17 +1009,21 @@ export default function SettingsPage() {
                 ); })()}
 
                 {/* กลุ่มย่อย */}
+                <p className="px-2 pt-1 text-xs font-semibold uppercase tracking-wide text-[var(--cmms-text-muted)]">
+                  หัวข้อตั้งค่า
+                </p>
                 {currentTopicGroups.map((g) => {
                   const count = settings.filter((s) => s.setting_group === g).length;
                   const dirty = groupDirtyCount[g] || 0;
                   const isActive = activeGroup === g;
                   const groupLabel = TOPICS[activeTopic]?.groups.length === 1
                     ? TOPICS[activeTopic]?.label
-                    : g.replace(/_/g, " ");
+                    : (GROUP_LABELS[g] || g.replace(/_/g, " "));
                   return (
                     <button
                       key={g}
                       type="button"
+                      aria-current={isActive ? "true" : undefined}
                       onClick={() => setActiveGroup(g)}
                       style={{
                         display: "flex", alignItems: "center", gap: 10,
