@@ -9,6 +9,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
+import ProvenanceFooter, { type Provenance } from "@/components/analytics/ProvenanceFooter";
+import DrilldownModal from "@/components/analytics/DrilldownModal";
 import {
   RefreshCw,
   Wrench,
@@ -42,6 +45,8 @@ export default function AnalyticsDashboardPage() {
   const [pmPlans, setPmPlans] = useState<number>(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [provenance, setProvenance] = useState<Provenance | null>(null);
+  const [drillOpen, setDrillOpen] = useState(false);
 
   const fetchAnalytics = async () => {
     setLoading(true);
@@ -58,6 +63,7 @@ export default function AnalyticsDashboardPage() {
       const assetsJson = await assetsRes.json();
       const pmJson = await pmRes.json();
 
+      setProvenance(monthlyJson?._provenance ?? null);
       const rows: MonthlyStat[] = (monthlyJson?.data || []).map((r: any) => ({
         monthNum: r.monthNum,
         month: r.month,
@@ -419,6 +425,13 @@ export default function AnalyticsDashboardPage() {
           </div>
         </CardContent>
       </Card>
+
+      <ProvenanceFooter provenance={provenance} loading={loading} />
+
+      <div className="flex justify-end">
+        <Button variant="outline" onClick={() => setDrillOpen(true)}>ดูรายละเอียดค่าใช้จ่าย (เดือนนี้)</Button>
+      </div>
+      <DrilldownModal open={drillOpen} onClose={() => setDrillOpen(false)} kind="cost" year={year} month={new Date().getMonth() + 1} title="ค่าใช้จ่ายซ่อม — รายละเอียด" />
     </div>
   );
 }

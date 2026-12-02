@@ -44,8 +44,8 @@
 | /(dashboard)/analytics/advanced | dashboard | done |  |
 | /(dashboard)/analytics/esg_carbon | dashboard | done |  |
 | /(dashboard)/analytics/intelligence | dashboard | done |  |
-| /(dashboard)/analytics/kpi | dashboard | done |  |
-| /(dashboard)/analytics | hub | done | 2026-12-02 กราฟรายเดือนวางคู่ 2 คอลัมน์บน xl |
+| /(dashboard)/analytics/kpi | dashboard | done | provenance affordances (Phase 3: ProvenanceFooter, DrilldownModal, coverage badge, stale banner) |
+| /(dashboard)/analytics | hub | done | 2026-12-02 กราฟรายเดือนวางคู่ 2 คอลัมน์บน xl · 2026-12-02 provenance affordances (Phase 3) |
 | /(dashboard)/analytics/tco | list | done |  |
 | /(dashboard)/andon-board | hub | done | special page (no standard header) |
 | /(dashboard)/approval/center | list | done | re-export approval/page (2026-11-20) |

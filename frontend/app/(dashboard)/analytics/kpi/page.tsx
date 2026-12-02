@@ -12,6 +12,8 @@ import AndonLamp from "@/components/AndonLamp";
 import { usePageLayout } from "@/lib/pageLayout";
 import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { DetailHeader } from "@/components/layout";
+import ProvenanceFooter, { type Provenance } from "@/components/analytics/ProvenanceFooter";
+import DrilldownModal from "@/components/analytics/DrilldownModal";
 import {
   Banknote, CalendarDays,
   Zap, Clock, ChartBar, RefreshCw, TriangleAlert, Settings,
@@ -77,6 +79,9 @@ export default function KpiDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [data, setData] = useState<KpiData | null>(null);
+  const [provenance, setProvenance] = useState<Provenance | null>(null);
+  const [drillOpen, setDrillOpen] = useState(false);
+  const [drillKind, setDrillKind] = useState<"cost" | "pm">("cost");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [kpiSettings, setKpiSettings] = useState({
@@ -94,6 +99,7 @@ export default function KpiDashboardPage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json?.error || "โหลดข้อมูลไม่สำเร็จ");
       setData(json);
+      setProvenance(json?._provenance ?? null);
     } catch (e: any) {
       setError(e.message || "โหลดข้อมูลไม่สำเร็จ");
     }
@@ -301,6 +307,11 @@ export default function KpiDashboardPage() {
         </div>
       </div>
 
+      <div className="flex flex-wrap items-center gap-2">
+        <Button variant="outline" size="sm" onClick={() => { setDrillKind("cost"); setDrillOpen(true); }}>ดูรายละเอียดค่าใช้จ่าย</Button>
+        <Button variant="outline" size="sm" onClick={() => { setDrillKind("pm"); setDrillOpen(true); }}>ดู PM ที่ค้าง/เกินกำหนด</Button>
+      </div>
+
       {/* ═══ MTBF / MTTR ═══ */}
       <div style={layoutStyle("charts")}>
         <div className="grid items-start gap-6 xl:grid-cols-2">
@@ -469,6 +480,8 @@ export default function KpiDashboardPage() {
         </div>
       </div>
 
+      <ProvenanceFooter provenance={provenance} loading={loading && !data} />
+
       <div style={layoutStyle("actions")} className="flex justify-center">
         <Button onClick={() => fetchData(months)} className="gap-2">
           <RefreshCw size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -507,6 +520,16 @@ export default function KpiDashboardPage() {
           </div>
         </div>
       </Dialog>
+
+      <DrilldownModal
+        open={drillOpen}
+        onClose={() => setDrillOpen(false)}
+        kind={drillKind}
+        year={new Date().getFullYear()}
+        month={data?.cost_trend?.length ? Number((data.cost_trend[data.cost_trend.length - 1].ym || "").split("-")[1]) : new Date().getMonth() + 1}
+        status="overdue"
+        title={drillKind === "cost" ? "ค่าใช้จ่ายซ่อม — รายละเอียด" : "PM ที่ค้าง/เกินกำหนด"}
+      />
     </div>
   );
 }
