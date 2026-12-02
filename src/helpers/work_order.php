@@ -70,7 +70,6 @@ if (!function_exists('saveRepairSpareParts')) {
             $costStmt = $pdo->prepare('SELECT COALESCE(SUM(quantity_used * unit_price), 0) FROM repair_spare_parts WHERE repair_id = ?');
             $costStmt->execute([$repairId]);
             $costParts = round((float)$costStmt->fetchColumn(), 2);
-            $pdo->prepare('UPDATE repair SET cost_parts = ? WHERE id = ?')->execute([$costParts, $repairId]);
             $pdo->commit();
         } catch (Exception $e) {
             $pdo->rollBack();

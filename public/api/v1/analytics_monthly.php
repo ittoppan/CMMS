@@ -33,9 +33,9 @@ try {
                 COUNT(*) as total,
                 SUM(CASE WHEN status IN ('completed','closed') THEN 1 ELSE 0 END) as completed,
                 SUM(CASE WHEN source_type = 'breakdown' THEN 1 ELSE 0 END) as breakdown,
-                ROUND(SUM(cost_parts + cost_outsource + cost_labor) / 10000, 1) as cost
-            FROM repair 
-            WHERE YEAR(created_at) = ? 
+                ROUND(SUM(COALESCE(vmc.parts_cost,0) + cost_outsource + cost_labor) / 10000, 1) as cost
+            FROM repair r LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id
+            WHERE YEAR(r.created_at) = ? 
             GROUP BY month_num 
             ORDER BY month_num ASC";
     $stmt = $pdo->prepare($sql);
@@ -102,7 +102,7 @@ try {
     $deadStockData = $dsStmt->fetch(PDO::FETCH_ASSOC);
 
     // 6. Cost per Work Order
-    $costSql = "SELECT COUNT(*) as total_wo, SUM(cost_parts + cost_labor + cost_outsource) as total_cost FROM repair WHERE YEAR(created_at) = ?";
+    $costSql = "SELECT COUNT(*) as total_wo, SUM(COALESCE(vmc.parts_cost,0) + cost_labor + cost_outsource) as total_cost FROM repair r LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id WHERE YEAR(r.created_at) = ?";
     $costStmt = $pdo->prepare($costSql);
     $costStmt->execute([$year]);
     $costData = $costStmt->fetch(PDO::FETCH_ASSOC);
@@ -110,10 +110,10 @@ try {
 
     // 6b. Cost Breakdown by category (ค่าอะไหล่ / ค่าแรง / จ้างเหมา) — ข้อมูลจริงจาก repair
     $breakdownSql = "SELECT
-                        COALESCE(SUM(cost_parts), 0) AS parts,
+                        COALESCE(SUM(vmc.parts_cost), 0) AS parts,
                         COALESCE(SUM(cost_labor), 0) AS labor,
                         COALESCE(SUM(cost_outsource), 0) AS outsource
-                     FROM repair WHERE YEAR(created_at) = ?";
+                     FROM repair r LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id WHERE YEAR(r.created_at) = ?";
     $bdStmt = $pdo->prepare($breakdownSql);
     $bdStmt->execute([$year]);
     $bd = $bdStmt->fetch(PDO::FETCH_ASSOC);

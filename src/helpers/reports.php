@@ -396,7 +396,7 @@ function rpt_build_work_orders(PDO $pdo, array $user, array $opts): array {
         $st = $pdo->prepare('SELECT ' . $dimSql . ', COUNT(*) AS cnt,
                 COALESCE(SUM(CASE WHEN r.downtime_minutes > 0 THEN 1 ELSE 0 END),0) AS dt_events,
                 COALESCE(SUM(COALESCE(r.downtime_minutes,0)),0) AS dt_minutes,
-                COALESCE(SUM(COALESCE(r.cost_labor,0)+COALESCE(r.cost_parts,0)+COALESCE(r.cost_outsource,0)),0) AS cost,
+                COALESCE(SUM(COALESCE(r.cost_labor,0)+COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0)+COALESCE(r.cost_outsource,0)),0) AS cost,
                 ROUND(COALESCE(AVG(NULLIF(r.repair_time_minutes,0)),0),0) AS avg_repair_min
             FROM repair r' . $join . $w['where'] . $rangeSql . ' GROUP BY dim_label ORDER BY ' . $order);
         $st->execute($params);
@@ -428,7 +428,7 @@ function rpt_build_work_orders(PDO $pdo, array $user, array $opts): array {
                 r.priority, r.status, r.source_type, u.full_name AS assigned_name,
                 r.created_at, r.actual_start_at AS started_at, r.completed_at,
                 ROUND(COALESCE(r.downtime_minutes,0)/60,2) AS dt_h,
-                COALESCE(r.cost_labor,0)+COALESCE(r.cost_parts,0)+COALESCE(r.cost_outsource,0) AS cost
+                COALESCE(r.cost_labor,0)+COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0)+COALESCE(r.cost_outsource,0) AS cost
             FROM repair r
             LEFT JOIN asset_registry a ON a.id = r.asset_id
             LEFT JOIN users u ON u.id = r.assigned_to' . $w['where'] . $rangeSql . '
@@ -813,7 +813,7 @@ function rpt_build_assets(PDO $pdo, array $user, array $opts): array {
     $sel = 'SELECT a.id, a.code, a.name, a.criticality, a.status, a.category, a.location, a.department,
                 (SELECT COUNT(*) FROM repair r WHERE r.asset_id = a.id AND r.source_type = "breakdown"' . $rangeSql . ') AS failure_cnt,
                 (SELECT COALESCE(SUM(COALESCE(r.downtime_minutes,0)),0) FROM repair r WHERE r.asset_id = a.id' . $rangeSql . ') AS dt_minutes,
-                (SELECT COALESCE(SUM(COALESCE(r.cost_labor,0)+COALESCE(r.cost_parts,0)+COALESCE(r.cost_outsource,0)),0) FROM repair r WHERE r.asset_id = a.id' . $rangeSql . ') AS cost,
+                (SELECT COALESCE(SUM(COALESCE(r.cost_labor,0)+COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0)+COALESCE(r.cost_outsource,0)),0) FROM repair r WHERE r.asset_id = a.id' . $rangeSql . ') AS cost,
                 (SELECT COUNT(*) FROM pm_am p WHERE p.asset_id = a.id AND p.status = "completed") AS pm_done,
                 (SELECT COUNT(*) FROM pm_am p WHERE p.asset_id = a.id AND p.status = "completed" AND p.completed_at <= p.due_date) AS pm_ontime,
                 (SELECT isc.result FROM inspection_schedules isc WHERE isc.asset_id = a.id AND isc.status = "completed" ORDER BY isc.completed_at DESC LIMIT 1) AS last_insp
@@ -998,7 +998,7 @@ function rpt_build_cost(PDO $pdo, array $user, array $opts): array {
     $groupBy = $pg['group_by'];
     if ($groupBy === 'department') {
         $sel = 'SELECT COALESCE(d.name, "ไม่ระบุ") AS dim_label, COUNT(*) AS cnt,
-                COALESCE(SUM(COALESCE(r.cost_labor,0)),0) AS labor, COALESCE(SUM(COALESCE(r.cost_parts,0)),0) AS parts,
+                COALESCE(SUM(COALESCE(r.cost_labor,0)),0) AS labor, COALESCE(SUM(COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0)),0) AS parts,
                 COALESCE(SUM(COALESCE(r.cost_outsource,0)),0) AS outsource
             FROM repair r LEFT JOIN departments d ON d.id = r.department_id' . $w['where'] . $rangeSql . '
             GROUP BY d.name ORDER BY (labor+parts+outsource) DESC LIMIT ' . $pg['limit'];
@@ -1010,7 +1010,7 @@ function rpt_build_cost(PDO $pdo, array $user, array $opts): array {
         $table = ['columns' => $cols, 'rows' => $rows, 'total' => count($rows), 'page' => 0, 'page_size' => count($rows)];
     } elseif ($groupBy === 'technician') {
         $sel = 'SELECT COALESCE(u.full_name, "ไม่ระบุ") AS dim_label, COUNT(*) AS cnt,
-                COALESCE(SUM(COALESCE(r.cost_labor,0)),0) AS labor, COALESCE(SUM(COALESCE(r.cost_parts,0)),0) AS parts,
+                COALESCE(SUM(COALESCE(r.cost_labor,0)),0) AS labor, COALESCE(SUM(COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0)),0) AS parts,
                 COALESCE(SUM(COALESCE(r.cost_outsource,0)),0) AS outsource
             FROM repair r LEFT JOIN users u ON u.id = r.assigned_to' . $w['where'] . $rangeSql . '
             GROUP BY u.full_name ORDER BY (labor+parts+outsource) DESC LIMIT ' . $pg['limit'];
@@ -1027,8 +1027,8 @@ function rpt_build_cost(PDO $pdo, array $user, array $opts): array {
         $table = ['columns' => $cols, 'rows' => $rows, 'total' => count($rows), 'page' => 0, 'page_size' => count($rows)];
     } else {
         $sel = 'SELECT r.id, r.work_order_no, a.code AS asset_code, a.name AS asset_name,
-                COALESCE(r.cost_labor,0) AS labor, COALESCE(r.cost_parts,0) AS parts, COALESCE(r.cost_outsource,0) AS outsource,
-                COALESCE(r.cost_labor,0)+COALESCE(r.cost_parts,0)+COALESCE(r.cost_outsource,0) AS total,
+                COALESCE(r.cost_labor,0) AS labor, COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0) AS parts, COALESCE(r.cost_outsource,0) AS outsource,
+                COALESCE(r.cost_labor,0)+COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0)+COALESCE(r.cost_outsource,0) AS total,
                 r.created_at
             FROM repair r LEFT JOIN asset_registry a ON a.id = r.asset_id' . $w['where'] . $rangeSql . '
             ORDER BY total DESC LIMIT ' . $pg['limit'] . ' OFFSET ' . $pg['offset'];
@@ -1063,7 +1063,7 @@ function rpt_build_cost(PDO $pdo, array $user, array $opts): array {
 function rpt_cost_monthly(PDO $pdo, array $w, ?array $range, array $params): array {
     $rangeSql = kpi_range_sql($range, 'r.created_at');
     $st = $pdo->prepare('SELECT DATE_FORMAT(r.created_at, "%Y-%m") AS ym, COUNT(*) AS cnt,
-            COALESCE(SUM(COALESCE(r.cost_parts,0)),0) AS parts,
+            COALESCE(SUM(COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0)),0) AS parts,
             COALESCE(SUM(COALESCE(r.cost_labor,0)),0) AS labor,
             COALESCE(SUM(COALESCE(r.cost_outsource,0)),0) AS outsource
         FROM repair r' . $w['where'] . $rangeSql . ' GROUP BY ym ORDER BY ym');

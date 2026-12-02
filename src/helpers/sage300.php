@@ -187,10 +187,6 @@ class Sage300Service {
             $totalIssueCost += $qty * $cost;
         }
 
-        // Update Work Order material cost (maintenance cost tracking — not a stock deduction)
-        $stmt = $pdo->prepare("UPDATE repair SET cost_parts = cost_parts + ? WHERE id = ?");
-        $stmt->execute([$totalIssueCost, $workOrderId]);
-
         // Audit Trail Log — helps the warehouse know the actual Sage posting is done out-of-band
         self::logAudit($issuedBy, 'Sage300_Integration', 'Inventory_Issue', null,
             "WO #$workOrderId | Maintenance usage recorded (Pending Issue) | Total: ฿" . number_format($totalIssueCost, 2) .
@@ -221,10 +217,6 @@ class Sage300Service {
             $cost = (float)($item['unit_cost'] ?? $item['unit_price'] ?? 0);
             $totalReturnCost += $qty * $cost;
         }
-
-        // Deduct the maintenance material cost snapshot from the Work Order (not a stock restock)
-        $stmt = $pdo->prepare("UPDATE repair SET cost_parts = GREATEST(0, cost_parts - ?) WHERE id = ?");
-        $stmt->execute([$totalReturnCost, $workOrderId]);
 
         self::logAudit($returnedBy, 'Sage300_Integration', 'Inventory_Return', null,
             "WO #$workOrderId | Maintenance return recorded | Total Return: ฿" . number_format($totalReturnCost, 2) .

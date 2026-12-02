@@ -60,8 +60,8 @@ try {
             SUM(CASE WHEN $openStatus THEN 1 ELSE 0 END) AS open_cnt,
             SUM(CASE WHEN $openStatus AND estimated_completion_date IS NOT NULL AND estimated_completion_date < NOW() THEN 1 ELSE 0 END) AS overdue,
             ROUND(SUM(CASE WHEN $closed AND completed_at IS NOT NULL AND TIMESTAMPDIFF(MINUTE, created_at, completed_at) <= 120 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN $closed AND completed_at IS NOT NULL THEN 1 ELSE 0 END), 0) * 100, 1) AS sla_pct,
-            ROUND(SUM(COALESCE(cost_parts,0) + COALESCE(cost_labor,0) + COALESCE(cost_outsource,0)), 2) AS cost_total
-        FROM repair WHERE created_at >= '$since'
+            ROUND(SUM(COALESCE(vmc.parts_cost,0) + COALESCE(r.cost_labor,0) + COALESCE(r.cost_outsource,0)), 2) AS cost_total
+        FROM repair r LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id WHERE r.created_at >= '$since'
     ")->fetch();
     $out['headline'] = $headline ?: [];
 
@@ -69,8 +69,8 @@ try {
     $cost = $pdo->query("
         SELECT DATE_FORMAT(created_at, '%Y-%m') AS ym,
                COUNT(*) AS cnt,
-               ROUND(SUM(COALESCE(cost_parts,0) + COALESCE(cost_labor,0) + COALESCE(cost_outsource,0)), 2) AS cost
-        FROM repair WHERE created_at >= '$since'
+               ROUND(SUM(COALESCE(vmc.parts_cost,0) + COALESCE(r.cost_labor,0) + COALESCE(r.cost_outsource,0)), 2) AS cost
+        FROM repair r LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id WHERE r.created_at >= '$since'
         GROUP BY ym ORDER BY ym
     ")->fetchAll();
     $out['cost_trend'] = $cost;

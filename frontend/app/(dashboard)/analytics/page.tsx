@@ -83,7 +83,7 @@ export default function AnalyticsDashboardPage() {
         setOpenOrders(open);
         setCompletedOrders(done);
         setTotalCost(
-          wo.reduce((s: number, w: any) => s + (parseFloat(w.cost_parts) || 0) + (parseFloat(w.cost_labor) || 0) + (parseFloat(w.cost_outsource) || 0), 0)
+          wo.reduce((s: number, w: any) => s + (parseFloat(w.parts_cost) || 0) + (parseFloat(w.cost_labor) || 0) + (parseFloat(w.cost_outsource) || 0), 0)
         );
       } else if (Array.isArray(indexJson)) {
         setWorkOrders(indexJson.length);

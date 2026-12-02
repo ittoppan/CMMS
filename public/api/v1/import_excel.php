@@ -51,7 +51,6 @@ $IMPORT_DATASETS = [
             ['label' => 'กำหนดแล้วเสร็จ',             'field' => 'estimated_completion_date','type' => 'datetime'],
             ['label' => 'วันที่แล้วเสร็จ',            'field' => 'completed_at','type' => 'datetime'],
             ['label' => 'วันที่แจ้งงาน',              'field' => 'created_at','type' => 'datetime'],
-            ['label' => 'ค่าอะไหล่',                  'field' => 'cost_parts','type' => 'money',   'default' => 0],
             ['label' => 'ค่าแรง',                     'field' => 'cost_labor','type' => 'money',   'default' => 0],
             ['label' => 'ค่าจ้างภายนอก',              'field' => 'cost_outsource','type' => 'money','default' => 0],
             ['label' => 'วิธีการแก้ไข / หมายเหตุ',    'field' => 'resolution','type' => 'text'],
@@ -372,11 +371,11 @@ function imp_insert_repair(PDO $pdo, array $d, int $userId): void {
             (asset_id, title, work_order_no, description, priority, status, source_type,
              assigned_to, department_id, downtime_minutes, actual_start_at,
              estimated_completion_date, completed_at, created_at,
-             cost_parts, cost_labor, cost_outsource, resolution, created_by)
+             cost_labor, cost_outsource, resolution, created_by)
             VALUES (:asset_id, :title, :work_order_no, :description, :priority, :status, :source_type,
              :assigned_to, :department_id, :downtime_minutes, :actual_start_at,
              :estimated_completion_date, :completed_at, :created_at,
-             :cost_parts, :cost_labor, :cost_outsource, :resolution, :created_by)";
+             :cost_labor, :cost_outsource, :resolution, :created_by)";
     $st = $pdo->prepare($sql);
     $st->execute([
         'asset_id' => $d['asset_id'],
@@ -393,7 +392,6 @@ function imp_insert_repair(PDO $pdo, array $d, int $userId): void {
         'estimated_completion_date' => $d['estimated_completion_date'] ?? null,
         'completed_at' => $d['completed_at'] ?? null,
         'created_at' => $d['created_at'] ?? date('Y-m-d H:i:s'),
-        'cost_parts' => $d['cost_parts'] ?? 0,
         'cost_labor' => $d['cost_labor'] ?? 0,
         'cost_outsource' => $d['cost_outsource'] ?? 0,
         'resolution' => $d['resolution'] ?? null,

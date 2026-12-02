@@ -849,7 +849,7 @@ function ana_cost_analytics(PDO $pdo, array $opts): array {
     $params = array_merge($flt['params'], $scope['params'], $range ? [$range['start'], $range['end']] : []);
     $st = $pdo->prepare("SELECT
             COUNT(*) AS wos,
-            SUM(CASE WHEN COALESCE(r.cost_parts,0)+COALESCE(r.cost_labor,0)+COALESCE(r.cost_outsource,0) > 0 THEN 1 ELSE 0 END) AS with_cost
+            SUM(CASE WHEN COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0)+COALESCE(r.cost_labor,0)+COALESCE(r.cost_outsource,0) > 0 THEN 1 ELSE 0 END) AS with_cost
         FROM repair r" . $where . $dateSql);
     $st->execute($params);
     $cov = $st->fetch(PDO::FETCH_ASSOC);
@@ -882,7 +882,7 @@ function ana_data_quality(PDO $pdo, array $opts): array {
             SUM(COALESCE(r.downtime_minutes,0) > 0) AS downtime,
             SUM(COALESCE(r.repair_time_minutes,0) > 0) AS repair_time,
             SUM(COALESCE(r.response_time_minutes,0) > 0) AS response_time,
-            SUM(COALESCE(r.cost_parts,0)+COALESCE(r.cost_labor,0)+COALESCE(r.cost_outsource,0) > 0) AS cost,
+            SUM(COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0)+COALESCE(r.cost_labor,0)+COALESCE(r.cost_outsource,0) > 0) AS cost,
             SUM(r.failure_code_id IS NOT NULL) AS failure_code,
             SUM(r.rca_category IS NOT NULL) AS rca,
             SUM(r.planned_start_at IS NOT NULL) AS planned

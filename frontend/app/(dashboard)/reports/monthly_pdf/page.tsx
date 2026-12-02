@@ -55,7 +55,7 @@ interface PmRow {
 
 interface WorkOrder {
   status: string;
-  cost_parts: string | number;
+  parts_cost: string | number;
   cost_labor: string | number;
   cost_outsource: string | number;
 }

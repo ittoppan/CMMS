@@ -111,12 +111,15 @@ $ASSET = (int)$pdo->lastInsertId();
 $pdo->prepare('INSERT INTO asset_registry (code, name, status) VALUES (?,?,?)')->execute(['MTR-1', 'Drive Motor', 'active']);
 $ASSET2 = (int)$pdo->lastInsertId();
 $pdo->prepare('INSERT INTO repair (asset_id, title, status, actual_start_at, estimated_duration_minutes, repair_time_minutes,
-                                    cost_parts, cost_labor, cost_outsource) VALUES (?,?,?,?,?,?,?,?,?)')
-    ->execute([$ASSET, 'WO for shutdown', 'in_progress', date('Y-m-d H:i:s', strtotime('-2 hours')), 600, 300, 1000.00, 500.00, 200.00]);
+                                    cost_labor, cost_outsource) VALUES (?,?,?,?,?,?,?,?)')
+    ->execute([$ASSET, 'WO for shutdown', 'in_progress', date('Y-m-d H:i:s', strtotime('-2 hours')), 600, 300, 500.00, 200.00]);
 $REPAIR = (int)$pdo->lastInsertId();
 $pdo->prepare('INSERT INTO spare_parts (code, name, unit, stock_qty, reserved_qty, unit_price, last_synced_at)
                VALUES (?,?,?,?,?,?,NOW())')->execute(['SP-BRG', 'Bearing 6205', 'pcs', 10, 0, 150.00]);
 $PART = (int)$pdo->lastInsertId();
+// parts cost derives from repair_spare_parts (v_maintenance_cost) — 1 x 1000 = 1000
+$pdo->prepare('INSERT INTO repair_spare_parts (repair_id, spare_part_id, quantity_used, unit_price) VALUES (?,?,?,?)')
+    ->execute([$REPAIR, $PART, 1, 1000.00]);
 
 /* ================================================================= 1. constants */
 echo "\n[1] constants + labels\n";

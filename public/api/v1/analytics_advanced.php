@@ -119,15 +119,16 @@ try {
     $costByAsset = [];
     $st = $pdo->prepare("
         SELECT a.code, a.name,
-               COALESCE(SUM(COALESCE(r.cost_parts,0)),0) AS parts,
+               COALESCE(SUM(COALESCE(vmc.parts_cost,0)),0) AS parts,
                COALESCE(SUM(COALESCE(r.cost_labor,0)),0) AS labor,
                COALESCE(SUM(COALESCE(r.cost_outsource,0)),0) AS outsource,
                COUNT(r.id) AS cnt
         FROM repair r
         LEFT JOIN asset_registry a ON a.id = r.asset_id
+        LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id
         WHERE YEAR(r.created_at) = ?
         GROUP BY a.code, a.name
-        ORDER BY (SUM(COALESCE(r.cost_parts,0)) + SUM(COALESCE(r.cost_labor,0)) + SUM(COALESCE(r.cost_outsource,0))) DESC
+        ORDER BY (SUM(COALESCE(vmc.parts_cost,0)) + SUM(COALESCE(r.cost_labor,0)) + SUM(COALESCE(r.cost_outsource,0))) DESC
         LIMIT 10
     ");
     $st->execute([$year]);
@@ -143,9 +144,10 @@ try {
     $costByDept = [];
     $st = $pdo->prepare("
         SELECT d.name, COUNT(r.id) AS cnt,
-               COALESCE(SUM(COALESCE(r.cost_parts,0) + COALESCE(r.cost_labor,0) + COALESCE(r.cost_outsource,0)),0) AS total
+               COALESCE(SUM(COALESCE(vmc.parts_cost,0) + COALESCE(r.cost_labor,0) + COALESCE(r.cost_outsource,0)),0) AS total
         FROM repair r
         LEFT JOIN departments d ON d.id = r.department_id
+        LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id
         WHERE YEAR(r.created_at) = ?
         GROUP BY d.name
         ORDER BY total DESC
@@ -157,11 +159,11 @@ try {
 
     $costMonthly = [];
     $st = $pdo->prepare("
-        SELECT MONTH(created_at) m,
-               SUM(COALESCE(cost_parts,0)) AS parts,
-               SUM(COALESCE(cost_labor,0)) AS labor,
-               SUM(COALESCE(cost_outsource,0)) AS outsource
-        FROM repair WHERE YEAR(created_at) = ?
+        SELECT MONTH(r.created_at) m,
+               SUM(COALESCE(vmc.parts_cost,0)) AS parts,
+               SUM(COALESCE(r.cost_labor,0)) AS labor,
+               SUM(COALESCE(r.cost_outsource,0)) AS outsource
+        FROM repair r LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id WHERE YEAR(r.created_at) = ?
         GROUP BY MONTH(created_at)
     ");
     $st->execute([$year]);
@@ -297,9 +299,10 @@ try {
                COALESCE(SUM(CASE WHEN r.status!='completed' THEN 1 ELSE 0 END),0) AS opencnt,
                COALESCE(AVG(CASE WHEN r.status='completed' THEN r.repair_time_minutes END),0) AS avg_repair_min,
                COALESCE(SUM(COALESCE(r.downtime_minutes,0)),0) AS dt_min,
-               COALESCE(SUM(COALESCE(r.cost_parts,0)+COALESCE(r.cost_labor,0)+COALESCE(r.cost_outsource,0)),0) AS cost
+               COALESCE(SUM(COALESCE(vmc.parts_cost,0)+COALESCE(r.cost_labor,0)+COALESCE(r.cost_outsource,0)),0) AS cost
         FROM users u
         LEFT JOIN repair r ON r.assigned_to = u.id AND YEAR(r.created_at) = ?
+        LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id
         WHERE u.is_active = 1 AND u.role IN ('admin','manager','technician')
         GROUP BY u.id, u.full_name
         HAVING jobs > 0

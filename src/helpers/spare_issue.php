@@ -83,9 +83,6 @@ if (!function_exists('setRepairSparePartQty')) {
                     ->execute([$totalQty, $totalValue, (int)$activeItem['request_id']]);
             }
 
-            $pdo->prepare("UPDATE repair SET cost_parts = (SELECT COALESCE(SUM(quantity_used * unit_price), 0) FROM repair_spare_parts WHERE repair_id = ?) WHERE id = ?")
-                ->execute([$woId, $woId]);
-
             $pdo->commit();
             return ['ok' => true, 'http' => 200, 'error' => null,
                     'request_id' => $activeItem ? (int)$activeItem['request_id'] : null,
@@ -164,8 +161,6 @@ if (!function_exists('removeRepairSparePart')) {
                         ->execute([(float)$tt[0], (float)$tt[1], (int)$rid]);
                 }
             }
-            $pdo->prepare("UPDATE repair SET cost_parts = (SELECT COALESCE(SUM(quantity_used * unit_price), 0) FROM repair_spare_parts WHERE repair_id = ?) WHERE id = ?")
-                ->execute([$repairId, $repairId]);
             $pdo->commit();
             return ['ok' => true, 'http' => 200, 'error' => null];
         } catch (Exception $e) {

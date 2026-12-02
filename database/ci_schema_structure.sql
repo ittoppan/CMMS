@@ -4439,7 +4439,6 @@ CREATE TABLE `repair` (
   `downtime_start` datetime DEFAULT NULL,
   `downtime_end` datetime DEFAULT NULL,
   `downtime_minutes` int DEFAULT '0',
-  `cost_parts` decimal(12,2) NOT NULL DEFAULT '0.00',
   `cost_outsource` decimal(12,2) NOT NULL DEFAULT '0.00',
   `outsource_by` varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `cost_labor` decimal(12,2) NOT NULL DEFAULT '0.00',

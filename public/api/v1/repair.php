@@ -16,6 +16,7 @@ require_once __DIR__ . '/../../../src/helpers/sla.php';
 require_once __DIR__ . '/../../../src/helpers/repair_owner.php';
 require_once __DIR__ . '/../../../src/helpers/repair_links.php';
 require_once __DIR__ . '/../../../src/helpers/repair_rating.php';
+require_once __DIR__ . '/../../../src/helpers/cost.php';
 require_once __DIR__ . '/../../../src/services/RepairService.php';
 header('Content-Type: application/json; charset=utf-8');
 session_start();
@@ -313,18 +314,19 @@ try {
                         $name = $cd !== '' ? $cd . ' x ' . rtrim(rtrim(number_format($qty, 2), '0'), '.') : '';
                         if ($name !== '' || $iu !== '') $spareItems[] = ['name' => $name, 'url' => $iu];
                     }
+                    $partsTotal = cost_parts_total($pdo, $newId);
                     lineNotifySpareRequest([
                         '{work_order_id}' => (string)($data['work_order_no'] ?? ''),
                         '{items_summary}' => implode(', ', $sumParts),
                         '{requester_name}' => (string)($data['receiver_name'] ?? '-'),
-                        '{total_cost}' => number_format((float)($r['cost_parts'] ?? 0)),
+                        '{total_cost}' => number_format($partsTotal),
                     ], publicBaseUrl() . '/repair/view?id=' . $newId, ['items' => $spareItems]);
                     // อีเมลถึงผู้ดูแลตามเทมเพลต "ขอเบิกอะไหล่"
                     emailNotifyAdmins($pdo, 'inventory', 'spare_request', [
                         'work_order_id' => (string)($data['work_order_no'] ?? ''),
                         'items_summary' => implode(', ', $sumParts),
                         'requester_name' => (string)($data['receiver_name'] ?? '-'),
-                        'total_cost' => number_format((float)($r['cost_parts'] ?? 0)),
+                        'total_cost' => number_format($partsTotal),
                     ], publicBaseUrl() . '/repair/view?id=' . $newId, 'line_tpl_spare_request');
                 } catch (Exception $e) {
                     error_log('[repair.php] spare_request notify failed: ' . pii_mask_text($e->getMessage()));
@@ -767,14 +769,17 @@ try {
             }
             // ---- แจ้งเตือน: งานถูกมอบหมาย → ช่างผู้รับ + ขอเบิกอะไหล่ → หัวหน้า/แอดมินอนุมัติ (LINE + Telegram เหมือนกัน) ----
             try {
-                $q = $pdo->prepare("SELECT r.*, a.code AS asset_code, a.name AS asset_name, u.full_name AS assigned_name
+                $q = $pdo->prepare("SELECT r.*, a.code AS asset_code, a.name AS asset_name, u.full_name AS assigned_name,
+                                           vmc.parts_cost
                                     FROM repair r
                                     LEFT JOIN asset_registry a ON a.id = r.asset_id
                                     LEFT JOIN users u ON u.id = r.assigned_to
+                                    LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id
                                     WHERE r.id = ?");
                 $q->execute([$id]);
                 $row = $q->fetch(PDO::FETCH_ASSOC);
                 if ($row) {
+                    $partsTotal = (float)($row['parts_cost'] ?? 0);
                     $detailUrl = publicBaseUrl() . '/repair/view?id=' . $id;
                     // 1) งานถูกมอบหมาย → บันทึกทีม (lead + ทีม) + แจ้งถึงผู้ถูกเพิ่มทุกคน
                     $teamChanged = (isset($data['team_ids']) && is_array($data['team_ids'])) || (isset($data['assigned_to']) && (int)$data['assigned_to'] !== $oldAssignedTo);
@@ -913,13 +918,13 @@ try {
                                 '{work_order_id}' => (string)($row['work_order_no'] ?? ''),
                                 '{items_summary}' => implode(', ', $sumParts),
                                 '{requester_name}' => (string)($row['assigned_name'] ?? '-'),
-                                '{total_cost}' => number_format((float)($r['cost_parts'] ?? 0)),
+                                '{total_cost}' => number_format($partsTotal),
                             ], $detailUrl, ['items' => $spareItems]);
                             emailNotifyAdmins($pdo, 'inventory', 'spare_request', [
                                 'work_order_id' => (string)($row['work_order_no'] ?? ''),
                                 'items_summary' => implode(', ', $sumParts),
                                 'requester_name' => (string)($row['assigned_name'] ?? '-'),
-                                'total_cost' => number_format((float)($r['cost_parts'] ?? 0)),
+                                'total_cost' => number_format($partsTotal),
                             ], $detailUrl, 'line_tpl_spare_request');
                         }
                         // ช่องทางเสริม (Telegram / Teams / ntfy) ตามเมทริกซ์
@@ -930,7 +935,7 @@ try {
                                 "ใบงาน: " . ($row['work_order_no'] ?? '') . "\n" .
                                 "รายการ: " . (implode(', ', $sumParts) ?: '-') . "\n" .
                                 "ผู้ขอเบิก: " . ($row['assigned_name'] ?? '-') . "\n" .
-                                "รวมมูลค่า: " . number_format((float)($r['cost_parts'] ?? 0)) . " บาท",
+                                "รวมมูลค่า: " . number_format($partsTotal) . " บาท",
                                 $detailUrl,
                                 'WARN'
                             );
@@ -948,11 +953,13 @@ try {
                 $isCompleted = (isset($data['status']) && $data['status'] === 'completed') || isset($data['completed_at']);
                 if ($isCompleted) {
                     $q = $pdo->prepare("SELECT r.*, a.code AS asset_code, a.name AS asset_name, u.full_name AS assigned_name,
-                                               uc.line_user_id AS creator_line_id, uc.email AS creator_email, uc.full_name AS creator_name
+                                               uc.line_user_id AS creator_line_id, uc.email AS creator_email, uc.full_name AS creator_name,
+                                               vmc.parts_cost
                                         FROM repair r
                                         LEFT JOIN asset_registry a ON a.id = r.asset_id
                                         LEFT JOIN users u ON u.id = r.assigned_to
                                         LEFT JOIN users uc ON uc.id = r.created_by
+                                        LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id
                                         WHERE r.id = ?");
                     $q->execute([$id]);
                     $row = $q->fetch(PDO::FETCH_ASSOC);
@@ -961,7 +968,7 @@ try {
                         if (!empty($row['downtime_start']) && !empty($row['downtime_end'])) {
                             $dt = round((strtotime($row['downtime_end']) - strtotime($row['downtime_start'])) / 3600, 1);
                         }
-                        $totalCost = (float)($row['cost_parts'] ?? 0) + (float)($row['cost_labor'] ?? 0);
+                        $totalCost = (float)($row['parts_cost'] ?? 0) + (float)($row['cost_labor'] ?? 0);
                         $detailUrl = publicBaseUrl() . '/repair/view?id=' . $id;
 
                         // LINE ตอนปิดงาน: ส่งเฉพาะผู้แจ้ง (requester/created_by) ตามนโยบาย

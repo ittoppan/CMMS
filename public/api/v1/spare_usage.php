@@ -267,9 +267,6 @@ requireLogin($pdo);
                 $total->execute([$reqId]);
                 $tt = $total->fetch(PDO::FETCH_NUM);
                 $pdo->prepare("UPDATE spare_issue_requests SET total_qty = ?, total_value = ? WHERE id = ?")->execute([(float)$tt[0], (float)$tt[1], $reqId]);
-                // Roll-up: sync repair.cost_parts snapshot from WO part usage (Phase 26 cost model)
-                $pdo->prepare("UPDATE repair SET cost_parts = (SELECT COALESCE(SUM(quantity_used * unit_price), 0) FROM repair_spare_parts WHERE repair_id = ?) WHERE id = ?")
-                    ->execute([$woId, $woId]);
                 $pdo->commit();
                 clientActionFinish($pdo, $idemKey, 'success', 'spare_issue_request', $reqId, 200);
                 echo json_encode(['success' => true, 'request_id' => $reqId, 'message' => 'เพิ่มอะไหล่ในใบสั่งซ่อมและคำขอเบิก (Pending Issue) เรียบร้อย', 'added' => $added]);

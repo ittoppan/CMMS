@@ -6,7 +6,7 @@
  *   - repair_spare_parts upsert (accumulate quantity on repeat)
  *   - spare_issue_request_items atomic upsert (INSERT ... ON DUPLICATE KEY UPDATE)
  *   - request totals recalc
- *   - repair.cost_parts sync via COALESCE(SUM)
+ *   - parts cost derived from repair_spare_parts (COALESCE(SUM))
  *   - dedup of duplicate parts in a single request
  *
  * Runs against a THROWAWAY database (live DB name + "_addtest").
@@ -61,7 +61,7 @@ function check(string $label, $cond, string $extra = ''): void {
 // seed base data
 $pdo->exec("INSERT INTO spare_parts (id, code, name, unit, stock_qty, reserved_qty, unit_price, sage_item_no) VALUES (1, 'SP-001', 'Bearing 6205', 'pcs', 10, 0, 5.00, 'SP-001')");
 $pdo->exec("INSERT INTO spare_parts (id, code, name, unit, stock_qty, reserved_qty, unit_price, sage_item_no) VALUES (2, 'SP-002', 'Seal', 'pcs', 5, 0, 2.50, 'SP-002')");
-$pdo->exec("INSERT INTO repair (id, work_order_no, title, cost_parts) VALUES (1, 'WO-TEST', 't', 0)");
+$pdo->exec("INSERT INTO repair (id, work_order_no, title) VALUES (1, 'WO-TEST', 't')");
 
 $ensurePendingRequest = function (PDO $pdo, int $woId, string $woNo, int $uid, string $uName): int {
     $st = $pdo->prepare("SELECT id FROM spare_issue_requests WHERE work_order_id = ? AND status IN ('pending','Requested') ORDER BY id DESC LIMIT 1");
@@ -108,10 +108,6 @@ $addPart = function (PDO $pdo, int $woId, int $partId, float $qty, float $price)
     $total->execute([$reqId]);
     $tt = $total->fetch(PDO::FETCH_NUM);
     $pdo->prepare("UPDATE spare_issue_requests SET total_qty = ?, total_value = ? WHERE id = ?")->execute([(float)$tt[0], (float)$tt[1], $reqId]);
-
-    // sync cost_parts
-    $pdo->prepare("UPDATE repair SET cost_parts = (SELECT COALESCE(SUM(quantity_used * unit_price), 0) FROM repair_spare_parts WHERE repair_id = ?) WHERE id = ?")
-        ->execute([$woId, $woId]);
 };
 
 // Test 1: single add
@@ -123,8 +119,8 @@ $rsp = $pdo->query("SELECT COUNT(*) FROM repair_spare_parts WHERE repair_id = 1"
 check('T1: one repair_spare_parts row', (int)$rsp === 1, (string)$rsp);
 $qty = $pdo->query("SELECT quantity_used FROM repair_spare_parts WHERE repair_id = 1 AND spare_part_id = 1")->fetchColumn();
 check('T1: qty = 2', (float)$qty === 2.0, (string)$qty);
-$cp = $pdo->query("SELECT cost_parts FROM repair WHERE id = 1")->fetchColumn();
-check('T1: cost_parts = 10.00', abs((float)$cp - 10.0) < 0.001, (string)$cp);
+$cp = $pdo->query("SELECT COALESCE(SUM(quantity_used * unit_price), 0) FROM repair_spare_parts WHERE repair_id = 1")->fetchColumn();
+check('T1: parts cost (derived) = 10.00', abs((float)$cp - 10.0) < 0.001, (string)$cp);
 $req = $pdo->query("SELECT total_qty, total_value FROM spare_issue_requests WHERE work_order_id = 1")->fetch(PDO::FETCH_ASSOC);
 check('T1: request total_qty = 2', abs((float)$req['total_qty'] - 2.0) < 0.001, (string)$req['total_qty']);
 check('T1: request total_value = 10.00', abs((float)$req['total_value'] - 10.0) < 0.001, (string)$req['total_value']);
@@ -136,9 +132,9 @@ $pdo->commit();
 
 $qty = $pdo->query("SELECT quantity_used FROM repair_spare_parts WHERE repair_id = 1 AND spare_part_id = 1")->fetchColumn();
 check('T2: qty accumulated = 5', abs((float)$qty - 5.0) < 0.001, (string)$qty);
-$cp = $pdo->query("SELECT cost_parts FROM repair WHERE id = 1")->fetchColumn();
+$cp = $pdo->query("SELECT COALESCE(SUM(quantity_used * unit_price), 0) FROM repair_spare_parts WHERE repair_id = 1")->fetchColumn();
 // unit_price overwritten to 6.00, so cost = 5 * 6 = 30
-check('T2: cost_parts = 30.00 (price overwritten)', abs((float)$cp - 30.0) < 0.001, (string)$cp);
+check('T2: parts cost (derived) = 30.00 (price overwritten)', abs((float)$cp - 30.0) < 0.001, (string)$cp);
 $reqItem = $pdo->query("SELECT qty FROM spare_issue_request_items WHERE spare_part_id = 1")->fetchColumn();
 check('T2: request item qty accumulated = 5', abs((float)$reqItem - 5.0) < 0.001, (string)$reqItem);
 
@@ -149,9 +145,9 @@ $pdo->commit();
 
 $rsp = $pdo->query("SELECT COUNT(*) FROM repair_spare_parts WHERE repair_id = 1")->fetchColumn();
 check('T3: two distinct parts', (int)$rsp === 2, (string)$rsp);
-$cp = $pdo->query("SELECT cost_parts FROM repair WHERE id = 1")->fetchColumn();
+$cp = $pdo->query("SELECT COALESCE(SUM(quantity_used * unit_price), 0) FROM repair_spare_parts WHERE repair_id = 1")->fetchColumn();
 // part1: 5*6=30, part2: 1*2.5=2.5, total 32.5
-check('T3: cost_parts = 32.50', abs((float)$cp - 32.5) < 0.001, (string)$cp);
+check('T3: parts cost (derived) = 32.50', abs((float)$cp - 32.5) < 0.001, (string)$cp);
 
 // Tes
 

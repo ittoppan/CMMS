@@ -199,7 +199,7 @@ interface RepairRow {
   assigned_name?: string;
   created_at?: string;
   completed_at?: string;
-  cost_parts?: string | number;
+  parts_cost?: string | number;
   cost_labor?: string | number;
   [k: string]: unknown;
 }
@@ -371,7 +371,7 @@ export default function AssetRegistryViewPage() {
         status: r.status,
         statusVariant: repairStatusVariant(r.status),
         href: `/repair/view?id=${r.id}`,
-        cost: Number(r.cost_parts || 0) + Number(r.cost_labor || 0),
+        cost: Number(r.parts_cost || 0) + Number(r.cost_labor || 0),
         assignee: r.assigned_name,
       });
     }
@@ -442,7 +442,7 @@ export default function AssetRegistryViewPage() {
 
   const repairCount = repairs.length;
   const openRepairCount = repairs.filter((r) => ["open", "in_progress"].includes(String(r.status))).length;
-  const totalCost = repairs.reduce((sum, r) => sum + Number(r.cost_parts || 0) + Number(r.cost_labor || 0), 0);
+  const totalCost = repairs.reduce((sum, r) => sum + Number(r.parts_cost || 0) + Number(r.cost_labor || 0), 0);
 
   const responsibleUser = useMemo(() => {
     if (!asset?.responsible_user_id) return undefined;

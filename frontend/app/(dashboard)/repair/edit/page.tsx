@@ -295,7 +295,6 @@ function EditWorkOrderContent() {
         outsource_by: outsourceBy.trim(),
         downtime_minutes: downtimeMinutes || null,
         after_image_path: afterImages.length > 0 ? afterImages.join("|") : null,
-        cost_parts: costBreakdown?.parts?.total ?? null,
       };
       if (receiverName) payload.receiver_name = receiverName;
       if (receiverSignature) payload.receiver_signature_path = receiverSignature;

@@ -168,6 +168,16 @@ function cost_wo_parts(PDO $pdo, int $woId): array {
 }
 
 /**
+ * ต้นทุนอะไหล่รวมของใบสั่งซ่อมเดียว (จาก v_maintenance_cost.parts_cost)
+ * ใช้กับข้อความแจ้งเตือน/อีเมล — ห้ามอ่าน repair.cost_parts (คอลัมน์ถูกยกเลิกแล้ว)
+ */
+function cost_parts_total(PDO $pdo, int $repairId): float {
+    $st = $pdo->prepare('SELECT COALESCE(parts_cost, 0) FROM v_maintenance_cost WHERE repair_id = ?');
+    $st->execute([$repairId]);
+    return cost_money($st->fetchColumn());
+}
+
+/**
  * คอมโพเนนต์ต้นทุนจากแถว v_maintenance_cost (หรือแถว repair ที่มี parts_*)
  * ใช้สูตรเดียวกับ cost_wo_breakdown() — API อื่นที่แสดงยอดต้นทุนต้องเรียกฟังก์ชันนี้
  * ห้ามคำนวณ parts/labor/external ซ้ำเอง

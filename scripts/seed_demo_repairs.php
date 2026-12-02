@@ -69,7 +69,7 @@ $wos = [
         'downtime_minutes' => 240,
         'contaminate_checking' => 'clean',
         'outsource_by' => '',
-        'cost_parts' => 3332, 'cost_labor' => 900,
+        'cost_labor' => 900,
         'parts' => [
             ['spare_part_id' => 14, 'quantity_used' => 2, 'unit_price' => 1386.00], // GUIDE BUSH
             ['spare_part_id' => 11, 'quantity_used' => 2, 'unit_price' => 280.00],  // O-RING
@@ -108,7 +108,7 @@ $wos = [
         'downtime_minutes' => 420,
         'contaminate_checking' => 'not_checked',
         'outsource_by' => '',
-        'cost_parts' => 693, 'cost_labor' => 0,
+        'cost_labor' => 0,
         'parts' => [
             ['spare_part_id' => 16, 'quantity_used' => 1, 'unit_price' => 693.00], // SPOOL VALVE
         ],
@@ -144,7 +144,7 @@ $wos = [
         'downtime_minutes' => 180,
         'contaminate_checking' => 'clean',
         'outsource_by' => 'บริษัท เฟล็กซ์เอ็นจิเนียริ่ง จำกัด',
-        'cost_parts' => 1190, 'cost_labor' => 450,
+        'cost_labor' => 450,
         'parts' => [
             ['spare_part_id' => 13, 'quantity_used' => 1, 'unit_price' => 1190.00], // DIAPHRAGM PTFE
         ],
@@ -161,8 +161,8 @@ $insRepair = $pdo->prepare(
     "INSERT INTO repair (work_order_no, asset_id, department_id, assigned_to, created_by, priority, status,
         title, description, failure_report, machine_status, diagnosis, root_cause, solution, notes, rca_category,
         actual_start_at, completed_at, estimated_completion_date, repair_time_minutes, downtime_minutes,
-        contaminate_checking, outsource_by, cost_parts, cost_labor)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+        contaminate_checking, outsource_by, cost_labor)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
 );
 $insTeam = $pdo->prepare('INSERT INTO work_assignees (ref_type, ref_id, user_id, role, status, accepted_at, assigned_by, created_at) VALUES (?,?,?,?,?,?,?,?)');
 $insPart = $pdo->prepare('INSERT IGNORE INTO repair_spare_parts (repair_id, spare_part_id, quantity_used, unit_price) VALUES (?,?,?,?)');
@@ -177,7 +177,7 @@ try {
             $w['machine_status'], $w['diagnosis'], $w['root_cause'], $w['solution'], $w['notes'], $w['rca_category'],
             $w['actual_start_at'], $w['completed_at'], $w['estimated_completion_date'],
             $w['repair_time_minutes'], $w['downtime_minutes'], $w['contaminate_checking'],
-            $w['outsource_by'], $w['cost_parts'], $w['cost_labor'],
+            $w['outsource_by'], $w['cost_labor'],
         ]);
         $rid = (int)$pdo->lastInsertId();
 

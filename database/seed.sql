@@ -56,10 +56,10 @@ INSERT INTO `spare_parts` (`id`, `supplier_id`, `code`, `name`, `category`, `uni
 -- -----------------------------------------------------------
 -- repair
 -- -----------------------------------------------------------
-INSERT INTO `repair` (`id`, `asset_id`, `assigned_to`, `created_by`, `priority`, `status`, `title`, `description`, `downtime_start`, `downtime_end`, `cost_parts`, `cost_labor`, `notes`) VALUES
-(1, 1, 3, 2, 'high',   'resolved', 'เปลี่ยนลูกปืน主轴',  'เครื่องกลึงมีเสียงดังผิดปกติ', '2026-01-10 09:00:00', '2026-01-10 16:30:00', 1250.00, 2000.00, 'เปลี่ยนลูกปืน SKF 6205 ทั้ง 2 ด้าน'),
-(2, 2, 3, 2, 'critical', 'closed', 'ไดรฟ์伺服เสีย',       'เครื่องเจาะหยุดทำงาน Error E-203', '2026-02-05 08:00:00', '2026-02-06 17:00:00', 15000.00, 4000.00, 'เปลี่ยนไดรฟ์伺服ใหม่'),
-(3, 5, 4, 2, 'medium', 'in_progress', 'น้ำมันรั่วที่กระบอกไฮดรอลิค', 'รถโฟล์คลิฟท์มีน้ำมันไฮดรอลิครั่ว', '2026-03-15 10:00:00', NULL, 0, 1500.00, 'รออะไหล่ซีลกระบอกไฮดรอลิค');
+INSERT INTO `repair` (`id`, `asset_id`, `assigned_to`, `created_by`, `priority`, `status`, `title`, `description`,   `downtime_start`, `downtime_end`, `cost_labor`, `notes`) VALUES
+(1, 1, 3, 2, 'high',   'resolved', 'เปลี่ยนลูกปืน主轴',  'เครื่องกลึงมีเสียงดังผิดปกติ', '2026-01-10 09:00:00', '2026-01-10 16:30:00', 2000.00, 'เปลี่ยนลูกปืน SKF 6205 ทั้ง 2 ด้าน'),
+(2, 2, 3, 2, 'critical', 'closed', 'ไดรฟ์伺服เสีย',       'เครื่องเจาะหยุดทำงาน Error E-203', '2026-02-05 08:00:00', '2026-02-06 17:00:00', 4000.00, 'เปลี่ยนไดรฟ์伺服ใหม่'),
+(3, 5, 4, 2, 'medium', 'in_progress', 'น้ำมันรั่วที่กระบอกไฮดรอลิค', 'รถโฟล์คลิฟท์มีน้ำมันไฮดรอลิครั่ว', '2026-03-15 10:00:00', NULL, 1500.00, 'รออะไหล่ซีลกระบอกไฮดรอลิค');
 
 -- repair_spare_parts
 INSERT IGNORE INTO `repair_spare_parts` (`repair_id`, `spare_part_id`, `quantity_used`, `unit_price`) VALUES

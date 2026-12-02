@@ -206,12 +206,22 @@ $A_OLD = mk_asset($pdo, 'AR-OLD', ['name' => 'Old Machine', 'commission_date' =>
 $A_CRIT = mk_asset($pdo, 'AR-CRIT', ['name' => 'Criticality Test']);
 $A_DISPOSED = mk_asset($pdo, 'AR-GONE', ['name' => 'Disposed', 'status' => 'disposed']);
 
+$pdo->prepare('INSERT INTO spare_parts (code, name, unit, stock_qty, reserved_qty, unit_price) VALUES (?,?,?,?,?,?)')
+    ->execute(['AR-SP', 'Harness Part', 'pcs', 100000, 0, 1.00]);
+$GLOBALS['AR_SP_PART'] = (int)$pdo->lastInsertId();
+
 function add_repair(PDO $pdo, int $assetId, string $sourceType, string $status, int $downtime, ?int $repairTime, float $parts, float $labor, float $out): int {
     $pdo->prepare('INSERT INTO repair (asset_id, title, source_type, status, downtime_minutes, repair_time_minutes,
-                        cost_parts, cost_labor, cost_outsource, completed_at)
-                    VALUES (?,?,?,?,?,?,?,?,?,NOW())')
-        ->execute([$assetId, 'WO ' . $sourceType, $sourceType, $status, $downtime, $repairTime, $parts, $labor, $out]);
-    return (int)$pdo->lastInsertId();
+                        cost_labor, cost_outsource, completed_at)
+                    VALUES (?,?,?,?,?,?,?,?,NOW())')
+        ->execute([$assetId, 'WO ' . $sourceType, $sourceType, $status, $downtime, $repairTime, $labor, $out]);
+    $id = (int)$pdo->lastInsertId();
+    // parts cost derives from repair_spare_parts (v_maintenance_cost)
+    if ($parts > 0) {
+        $pdo->prepare('INSERT INTO repair_spare_parts (repair_id, spare_part_id, quantity_used, unit_price) VALUES (?,?,?,?)')
+            ->execute([$id, (int)($GLOBALS['AR_SP_PART'] ?? 0), 1, $parts]);
+    }
+    return $id;
 }
 
 // A_ACTIVE: 3 breakdown (downtime 300, cost 3*1700) + 1 pm (cost 0)

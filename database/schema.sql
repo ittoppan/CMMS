@@ -126,7 +126,6 @@ CREATE TABLE `repair` (
   `resolution`     TEXT NULL,
   `downtime_start` DATETIME NULL,
   `downtime_end`   DATETIME NULL,
-  `cost_parts`     DECIMAL(12,2) NOT NULL DEFAULT 0,
   `cost_labor`     DECIMAL(12,2) NOT NULL DEFAULT 0,
   `notes`          TEXT NULL,
   `created_at`     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,

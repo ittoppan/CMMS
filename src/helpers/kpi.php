@@ -456,7 +456,7 @@ function kpi_core_metrics(PDO $pdo, array $opts): array {
     $st = $pdo->prepare('SELECT
             COALESCE(SUM(COALESCE(r.downtime_minutes,0)),0) AS downtime_minutes,
             COALESCE(SUM(COALESCE(r.cost_labor,0)),0) AS cost_labor,
-            COALESCE(SUM(COALESCE(r.cost_parts,0)),0) AS cost_parts,
+            COALESCE(SUM(COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0)),0) AS cost_parts,
             COALESCE(SUM(COALESCE(r.cost_outsource,0)),0) AS cost_outsource,
             COALESCE(SUM(CASE WHEN aK.criticality = "A" THEN COALESCE(r.downtime_minutes,0) ELSE 0 END),0) AS critical_downtime_minutes
         FROM repair r LEFT JOIN asset_registry aK ON aK.id = r.asset_id' . $where . $createdRange);
@@ -900,7 +900,7 @@ function kpi_cost(PDO $pdo, array $opts): array {
 
     $st = $pdo->prepare('SELECT
             COALESCE(SUM(COALESCE(r.cost_labor,0)),0) AS labor,
-            COALESCE(SUM(COALESCE(r.cost_parts,0)),0) AS parts,
+            COALESCE(SUM(COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0)),0) AS parts,
             COALESCE(SUM(COALESCE(r.cost_outsource,0)),0) AS outsource
         FROM repair r' . $where . $dateSql);
     $st->execute($params);
@@ -915,7 +915,7 @@ function kpi_cost(PDO $pdo, array $opts): array {
 
     $byAsset = [];
     $st = $pdo->prepare('SELECT a.id, a.code, a.name,
-            COALESCE(SUM(COALESCE(r.cost_labor,0) + COALESCE(r.cost_parts,0) + COALESCE(r.cost_outsource,0)),0) AS cost
+            COALESCE(SUM(COALESCE(r.cost_labor,0) + COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0) + COALESCE(r.cost_outsource,0)),0) AS cost
         FROM repair r LEFT JOIN asset_registry a ON a.id = r.asset_id' . $where . $dateSql . '
         GROUP BY a.id, a.code, a.name HAVING cost > 0 ORDER BY cost DESC LIMIT 10');
     $st->execute($params);
@@ -923,7 +923,7 @@ function kpi_cost(PDO $pdo, array $opts): array {
 
     $byDept = [];
     $st = $pdo->prepare('SELECT d.name AS department,
-            COALESCE(SUM(COALESCE(r.cost_labor,0) + COALESCE(r.cost_parts,0) + COALESCE(r.cost_outsource,0)),0) AS cost
+            COALESCE(SUM(COALESCE(r.cost_labor,0) + COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0) + COALESCE(r.cost_outsource,0)),0) AS cost
         FROM repair r LEFT JOIN departments d ON d.id = r.department_id' . $where . $dateSql . '
         GROUP BY d.name HAVING cost > 0 ORDER BY cost DESC LIMIT 8');
     $st->execute($params);
@@ -1015,7 +1015,7 @@ function kpi_asset_health(PDO $pdo): array {
     // high cost 90 วัน
     $highCost = (int)$pdo->query("SELECT COUNT(*) FROM (
             SELECT r.asset_id FROM repair r WHERE r.created_at >= DATE_SUB(NOW(), INTERVAL {$healthDays} DAY)
-            GROUP BY r.asset_id HAVING SUM(COALESCE(r.cost_labor,0)+COALESCE(r.cost_parts,0)+COALESCE(r.cost_outsource,0)) >= 50000) t")->fetchColumn();
+            GROUP BY r.asset_id HAVING SUM(COALESCE(r.cost_labor,0)+COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0)+COALESCE(r.cost_outsource,0)) >= 50000) t")->fetchColumn();
 
     return [
         'total_assets' => $total,

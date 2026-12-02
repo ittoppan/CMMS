@@ -242,8 +242,8 @@ if ($cmd === 'up') {
         (work_order_no, asset_id, assigned_to, created_by, repair_type_id, failure_code_id,
          priority, status, source_type, work_order_type, title, description, root_cause, solution,
          actual_start_at, acknowledged_at, completed_at, downtime_start, downtime_end, downtime_minutes,
-         repair_time_minutes, cost_parts, cost_labor, cost_outsource, notes, created_at)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
+         repair_time_minutes, cost_labor, cost_outsource, notes, created_at)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 
     // asset 91: 6 completed breakdowns (ให้ Weibull มี beta + repeat)
     $assetA = (int)$assetIds[0];
@@ -274,7 +274,6 @@ if ($cmd === 'up') {
             $completed,
             $dt,
             $dt,
-            500.00 + $i * 100,
             300.00 + $i * 50,
             0.00,
             WO_MARK,

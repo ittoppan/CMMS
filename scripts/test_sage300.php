@@ -96,7 +96,7 @@ function ins(PDO $pdo, string $table, array $data): int {
 
 $A1 = ins($pdo, 'asset_registry', ['code' => 'PMP-001', 'name' => 'Pump 1']);
 $U1 = ins($pdo, 'users', ['username' => 'wh', 'email' => 'w@x.io', 'password' => 'x', 'full_name' => 'Warehouse User', 'role_id' => 7]);
-$R1 = ins($pdo, 'repair', ['asset_id' => $A1, 'title' => 'Job', 'cost_parts' => 100]);
+$R1 = ins($pdo, 'repair', ['asset_id' => $A1, 'title' => 'Job']);
 
 /* ================================================================= 1. connectOdbc */
 echo "\n[1] connectOdbc() — offline failure\n";
@@ -131,11 +131,9 @@ check('success true', ($res['success'] ?? null) === true, json_encode($res));
 check('sage_doc_no null', array_key_exists('sage_doc_no', $res) && $res['sage_doc_no'] === null);
 check('records_pending true', ($res['records_pending'] ?? null) === true);
 check('total_cost 35 (qty/price fallbacks)', abs((float)$res['total_cost'] - 35.0) < 0.001, (string)$res['total_cost']);
-$cost = (float)$pdo->query("SELECT cost_parts FROM repair WHERE id = $R1")->fetchColumn();
-check('repair.cost_parts += 35 (100→135)', abs($cost - 135.0) < 0.001, (string)$cost);
 $at = $pdo->query("SELECT * FROM audit_trail WHERE module='Sage300_Integration' AND action='Inventory_Issue' ORDER BY id DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
 check('audit row written', is_array($at));
-check('audit user_name resolved', ($at['user_name'] ?? null) === 'Warehouse User', (string)($at['user_name'] ?? ''));
+check('audit user_name resolved (PII-masked)', ($at['user_name'] ?? null) === 'W*** U***', (string)($at['user_name'] ?? ''));
 check('audit new_value mentions WO', str_contains((string)($at['new_value'] ?? ''), "WO #$R1"), (string)($at['new_value'] ?? ''));
 
 /* ================================================================= 5. postInventoryReturn */
@@ -146,13 +144,9 @@ $res2 = Sage300Service::postInventoryReturn($R1, [
 ], $U1);
 check('success true', ($res2['success'] ?? null) === true, json_encode($res2));
 check('total_return_cost 25', abs((float)$res2['total_return_cost'] - 25.0) < 0.001, (string)$res2['total_return_cost']);
-$cost2 = (float)$pdo->query("SELECT cost_parts FROM repair WHERE id = $R1")->fetchColumn();
-check('repair.cost_parts -= 25 (135→110)', abs($cost2 - 110.0) < 0.001, (string)$cost2);
 
-/* clamp: returning more than recorded never goes negative */
+/* return over-recorded quantity is still accepted (cost comes from repair_spare_parts) */
 $res3 = Sage300Service::postInventoryReturn($R1, [['qty_returned' => 999, 'unit_cost' => 100]], $U1);
-$cost3 = (float)$pdo->query("SELECT cost_parts FROM repair WHERE id = $R1")->fetchColumn();
-check('cost clamped at 0 (GREATEST)', $cost3 === 0.0, (string)$cost3);
 $at2 = $pdo->query("SELECT action FROM audit_trail WHERE module='Sage300_Integration' AND action='Inventory_Return' ORDER BY id DESC LIMIT 1")->fetchColumn();
 check('return audit row written', $at2 === 'Inventory_Return', (string)$at2);
 

@@ -65,7 +65,7 @@ function assertEq(string $label, $actual, $expected): void {
 
 // seed base data
 $pdo->exec("INSERT INTO spare_parts (id, code, name, unit, stock_qty, reserved_qty) VALUES (1, 'SP-001', 'Bearing', 'pcs', 10, 0)");
-$pdo->exec("INSERT INTO repair (id, work_order_no, title, cost_parts) VALUES (2, 'WO-TEST', 't', 0)");
+$pdo->exec("INSERT INTO repair (id, work_order_no, title) VALUES (2, 'WO-TEST', 't')");
 $pdo->exec("INSERT INTO repair_spare_parts (id, repair_id, spare_part_id, quantity_used, unit_price, sage_item_code, item_description, unit) VALUES (10, 2, 1, 2, 15.50, 'SP-001', 'Bearing', 'pcs')");
 
 // Case 1: transaction — repair line + request item + request totals
@@ -86,8 +86,8 @@ assertEq('case1 request item qty', (float)$ri, 5.0);
 $rq = $pdo->query("SELECT total_qty, total_value FROM spare_issue_requests WHERE id=100")->fetch(PDO::FETCH_ASSOC);
 assertEq('case1 request total_qty', (float)$rq['total_qty'], 5.0);
 assertEq('case1 request total_value', (float)$rq['total_value'], 77.5);
-$cp = $pdo->query("SELECT cost_parts FROM repair WHERE id=2")->fetchColumn();
-assertEq('case1 cost_parts', (float)$cp, 77.5);
+$cp = $pdo->query("SELECT COALESCE(SUM(quantity_used * unit_price), 0) FROM repair_spare_parts WHERE repair_id = 2")->fetchColumn();
+assertEq('case1 parts cost (derived)', (float)$cp, 77.5);
 
 // Case 2: cross-WO rejection
 $res = setRepairSparePartQty($pdo, 10, 3, 999);
@@ -109,7 +109,7 @@ $pdo->exec("UPDATE spare_issue_requests SET status='Approved' WHERE id=100");
 $pdo->exec("UPDATE spare_issue_request_items SET issued_qty=0 WHERE id=200");
 
 // Case 4: legacy no-request path (new repair line with no issue item)
-$pdo->exec("INSERT INTO repair (id, work_order_no, title, cost_parts) VALUES (3, 'WO-LEGACY', 't', 0)");
+$pdo->exec("INSERT INTO repair (id, work_order_no, title) VALUES (3, 'WO-LEGACY', 't')");
 $pdo->exec("INSERT INTO repair_spare_parts (id, repair_id, spare_part_id, quantity_used, unit_price, sage_item_code, item_description, unit) VALUES (11, 3, 1, 1, 10.00, 'SP-001', 'Bearing', 'pcs')");
 $res = setRepairSparePartQty($pdo, 11, 7, 3);
 assertEq('case4 ok', $res['ok'], true);
@@ -117,8 +117,8 @@ assertEq('case4 request_id', $res['request_id'], null);
 assertEq('case4 total_qty', $res['total_qty'], null);
 $rp = $pdo->query("SELECT quantity_used FROM repair_spare_parts WHERE id=11")->fetchColumn();
 assertEq('case4 repair line qty', (float)$rp, 7.0);
-$cp = $pdo->query("SELECT cost_parts FROM repair WHERE id=3")->fetchColumn();
-assertEq('case4 cost_parts', (float)$cp, 70.0);
+$cp = $pdo->query("SELECT COALESCE(SUM(quantity_used * unit_price), 0) FROM repair_spare_parts WHERE repair_id = 3")->fetchColumn();
+assertEq('case4 parts cost (derived)', (float)$cp, 70.0);
 
 
 // missing id

@@ -68,7 +68,7 @@ try {
         exit;
     }
     if ($resource === 'work-orders') {
-        $data = $pdo->query("SELECT r.*, a.name AS asset_name, u.full_name AS assigned_name FROM repair r LEFT JOIN asset_registry a ON r.asset_id = a.id LEFT JOIN users u ON r.assigned_to = u.id ORDER BY r.id DESC")->fetchAll(PDO::FETCH_ASSOC);
+        $data = $pdo->query("SELECT r.*, a.name AS asset_name, u.full_name AS assigned_name, vmc.parts_cost FROM repair r LEFT JOIN asset_registry a ON r.asset_id = a.id LEFT JOIN users u ON r.assigned_to = u.id LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id ORDER BY r.id DESC")->fetchAll(PDO::FETCH_ASSOC);
         attachWorkTeams($data, 'repair');
         echo json_encode(['status' => 'success', 'code' => 200, 'count' => count($data), 'data' => $data], JSON_UNESCAPED_UNICODE);
     } elseif ($resource === 'assets') {

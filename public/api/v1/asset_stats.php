@@ -41,10 +41,11 @@ try {
         case 'tco': {
             $rows = $pdo->query("
                 SELECT a.id, a.code, a.name, a.created_at,
-                       COALESCE(SUM(r.cost_parts + r.cost_labor), 0) AS total_maint_cost,
+                       COALESCE(SUM(COALESCE(vmc.parts_cost,0) + r.cost_labor), 0) AS total_maint_cost,
                        COUNT(r.id) AS total_repairs
                 FROM asset_registry a
                 LEFT JOIN repair r ON a.id = r.asset_id
+                LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id
                 GROUP BY a.id, a.code, a.name, a.created_at
                 ORDER BY total_maint_cost DESC
             ")->fetchAll();

@@ -65,13 +65,12 @@ if (!$groups && $indexExists) {
 }
 
 if (!$apply) {
-    echo "\ndry run — re-run with --apply to back up duplicates, remove extras, recompute cost_parts, and add the unique key\n";
+    echo "\ndry run — re-run with --apply to back up duplicates, remove extras, and add the unique key\n";
     exit(0);
 }
 
 $pdo->exec("CREATE TABLE IF NOT EXISTS `$backupTable` LIKE `repair_spare_parts`");
 
-$affected = [];
 $removed = 0;
 $pdo->beginTransaction();
 try {
@@ -87,20 +86,7 @@ try {
         $pdo->prepare("DELETE FROM repair_spare_parts WHERE id IN ($in)")->execute($ids);
 
         $removed += count($ids);
-        $affected[(int)$g[0]['repair_id']] = true;
         echo "  kept repair={$g[0]['repair_id']} part={$g[0]['spare_part_id']} id={$keep}; removed ids=" . implode(',', $ids) . "\n";
-    }
-
-    foreach (array_keys($affected) as $repairId) {
-        $pdo->prepare("
-            UPDATE repair
-            SET cost_parts = (
-                SELECT COALESCE(SUM(quantity_used * unit_price), 0)
-                FROM repair_spare_parts
-                WHERE repair_id = ?
-            )
-            WHERE id = ?
-        ")->execute([$repairId, $repairId]);
     }
 
     $pdo->commit();
@@ -115,6 +101,5 @@ if (!$indexExists) {
 }
 
 echo "removed duplicate rows: $removed\n";
-echo "recomputed cost_parts for repairs: " . implode(',', array_keys($affected)) . "\n";
 echo "duplicates backed up in: $backupTable\n";
 echo ($indexExists ? "unique key already present: $indexName\n" : "unique key added: $indexName\n");
