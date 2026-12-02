@@ -119,7 +119,11 @@ test.describe("cost & budget pages (authed manager)", () => {
     await page.goto("/budget");
     await expect(page.locator("main h1")).toBeVisible({ timeout: 20_000 });
     await expect(page.locator("main h1").filter({ hasText: "จัดการงบประมาณ" })).toBeVisible();
-    await expect(page.locator(".cmms-ui-table").first()).toBeVisible({ timeout: 20_000 });
+    // A database with no budget rows legitimately renders the empty state instead
+    // of the table — accept both so the spec is order/seed independent.
+    await expect(
+      page.locator(".cmms-ui-table").first().or(page.getByText("ไม่พบงบประมาณในช่วงนี้"))
+    ).toBeVisible({ timeout: 20_000 });
     await expect(page.getByRole("combobox").first()).toBeVisible();
   });
 
