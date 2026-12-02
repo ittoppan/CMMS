@@ -12,6 +12,7 @@
  */
 require_once __DIR__ . '/../../../src/config/db.php';
 require_once __DIR__ . '/../../../src/auth.php';
+require_once __DIR__ . '/../../../src/helpers/analytics_provenance.php';
 header('Content-Type: application/json; charset=utf-8');
 session_start();
 
@@ -51,15 +52,15 @@ try {
     $out['pm'] = $pm ?: ['total_completed' => 0, 'on_time' => 0, 'late' => 0, 'overdue_pending' => 0];
 
     // ---------- Repair: หัวข้อหลัก + SLA + ค่าใช้จ่าย ----------
-    $closed = "status IN ('resolved','closed','completed')";
-    $openStatus = "status NOT IN ('resolved','closed','completed','cancelled','rejected')";
+    $closed = "r.status IN ('resolved','closed','completed')";
+    $openStatus = "r.status NOT IN ('resolved','closed','completed','cancelled','rejected')";
     $headline = $pdo->query("
         SELECT
             COUNT(*) AS total,
             SUM(CASE WHEN $closed THEN 1 ELSE 0 END) AS closed_cnt,
             SUM(CASE WHEN $openStatus THEN 1 ELSE 0 END) AS open_cnt,
-            SUM(CASE WHEN $openStatus AND estimated_completion_date IS NOT NULL AND estimated_completion_date < NOW() THEN 1 ELSE 0 END) AS overdue,
-            ROUND(SUM(CASE WHEN $closed AND completed_at IS NOT NULL AND TIMESTAMPDIFF(MINUTE, created_at, completed_at) <= 120 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN $closed AND completed_at IS NOT NULL THEN 1 ELSE 0 END), 0) * 100, 1) AS sla_pct,
+            SUM(CASE WHEN $openStatus AND r.estimated_completion_date IS NOT NULL AND r.estimated_completion_date < NOW() THEN 1 ELSE 0 END) AS overdue,
+            ROUND(SUM(CASE WHEN $closed AND r.completed_at IS NOT NULL AND TIMESTAMPDIFF(MINUTE, r.created_at, r.completed_at) <= 120 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN $closed AND r.completed_at IS NOT NULL THEN 1 ELSE 0 END), 0) * 100, 1) AS sla_pct,
             ROUND(SUM(COALESCE(vmc.parts_cost,0) + COALESCE(r.cost_labor,0) + COALESCE(r.cost_outsource,0)), 2) AS cost_total
         FROM repair r LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id WHERE r.created_at >= '$since'
     ")->fetch();
@@ -67,7 +68,7 @@ try {
 
     // ค่าใช้จ่ายรายเดือน (12 เดือน)
     $cost = $pdo->query("
-        SELECT DATE_FORMAT(created_at, '%Y-%m') AS ym,
+        SELECT DATE_FORMAT(r.created_at, '%Y-%m') AS ym,
                COUNT(*) AS cnt,
                ROUND(SUM(COALESCE(vmc.parts_cost,0) + COALESCE(r.cost_labor,0) + COALESCE(r.cost_outsource,0)), 2) AS cost
         FROM repair r LEFT JOIN v_maintenance_cost vmc ON vmc.repair_id = r.id WHERE r.created_at >= '$since'
@@ -80,8 +81,8 @@ try {
         SELECT DATE_FORMAT(created_at, '%Y-%m') AS ym,
                COUNT(*) AS total,
                SUM(CASE WHEN completed_at IS NOT NULL AND TIMESTAMPDIFF(MINUTE, created_at, completed_at) <= 120 THEN 1 ELSE 0 END) AS on_sla
-        FROM repair
-        WHERE $closed AND created_at >= '$since'
+        FROM repair r
+        WHERE $closed AND r.created_at >= '$since'
         GROUP BY ym ORDER BY ym
     ")->fetchAll();
     foreach ($sla as &$s) {
@@ -97,6 +98,7 @@ try {
     // ค่าใช้จ่ายรายเดือนล่าสุด
     $out['headline']['cost_month'] = $out['cost_trend'] ? (float)end($out['cost_trend'])['cost'] : 0;
 
+    $out['_provenance'] = analytics_provenance($pdo, ['endpoint' => 'kpi_dashboard', 'year' => (int)date('Y'), 'months' => $months]);
     echo json_encode($out, JSON_UNESCAPED_UNICODE);
 } catch (Exception $e) {
     http_response_code(500);

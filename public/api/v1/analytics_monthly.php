@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../../src/config/db.php';
 require_once __DIR__ . '/../../../src/auth.php';
+require_once __DIR__ . '/../../../src/helpers/analytics_provenance.php';
 header('Content-Type: application/json; charset=utf-8');
 session_start();
 
@@ -248,6 +249,7 @@ try {
         'status' => 'success',
         'year' => $year,
         'data' => $result,
+        '_provenance' => analytics_provenance($pdo, ['endpoint' => 'analytics_monthly', 'year' => $year, 'months' => 12]),
         'advanced' => [
             'root_cause' => $rcaData,
             'pm_compliance' => $pmData,
