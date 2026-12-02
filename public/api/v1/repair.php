@@ -253,6 +253,33 @@ try {
             if ($rejectedClientClaim || ($owner['source'] === 'none' && $owner['reason'] !== '')) {
                 error_log('[repair.php] owner claim rejected: ' . $owner['reason'] . ' ip=' . ($_SERVER['REMOTE_ADDR'] ?? ''));
             }
+            // Sprint: enforce created_by for authenticated reporters (no anonymous claim when logged in)
+            if ($sessionUser && empty($owner['user_id'])) {
+                clientActionFinish($pdo, $idemKey, 'failed', null, null, 400);
+                http_response_code(400);
+                echo json_encode(['error' => 'ผู้ใช้ที่ล็อกอินต้องระบุตัวตน (created_by) — ไม่สามารถแจ้งซ่อมแบบ anonymous ได้'], JSON_UNESCAPED_UNICODE);
+                exit;
+            }
+            // Sprint: validate assigned_to references an active user
+            if (!empty($data['assigned_to'])) {
+                $as = $pdo->prepare('SELECT id FROM users WHERE id = ? AND (is_active = 1 OR is_active IS NULL)');
+                $as->execute([(int)$data['assigned_to']]);
+                if (!$as->fetch()) {
+                    clientActionFinish($pdo, $idemKey, 'failed', null, null, 400);
+                    http_response_code(400);
+                    echo json_encode(['error' => 'ผู้รับผิดชอบ (assigned_to) ไม่พบในระบบหรือถูกปิดใช้งาน'], JSON_UNESCAPED_UNICODE);
+                    exit;
+                }
+            }
+            // Sprint: validate date fields
+            foreach (['downtime_start','downtime_end','completed_at','estimated_completion_date','actual_start_at','acknowledged_at'] as $df) {
+                if (!empty($data[$df]) && strtotime((string)$data[$df]) === false) {
+                    clientActionFinish($pdo, $idemKey, 'failed', null, null, 400);
+                    http_response_code(400);
+                    echo json_encode(['error' => "รูปแบบวันที่ไม่ถูกต้อง: $df"], JSON_UNESCAPED_UNICODE);
+                    exit;
+                }
+            }
             $allowed = ['work_order_no', 'asset_id', 'assigned_to', 'created_by', 'priority', 'status', 'title', 'description', 'failure_report', 'diagnosis', 'resolution', 'downtime_start', 'downtime_end', 'downtime_minutes', 'cost_labor', 'cost_outsource', 'notes', 'repair_type_id', 'failure_code_id', 'repair_code_id', 'work_zone_id', 'location_id', 'department_id', 'safety_related', 'product_lot_no', 'machine_status', 'production_line_status', 'estimated_completion_date', 'actual_start_at', 'acknowledged_at', 'root_cause', 'solution', 'rejection_reason_id', 'rejection_note', 'before_image_path', 'after_image_path', 'receiver_name', 'receiver_signature_path', 'reporter_phone', 'reporter_email', 'office', 'completed_at', 'contaminate_checking', 'outsource_by', 'requested_parts', 'video_path', 'attachment_path'];
             // ---- บังคับผลตรวจการปนเปื้อนก่อนปิดงานซ่อม (โรงงานอาหาร — กันลืมตรวจ) ----
             $closingNow = (isset($data['status']) && strtolower((string)$data['status']) === 'completed') || isset($data['completed_at']);
@@ -660,6 +687,26 @@ try {
 
             repair_autofill_downtime($data);
             // จ่ายงาน/รับงาน = ต้องมีกำหนดส่ง: ให้ server เติมจาก SLA ของ priority หรือบังคับส่งมาก่อน
+            // Sprint: validate assigned_to references an active user (PUT)
+            if (isset($data['assigned_to']) && $data['assigned_to'] !== '' && $data['assigned_to'] !== null) {
+                $as = $pdo->prepare('SELECT id FROM users WHERE id = ? AND (is_active = 1 OR is_active IS NULL)');
+                $as->execute([(int)$data['assigned_to']]);
+                if (!$as->fetch()) {
+                    clientActionFinish($pdo, $idemKey, 'failed', 'repair', $id, 400);
+                    http_response_code(400);
+                    echo json_encode(['error' => 'ผู้รับผิดชอบ (assigned_to) ไม่พบในระบบหรือถูกปิดใช้งาน'], JSON_UNESCAPED_UNICODE);
+                    exit;
+                }
+            }
+            // Sprint: validate date fields (PUT)
+            foreach (['estimated_completion_date'] as $df) {
+                if (!empty($data[$df]) && strtotime((string)$data[$df]) === false) {
+                    clientActionFinish($pdo, $idemKey, 'failed', 'repair', $id, 400);
+                    http_response_code(400);
+                    echo json_encode(['error' => "รูปแบบวันที่ไม่ถูกต้อง: $df"], JSON_UNESCAPED_UNICODE);
+                    exit;
+                }
+            }
             $assignmentTouchedNow = isset($data['assigned_to']) || isset($data['team_ids']) || !empty($data['assignee_accept']);
             if ($assignmentTouchedNow
                 && empty($data['estimated_completion_date']) && empty($data['sla_due_at'])

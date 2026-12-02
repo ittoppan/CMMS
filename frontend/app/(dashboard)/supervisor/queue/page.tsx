@@ -7,7 +7,7 @@ import Link from "next/link";
 import { usePageHero } from "@/lib/i18n";
 import { getQueue, getTechnicians, type QueueItem, type QueueResponse, type TechnicianRow } from "@/lib/supervisor";
 import { StatusChip, PriorityChip, fmtDT, andonOf } from "@/components/supervisor/StatusChip";
-import { AssignDialog, PauseDialog, ResumeButton, VerifyDialog, CloseButton, ReopenDialog } from "@/components/supervisor/WorkActions";
+import { AssignDialog, PauseDialog, ResumeButton, VerifyDialog, CloseButton, ReopenDialog, CloseStaleDialog } from "@/components/supervisor/WorkActions";
 import AndonLamp from "@/components/AndonLamp";
 import { RefreshCw, Pause, CheckCircle2, UserPlus, Undo2, Inbox, Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -257,6 +257,11 @@ export default function SupervisorQueuePage() {
               <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
             </Button>
           </div>
+        )}
+        {can.verify && ["open", "acknowledged", "assigned", "accepted", "in_progress", "paused", "waiting_parts", "waiting_external", "waiting_approval", "pending_verification", "resolved"].includes(it.status) && (
+          <Button size="sm" variant="outline" onClick={() => setActiveDialogs({ close_stale: `wo-${it.ref_id}` })} aria-label={`ปิดงานค้าง ${it.code}`} title="ปิดงานค้าง (ระบุเหตุผล)">
+            ปิดงานค้าง
+          </Button>
         )}
       </>
     );
@@ -611,6 +616,15 @@ export default function SupervisorQueuePage() {
         <ReopenDialog
           id={Number((activeDialogs.reopen as string).replace("wo-", ""))}
           code={items.find((i) => `wo-${i.ref_id}` === activeDialogs.reopen)?.code || ""}
+          open
+          onOpenChange={(o) => { if (!o) setActiveDialogs({}); }}
+          onDone={load}
+        />
+      )}
+      {activeDialogs.close_stale && (
+        <CloseStaleDialog
+          id={Number((activeDialogs.close_stale as string).replace("wo-", ""))}
+          code={items.find((i) => `wo-${i.ref_id}` === activeDialogs.close_stale)?.code || ""}
           open
           onOpenChange={(o) => { if (!o) setActiveDialogs({}); }}
           onDone={load}

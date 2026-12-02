@@ -97,6 +97,7 @@ try {
                 case 'complete':        apiCompleteWork($pdo); break;
                 case 'verify':          requireRole(canVerifyWork(), 'เฉพาะหัวหน้างานที่ตรวจรับงานได้'); apiVerifyWork($pdo); break;
                 case 'close':           requireRole(canVerifyWork(), 'เฉพาะหัวหน้างานที่ปิดใบงานได้'); apiCloseWork($pdo); break;
+                case 'close_stale':     requireRole(canVerifyWork(), 'เฉพาะหัวหน้างานที่ปิดใบงานค้างได้'); apiCloseStaleWork($pdo); break;
                 case 'reopen':          requireRole(canVerifyWork(), 'เฉพาะหัวหน้างานที่เปิดงานใหม่ได้'); apiReopenWork($pdo); break;
                 default:
                     http_response_code(400);
@@ -1270,6 +1271,54 @@ function apiCloseWork(PDO $pdo): void {
     echo json_encode(['success' => true, 'status' => 'closed'], JSON_UNESCAPED_UNICODE);
     audit_log($pdo, 'WORK_ORDER_CLOSE', 'repair', (string)$id, 'ปิดใบงาน ' . $wo['work_order_no'], ['status' => 'verified'], ['status' => 'closed'], 'info');
 }
+
+function apiCloseStaleWork(PDO $pdo): void {
+    $d = p14_input();
+    $id = (int)($d['id'] ?? 0);
+    $reason = trim((string)($d['reason'] ?? $d['close_reason'] ?? ''));
+    if (!$id) { http_response_code(400); echo json_encode(['error' => 'Missing id'], JSON_UNESCAPED_UNICODE); exit; }
+    if ($reason === '') {
+        http_response_code(400);
+        echo json_encode(['error' => 'ต้องระบุเหตุผลที่ปิดงานค้าง'], JSON_UNESCAPED_UNICODE); exit;
+    }
+    $wo = p14_fetch_wo($pdo, $id);
+
+    $staleDays = (int)(getSettingValue('stale_wo_close_days', '30') ?: 30);
+    if ($staleDays < 1) $staleDays = 30;
+    $createdAt = $wo['created_at'] ?? null;
+    $isStale = $createdAt && strtotime((string)$createdAt) < strtotime("-{$staleDays} days");
+    $activeStatuses = ['open','acknowledged','draft','pending_approval','approved','assigned','accepted','in_progress','paused','waiting_parts','pending_parts','waiting_external','waiting_approval','pending_verification','resolved'];
+    if (!$isStale) {
+        http_response_code(409);
+        echo json_encode(['error' => "ใบงานนี้ยังไม่ถึงเกณฑ์งานค้าง ({$staleDays} วัน) — ใช้ขั้นตอนตรวจรับ/ปิดปกติ"], JSON_UNESCAPED_UNICODE); exit;
+    }
+    if (!in_array($wo['status'], $activeStatuses, true)) {
+        http_response_code(409);
+        echo json_encode(['error' => "สถานะ {$wo['status']} ปิดด้วยวิธีนี้ไม่ได้"], JSON_UNESCAPED_UNICODE); exit;
+    }
+    if (function_exists('failure_repair_close_blockers')) {
+        $rcaBlockers = failure_repair_close_blockers($pdo, $id);
+        if ($rcaBlockers) {
+            http_response_code(400);
+            echo json_encode(['error' => implode(' ', $rcaBlockers), 'code' => 'CLOSURE_INCOMPLETE', 'errors' => $rcaBlockers], JSON_UNESCAPED_UNICODE); exit;
+        }
+    }
+    p14_set_status($pdo, $id, 'closed', [
+        'closed_by' => p14_uid(),
+        'closed_at' => date('Y-m-d H:i:s'),
+        'closed_reason' => $reason,
+        'verify_note' => $reason,
+    ]);
+    p14_sync_mr_status($pdo, $id, 'closed');
+    p14_log_repair($pdo, $id, 'closed', 'ปิดงานค้าง (stale) พร้อมเหตุผล: ' . $reason, $wo['status'], 'closed');
+    p14_center($pdo, 'repair', 'closed', 'work_order', [
+        'work_order_no' => $wo['work_order_no'], 'title' => (string)$wo['title'],
+        'asset_code' => (string)$wo['asset_code'], 'reason' => $reason,
+    ], [], [1, 2, 6], '/repair/view?id=' . $id, $id, 'repair');
+    echo json_encode(['success' => true, 'status' => 'closed', 'stale' => true], JSON_UNESCAPED_UNICODE);
+    audit_log($pdo, 'WORK_ORDER_CLOSE_STALE', 'repair', (string)$id, 'ปิดงานค้าง ' . $wo['work_order_no'] . ' — ' . $reason, ['status' => $wo['status']], ['status' => 'closed', 'closed_reason' => $reason], 'info');
+}
+
 
 function apiReopenWork(PDO $pdo): void {
     $d = p14_input();

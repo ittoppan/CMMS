@@ -369,6 +369,50 @@ export function CloseButton({ id, code, onDone }: { id: number; code: string; on
   );
 }
 
+export function CloseStaleDialog({
+  id,
+  code,
+  open,
+  onOpenChange,
+  onDone,
+}: {
+  id: number;
+  code: string;
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  onDone?: ThenFn;
+}) {
+  const { busy, err, setErr, run } = useMutate("ปิดงานค้างแล้ว", onDone);
+  const [reason, setReason] = useState("");
+
+  useEffect(() => {
+    if (open) { setErr(null); setReason(""); }
+  }, [open, setErr]);
+
+  return (
+    <Dialog
+      open={open}
+      onClose={() => onOpenChange(false)}
+      title={`ปิดงานค้าง ${code}`}
+      description="งานค้างเกินกำหนด — ต้องระบุเหตุผล (บันทึกประวัติ)"
+      footer={
+        <>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>ยกเลิก</Button>
+          <Button variant="danger" onClick={() => run({ action: "close_stale", id, reason })} disabled={busy || !reason.trim()}>
+            {busy ? "บันทึก…" : "ปิดงานค้าง"}
+          </Button>
+        </>
+      }
+    >
+      <div className="space-y-2">
+        {err && <Alert variant="danger">{err}</Alert>}
+        <Label>เหตุผล</Label>
+        <Textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={3} />
+      </div>
+    </Dialog>
+  );
+}
+
 export function ReopenDialog({
   id,
   code,
