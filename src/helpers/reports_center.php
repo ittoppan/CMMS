@@ -101,10 +101,11 @@ function rpt_build_work_orders(PDO $pdo, array $user, array $opts): array {
     $roleId = kpi_resolve_role($pdo, $user);
     $canCost = kpi_can_see_cost($roleId);
     $core = kpi_core_metrics($pdo, $opts);
-    $range = kpi_parse_range($opts);
-    $w = rpt_repair_where($pdo, $opts);
-    $rangeSql = kpi_range_sql($range, 'r.created_at');
-    $params = array_merge($w['params'], $range ? [$range['start'], $range['end']] : []);
+    $ctx = rpt_context($pdo, $user, $opts);
+    $range = $ctx['range'];
+    $w = $ctx['where'];
+    $rangeSql = $ctx['rangeSql'];
+    $params = $ctx['params'];
 
     $kpi = [
         rpt_kpi('total', 'ใบสั่งงานสร้าง', (int)$core['total_wo_created'], 'ใบ', '', 'number'),

@@ -275,10 +275,11 @@ function rpt_build_assets(PDO $pdo, array $user, array $opts): array {
 /* ═══════════ SPARE PARTS USAGE ═══════════ */
 
 function rpt_build_spare_parts(PDO $pdo, array $user, array $opts): array {
-    $range = kpi_parse_range($opts);
-    $w = rpt_repair_where($pdo, $opts);
-    $rangeSql = kpi_range_sql($range, 'r.created_at');
-    $params = array_merge($w['params'], $range ? [$range['start'], $range['end']] : []);
+    $ctx = rpt_context($pdo, $user, $opts);
+    $range = $ctx['range'];
+    $w = $ctx['where'];
+    $rangeSql = $ctx['rangeSql'];
+    $params = $ctx['params'];
     $canCost = kpi_can_see_cost(kpi_resolve_role($pdo, $user));
 
     $agg = 'SELECT COUNT(DISTINCT sp.id) AS parts_used,

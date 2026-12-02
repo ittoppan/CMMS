@@ -3,10 +3,11 @@
 
 function rpt_build_cost(PDO $pdo, array $user, array $opts): array {
     $c = kpi_cost($pdo, $opts);
-    $range = kpi_parse_range($opts);
-    $w = rpt_repair_where($pdo, $opts);
-    $rangeSql = kpi_range_sql($range, 'r.created_at');
-    $params = array_merge($w['params'], $range ? [$range['start'], $range['end']] : []);
+    $ctx = rpt_context($pdo, $user, $opts);
+    $range = $ctx['range'];
+    $w = $ctx['where'];
+    $rangeSql = $ctx['rangeSql'];
+    $params = $ctx['params'];
 
     $kpi = [
         rpt_kpi('total', 'ค่าใช้จ่ายรวม', round((float)$c['total'], 2), 'บาท', 'cyan', 'money'),
@@ -116,10 +117,11 @@ function rpt_cost_monthly(PDO $pdo, array $w, ?array $range, array $params): arr
 function rpt_build_downtime(PDO $pdo, array $user, array $opts): array {
     $d = kpi_downtime($pdo, $opts);
     $core = kpi_core_metrics($pdo, $opts);
-    $range = kpi_parse_range($opts);
-    $w = rpt_repair_where($pdo, $opts);
-    $rangeSql = kpi_range_sql($range, 'r.created_at');
-    $params = array_merge($w['params'], $range ? [$range['start'], $range['end']] : []);
+    $ctx = rpt_context($pdo, $user, $opts);
+    $range = $ctx['range'];
+    $w = $ctx['where'];
+    $rangeSql = $ctx['rangeSql'];
+    $params = $ctx['params'];
 
     $hours = round(((float)($d['total_minutes'] ?? 0)) / 60, 1);
     $kpi = [
@@ -320,10 +322,11 @@ function rpt_build_technicians(PDO $pdo, array $user, array $opts): array {
 function rpt_build_sla(PDO $pdo, array $user, array $opts): array {
     $core = kpi_core_metrics($pdo, $opts);
     $alerts = kpi_alerts($pdo, $opts);
-    $range = kpi_parse_range($opts);
-    $w = rpt_repair_where($pdo, $opts);
-    $doneSql = kpi_range_sql($range, 'r.completed_at');
-    $params = array_merge($w['params'], $range ? [$range['start'], $range['end']] : []);
+    $ctx = rpt_context($pdo, $user, $opts, null, 'r.completed_at');
+    $range = $ctx['range'];
+    $w = $ctx['where'];
+    $doneSql = $ctx['rangeSql'];
+    $params = $ctx['params'];
 
     $br = 0;
     $st = $pdo->prepare('SELECT r.completed_at, COALESCE(r.sla_due_at, r.estimated_completion_date, r.planned_end_at) AS due FROM repair r' . $w['where'] . ' AND r.completed_at IS NOT NULL' . $doneSql);

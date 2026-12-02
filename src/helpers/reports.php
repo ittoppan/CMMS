@@ -17,6 +17,7 @@
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/roles.php';
 require_once __DIR__ . '/kpi.php';
+require_once __DIR__ . '/report_builder.php';
 require_once __DIR__ . '/xlsx.php';
 require_once __DIR__ . '/pii.php';
 

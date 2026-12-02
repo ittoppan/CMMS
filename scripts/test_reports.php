@@ -328,6 +328,39 @@ $_SESSION = ['role_id' => 1, 'user_id' => 0];
 $d = rpt_dispatch($pdo, ['id' => 1, 'full_name' => 'Admin', 'role_id' => 1], 'center', rpt_opts());
 check('dispatch center resource', ($d['resource'] ?? '') === 'center');
 
+/* ================================================================= 11. ReportBuilder seam */
+echo "\n[11] ReportBuilder seam (rpt_context)\n";
+$_SESSION = ['role_id' => 1, 'user_id' => 0];
+$_GET = [];
+$ctx = rpt_context($pdo, ['id' => 1, 'full_name' => 'Admin', 'role_id' => 1], rpt_opts());
+check('ctx has roleId', array_key_exists('roleId', $ctx));
+check('ctx has canCost', array_key_exists('canCost', $ctx));
+check('ctx has range', array_key_exists('range', $ctx));
+check('ctx has where', array_key_exists('where', $ctx));
+check('ctx has rangeSql', array_key_exists('rangeSql', $ctx));
+check('ctx has params', array_key_exists('params', $ctx));
+check('ctx has pageParams', array_key_exists('pageParams', $ctx));
+check('ctx roleId role1', $ctx['roleId'] === 1);
+check('ctx canCost role1', $ctx['canCost'] === true);
+$manualW = rpt_repair_where($pdo, rpt_opts());
+$manualRange = kpi_parse_range(rpt_opts());
+check('ctx where matches manual', $ctx['where']['where'] === $manualW['where']);
+check('ctx rangeSql matches manual', $ctx['rangeSql'] === kpi_range_sql($manualRange, 'r.created_at'));
+check('ctx params match manual', $ctx['params'] === array_merge($manualW['params'], $manualRange ? [$manualRange['start'], $manualRange['end']] : []));
+check('ctx pageParams default limit', $ctx['pageParams']['limit'] === 50);
+// ReportBuilder class seam
+check('ReportBuilder class exists', class_exists('ReportBuilder'));
+check('ReportBuilder::context callable', is_callable(['ReportBuilder', 'context']));
+$ctx2 = ReportBuilder::context($pdo, ['id' => 1, 'full_name' => 'Admin', 'role_id' => 1], rpt_opts());
+check('ReportBuilder::context == rpt_context', $ctx2 === $ctx);
+// custom where + range column
+$_GET = ['range' => 'custom', 'range_start' => date('Y-m-d', strtotime('-5 days')), 'range_end' => date('Y-m-d')];
+$reqW = rpt_request_where($pdo, rpt_opts());
+$ctxReq = rpt_context($pdo, ['id' => 1, 'full_name' => 'Admin', 'role_id' => 1], rpt_opts(), $reqW, 'mr.created_at');
+check('ctx custom where preserved', $ctxReq['where']['where'] === $reqW['where']);
+check('ctx custom rangeSql uses mr.created_at', str_contains($ctxReq['rangeSql'], 'mr.created_at'));
+$_GET = [];
+
 /* ------------------------------------------------------------------ done */
 $pdo->exec('SET FOREIGN_KEY_CHECKS=1');
 echo "\n========================================\n";
