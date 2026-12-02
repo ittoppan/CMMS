@@ -302,16 +302,16 @@ function kpi_overdue_days(array $r): int {
  *                     + role_id, user_id สำหรับ scope
  */
 function kpi_core_metrics(PDO $pdo, array $opts): array {
-    $range = kpi_parse_range($opts);
-    $flt = kpi_filters($pdo, $opts);
-    $roleId = (int)($opts['role_id'] ?? 0);
-    $uid = (int)($opts['user_id'] ?? 0);
-    $scope = kpi_scope($pdo, $roleId, $uid, 'r', !empty($opts['personal_scope']));
-
-    $where = ' WHERE 1=1 ' . $flt['sql'] . $scope['sql'];
+    $ctx = kpi_context($pdo, $opts, 'r');
+    $range = $ctx['range'];
+    $flt = $ctx['filters'];
+    $roleId = $ctx['roleId'];
+    $uid = $ctx['uid'];
+    $scope = $ctx['scope'];
+    $where = $ctx['where'];
     $createdRange = kpi_range_sql($range, 'r.created_at');
     $completedRange = kpi_range_sql($range, 'r.completed_at');
-    $params = array_merge($flt['params'], $scope['params']);
+    $params = $ctx['params'];
 
     // lookback windows (settings — default เท่าเดิม: MTTR/SLA 30 วัน, MTBF 180 วัน)
     $mttrLookbackDays = max(1, min(365, (int)setting_value('kpi_mttr_lookback_days', '30')));
@@ -504,13 +504,13 @@ function kpi_core_metrics(PDO $pdo, array $opts): array {
 /* ───────────────────────── 6. Alerts (สิ่งที่ต้องสนใจ) ───────────────────────── */
 
 function kpi_alerts(PDO $pdo, array $opts): array {
-    $roleId = (int)($opts['role_id'] ?? 0);
-    $uid = (int)($opts['user_id'] ?? 0);
-    $scope = kpi_scope($pdo, $roleId, $uid, 'r', !empty($opts['personal_scope']));
-    $flt = kpi_filters($pdo, $opts);
-
-    $where = ' WHERE 1=1 ' . $flt['sql'] . $scope['sql'];
-    $params = array_merge($flt['params'], $scope['params']);
+    $ctx = kpi_context($pdo, $opts, 'r');
+    $roleId = $ctx['roleId'];
+    $uid = $ctx['uid'];
+    $scope = $ctx['scope'];
+    $flt = $ctx['filters'];
+    $where = $ctx['where'];
+    $params = $ctx['params'];
 
     // K1: ใช้ชุดสถานะเดียวกับ counts.* (แหล่งเดียว) — เดิมเขียนลิสต์ซ้ำแล้วไม่ตรงกัน
     $active = '"' . implode('","', kpi_active_statuses()) . '"';
@@ -618,9 +618,10 @@ function kpi_top_overdue(PDO $pdo, array $opts, int $limit = 5): array {
 
 function kpi_wo_list(PDO $pdo, array $opts): array {
     $range = kpi_parse_range($opts);
-    $flt = kpi_filters($pdo, $opts);
-    $scope = kpi_scope($pdo, (int)($opts['role_id'] ?? 0), (int)($opts['user_id'] ?? 0), 'r', !empty($opts['personal_scope']));
-    $where = ' WHERE 1=1 ' . $flt['sql'] . $scope['sql'];
+    $ctx = kpi_context($pdo, $opts, 'r');
+    $flt = $ctx['filters'];
+    $scope = $ctx['scope'];
+    $where = $ctx['where'];
 
     // group ลงลึก: overdue / critical / waiting_parts / pending_verification / all / open
     $group = (string)($opts['group'] ?? 'all');
@@ -746,11 +747,12 @@ function kpi_pm_metrics(PDO $pdo, array $opts): array {
 
 function kpi_pm_list(PDO $pdo, array $opts): array {
     $range = kpi_parse_range($opts);
-    $flt = kpi_filters($pdo, $opts);
-    $scope = kpi_scope($pdo, (int)($opts['role_id'] ?? 0), (int)($opts['user_id'] ?? 0), 'p');
+    $ctx = kpi_context($pdo, $opts, 'p');
+    $flt = $ctx['filters'];
+    $scope = $ctx['scope'];
     $dueSql = kpi_range_sql($range, 'p.due_date');
-    $where = ' WHERE 1=1 ' . $flt['sql'] . $scope['sql'];
-    $params = array_merge($flt['params'], $scope['params'], $range ? [$range['start'], $range['end']] : []);
+    $where = $ctx['where'];
+    $params = $ctx['params'];
     $group = (string)($opts['group'] ?? 'all');
     $cond = '';
     if ($group === 'overdue') $cond = " AND p.status IN ('pending','in_progress') AND p.due_date < CURDATE()";
@@ -784,11 +786,12 @@ function kpi_pm_list(PDO $pdo, array $opts): array {
 
 function kpi_downtime(PDO $pdo, array $opts): array {
     $range = kpi_parse_range($opts);
-    $flt = kpi_filters($pdo, $opts);
-    $scope = kpi_scope($pdo, (int)($opts['role_id'] ?? 0), (int)($opts['user_id'] ?? 0), 'r', !empty($opts['personal_scope']));
-    $where = ' WHERE 1=1 ' . $flt['sql'] . $scope['sql'];
+    $ctx = kpi_context($pdo, $opts, 'r');
+    $flt = $ctx['filters'];
+    $scope = $ctx['scope'];
+    $where = $ctx['where'];
     $dateSql = kpi_range_sql($range, 'r.created_at');
-    $params = array_merge($flt['params'], $scope['params'], $range ? [$range['start'], $range['end']] : []);
+    $params = $ctx['params'];
 
     $st = $pdo->prepare('SELECT
             COALESCE(SUM(COALESCE(r.downtime_minutes,0)),0) AS total_minutes,
@@ -842,10 +845,11 @@ function kpi_downtime(PDO $pdo, array $opts): array {
  */
 function kpi_trend(PDO $pdo, array $opts): array {
     $range = kpi_parse_range($opts);
-    $flt = kpi_filters($pdo, $opts);
-    $scope = kpi_scope($pdo, (int)($opts['role_id'] ?? 0), (int)($opts['user_id'] ?? 0), 'r', !empty($opts['personal_scope']));
-    $where = ' WHERE 1=1 ' . $flt['sql'] . $scope['sql'];
-    $baseParams = array_merge($flt['params'], $scope['params']);
+    $ctx = kpi_context($pdo, $opts, 'r');
+    $flt = $ctx['filters'];
+    $scope = $ctx['scope'];
+    $where = $ctx['where'];
+    $baseParams = $ctx['params'];
 
     $end   = $range['end']   ?? date('Y-m-d 23:59:59');
     $start = $range['start'] ?? date('Y-m-d 00:00:00', strtotime('-29 days'));
@@ -892,11 +896,12 @@ function kpi_trend(PDO $pdo, array $opts): array {
 
 function kpi_cost(PDO $pdo, array $opts): array {
     $range = kpi_parse_range($opts);
-    $flt = kpi_filters($pdo, $opts);
-    $scope = kpi_scope($pdo, (int)($opts['role_id'] ?? 0), (int)($opts['user_id'] ?? 0), 'r', !empty($opts['personal_scope']));
-    $where = ' WHERE 1=1 ' . $flt['sql'] . $scope['sql'];
+    $ctx = kpi_context($pdo, $opts, 'r');
+    $flt = $ctx['filters'];
+    $scope = $ctx['scope'];
+    $where = $ctx['where'];
     $dateSql = kpi_range_sql($range, 'r.created_at');
-    $params = array_merge($flt['params'], $scope['params'], $range ? [$range['start'], $range['end']] : []);
+    $params = $ctx['params'];
 
     $st = $pdo->prepare('SELECT
             COALESCE(SUM(COALESCE(r.cost_labor,0)),0) AS labor,
@@ -952,11 +957,12 @@ function kpi_cost(PDO $pdo, array $opts): array {
 
 function kpi_failure(PDO $pdo, array $opts): array {
     $range = kpi_parse_range($opts);
-    $flt = kpi_filters($pdo, $opts);
-    $scope = kpi_scope($pdo, (int)($opts['role_id'] ?? 0), (int)($opts['user_id'] ?? 0), 'r', !empty($opts['personal_scope']));
-    $where = ' WHERE 1=1 ' . $flt['sql'] . $scope['sql'];
+    $ctx = kpi_context($pdo, $opts, 'r');
+    $flt = $ctx['filters'];
+    $scope = $ctx['scope'];
+    $where = $ctx['where'];
     $dateSql = kpi_range_sql($range, 'r.created_at');
-    $params = array_merge($flt['params'], $scope['params'], $range ? [$range['start'], $range['end']] : []);
+    $params = $ctx['params'];
     $breakdown = " AND r.source_type = 'breakdown'";
 
     $byAsset = [];
@@ -1068,4 +1074,33 @@ function kpi_filter_options(PDO $pdo): array {
         'source_types' => ['breakdown', 'pm', 'modify', 'build'],
         'priorities' => ['low', 'medium', 'high', 'critical'],
     ];
+}
+
+/* ───────────────────────── KpiContext seam (deepening) ───────────────────────── */
+
+class KpiContext {
+    public static function build(PDO $pdo, array $opts, string $alias = 'r', ?bool $personal = null): array {
+        $range = kpi_parse_range($opts);
+        $flt = kpi_filters($pdo, $opts);
+        $roleId = (int)($opts['role_id'] ?? 0);
+        $uid = (int)($opts['user_id'] ?? 0);
+        $personalFlag = $personal === null ? !empty($opts['personal_scope']) : $personal;
+        $scope = kpi_scope($pdo, $roleId, $uid, $alias, $personalFlag);
+        $where = ' WHERE 1=1 ' . $flt['sql'] . $scope['sql'];
+        $params = array_merge($flt['params'], $scope['params']);
+        return [
+            'range'    => $range,
+            'filters'  => $flt,
+            'roleId'   => $roleId,
+            'uid'      => $uid,
+            'scope'    => $scope,
+            'where'    => $where,
+            'params'   => $params,
+            'alias'    => $alias,
+        ];
+    }
+}
+
+function kpi_context(PDO $pdo, array $opts, string $alias = 'r', ?bool $personal = null): array {
+    return KpiContext::build($pdo, $opts, $alias, $personal);
 }
