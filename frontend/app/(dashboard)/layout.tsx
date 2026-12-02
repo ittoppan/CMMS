@@ -432,7 +432,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               className={
                 isTower
                   ? "w-full px-4 pb-24 pt-[calc(64px+env(safe-area-inset-top)+16px)] lg:h-full lg:px-4 lg:pb-4 lg:pt-[calc(64px+env(safe-area-inset-top)+12px)]"
-                  : "mx-auto w-full max-w-6xl px-5 pb-24 pt-[calc(64px+env(safe-area-inset-top)+20px)] lg:px-8 lg:pb-12 lg:pt-8"
+                  : "mx-auto w-full max-w-[var(--cmms-content-max)] px-5 pb-24 pt-[calc(64px+env(safe-area-inset-top)+20px)] lg:px-8 lg:pb-12 lg:pt-8"
               }
             >
               {routeBlocked ? (
