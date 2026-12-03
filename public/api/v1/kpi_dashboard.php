@@ -43,8 +43,8 @@ try {
     $pm = $pdo->query("
         SELECT
             COUNT(*) AS total_completed,
-            SUM(CASE WHEN completed_at IS NOT NULL AND completed_at <= due_date THEN 1 ELSE 0 END) AS on_time,
-            SUM(CASE WHEN completed_at IS NOT NULL AND completed_at > due_date THEN 1 ELSE 0 END) AS late,
+            SUM(CASE WHEN completed_at IS NOT NULL AND DATE(completed_at) <= due_date THEN 1 ELSE 0 END) AS on_time,
+            SUM(CASE WHEN completed_at IS NOT NULL AND DATE(completed_at) > due_date THEN 1 ELSE 0 END) AS late,
             SUM(CASE WHEN status = 'pending' AND due_date < CURDATE() THEN 1 ELSE 0 END) AS overdue_pending
         FROM pm_am
         WHERE status = 'completed' OR (status = 'pending' AND due_date >= '$since')

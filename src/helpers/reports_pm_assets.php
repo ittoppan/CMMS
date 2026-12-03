@@ -39,7 +39,7 @@ function rpt_build_pm(PDO $pdo, array $user, array $opts): array {
         $st = $pdo->prepare('SELECT ' . $dimSql . ',
                 COUNT(*) AS cnt,
                 SUM(CASE WHEN p.status = "completed" THEN 1 ELSE 0 END) AS done_cnt,
-                SUM(CASE WHEN p.status = "completed" AND p.completed_at IS NOT NULL AND p.completed_at <= p.due_date THEN 1 ELSE 0 END) AS on_time,
+                SUM(CASE WHEN p.status = "completed" AND p.completed_at IS NOT NULL AND DATE(p.completed_at) <= p.due_date THEN 1 ELSE 0 END) AS on_time,
                 SUM(CASE WHEN p.status IN ("pending","in_progress") AND p.due_date < CURDATE() THEN 1 ELSE 0 END) AS overdue
             FROM pm_am p
             LEFT JOIN asset_registry a ON a.id = p.asset_id
@@ -233,7 +233,7 @@ function rpt_build_assets(PDO $pdo, array $user, array $opts): array {
                 (SELECT COALESCE(SUM(COALESCE(r.downtime_minutes,0)),0) FROM repair r WHERE r.asset_id = a.id' . $rangeSql . ') AS dt_minutes,
                 (SELECT COALESCE(SUM(COALESCE(r.cost_labor,0)+COALESCE((SELECT COALESCE(SUM(quantity_used*unit_price),0) FROM repair_spare_parts WHERE repair_id=r.id),0)+COALESCE(r.cost_outsource,0)),0) FROM repair r WHERE r.asset_id = a.id' . $rangeSql . ') AS cost,
                 (SELECT COUNT(*) FROM pm_am p WHERE p.asset_id = a.id AND p.status = "completed") AS pm_done,
-                (SELECT COUNT(*) FROM pm_am p WHERE p.asset_id = a.id AND p.status = "completed" AND p.completed_at <= p.due_date) AS pm_ontime,
+                (SELECT COUNT(*) FROM pm_am p WHERE p.asset_id = a.id AND p.status = "completed" AND DATE(p.completed_at) <= p.due_date) AS pm_ontime,
                 (SELECT isc.result FROM inspection_schedules isc WHERE isc.asset_id = a.id AND isc.status = "completed" ORDER BY isc.completed_at DESC LIMIT 1) AS last_insp
             FROM asset_registry a
             ORDER BY a.code ASC LIMIT ' . $pg['limit'] . ' OFFSET ' . $pg['offset'];
