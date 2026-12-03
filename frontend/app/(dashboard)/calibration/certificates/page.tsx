@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useApiQuery } from "@/lib/api";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@astryxdesign/core/Button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
 import { FileCheck2 } from "lucide-react";
@@ -72,14 +72,14 @@ export default function CalibrationCertificatesPage() {
       />
       <div className="space-y-6">
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <FileCheck2 className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
             ใบรับรองล่าสุด
             {!isLoading && <Badge variant="primary">{(certs ?? []).length} รายการ</Badge>}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div>
           <SimpleDataTable<Certificate>
             columns={columns}
             data={certs ?? []}
@@ -91,7 +91,7 @@ export default function CalibrationCertificatesPage() {
             emptyTitle="ยังไม่มีใบรับรอง"
             emptyDescription="เปิดหน้ารอบสอบเทียบและใช้ปุ่มแนบใบรับรอง"
           />
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

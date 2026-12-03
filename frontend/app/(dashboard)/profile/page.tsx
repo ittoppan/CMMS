@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { VStack, HStack, Grid, PageHeader } from "@/components/layout";
-import { Card } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

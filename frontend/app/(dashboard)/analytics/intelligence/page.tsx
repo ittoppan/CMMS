@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -104,11 +105,11 @@ function StatCard({ label, value, sub, tone }: { label: string; value: string; s
 function ChartCard({ title, desc, children }: { title: string; desc?: string; children: React.ReactNode }) {
   return (
     <Card>
-      <CardHeader className="pb-2">
-        <CardTitle className="text-sm">{title}</CardTitle>
-        {desc && <CardDescription className="text-xs">{desc}</CardDescription>}
-      </CardHeader>
-      <CardContent>{children}</CardContent>
+      <div className="border-b p-5 pb-2">
+        <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{title}</h2>
+        {desc && <p className="text-xs text-[var(--cmms-text-secondary)]">{desc}</p>}
+      </div>
+      <div>{children}</div>
     </Card>
   );
 }
@@ -145,7 +146,7 @@ function HealthChip({ health }: { health: string }) {
 function Tbl({ headers, children }: { headers: string[]; children: React.ReactNode }) {
   return (
     <div className="overflow-x-auto rounded-xl border" style={{ borderColor: "var(--cmms-border)" }}>
-      <table className="w-full text-sm">
+      <Table className="w-full text-sm">
         <thead>
           <tr style={{ background: "var(--cmms-bg-muted)" }}>
             {headers.map((h) => (
@@ -155,7 +156,7 @@ function Tbl({ headers, children }: { headers: string[]; children: React.ReactNo
           </tr>
         </thead>
         <tbody>{children}</tbody>
-      </table>
+      </Table>
     </div>
   );
 }
@@ -334,7 +335,7 @@ export default function IntelligencePage() {
 
       {/* Filter bar */}
       <Card>
-        <CardContent className="pt-5">
+        <div className="pt-5">
           <div className="flex flex-wrap items-end gap-3">
             {FILTER_LAYOUT.map((f) => (
               <div key={f.key} className="min-w-[150px]">
@@ -396,7 +397,7 @@ export default function IntelligencePage() {
               <SearchIcon size={14} aria-hidden="true" /> ใช้ตัวกรอง
             </button>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Data quality banner */}
@@ -527,8 +528,8 @@ export default function IntelligencePage() {
               </ChartCard>
 
               <Card>
-                <CardHeader className="pb-2"><CardTitle className="text-sm">ตารางรายเดือน</CardTitle></CardHeader>
-                <CardContent>
+                <div className="border-b p-5 pb-2"><h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ตารางรายเดือน</h2></div>
+                <div>
                   <Tbl headers={["เดือน", "ครั้งที่เสีย", "Operating (ชม.)", "Downtime (นาที)", "MTBF (ชม.)", "MTTR (นาที)", "Availability", "เครื่องที่ครอบคลุม"]}>
                     {(reliability.months ?? []).map((m) => (
                       <tr key={m.ym} className="border-t" style={{ borderColor: "var(--cmms-border)" }}>
@@ -543,7 +544,7 @@ export default function IntelligencePage() {
                       </tr>
                     ))}
                   </Tbl>
-                </CardContent>
+                </div>
               </Card>
             </div>
           )}
@@ -636,11 +637,11 @@ export default function IntelligencePage() {
 
               {repeat.detail && repeat.detail.length > 0 && (
                 <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm">ใบงานทั้งหมดของเครื่องที่เลือก (เจาะถึงรายการจริง)</CardTitle>
-                    <CardDescription className="text-xs">จุดเริ่มต้นของ drill-down: Intelligence → เสียซ้ำ → ใบงานจริง</CardDescription>
-                  </CardHeader>
-                  <CardContent>
+                  <div className="border-b p-5 pb-2">
+                    <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ใบงานทั้งหมดของเครื่องที่เลือก (เจาะถึงรายการจริง)</h2>
+                    <p className="text-xs text-[var(--cmms-text-secondary)]">จุดเริ่มต้นของ drill-down: Intelligence → เสียซ้ำ → ใบงานจริง</p>
+                  </div>
+                  <div>
                     <Tbl headers={["WO No.", "หัวข้องาน", "สถานะ", "ความเร่งด่วน", "แจ้ง", "เสร็จ", "Downtime"]}>
                       {repeat.detail.map((w) => (
                         <tr key={w.id} className="border-t" style={{ borderColor: "var(--cmms-border)" }}>
@@ -654,7 +655,7 @@ export default function IntelligencePage() {
                         </tr>
                       ))}
                     </Tbl>
-                  </CardContent>
+                  </div>
                 </Card>
               )}
               {repeat.detail && repeat.detail.length === 0 && <EmptyBlock msg="เครื่องนี้ไม่มีใบงานในช่วงที่เลือก" />}
@@ -717,8 +718,8 @@ export default function IntelligencePage() {
                 <StatCard label="Compliance" value={pm.summary.compliance_pct == null ? "—" : `${fmtNum(pm.summary.compliance_pct)}%`} sub={`เปิดค้าง ${fmtNum(pm.summary.overdue_active, 0)} รายการ`} tone={pm.summary.compliance_pct != null && pm.summary.compliance_pct >= 80 ? "var(--cmms-success)" : "var(--cmms-warning)"} />
               </div>
               <Card>
-                <CardHeader className="pb-2"><CardTitle className="text-sm">รายการ PM ที่เสร็จ (ช่วงที่เลือก)</CardTitle></CardHeader>
-                <CardContent>
+                <div className="border-b p-5 pb-2"><h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">รายการ PM ที่เสร็จ (ช่วงที่เลือก)</h2></div>
+                <div>
                   <Tbl headers={["เครื่อง", "งาน PM", "แผน", "กำหนด", "เสร็จ", "ทันกำหนด"]}>
                     {pm.list.map((p) => (
                       <tr key={p.id} className="border-t" style={{ borderColor: "var(--cmms-border)" }}>
@@ -732,7 +733,7 @@ export default function IntelligencePage() {
                     ))}
                   </Tbl>
                   {pm.list.length === 0 && <EmptyBlock />}
-                </CardContent>
+                </div>
               </Card>
             </div>
           )}
@@ -786,8 +787,8 @@ export default function IntelligencePage() {
 
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <Card>
-                  <CardHeader className="pb-2"><CardTitle className="text-sm">อะไหล่ต่ำกว่าขั้นต่ำ (20 อันดับ)</CardTitle></CardHeader>
-                  <CardContent>
+                  <div className="border-b p-5 pb-2"><h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">อะไหล่ต่ำกว่าขั้นต่ำ (20 อันดับ)</h2></div>
+                  <div>
                     <Tbl headers={["โค้ด", "รายการ", "สต็อก", "ขั้นต่ำ", "มูลค่า"]}>
                       {spare.low_stock.map((s, i) => (
                         <tr key={i} className="border-t" style={{ borderColor: "var(--cmms-border)" }}>
@@ -800,19 +801,19 @@ export default function IntelligencePage() {
                       ))}
                     </Tbl>
                     {spare.low_stock.length === 0 && <EmptyBlock msg="ไม่มีรายการต่ำกว่าขั้นต่ำ" />}
-                  </CardContent>
+                  </div>
                 </Card>
 
                 <Card>
-                  <CardHeader className="pb-2"><CardTitle className="text-sm">ประวัติการใช้จาก CMMS (ต่อใบงาน)</CardTitle></CardHeader>
-                  <CardContent>
+                  <div className="border-b p-5 pb-2"><h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ประวัติการใช้จาก CMMS (ต่อใบงาน)</h2></div>
+                  <div>
                     <div className="space-y-2 text-sm" style={{ color: "var(--cmms-text-secondary)" }}>
                       <p>• ใบงานที่ผูกอะไหล่: <b>{fmtNum(spare.usage.repair_spare_parts_rows, 0)}</b> รายการ</p>
                       <p>• PM ที่ผูกอะไหล่: <b>{fmtNum(spare.usage.pm_spare_parts_rows, 0)}</b> รายการ</p>
                       <p>• ยอดเบิก (issue): <b>{fmtNum(spare.usage.issue_items_total_qty, 0)}</b> ชิ้น</p>
                       <Note text={spare.usage.note} />
                     </div>
-                  </CardContent>
+                  </div>
                 </Card>
               </div>
             </div>
@@ -861,8 +862,8 @@ export default function IntelligencePage() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Card>
-                  <CardHeader className="pb-2"><CardTitle className="text-sm">คิวตามความเร่งด่วน</CardTitle></CardHeader>
-                  <CardContent className="space-y-2">
+                  <div className="border-b p-5 pb-2"><h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">คิวตามความเร่งด่วน</h2></div>
+                  <div className="space-y-2">
                     {(["critical", "high", "medium", "low"] as const).map((p) => {
                       const b = priority.by_priority[p];
                       if (!b) return null;
@@ -875,28 +876,28 @@ export default function IntelligencePage() {
                         </div>
                       );
                     })}
-                  </CardContent>
+                  </div>
                 </Card>
 
                 <Card>
-                  <CardHeader className="pb-2"><CardTitle className="text-sm">อายุงานค้าง (Aging)</CardTitle></CardHeader>
-                  <CardContent className="space-y-2">
+                  <div className="border-b p-5 pb-2"><h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">อายุงานค้าง (Aging)</h2></div>
+                  <div className="space-y-2">
                     {([["0_7", "0–7 วัน"], ["7_14", "7–14 วัน"], ["14_30", "14–30 วัน"], ["30_plus", "มากกว่า 30 วัน"]] as const).map(([k, label]) => (
                       <div key={k} className="flex items-center justify-between rounded-lg px-3 py-2" style={{ background: "var(--cmms-bg-muted)" }}>
                         <span className="text-sm">{label}</span>
                         <span className="text-sm font-bold" style={{ color: k === "30_plus" ? "var(--cmms-danger)" : k === "14_30" ? "var(--cmms-warning)" : undefined }}>{priority.aging[k] ?? 0} ใบ</span>
                       </div>
                     ))}
-                  </CardContent>
+                  </div>
                 </Card>
               </div>
 
               <Card>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-sm">คิวปัจจุบัน (เรียงตามความเร่งด่วน, ไม่รวมงานที่จบแล้ว)</CardTitle>
-                  <CardDescription className="text-xs">กดที่หัวข้อเพื่อเปิดใบงานจริง — เจาะลงจาก KPI ถึงรายการ</CardDescription>
-                </CardHeader>
-                <CardContent>
+                <div className="border-b p-5 pb-2">
+                  <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">คิวปัจจุบัน (เรียงตามความเร่งด่วน, ไม่รวมงานที่จบแล้ว)</h2>
+                  <p className="text-xs text-[var(--cmms-text-secondary)]">กดที่หัวข้อเพื่อเปิดใบงานจริง — เจาะลงจาก KPI ถึงรายการ</p>
+                </div>
+                <div>
                   <Tbl headers={["ความเร่งด่วน", "หัวข้อ", "เครื่อง", "ฝ่าย", "อายุ (วัน)", "ค้าง", ""]}>
                     {priority.queue.map((q) => (
                       <tr key={q.id} className="border-t" style={{ borderColor: "var(--cmms-border)" }}>
@@ -915,7 +916,7 @@ export default function IntelligencePage() {
                     ))}
                   </Tbl>
                   {priority.queue.length === 0 && <EmptyBlock />}
-                </CardContent>
+                </div>
               </Card>
             </div>
           )}

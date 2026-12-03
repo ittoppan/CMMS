@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
 import { useApiQuery } from "@/lib/api";
 import { Grid, VStack, PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -91,13 +91,13 @@ export default function LifecyclePage() {
       {!dash.isLoading && dash.data && (
         <Grid columns={{ minWidth: 260, max: 2 }} gap={4}>
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <CircleDot className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 <span>การแจกแจงตาม Lifecycle</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
+              </h2>
+            </div>
+            <div>
               {Object.keys(dist).length > 0 ? (
                 <VStack gap={2}>
                   {Object.entries(dist).map(([st, n]) => (
@@ -112,17 +112,17 @@ export default function LifecyclePage() {
               ) : (
                 <EmptyState title="ไม่มีข้อมูล" description="ยังไม่มีการตั้งค่าสถานะวงจรชีวิต" />
               )}
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <History className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 <span>รายการเครื่องตามสถานะ</span>
                 <Badge variant="primary">{rows.length} เครื่อง</Badge>
-              </CardTitle>
-              <CardDescription>
+              </h2>
+              <p className="text-[var(--cmms-text-secondary)]">
                 <div className="w-[240px]">
                   <Select value={life} onValueChange={setLife}>
                     <SelectTrigger aria-label="กรองสถานะวงจรชีวิต">
@@ -136,9 +136,9 @@ export default function LifecyclePage() {
                     </SelectContent>
                   </Select>
                 </div>
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
+              </p>
+            </div>
+            <div>
               {list.isLoading ? (
                 <Spinner label="กำลังโหลด…" />
               ) : list.error ? (
@@ -157,7 +157,7 @@ export default function LifecyclePage() {
               ) : (
                 <EmptyState title="ไม่มีเครื่องในสถานะนี้" description="ลองเลือกสถานะอื่น" />
               )}
-            </CardContent>
+            </div>
           </Card>
         </Grid>
       )}

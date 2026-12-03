@@ -10,7 +10,7 @@ import { usePageHero } from "@/lib/i18n";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { Grid, PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -262,7 +262,7 @@ export default function NotificationCenterPage() {
         <Grid columns={{ minWidth: 220, max: 4 }} gap={4}>
           {kpiTiles.map((k) => (
             <Card key={k.label}>
-              <CardContent className="flex items-center gap-3 p-4">
+              <div className="flex items-center gap-3 p-4">
                 <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${k.tile}`}>
                   <k.Icon size={18} strokeWidth={1.75} aria-hidden="true" />
                 </div>
@@ -272,14 +272,14 @@ export default function NotificationCenterPage() {
                     {k.value ?? 0} <span className="text-sm font-normal"> {k.unit}</span>
                   </p>
                 </div>
-              </CardContent>
+              </div>
             </Card>
           ))}
         </Grid>
 
         {/* Status filter + search filters */}
         <Card>
-          <CardContent className="space-y-3 p-4">
+          <div className="space-y-3 p-4">
             <div
               className="inline-flex items-center gap-1 rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-wash)] p-1"
               role="group"
@@ -332,7 +332,7 @@ export default function NotificationCenterPage() {
                 </Select>
               </div>
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         {/* Notification Items List */}
@@ -344,9 +344,9 @@ export default function NotificationCenterPage() {
           <div className="space-y-3">
             {items.length === 0 ? (
               <Card>
-                <CardContent className="py-10 text-center text-sm text-muted-foreground">
+                <div className="py-10 text-center text-sm text-muted-foreground">
                   ไม่พบรายการแจ้งเตือน
-                </CardContent>
+                </div>
               </Card>
             ) : (
               items.map((item) => {
@@ -365,7 +365,7 @@ export default function NotificationCenterPage() {
                         p === "medium" ? "var(--cmms-info)" : "var(--cmms-border)",
                     }}
                   >
-                    <CardContent className="flex flex-wrap items-start justify-between gap-3 p-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3 p-4">
                       <div className="flex min-w-0 flex-1 items-start gap-3">
                         <div
                           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg"
@@ -407,7 +407,7 @@ export default function NotificationCenterPage() {
                           ดูรายละเอียด
                         </Button>
                       </div>
-                    </CardContent>
+                    </div>
                   </Card>
                 );
               })
@@ -433,7 +433,7 @@ export default function NotificationCenterPage() {
           <Grid columns={{ minWidth: 220, max: 4 }} gap={4}>
             {deliveryKpis.map((k) => (
               <Card key={k.label}>
-                <CardContent className="flex items-center gap-3 p-4">
+                <div className="flex items-center gap-3 p-4">
                   <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${k.tile}`}>
                     <k.Icon size={18} strokeWidth={1.75} aria-hidden="true" />
                   </div>
@@ -443,7 +443,7 @@ export default function NotificationCenterPage() {
                       {k.value ?? 0} <span className="text-sm font-normal"> {k.unit}</span>
                     </p>
                   </div>
-                </CardContent>
+                </div>
               </Card>
             ))}
           </Grid>

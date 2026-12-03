@@ -5,7 +5,7 @@ import { usePageHero } from "@/lib/i18n";
 import { apiJson, useApiQuery } from "@/lib/api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import AndonLamp from "@/components/AndonLamp";
 import { Alert } from "@/components/ui/alert";
@@ -114,13 +114,13 @@ export default function CalibrationProceduresPage() {
 
       {showForm && (
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <FileText className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               {form.procedure_code && form.rev_note?.includes("New version") ? "ทำเวอร์ชันใหม่" : "เพิ่มขั้นตอน"} สอบเทียบ
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Input required label="รหัสขั้นตอน" value={form.procedure_code || ""} onChange={(e) => set("procedure_code", e.target.value)} placeholder="e.g. CALP-THERM-01" />
             <Input required label="ชื่อขั้นตอน" value={form.procedure_name || ""} onChange={(e) => set("procedure_name", e.target.value)} placeholder="Thermometer calibration procedure" />
             <Input label="ประเภทเครื่องมือ" value={form.instrument_category || ""} onChange={(e) => set("instrument_category", e.target.value)} />
@@ -137,19 +137,19 @@ export default function CalibrationProceduresPage() {
                 บันทึก
               </Button>
             </div>
-          </CardContent>
+          </div>
         </Card>
       )}
 
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <FileText className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
             รายการขั้นตอนสอบเทียบ
             {!isLoading && <Badge variant="primary">{(data ?? []).length} เวอร์ชัน</Badge>}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div>
           <SimpleDataTable<Procedure>
             columns={columns}
             data={data ?? []}
@@ -161,7 +161,7 @@ export default function CalibrationProceduresPage() {
             emptyTitle="ยังไม่มีขั้นตอน"
             emptyDescription="เพิ่มขั้นตอนแรกด้านบน"
           />
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

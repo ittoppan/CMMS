@@ -4,13 +4,7 @@ import { useState, useEffect } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { Grid, PageHeader } from "@/components/layout";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -113,11 +107,11 @@ export default function ProductionHoursCreatePage() {
       />
       <div className="space-y-6">
         <Card>
-        <CardHeader>
-          <CardTitle>บันทึกข้อมูล</CardTitle>
-          <CardDescription>เลือกเครื่องจักรและวันที่ แล้วกรอกชั่วโมงการทำงานจริง</CardDescription>
-        </CardHeader>
-        <CardContent>
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">บันทึกข้อมูล</h2>
+          <p className="text-[var(--cmms-text-secondary)]">เลือกเครื่องจักรและวันที่ แล้วกรอกชั่วโมงการทำงานจริง</p>
+        </div>
+        <div>
           <div className="max-w-[640px] space-y-5">
             {error && (
               <Alert variant="danger" title="เกิดข้อผิดพลาด" description={error} />
@@ -200,7 +194,7 @@ export default function ProductionHoursCreatePage() {
               </Button>
             </div>
           </div>
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

@@ -10,7 +10,7 @@ import AndonLamp from "@/components/AndonLamp";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { PageHeader } from "@/components/layout";
 
@@ -241,16 +241,16 @@ export default function RepairKanbanPage() {
 
       {/* Toolbar Filter */}
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg cmms-icon-tile">
               <Search size={16} strokeWidth={1.75} aria-hidden="true" />
             </span>
             ตัวกรองบอร์ด
             <span className="cmms-count-pill">{filteredItems.length} งาน</span>
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <div className="relative min-w-0 flex-1 sm:max-w-xs">
               <Search
@@ -292,7 +292,7 @@ export default function RepairKanbanPage() {
               เกินกำหนดเท่านั้น
             </button>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Board Columns */}

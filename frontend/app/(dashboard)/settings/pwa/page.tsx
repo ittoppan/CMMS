@@ -4,7 +4,7 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { usePageHero } from "@/lib/i18n";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { VStack, HStack, Grid, PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -151,7 +151,7 @@ export default function PwaSettingsPage() {
       <Grid columns={{ minWidth: 280 }} gap={6} style={{ alignItems: "start" }}>
         {/* ซ้าย: ไอคอนปัจจุบัน + แบบฟอร์มอัปโหลด */}
         <Card style={{ gridColumn: "span 2" }}>
-          <CardContent className="space-y-5 p-5">
+          <div className="space-y-5 p-5">
             <VStack gap={1}>
               <HStack gap={3} vAlign="center">
                 <ImageIcon className="h-5 w-5 text-[var(--cmms-primary)]" strokeWidth={1.75} aria-hidden="true" />
@@ -292,12 +292,12 @@ export default function PwaSettingsPage() {
                 </HStack>
               </HStack>
             </VStack>
-          </CardContent>
+          </div>
         </Card>
 
         {/* ขวา: คำแนะนำ (BISECT: div instead of Text) */}
         <Card>
-          <CardContent className="space-y-4 p-5">
+          <div className="space-y-4 p-5">
             <HStack gap={3} vAlign="center">
               <DevicePhoneMobileIcon className="h-5 w-5 text-[var(--cmms-primary)]" strokeWidth={1.75} aria-hidden="true" />
               <h3 className="text-base font-semibold">วิธีดูผลลัพธ์</h3>
@@ -322,7 +322,7 @@ export default function PwaSettingsPage() {
                 <span>ใช้ภาพจัตุรัส และเว้นขอบปลอดภัย ~20% สำหรับ maskable icon เพื่อไม่ให้โดน crop ตอนติดตั้งแอป</span>
               </div>
             </VStack>
-          </CardContent>
+          </div>
         </Card>
       </Grid>
       </VStack>

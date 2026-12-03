@@ -6,7 +6,7 @@ import { BellRing, CalendarClock, Pencil, Plus, ShieldAlert, Trash2 } from "luci
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { DetailHeader } from "@/components/layout";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog } from "@/components/ui/dialog";
@@ -234,10 +234,10 @@ export default function ScheduledReportsPage() {
         <div className="space-y-3">
           {Array.from({ length: 3 }).map((_, i) => (
             <Card key={i}>
-              <CardContent className="p-4">
+              <div className="p-4">
                 <Skeleton className="h-5 w-56" />
                 <Skeleton className="mt-2 h-4 w-72" />
-              </CardContent>
+              </div>
             </Card>
           ))}
         </div>
@@ -245,7 +245,7 @@ export default function ScheduledReportsPage() {
 
       {data && data.configs.length === 0 && (
         <Card>
-          <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
+          <div className="flex flex-col items-center gap-3 py-12 text-center">
             <div className="cmms-icon-tile blue h-12 w-12 rounded-xl">
               <BellRing size={22} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -259,7 +259,7 @@ export default function ScheduledReportsPage() {
               <Plus size={15} aria-hidden="true" />
               เพิ่มกำหนดการแรก
             </Button>
-          </CardContent>
+          </div>
         </Card>
       )}
 
@@ -267,7 +267,7 @@ export default function ScheduledReportsPage() {
         <div className="space-y-3">
           {data.configs.map((cfg) => (
             <Card key={cfg.id}>
-              <CardContent className="flex flex-col gap-4 p-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex flex-col gap-4 p-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-bold">{cfg.name}</h3>
@@ -335,7 +335,7 @@ export default function ScheduledReportsPage() {
                     </button>
                   </div>
                 </div>
-              </CardContent>
+              </div>
             </Card>
           ))}
         </div>

@@ -15,7 +15,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert } from "@/components/ui/alert";
 import AndonLamp from "@/components/AndonLamp";
@@ -168,13 +168,13 @@ export default function CalibrationDashboardPage() {
 
       <Grid columns={2} gap={4}>
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <TriangleAlert className="h-5 w-5 text-[var(--cmms-danger-dark)]" strokeWidth={1.75} aria-hidden="true" />
               เครื่องมือเกินกำหนด (RED)
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2">
+            </h2>
+          </div>
+          <div className="space-y-2">
             {isLoading ? (
               <Skeleton className="h-8 w-full" />
             ) : (
@@ -197,17 +197,17 @@ export default function CalibrationDashboardPage() {
             {(data?.overdue ?? []).length === 0 && !isLoading && (
               <p className="py-4 text-center text-sm text-muted-foreground">ไม่พบรายการเกินกำหนด (RED) ณ ตอนนี้</p>
             )}
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <CalendarClock className="h-5 w-5 text-[var(--cmms-warning-dark)]" strokeWidth={1.75} aria-hidden="true" />
               รอสอบเทียบเร็ว ๆ นี้ (AMBER)
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2">
+            </h2>
+          </div>
+          <div className="space-y-2">
             {isLoading ? (
               <Skeleton className="h-8 w-full" />
             ) : (
@@ -230,13 +230,13 @@ export default function CalibrationDashboardPage() {
             {(data?.due_soon ?? []).length === 0 && !isLoading && (
               <p className="py-4 text-center text-sm text-muted-foreground">ไม่พบรายการใกล้กำหนด ณ ตอนนี้</p>
             )}
-          </CardContent>
+          </div>
         </Card>
       </Grid>
 
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center justify-between gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center justify-between gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <span className="flex items-center gap-2">
               <FileCheck2 className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               มาตรฐานอ้างอิงใกล้หมดอายุ
@@ -244,9 +244,9 @@ export default function CalibrationDashboardPage() {
             <Button variant="secondary" size="sm" onClick={() => router.push("/calibration/standards")}>
               จัดการมาตรฐาน <ArrowRight className="w-4 h-4" />
             </Button>
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-2">
+          </h2>
+        </div>
+        <div className="space-y-2">
           {isLoading ? (
             <Skeleton className="h-8 w-full" />
           ) : (
@@ -268,7 +268,7 @@ export default function CalibrationDashboardPage() {
           {(data?.expiring_standards ?? []).length === 0 && !isLoading && (
             <p className="py-4 text-center text-sm text-muted-foreground">ไม่มีมาตรฐานใกล้หมดอายุ</p>
           )}
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

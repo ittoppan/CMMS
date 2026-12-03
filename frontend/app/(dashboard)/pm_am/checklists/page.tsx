@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
 import { swalConfirm } from "@/lib/swal";
 import { useDialogA11y } from "@/lib/use-dialog-a11y";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
@@ -206,7 +206,7 @@ export default function PMChecklistsPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* ── รายการ Templates ── */}
         <Card>
-          <CardContent className="space-y-3 p-4">
+          <div className="space-y-3 p-4">
             <h2 className="flex items-center gap-2 font-bold"><ClipboardList size={16} strokeWidth={1.75} aria-hidden="true" />Template ทั้งหมด ({templates.length})</h2>
             {templates.length === 0 && (
               <EmptyState icon={<ClipboardList size={28} strokeWidth={1.5} />} title="ยังไม่มี Template" description="สร้าง Template เช็คชีทชุดแรก" />
@@ -239,13 +239,13 @@ export default function PMChecklistsPage() {
                 </div>
               </div>
             ))}
-          </CardContent>
+          </div>
         </Card>
 
         {/* ── รายการตรวจใน Template ที่เลือก ── */}
         <div className="lg:col-span-2">
           <Card>
-            <CardContent className="space-y-3 p-5">
+            <div className="space-y-3 p-5">
               {!activeTpl ? (
                 <EmptyState icon={<ClipboardList size={28} strokeWidth={1.5} />} title="เลือก Template จากซ้าย" description="คลิก Template เพื่อดูและจัดการรายการตรวจเช็ค" />
               ) : (
@@ -307,7 +307,7 @@ export default function PMChecklistsPage() {
                   )}
                 </>
               )}
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>

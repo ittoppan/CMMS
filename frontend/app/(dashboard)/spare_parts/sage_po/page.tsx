@@ -5,7 +5,7 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { useState, useEffect, useMemo } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useToast } from "@/components/ToastProvider";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
@@ -262,7 +262,7 @@ export default function SagePOReceiptPage() {
       />
 
       <Card>
-        <CardContent className="space-y-4 p-5">
+        <div className="space-y-4 p-5">
           <h4 className="text-base font-bold tracking-tight">ข้อมูลใบสั่งซื้อ (PO)</h4>
           <Input
             required
@@ -310,7 +310,7 @@ export default function SagePOReceiptPage() {
               </Button>
             </div>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       <Card className="overflow-hidden">

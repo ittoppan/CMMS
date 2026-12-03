@@ -7,7 +7,7 @@ import { TriangleAlert, UserCog } from "lucide-react";
 
 import { PageHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
 import { KpiCard } from "@/components/dashboard/kit";
@@ -212,13 +212,13 @@ export default function WorkforceTechniciansPage() {
         )}
 
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <UserCog className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               ทะเบียนช่าง
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
+            </h2>
+          </div>
+          <div className="space-y-4">
             <div className="flex flex-wrap items-end gap-3">
               <div>
                 <label htmlFor="tc-q" className="text-xs text-muted-foreground">
@@ -289,7 +289,7 @@ export default function WorkforceTechniciansPage() {
                   flag ? `ไม่มีช่างที่เข้าเกณฑ์ตัวกรอง (${flagged})` : "ยังไม่มีช่างที่ตรงกับเงื่อนไขการค้นหา"
                 }
             />
-          </CardContent>
+          </div>
         </Card>
       </div>
           </div>

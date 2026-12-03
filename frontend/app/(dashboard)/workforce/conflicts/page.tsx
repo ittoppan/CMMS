@@ -9,7 +9,7 @@ import { ShieldAlert, TriangleAlert } from "lucide-react";
 import { PageHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -262,7 +262,7 @@ export default function WorkforceConflictsPage() {
         {banner && <Alert variant={banner.tone}>{banner.text}</Alert>}
 
         <Card>
-          <CardContent className="pt-6">
+          <div className="pt-6">
             <div className="flex flex-wrap items-end gap-3">
               <div>
                 <Label htmlFor="cf-wo">เลขที่ใบงาน</Label>
@@ -292,7 +292,7 @@ export default function WorkforceConflictsPage() {
                 ตรวจสอบ
               </Button>
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         {!ready && (
@@ -303,11 +303,11 @@ export default function WorkforceConflictsPage() {
 
         {ready && readiness && (
           <Card>
-            <CardHeader className="flex flex-wrap items-center justify-between gap-3">
-              <CardTitle className="text-base">ความพร้อมของงาน #{readiness.work_order_id}</CardTitle>
+            <div className="border-b p-5 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความพร้อมของงาน #{readiness.work_order_id}</h2>
               <AndonLamp status={STATE_ANDON[readiness.state] ?? "idle"} size="sm" showLabel label={readiness.state === "READY" ? "พร้อม" : readiness.state === "PARTIAL" ? "บางส่วน" : "ถูกบล็อก"} />
-            </CardHeader>
-            <CardContent className="space-y-4">
+            </div>
+            <div className="space-y-4">
               {readiness.state !== "READY" && (
                 <Alert variant={readiness.state === "BLOCKED" ? "danger" : "warning"}>
                   <ShieldAlert className="h-4 w-4" aria-hidden="true" />
@@ -341,16 +341,16 @@ export default function WorkforceConflictsPage() {
                   ทีมงานปัจจุบัน: user #{readiness.team_user_ids.join(", #")}
                 </p>
               )}
-            </CardContent>
+            </div>
           </Card>
         )}
 
         {ready && gap && (gap.unmapped.length > 0 || gap.required.length > 0) && (
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">ข้อกำหนดทักษะของงาน</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อกำหนดทักษะของงาน</h2>
+            </div>
+            <div className="space-y-3">
               {gap.required.length > 0 ? (
                 <ul className="space-y-1 text-sm">
                   {gap.required.map((r) => (
@@ -391,18 +391,18 @@ export default function WorkforceConflictsPage() {
                   </div>
                 </Alert>
               )}
-            </CardContent>
+            </div>
           </Card>
         )}
 
         {ready && (
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">
                 ผู้สมัครที่จัดอันดับแล้ว ({eligibleCount} ผ่าน / {blockedCount} ไม่ผ่าน)
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+              </h2>
+            </div>
+            <div className="space-y-4">
               {candidates?.note && <p className="text-sm text-muted-foreground">{candidates.note}</p>}
               {eligibleCount > 0 && (
                 <Alert variant="info">
@@ -423,7 +423,7 @@ export default function WorkforceConflictsPage() {
                 emptyTitle="ไม่มีผู้สมัคร"
                 emptyDescription="ยังไม่มีช่างที่ตรงเกณฑ์ของงานนี้"
               />
-            </CardContent>
+            </div>
           </Card>
         )}
       </div>

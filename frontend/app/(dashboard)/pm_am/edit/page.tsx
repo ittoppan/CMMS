@@ -5,7 +5,7 @@ import { usePageHero } from "@/lib/i18n";
 import { useRouter, useSearchParams } from "next/navigation";
 import { assetUrl } from "@/lib/utils";
 import { apiFetch } from "@/lib/api";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -228,7 +228,7 @@ function EditPMContent() {
       />
 
       <Card>
-        <CardContent className="p-6">
+        <div className="p-6">
           {loadingData ? (
             <div className="max-w-[760px] space-y-3" aria-busy="true">
               {[0, 1, 2, 3, 4].map((i) => (
@@ -408,7 +408,7 @@ function EditPMContent() {
               </div>
             </div>
           )}
-        </CardContent>
+        </div>
       </Card>
     </div>
   );

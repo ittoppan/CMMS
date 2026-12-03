@@ -5,7 +5,7 @@ import { usePageHero } from "@/lib/i18n";
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -166,7 +166,7 @@ export default function PMCreatePage() {
         ]}
       />
       <Card>
-        <CardContent className="max-w-[760px] space-y-5 p-6">
+        <div className="max-w-[760px] space-y-5 p-6">
           {error && <Alert variant="danger" description={error} />}
 
           <Input
@@ -351,7 +351,7 @@ export default function PMCreatePage() {
               {loading ? "กำลังบันทึก…" : "บันทึกแผนงาน"}
             </Button>
           </div>
-        </CardContent>
+        </div>
       </Card>
     </div>
   );

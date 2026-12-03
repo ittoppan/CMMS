@@ -3,7 +3,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
@@ -273,10 +274,10 @@ export default function RcaDetailPage() {
 
       {/* info strip */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card><CardContent className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">เครื่องจักร</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.asset_name ?? "—"}</p><p className="text-xs text-[var(--cmms-text-secondary)]">{rca.asset_code}{rca.criticality ? ` · ${rca.criticality}` : ""}</p></CardContent></Card>
-        <Card><CardContent className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">เหตุการณ์</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.event_code ?? "—"}</p>{rca.work_order_no && <p className="text-xs text-[var(--cmms-text-secondary)]">WO {rca.work_order_no}</p>}</CardContent></Card>
-        <Card><CardContent className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">ผู้รับผิดชอบ</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.assignee_name ?? "—"}</p><p className="text-xs text-[var(--cmms-text-secondary)]">โดย {rca.assigned_by_name ?? "—"}</p></CardContent></Card>
-        <Card><CardContent className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">กำหนดเสร็จ</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.due_date ? fmtDate(rca.due_date) : "—"}</p><p className="text-xs text-[var(--cmms-text-secondary)]">{rca.trigger_reason || "ไม่มี trigger ระบุ"}</p></CardContent></Card>
+        <Card><div className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">เครื่องจักร</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.asset_name ?? "—"}</p><p className="text-xs text-[var(--cmms-text-secondary)]">{rca.asset_code}{rca.criticality ? ` · ${rca.criticality}` : ""}</p></div></Card>
+        <Card><div className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">เหตุการณ์</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.event_code ?? "—"}</p>{rca.work_order_no && <p className="text-xs text-[var(--cmms-text-secondary)]">WO {rca.work_order_no}</p>}</div></Card>
+        <Card><div className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">ผู้รับผิดชอบ</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.assignee_name ?? "—"}</p><p className="text-xs text-[var(--cmms-text-secondary)]">โดย {rca.assigned_by_name ?? "—"}</p></div></Card>
+        <Card><div className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">กำหนดเสร็จ</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.due_date ? fmtDate(rca.due_date) : "—"}</p><p className="text-xs text-[var(--cmms-text-secondary)]">{rca.trigger_reason || "ไม่มี trigger ระบุ"}</p></div></Card>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
@@ -292,11 +293,11 @@ export default function RcaDetailPage() {
         {/* ─────────── 5-WHY ─────────── */}
         <TabsContent value="why" className="space-y-4">
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Sparkles size={17} aria-hidden="true" /> 5-Why Analysis</CardTitle>
-              <CardDescription>ไล่ถาม "ทำไม" ต่อเนื่องเพื่อหาสาเหตุราก — ระบุชั้นไหนเป็น root cause (จุดเดียว)</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Sparkles size={17} aria-hidden="true" /> 5-Why Analysis</h2>
+              <p className="text-[var(--cmms-text-secondary)]">ไล่ถาม "ทำไม" ต่อเนื่องเพื่อหาสาเหตุราก — ระบุชั้นไหนเป็น root cause (จุดเดียว)</p>
+            </div>
+            <div className="space-y-3">
               {whyRows.map((row, i) => (
                 <div key={i} className="flex items-start gap-3">
                   <span className="mt-2.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold" style={{ background: "var(--cmms-primary-light)", color: "var(--cmms-primary-hover)" }}>{i + 1}</span>
@@ -319,17 +320,17 @@ export default function RcaDetailPage() {
                 <Button variant="secondary" size="sm" onClick={addWhyRow} disabled={busy}>{whyRows.length >= 5 ? "เพิ่ม (เกิน 5 แล้ว)" : "เพิ่มชั้น +"}</Button>
                 {canEdit && <Button onClick={saveWhy} loading={busy}><Save size={15} aria-hidden="true" /> บันทึก 5-Why</Button>}
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           {(rca.root_cause_category_name || rca.root_cause_detail) && (
             <Card>
-              <CardHeader><CardTitle>สาเหตุรากที่สรุปแล้ว</CardTitle></CardHeader>
-              <CardContent className="space-y-3">
+              <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สาเหตุรากที่สรุปแล้ว</h2></div>
+              <div className="space-y-3">
                 {rca.root_cause_category_name && <p><span className="font-semibold text-[var(--cmms-text-primary)]">หมวด: </span>{rca.root_cause_category_name}</p>}
                 {rca.root_cause_detail && <p className="text-sm leading-relaxed text-[var(--cmms-text-secondary)]">{rca.root_cause_detail}</p>}
                 {rca.root_cause_unknown ? <AndonLamp status="warn" size="sm" showLabel /> : null}
-              </CardContent>
+              </div>
             </Card>
           )}
         </TabsContent>
@@ -337,14 +338,14 @@ export default function RcaDetailPage() {
         {/* ─────────── EVIDENCE ─────────── */}
         <TabsContent value="evidence" className="space-y-4">
           <Card>
-            <CardHeader className="flex-row items-center justify-between space-y-0">
+            <div className="border-b p-5 flex-row items-center justify-between space-y-0">
               <div>
-                <CardTitle className="flex items-center gap-2"><Paperclip size={17} aria-hidden="true" /> หลักฐาน (append-only)</CardTitle>
-                <CardDescription>ต้องจึงจะบันทึกเพิ่มลงประวัติ — ลบ/แก้ไม่ได้</CardDescription>
+                <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Paperclip size={17} aria-hidden="true" /> หลักฐาน (append-only)</h2>
+                <p className="text-[var(--cmms-text-secondary)]">ต้องจึงจะบันทึกเพิ่มลงประวัติ — ลบ/แก้ไม่ได้</p>
               </div>
               {canEdit && <Button variant="secondary" size="sm" onClick={() => setEvidenceOpen(true)}><Plus size={14} aria-hidden="true" /> เพิ่มหลักฐาน</Button>}
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div>
               {!d?.evidence?.length ? (
                 <EmptyState icon={<Paperclip size={36} />} title="ยังไม่มีหลักฐาน" description="เพิ่มภาพถ่าย เอกสาร รายงานตรวจสอบ ฯลฯ" />
               ) : (
@@ -362,26 +363,26 @@ export default function RcaDetailPage() {
                   ))}
                 </ul>
               )}
-            </CardContent>
+            </div>
           </Card>
         </TabsContent>
 
         {/* ─────────── MEASUREMENTS ─────────── */}
         <TabsContent value="measurements" className="space-y-4">
           <Card>
-            <CardHeader className="flex-row items-center justify-between space-y-0">
+            <div className="border-b p-5 flex-row items-center justify-between space-y-0">
               <div>
-                <CardTitle className="flex items-center gap-2"><Ruler size={17} aria-hidden="true" /> การวัด / ข้อมูล</CardTitle>
-                <CardDescription>ต้องบันทึกเครื่องมือและผู้ที่วัดด้วย — ห้ามเดา</CardDescription>
+                <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Ruler size={17} aria-hidden="true" /> การวัด / ข้อมูล</h2>
+                <p className="text-[var(--cmms-text-secondary)]">ต้องบันทึกเครื่องมือและผู้ที่วัดด้วย — ห้ามเดา</p>
               </div>
               {canEdit && <Button variant="secondary" size="sm" onClick={() => setMeasOpen(true)}><Plus size={14} aria-hidden="true" /> เพิ่มการวัด</Button>}
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div>
               {!d?.measurements?.length ? (
                 <EmptyState icon={<Ruler size={36} />} title="ยังไม่มีการวัด" description="บันทึกค่าที่วัดจากอุปกรณ์จริง (vibration, อุณหภูมิ ฯลฯ)" />
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[560px] text-left text-sm">
+                  <Table className="w-full min-w-[560px] text-left text-sm">
                     <thead><tr className="border-b border-[var(--cmms-border)] text-xs  text-[var(--cmms-text-secondary)]"><th scope="col" className="px-3 py-2">ประเภท</th><th scope="col" className="px-3 py-2">ค่า</th><th scope="col" className="px-3 py-2">เครื่องมือ</th><th scope="col" className="px-3 py-2">บันทึกโดย</th><th scope="col" className="px-3 py-2">วันเวลา</th></tr></thead>
                     <tbody>
                       {d.measurements.map((m: RcaMeasurement) => (
@@ -394,24 +395,24 @@ export default function RcaDetailPage() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </Table>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
         </TabsContent>
 
         {/* ─────────── ACTIONS ─────────── */}
         <TabsContent value="actions" className="space-y-4">
           <Card>
-            <CardHeader className="flex-row items-center justify-between space-y-0">
+            <div className="border-b p-5 flex-row items-center justify-between space-y-0">
               <div>
-                <CardTitle className="flex items-center gap-2"><ListChecks size={17} aria-hidden="true" /> Corrective / Preventive Actions</CardTitle>
-                <CardDescription>Action บังคับ (mandatory) ต้อง verify ทุกตัวก่อนปิด RCA</CardDescription>
+                <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><ListChecks size={17} aria-hidden="true" /> Corrective / Preventive Actions</h2>
+                <p className="text-[var(--cmms-text-secondary)]">Action บังคับ (mandatory) ต้อง verify ทุกตัวก่อนปิด RCA</p>
               </div>
               {canEdit && <Button variant="secondary" size="sm" onClick={() => setActionOpen(true)}><Plus size={14} aria-hidden="true" /> สร้าง action</Button>}
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div>
               {!d?.actions?.length ? (
                 <EmptyState icon={<ListChecks size={36} />} title="ยังไม่มี action" description="กำหนดการแก้ไข/ป้องกัน ที่ต้องทำจริง" />
               ) : (
@@ -466,21 +467,21 @@ export default function RcaDetailPage() {
                   ))}
                 </ul>
               )}
-            </CardContent>
+            </div>
           </Card>
         </TabsContent>
 
         {/* ─────────── LINKS ─────────── */}
         <TabsContent value="links" className="space-y-4">
           <Card>
-            <CardHeader className="flex-row items-center justify-between space-y-0">
+            <div className="border-b p-5 flex-row items-center justify-between space-y-0">
               <div>
-                <CardTitle className="flex items-center gap-2"><GitBranch size={17} aria-hidden="true" /> การเปลี่ยนแปลงจากผล RCA</CardTitle>
-                <CardDescription>Proposal เปลี่ยน PM/Checklist/อุปกรณ์ — พร้อม workflow อนุมัติ (proposed → approved → applied)</CardDescription>
+                <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><GitBranch size={17} aria-hidden="true" /> การเปลี่ยนแปลงจากผล RCA</h2>
+                <p className="text-[var(--cmms-text-secondary)]">Proposal เปลี่ยน PM/Checklist/อุปกรณ์ — พร้อม workflow อนุมัติ (proposed → approved → applied)</p>
               </div>
               {canEdit && <Button variant="secondary" size="sm" onClick={() => setLinkOpen(true)}><Plus size={14} aria-hidden="true" /> เสนอการเปลี่ยนแปลง</Button>}
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div>
               {!d?.links?.length ? (
                 <EmptyState icon={<GitBranch size={36} />} title="ยังไม่มี proposal" description="เมื่อ RCA สรุปสาเหตุได้ → เสนอนำไปปรับปรุงระบบจริง" />
               ) : (
@@ -519,21 +520,21 @@ export default function RcaDetailPage() {
                   ))}
                 </ul>
               )}
-            </CardContent>
+            </div>
           </Card>
         </TabsContent>
 
         {/* ─────────── EFFECTIVENESS ─────────── */}
         <TabsContent value="effectiveness" className="space-y-4">
           <Card>
-            <CardHeader className="flex-row items-center justify-between space-y-0">
+            <div className="border-b p-5 flex-row items-center justify-between space-y-0">
               <div>
-                <CardTitle className="flex items-center gap-2"><LinkIcon size={17} aria-hidden="true" /> ทบทวนผลหลังปิด</CardTitle>
-                <CardDescription>เปรียบเทียบจำนวนครั้งที่เสียก่อน/หลัง ใช้ตัวเลขจริงจากประวัติ</CardDescription>
+                <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><LinkIcon size={17} aria-hidden="true" /> ทบทวนผลหลังปิด</h2>
+                <p className="text-[var(--cmms-text-secondary)]">เปรียบเทียบจำนวนครั้งที่เสียก่อน/หลัง ใช้ตัวเลขจริงจากประวัติ</p>
               </div>
               {canApprove && <Button variant="secondary" size="sm" onClick={() => setEffectOpen(true)}><Plus size={14} aria-hidden="true" /> บันทึกผล</Button>}
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div>
               {!d?.effectiveness?.length ? (
                 <EmptyState icon={<Sparkles size={36} />} title="ยังไม่มีการทบทวนผล" description="รอหลังจากนำ action ไปใช้ประเมินว่าความเสียหายลดลงจริงหรือไม่" />
               ) : (
@@ -553,7 +554,7 @@ export default function RcaDetailPage() {
                   ))}
                 </ul>
               )}
-            </CardContent>
+            </div>
           </Card>
         </TabsContent>
       </Tabs>

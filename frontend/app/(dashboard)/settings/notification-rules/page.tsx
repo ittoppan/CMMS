@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { swalConfirm } from "@/lib/swal";
 import { Badge } from "@/components/ui/badge";
@@ -354,7 +354,7 @@ export default function NotificationRulesPage() {
 
         {meta && (
           <Card className="border-dashed" style={{ background: "var(--cmms-bg-muted)" }}>
-            <CardContent className="flex flex-wrap items-start gap-3 p-3">
+            <div className="flex flex-wrap items-start gap-3 p-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-primary-light)] text-[var(--cmms-primary)]">
                 <ShieldCheck size={17} strokeWidth={1.75} aria-hidden="true" />
               </div>
@@ -365,7 +365,7 @@ export default function NotificationRulesPage() {
                   {" · "}hooks เหตุการณ์ใน supervisor/repair — event ที่ระบุตรง (module, event) จะถูกนำมาแทนค่าค่าเริ่มต้น
                 </p>
               </div>
-            </CardContent>
+            </div>
           </Card>
         )}
 

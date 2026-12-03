@@ -41,7 +41,8 @@ import RepairAiAdvice from "@/components/RepairAiAdvice";
 import { COST_COMPONENT_LABELS, COST_AVAILABILITY_LABELS, costAvailabilityLabel, fetchRepairCostBreakdown, type CostWorkOrderBreakdown } from "@/lib/cost";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
@@ -898,7 +899,7 @@ export default function RepairViewDetailsPage() {
       <div className="no-print">
         {/* ── สถานะใบงาน + ข้อเท็จจริงของใบงาน (definition rows) ── */}
         <Card className="mb-6">
-          <CardHeader className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="border-b p-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-4 flex-wrap">
               <AndonLamp status={andonOf(wo.status)} size="lg" decorative />
               <div className="space-y-1 min-w-0">
@@ -929,8 +930,8 @@ export default function RepairViewDetailsPage() {
                 </span>
               )}
             </div>
-          </CardHeader>
-          <CardContent>
+          </div>
+          <div>
             {/* ข้อเท็จจริงของใบงาน */}
             <dl className="grid grid-cols-2 gap-2 md:grid-cols-4">
               {([
@@ -970,32 +971,32 @@ export default function RepairViewDetailsPage() {
                 </div>
               ))}
             </dl>
-          </CardContent>
+          </div>
         </Card>
 
         {/* ── คำแนะนำเบื้องต้นจาก description ของใบงาน ── */}
         <Card className="mb-6">
-          <CardHeader>
-            <CardTitle className="text-base">คำแนะนำเบื้องต้นสำหรับการแจ้งซ่อม</CardTitle>
+          <div className="border-b p-5">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">คำแนะนำเบื้องต้นสำหรับการแจ้งซ่อม</h2>
             <p className="text-xs text-muted-foreground">
               วิเคราะห์จากรายละเอียดปัญหาที่ผู้แจ้งระบุไว้ในใบงานนี้ด้วยกฎในเครื่อง (rule-based)
               ไม่ได้ใช้โมเดล AI/LLM — ใช้เป็นแนวทางก่อนเริ่มตรวจซ่อม
             </p>
-          </CardHeader>
-          <CardContent>
+          </div>
+          <div>
             <RepairAiAdvice
               symptoms={wo.description}
               machineName={wo.assetName !== "-" ? wo.assetName : undefined}
               jobDescription={wo.title !== "-" ? wo.title : undefined}
             />
-          </CardContent>
+          </div>
         </Card>
 
         {/* ── ทีมซ่อม (ผู้รับผิดชอบหลายคน) ── */}
         <Card className="mb-6">
-          <CardHeader className="flex flex-row items-center justify-between">
+          <div className="border-b p-5 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base">ทีมซ่อม</CardTitle>
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทีมซ่อม</h2>
               <p className="text-xs text-muted-foreground">
                 ผู้รับผิดชอบหลัก (หัวหน้าชุด) + สมาชิกในทีม — ใครในทีมก็ปิดงานได้
               </p>
@@ -1003,8 +1004,8 @@ export default function RepairViewDetailsPage() {
             {(wo.team ?? []).length > 0 && (
               <Badge variant="info">{(wo.team ?? []).length} คน</Badge>
             )}
-          </CardHeader>
-          <CardContent>
+          </div>
+          <div>
             {(wo.team ?? []).length === 0 ? (
               <p className="text-sm text-muted-foreground">
                 ยังไม่มีการมอบหมายทีมซ่อม — ไปที่หน้า "แจกงานซ่อม" เพื่อเลือกทีม
@@ -1056,19 +1057,19 @@ export default function RepairViewDetailsPage() {
                 ))}
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
 
         {/* ── ไทม์ไลน์การซ่อม (จาก repair_activity_log) ── */}
         <Card className="mb-6">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5 flex flex-row items-center justify-between">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
               <span>ไทม์ไลน์การซ่อม</span>
-            </CardTitle>
+            </h2>
             <span className="text-xs text-muted-foreground">{activity.length} เหตุการณ์</span>
-          </CardHeader>
-          <CardContent>
+          </div>
+          <div>
             {activity.length === 0 ? (
               <p className="text-sm text-muted-foreground">
                 ยังไม่มีประวัติการซ่อมสำหรับงานนี้
@@ -1104,25 +1105,25 @@ export default function RepairViewDetailsPage() {
                 })}
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
 
         {/* ── อะไหล่ที่ผู้แจ้งร้องขอ (requested_parts จากฟอร์มแจ้งซ่อม) ── */}
         {(wo.requestedParts || []).length > 0 && (
           <Card className="mb-6">
-            <CardHeader>
+            <div className="border-b p-5">
               <div>
                 <span className="text-xs font-semibold text-muted-foreground">
                   REQUESTED BY REPORTER · F-EN-03
                 </span>
-                <CardTitle className="text-base">อะไหล่ที่ผู้แจ้งร้องขอตอนแจ้งซ่อม</CardTitle>
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">อะไหล่ที่ผู้แจ้งร้องขอตอนแจ้งซ่อม</h2>
               </div>
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div>
               <div
                 className="hidden overflow-x-auto rounded-xl border border-border md:block"
               >
-                <table className="w-full text-sm">
+                <Table className="w-full text-sm">
                   <thead>
                     <tr className="bg-muted/60 text-left border-b border-border">
                       <th scope="col" className="p-3 text-xs font-semibold text-muted-foreground">รหัส</th>
@@ -1156,7 +1157,7 @@ export default function RepairViewDetailsPage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </Table>
               </div>
               {/* Mobile cards — อ่านได้โดยไม่ต้อง scroll แนวนอน */}
               <div
@@ -1189,18 +1190,18 @@ export default function RepairViewDetailsPage() {
               <p className="text-2xs text-muted-foreground mt-2">
                 ปุ่ม "เบิกเลย" เพิ่มรายการเข้าใบเบิก (Pending Issue) ตามสต็อก Sage 300 — ตรวจจำนวนอีกครั้งที่ตารางใบเบิกด้านล่าง
               </p>
-            </CardContent>
+            </div>
           </Card>
         )}
 
         {/* ── เบิกอะไหล่ที่ใช้ซ่อม (Phase 12: Pending Issue — สต็อกอ้างอิง Sage 300) ── */}
         <Card className="mb-6">
-          <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="border-b p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span className="text-xs font-semibold text-muted-foreground">
                 SPARE PARTS USED · F-EN-03 · PENDING ISSUE
               </span>
-              <CardTitle className="text-base">อะไหล่ที่ใช้ซ่อม (ใบเบิก)</CardTitle>
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">อะไหล่ที่ใช้ซ่อม (ใบเบิก)</h2>
             </div>
             <div className="flex items-center gap-2 flex-wrap text-xs">
               {lastStockInfo.request_status === "Issued" && (
@@ -1225,9 +1226,9 @@ export default function RepairViewDetailsPage() {
                 {lastStockInfo.last_synced_at ? ` · ข้อมูล ณ ${String(lastStockInfo.last_synced_at).slice(0, 16)}` : partRows.length ? " (ยังไม่เคยซิงก์)" : " · ยังไม่มีการเบิกในใบนี้"}
               </span>
             </div>
-          </CardHeader>
+          </div>
 
-          <CardContent className="space-y-4">
+          <div className="space-y-4">
             {partsMsg && (
               <Alert variant={partsMsg.kind === "ok" ? "success" : "danger"}>
                 {partsMsg.text}
@@ -1241,7 +1242,7 @@ export default function RepairViewDetailsPage() {
               <div
                 className="hidden overflow-x-auto rounded-xl border border-border md:block"
               >
-                <table className="w-full text-sm">
+                <Table className="w-full text-sm">
                   <thead>
                     <tr className="bg-muted/60 text-left border-b border-border">
                       <th scope="col" className="p-3 text-xs font-semibold text-muted-foreground">รหัส</th>
@@ -1318,7 +1319,7 @@ export default function RepairViewDetailsPage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </Table>
               </div>
             )}
 
@@ -1419,7 +1420,7 @@ export default function RepairViewDetailsPage() {
                 <p className="text-xs text-muted-foreground">กำลังค้นหาบน Sage 300…</p>
               ) : sageResults.length > 0 ? (
                 <div className="overflow-x-auto rounded-lg border border-border">
-                  <table className="w-full text-sm">
+                  <Table className="w-full text-sm">
                     <thead>
                       <tr className="bg-muted/60 text-left border-b border-border">
                         <th scope="col" className="p-2.5 text-xs font-semibold text-muted-foreground">Item Code</th>
@@ -1454,7 +1455,7 @@ export default function RepairViewDetailsPage() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </Table>
                 </div>
               ) : sageQuery.trim() ? (
                 <p className="text-xs text-muted-foreground">ไม่พบรายการ "{sageQuery.trim()}" — ลองเปลี่ยนคำค้น หรือ Sage 300 ไม่พร้อม (แสดงผลจาก cache เท่านั้น)</p>
@@ -1468,25 +1469,25 @@ export default function RepairViewDetailsPage() {
               </p>
               {sageMsg && <p className="text-xs font-medium text-emerald-600">{sageMsg}</p>}
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         {/* ══ หลักฐานภาพถ่าย — ทำงานได้แม้ออฟไลน์ (Phase 19) ══ */}
         <Card>
-          <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="border-b p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span className="text-xs font-semibold text-muted-foreground">
                 PHOTO EVIDENCE · OFFLINE READY
               </span>
-              <CardTitle className="text-base">หลักฐานภาพถ่าย</CardTitle>
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">หลักฐานภาพถ่าย</h2>
             </div>
             <div className="flex items-center gap-2 flex-wrap text-xs">
               {localAtts.length > 0 && (
                 <Badge variant="warning">{localAtts.length} รายการค้างอัปโหลดในเครื่อง</Badge>
               )}
             </div>
-          </CardHeader>
-          <CardContent className="space-y-3">
+          </div>
+          <div className="space-y-3">
             <input
               ref={photoInputRef}
               type="file"
@@ -1556,12 +1557,12 @@ export default function RepairViewDetailsPage() {
               </div>
             )}
 
-          </CardContent>
+          </div>
         </Card>
 
         {/* ══ Failure / RCA linkage (ปิดวงจร CAPA) ══ */}
         <Card>
-          <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="border-b p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-3">
               <div className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600">
                 <ShieldAlert className="h-5 w-5" />
@@ -1570,7 +1571,7 @@ export default function RepairViewDetailsPage() {
                 <span className="text-xs font-semibold text-muted-foreground">
                   FAILURE ANALYSIS & RCA
                 </span>
-                <CardTitle className="text-base">ความเสียหายและการวิเคราะห์สาเหตุ (RCA/CAPA)</CardTitle>
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความเสียหายและการวิเคราะห์สาเหตุ (RCA/CAPA)</h2>
                 <p className="mt-1 text-xs text-muted-foreground">
                   เหตุการณ์ที่ต้องทำ RCA ต้องปิด RCA ให้ครบก่อนจบ/ปิดใบงานซ่อมนี้
                 </p>
@@ -1583,8 +1584,8 @@ export default function RepairViewDetailsPage() {
               เปิดโมดูล RCA
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
-          </CardHeader>
-          <CardContent className="space-y-3">
+          </div>
+          <div className="space-y-3">
             {woFailures.length === 0 ? (
               <p className="text-sm text-muted-foreground">ไม่มี Failure Event ที่ผูกกับใบงานนี้</p>
             ) : (
@@ -1631,15 +1632,15 @@ export default function RepairViewDetailsPage() {
                 })}
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
 
         {/* ── ผลตอบรับจากผู้แจ้ง (repair_ratings แถวล่าสุด) ── */}
         {ratingScore > 0 && (
           <Card className="mb-6">
-            <CardHeader className="flex flex-row items-start justify-between gap-3">
+            <div className="border-b p-5 flex flex-row items-start justify-between gap-3">
               <div>
-                <CardTitle className="text-base">ผลตอบรับจากผู้แจ้ง</CardTitle>
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผลตอบรับจากผู้แจ้ง</h2>
                 <p className="text-xs text-muted-foreground">
                   คะแนนและความคิดเห็นจากการประเมินครั้งล่าสุด — ผู้แจ้งให้คะแนนจากหน้าติดตามงานของตัวเอง
                 </p>
@@ -1647,8 +1648,8 @@ export default function RepairViewDetailsPage() {
               <span className="shrink-0 text-sm font-semibold tabular-nums text-foreground">
                 {ratingScore}/5
               </span>
-            </CardHeader>
-            <CardContent className="space-y-2">
+            </div>
+            <div className="space-y-2">
               <div
                 className="flex items-center gap-0.5"
                 role="img"
@@ -1674,7 +1675,7 @@ export default function RepairViewDetailsPage() {
               ) : (
                 <p className="m-0 text-sm text-muted-foreground">ผู้แจ้งให้คะแนนโดยไม่ได้เขียนความคิดเห็น</p>
               )}
-            </CardContent>
+            </div>
           </Card>
         )}
       </div>

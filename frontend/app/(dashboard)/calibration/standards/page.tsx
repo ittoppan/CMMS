@@ -5,7 +5,7 @@ import { usePageHero } from "@/lib/i18n";
 import { apiJson, useApiQuery } from "@/lib/api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -130,13 +130,13 @@ export default function CalibrationStandardsPage() {
 
       {showForm && (
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Landmark className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               เพิ่มมาตรฐานอ้างอิง
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-4">
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
             <Input required label="รหัสมาตรฐาน" value={form.standard_code || ""} onChange={(e) => set("standard_code", e.target.value)} placeholder="e.g. STD-THERM-001" />
             <Input required label="ชื่อมาตรฐาน" value={form.standard_name || ""} onChange={(e) => set("standard_name", e.target.value)} placeholder="Thermometer master" />
             <select aria-label="ประเภทมาตรฐาน" className="rounded-md border border-input bg-background px-3 py-2 text-sm" value={form.standard_type || "reference_instrument"} onChange={(e) => set("standard_type", e.target.value)}>
@@ -157,19 +157,19 @@ export default function CalibrationStandardsPage() {
                 บันทึกมาตรฐาน
               </Button>
             </div>
-          </CardContent>
+          </div>
         </Card>
       )}
 
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <Landmark className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
             รายการมาตรฐานอ้างอิง
             {!isLoading && <Badge variant="primary">{(data ?? []).length} รายการ</Badge>}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div>
           <SimpleDataTable<Standard>
             columns={columns}
             data={data ?? []}
@@ -181,7 +181,7 @@ export default function CalibrationStandardsPage() {
             emptyTitle="ยังไม่มีมาตรฐาน"
             emptyDescription="เพิ่มมาตรฐานอ้างอิงแรกด้านบน"
           />
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

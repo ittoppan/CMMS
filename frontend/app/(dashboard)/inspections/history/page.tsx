@@ -6,7 +6,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
@@ -105,16 +105,16 @@ export default function InspectionHistoryPage() {
 
       {stats && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <Card><CardContent className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">รอบตรวจทั้งหมด</p><p className="text-2xl font-bold tabular-nums">{Number(stats.total || 0)}</p></CardContent></Card>
-          <Card><CardContent className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">ผ่าน</p><p className="text-2xl font-bold tabular-nums" style={{ color: "var(--cmms-success)" }}>{Number(stats.passed || 0)}</p></CardContent></Card>
-          <Card><CardContent className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">ไม่ผ่าน</p><p className="text-2xl font-bold tabular-nums" style={{ color: "var(--cmms-danger)" }}>{Number(stats.failed || 0)}</p></CardContent></Card>
-          <Card><CardContent className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">วิกฤต</p><p className="text-2xl font-bold tabular-nums" style={{ color: "var(--cmms-danger)" }}>{Number(stats.critical_failed || 0)}</p></CardContent></Card>
+          <Card><div className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">รอบตรวจทั้งหมด</p><p className="text-2xl font-bold tabular-nums">{Number(stats.total || 0)}</p></div></Card>
+          <Card><div className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">ผ่าน</p><p className="text-2xl font-bold tabular-nums" style={{ color: "var(--cmms-success)" }}>{Number(stats.passed || 0)}</p></div></Card>
+          <Card><div className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">ไม่ผ่าน</p><p className="text-2xl font-bold tabular-nums" style={{ color: "var(--cmms-danger)" }}>{Number(stats.failed || 0)}</p></div></Card>
+          <Card><div className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">วิกฤต</p><p className="text-2xl font-bold tabular-nums" style={{ color: "var(--cmms-danger)" }}>{Number(stats.critical_failed || 0)}</p></div></Card>
         </div>
       )}
 
       {/* ตัวกรอง */}
       <Card>
-        <CardContent className="flex flex-wrap items-end gap-4 p-4">
+        <div className="flex flex-wrap items-end gap-4 p-4">
           <div className="w-[200px] space-y-1.5">
             <span className="text-sm font-medium text-[var(--cmms-text-primary)]">ผลตรวจ</span>
             <Select value={resultFilter || "__all__"} onValueChange={(v) => setResultFilter(v === "__all__" ? "" : v)}>
@@ -137,17 +137,17 @@ export default function InspectionHistoryPage() {
             <Input type="date" aria-label="ถึงวันที่" value={dateTo} onChange={(e) => setDateTo(e.target.value)} />
           </div>
           <Button variant="secondary" onClick={fetchHistory}>กรอง</Button>
-        </CardContent>
+        </div>
       </Card>
 
       {/* รายการประวัติ */}
       {rows.length === 0 ? (
         <Card>
-          <CardContent className="flex flex-col items-center gap-2 p-10 text-center">
+          <div className="flex flex-col items-center gap-2 p-10 text-center">
             <History size={32} strokeWidth={1.5} aria-hidden="true" className="text-[var(--cmms-secondary)]" />
             <p className="font-semibold">ยังไม่มีประวัติการตรวจตรงตามเงื่อนไข</p>
             <p className="text-sm text-[var(--cmms-text-secondary)]">เมื่อทำรายการตรวจเสร็จสิ้น ประวัติจะแสดงที่นี่พร้อมผลลัพธ์</p>
-          </CardContent>
+          </div>
         </Card>
       ) : (
         <div className="space-y-2">

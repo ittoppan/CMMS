@@ -5,7 +5,7 @@
 
 import { Grid, PageHeader } from "@/components/layout";
 import Link from "next/link";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -60,11 +60,11 @@ export default function CreateAssetPage() {
       />
       <div className="space-y-6">
       <Card>
-        <CardHeader>
-          <CardTitle>{t("form.assets_create_title")}</CardTitle>
-          <CardDescription>{t("form.registration_form")} · ช่องที่มี * จำเป็นต้องกรอก</CardDescription>
-        </CardHeader>
-        <CardContent>
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">{t("form.assets_create_title")}</h2>
+          <p className="text-[var(--cmms-text-secondary)]">{t("form.registration_form")} · ช่องที่มี * จำเป็นต้องกรอก</p>
+        </div>
+        <div>
           <Grid columns={{ minWidth: 260, max: 2 }} gap={4}>
             <div className="space-y-1.5">
               <Label htmlFor="asset-code">{t("form.asset_code_req")}<span className="text-destructive" aria-hidden="true"> *</span></Label>
@@ -149,8 +149,8 @@ export default function CreateAssetPage() {
               />
             </div>
           </Grid>
-        </CardContent>
-        <CardFooter className="justify-end gap-2">
+        </div>
+        <div className="justify-end gap-2">
           <Link
             href="/assets"
             className="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] px-4 text-sm font-semibold text-[var(--cmms-text-primary)] transition-colors hover:bg-[var(--cmms-bg-wash)]"
@@ -161,7 +161,7 @@ export default function CreateAssetPage() {
             <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
             {t("form.assets_save")}
           </Button>
-        </CardFooter>
+        </div>
       </Card>
       </div>
     </>

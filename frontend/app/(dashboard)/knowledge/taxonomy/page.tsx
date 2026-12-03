@@ -10,7 +10,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { usePageLayout } from "@/lib/pageLayout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
 import { Input } from "@/components/ui/input";
@@ -224,13 +225,13 @@ export default function KnowledgeTaxonomyPage() {
           {/* หมวดหมู่ */}
           <TabsContent value="categories" className="mt-4 grid min-w-0 gap-4 lg:grid-cols-3">
             <Card className="min-w-0 lg:col-span-2">
-              <CardHeader className="min-w-0">
-                <CardTitle>หมวดหมู่ทั้งหมด</CardTitle>
-                <CardDescription>
+              <div className="border-b p-5 min-w-0">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">หมวดหมู่ทั้งหมด</h2>
+                <p className="text-[var(--cmms-text-secondary)]">
                   รหัสหมวดหมู่ถูกใช้สร้างรหัสบทความ — เปลี่ยนรหัสเดิมแล้วบทความเก่าจะอ้างรหัสผิด
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="min-w-0 p-0">
+                </p>
+              </div>
+              <div className="min-w-0 p-0">
                 {cats.length === 0 ? (
                   <div className="p-6">
                     <EmptyState
@@ -241,7 +242,7 @@ export default function KnowledgeTaxonomyPage() {
                   </div>
                 ) : (
                   <div className="w-full max-w-full overflow-x-auto">
-                    <table className="w-full min-w-[560px] text-sm">
+                    <Table className="w-full min-w-[560px] text-sm">
                       <thead>
                         <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
                           <th scope="col" className="px-4 py-2.5">รหัส</th>
@@ -286,17 +287,17 @@ export default function KnowledgeTaxonomyPage() {
                           </tr>
                         ))}
                       </tbody>
-                    </table>
+                    </Table>
                   </div>
                 )}
-              </CardContent>
+              </div>
             </Card>
 
             <Card className="min-w-0">
-              <CardHeader>
-                <CardTitle>{catId ? "แก้ไขหมวดหมู่" : "เพิ่มหมวดหมู่"}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">{catId ? "แก้ไขหมวดหมู่" : "เพิ่มหมวดหมู่"}</h2>
+              </div>
+              <div className="space-y-3">
                 <div className="space-y-1.5">
                   <Label htmlFor="c-code">รหัส (ตัวพิมพ์ใหญ่/ตัวเลข) *</Label>
                   <Input
@@ -383,18 +384,18 @@ export default function KnowledgeTaxonomyPage() {
                 <p className="text-xs text-muted-foreground">
                   ปิดใช้งานหมวดหมู่จะไม่ลบบทความเดิม — บทความที่ใช้หมวดหมู่นี้ยังอ่านได้ตามปกติ
                 </p>
-              </CardContent>
+              </div>
             </Card>
           </TabsContent>
 
           {/* แท็ก */}
           <TabsContent value="tags" className="mt-4 grid min-w-0 gap-4 lg:grid-cols-3">
             <Card className="min-w-0 lg:col-span-2">
-              <CardHeader>
-                <CardTitle>แท็กทั้งหมด</CardTitle>
-                <CardDescription>แท็กถูกใช้ค้นหาแบบ “ตรงกับแท็กใดแท็กหนึ่ง” เพื่อให้คำค้นภาษาช่างเจอผล</CardDescription>
-              </CardHeader>
-              <CardContent className="p-0">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">แท็กทั้งหมด</h2>
+                <p className="text-[var(--cmms-text-secondary)]">แท็กถูกใช้ค้นหาแบบ “ตรงกับแท็กใดแท็กหนึ่ง” เพื่อให้คำค้นภาษาช่างเจอผล</p>
+              </div>
+              <div className="p-0">
                 {tags.length === 0 ? (
                   <div className="p-6">
                     <EmptyState
@@ -433,14 +434,14 @@ export default function KnowledgeTaxonomyPage() {
                     ))}
                   </ul>
                 )}
-              </CardContent>
+              </div>
             </Card>
 
             <Card className="min-w-0">
-              <CardHeader>
-                <CardTitle>{tagId ? "แก้ไขแท็ก" : "เพิ่มแท็ก"}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">{tagId ? "แก้ไขแท็ก" : "เพิ่มแท็ก"}</h2>
+              </div>
+              <div className="space-y-3">
                 <div className="space-y-1.5">
                   <Label htmlFor="t-name">คำแท็ก (ภาษาอังกฤษ/ตัวพิมพ์เล็ก) *</Label>
                   <Input
@@ -482,7 +483,7 @@ export default function KnowledgeTaxonomyPage() {
                 <p className="text-xs text-muted-foreground">
                   ชื่อแท็กต้องไม่ซ้ำ — ระบบจะบอกถ้าซ้ำ
                 </p>
-              </CardContent>
+              </div>
             </Card>
           </TabsContent>
         </Tabs>

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { cn } from "@/lib/cn";
 
 function Banner({
@@ -64,14 +64,14 @@ export function FormSection({
   return (
     <Card className={className}>
       {(title || description) && (
-        <CardHeader>
-          {title && <CardTitle>{title}</CardTitle>}
-          {description && <CardDescription>{description}</CardDescription>}
-        </CardHeader>
+        <div className="border-b p-5">
+          {title && <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">{title}</h2>}
+          {description && <p className="text-[var(--cmms-text-secondary)]">{description}</p>}
+        </div>
       )}
-      <CardContent>
+      <div>
         <div className={gridClass}>{children}</div>
-      </CardContent>
+      </div>
     </Card>
   );
 }

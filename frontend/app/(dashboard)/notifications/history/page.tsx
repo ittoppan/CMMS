@@ -7,7 +7,7 @@ import { usePageHero } from "@/lib/i18n";
 
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { Grid, PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -246,7 +246,7 @@ export default function LineDeliveryHistoryPage() {
             const IconComp = k.icon;
             return (
               <Card key={k.label}>
-                <CardContent className="flex items-center gap-3 p-4">
+                <div className="flex items-center gap-3 p-4">
                   <div
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
                       k.tile ? tileClasses[k.tile] : "bg-[var(--cmms-bg-muted)] text-[var(--cmms-text-secondary)]"
@@ -260,7 +260,7 @@ export default function LineDeliveryHistoryPage() {
                       {k.value ?? 0} <span className="text-sm font-normal">ครั้ง</span>
                     </p>
                   </div>
-                </CardContent>
+                </div>
               </Card>
             );
           })}
@@ -268,7 +268,7 @@ export default function LineDeliveryHistoryPage() {
 
         {/* Filters */}
         <Card>
-          <CardContent className="flex flex-wrap items-end gap-2 p-4">
+          <div className="flex flex-wrap items-end gap-2 p-4">
             {/* Radix Select ไม่รับ value="" — map ค่าว่างเป็น sentinel "__all__" ที่ boundary */}
             <div className="w-full sm:w-[160px]">
               <Select
@@ -357,7 +357,7 @@ export default function LineDeliveryHistoryPage() {
               onChange={(e) => setTo(e.target.value)}
               className="w-full sm:w-[150px]"
             />
-          </CardContent>
+          </div>
         </Card>
 
         {/* Table */}

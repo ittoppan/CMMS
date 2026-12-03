@@ -10,7 +10,7 @@ import { PageHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
@@ -287,13 +287,13 @@ export default function ShutdownBoardPage() {
         )}
 
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Activity className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               รายการหยุดเครื่อง / Turnaround
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
+            </h2>
+          </div>
+          <div className="space-y-4">
             <div className="flex flex-wrap items-end gap-3">
               <div>
                 <label htmlFor="sd-status" className="text-xs text-muted-foreground">
@@ -376,7 +376,7 @@ export default function ShutdownBoardPage() {
               emptyTitle="ยังไม่มีการหยุดเครื่อง"
               emptyDescription="เริ่มสร้างการหยุดเครื่องครั้งแรกเพื่อวางแผนขอบเขตงาน ความพร้อม และการกลับเข้าสู่ระบบ"
             />
-          </CardContent>
+          </div>
         </Card>
       </div>
 

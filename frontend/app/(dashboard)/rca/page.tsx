@@ -3,7 +3,8 @@
 import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { useEffect, useState, useCallback } from "react";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -38,7 +39,7 @@ function StatCard({ icon: Icon, label, value, sub, tone }: {
 }) {
   return (
     <Card>
-      <CardContent className="flex items-start justify-between gap-3 p-5">
+      <div className="flex items-start justify-between gap-3 p-5">
         <div className="min-w-0">
           <p className="text-xs font-semibold text-[var(--cmms-text-secondary)]">{label}</p>
           <p className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--cmms-text-primary)]">{value}</p>
@@ -47,7 +48,7 @@ function StatCard({ icon: Icon, label, value, sub, tone }: {
         <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--cmms-bg-muted)] text-[var(--cmms-text-secondary)]">
           <Icon size={19} strokeWidth={1.75} aria-hidden="true" />
         </span>
-      </CardContent>
+      </div>
     </Card>
   );
 }
@@ -171,11 +172,11 @@ export default function RcaDashboardPage() {
 
           <div className="grid gap-6 lg:grid-cols-2">
             <Card>
-              <CardHeader>
-                <CardTitle>สถานะ RCA</CardTitle>
-                <CardDescription>จำนวนตามขั้นตอนของกระบวนการสืบหาสาเหตุ</CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-wrap gap-2">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สถานะ RCA</h2>
+                <p className="text-[var(--cmms-text-secondary)]">จำนวนตามขั้นตอนของกระบวนการสืบหาสาเหตุ</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
                 {RCA_STATUS_FLOW.map((st) => {
                   const lbl = RCA_STATUS_LABELS[st];
                   return (
@@ -187,15 +188,15 @@ export default function RcaDashboardPage() {
                     </div>
                   );
                 })}
-              </CardContent>
+              </div>
             </Card>
 
             <Card>
-              <CardHeader>
-                <CardTitle>แนวโน้มรายเดือน</CardTitle>
-                <CardDescription>จำนวนเหตุการณ์ / RCA / นาที downtime</CardDescription>
-              </CardHeader>
-              <CardContent>
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">แนวโน้มรายเดือน</h2>
+                <p className="text-[var(--cmms-text-secondary)]">จำนวนเหตุการณ์ / RCA / นาที downtime</p>
+              </div>
+              <div>
                 <ResponsiveContainer width="100%" height={220}>
                   <BarChart data={trend}>
                     <CartesianGrid strokeDasharray="3 3" stroke="var(--cmms-border)" vertical={false} />
@@ -206,18 +207,18 @@ export default function RcaDashboardPage() {
                     <Bar dataKey="rcas" name="RCA" fill="var(--cmms-warning)" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
-              </CardContent>
+              </div>
             </Card>
 
             <Card>
-              <CardHeader className="flex-row items-center justify-between">
+              <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
-                  <CardTitle>Top Failure Modes (Pareto)</CardTitle>
-                  <CardDescription>โหมดความเสียหายที่พบบ่อยที่สุด</CardDescription>
+                  <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Top Failure Modes (Pareto)</h2>
+                  <p className="text-[var(--cmms-text-secondary)]">โหมดความเสียหายที่พบบ่อยที่สุด</p>
                 </div>
                 <TrendingUp size={18} className="text-[var(--cmms-text-secondary)]" aria-hidden="true" />
-              </CardHeader>
-              <CardContent>
+              </div>
+              <div>
                 {modes.length === 0 ? (
                   <EmptyState title="ยังไม่มีข้อมูล" description="ยังไม่มีเหตุการณ์ความเสียหายที่มีโหมดระบุ" icon={<Activity size={40} />} />
                 ) : (
@@ -233,18 +234,18 @@ export default function RcaDashboardPage() {
                     ))}
                   </ul>
                 )}
-              </CardContent>
+              </div>
             </Card>
 
             <Card>
-              <CardHeader className="flex-row items-center justify-between">
+              <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
-                  <CardTitle>Top เครื่องจักร</CardTitle>
-                  <CardDescription>เครื่องที่มีเหตุการณ์ความเสียหายมากที่สุด</CardDescription>
+                  <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Top เครื่องจักร</h2>
+                  <p className="text-[var(--cmms-text-secondary)]">เครื่องที่มีเหตุการณ์ความเสียหายมากที่สุด</p>
                 </div>
                 <Wrench size={18} className="text-[var(--cmms-text-secondary)]" aria-hidden="true" />
-              </CardHeader>
-              <CardContent>
+              </div>
+              <div>
                 {topAssets.length === 0 ? (
                   <EmptyState title="ยังไม่มีข้อมูล" description="ยังไม่มีเหตุการณ์ความเสียหาย" icon={<Wrench size={40} />} />
                 ) : (
@@ -262,24 +263,24 @@ export default function RcaDashboardPage() {
                     ))}
                   </ul>
                 )}
-              </CardContent>
+              </div>
             </Card>
           </div>
 
           <Card>
-            <CardHeader className="flex-row items-center justify-between">
+            <div className="border-b p-5 flex-row items-center justify-between">
               <div>
-                <CardTitle>สัญญาณ "เสียซ้ำ" (Repeat Failure Suspected)</CardTitle>
-                <CardDescription>คำนวณจากข้อมูลจริงในหน้าต่าง {dashboard?.dashboard.config.repeat_window_days} วัน — เป็นข้อสังเกต ไม่ใช่ข้อสรุปสาเหตุอัตโนมัติ</CardDescription>
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สัญญาณ "เสียซ้ำ" (Repeat Failure Suspected)</h2>
+                <p className="text-[var(--cmms-text-secondary)]">คำนวณจากข้อมูลจริงในหน้าต่าง {dashboard?.dashboard.config.repeat_window_days} วัน — เป็นข้อสังเกต ไม่ใช่ข้อสรุปสาเหตุอัตโนมัติ</p>
               </div>
               <AlertTriangle size={18} className="text-[var(--cmms-warning)]" aria-hidden="true" />
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div>
               {repeat.length === 0 ? (
                 <EmptyState title="ไม่มีสัญญาณเสียซ้ำ" description="ยังไม่มีเหตุการณ์ที่เข้าข่ายเกิดซ้ำในหน้าต่างที่กำหนด" icon={<AlertTriangle size={40} />} />
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[640px] text-left text-sm">
+                  <Table className="w-full min-w-[640px] text-left text-sm">
                     <thead>
                       <tr className="border-b border-[var(--cmms-border)] text-xs  text-[var(--cmms-text-secondary)]">
                         <th scope="col" className="px-3 py-2">เหตุการณ์</th>
@@ -304,26 +305,26 @@ export default function RcaDashboardPage() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </Table>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader className="flex-row items-center justify-between">
+            <div className="border-b p-5 flex-row items-center justify-between">
               <div>
-                <CardTitle>RCA ที่ต้องติดตาม (CAPA/Actions)</CardTitle>
-                <CardDescription>รายการ RCA ที่ยังไม่ปิดหรือมี action ค้าง เพื่อปิดวงจรการแก้ไขและป้องกันซ้ำ</CardDescription>
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">RCA ที่ต้องติดตาม (CAPA/Actions)</h2>
+                <p className="text-[var(--cmms-text-secondary)]">รายการ RCA ที่ยังไม่ปิดหรือมี action ค้าง เพื่อปิดวงจรการแก้ไขและป้องกันซ้ำ</p>
               </div>
               <ClipboardList size={18} className="text-[var(--cmms-text-secondary)]" aria-hidden="true" />
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div>
               {trackRcas.length === 0 ? (
                 <EmptyState title="ไม่มี RCA ที่ต้องติดตาม" description="ไม่มี RCA ที่เปิดอยู่หรือมี action ค้างในขณะนี้" icon={<ClipboardList size={40} />} />
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[760px] text-left text-sm">
+                  <Table className="w-full min-w-[760px] text-left text-sm">
                     <thead>
                       <tr className="border-b border-[var(--cmms-border)] text-xs  text-[var(--cmms-text-secondary)]">
                         <th scope="col" className="px-3 py-2">RCA</th>
@@ -368,10 +369,10 @@ export default function RcaDashboardPage() {
                         );
                       })}
                     </tbody>
-                  </table>
+                  </Table>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
         </>
       )}

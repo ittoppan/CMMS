@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -125,7 +125,7 @@ export default function WorkPermitCreatePage() {
       <div className="grid gap-5 lg:grid-cols-3">
         <div className="space-y-5 lg:col-span-2">
           <Card>
-            <CardContent className="space-y-5 p-5">
+            <div className="space-y-5 p-5">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <span className="text-sm font-medium text-[var(--cmms-text-primary)]">ประเภทงานเสี่ยง <span className="text-destructive" aria-hidden="true">*</span></span>
@@ -206,11 +206,11 @@ export default function WorkPermitCreatePage() {
                   onChange={(e) => set("work_description", e.target.value)}
                 />
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardContent className="space-y-4 p-5">
+            <div className="space-y-4 p-5">
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-semibold text-foreground">ผู้เกี่ยวข้อง</h2>
                 <Badge variant="info" dot>ฝั่ง backend จะสร้างสายอนุมัติตามประเภทงาน</Badge>
@@ -279,13 +279,13 @@ export default function WorkPermitCreatePage() {
                   </div>
                 )}
               </div>
-            </CardContent>
+            </div>
           </Card>
         </div>
 
         {selectedType && (
           <Card>
-            <CardContent className="space-y-4 p-5">
+            <div className="space-y-4 p-5">
               <div>
                 <h2 className="text-sm font-semibold text-foreground">ข้อกำหนดของงานนี้</h2>
                 <p className="text-xs text-[var(--cmms-text-secondary)]">
@@ -332,7 +332,7 @@ export default function WorkPermitCreatePage() {
                   {submitting ? "กำลังสร้าง…" : "สร้างใบอนุญาต (ร่าง)"}
                 </Button>
               </div>
-            </CardContent>
+            </div>
           </Card>
         )}
       </div>

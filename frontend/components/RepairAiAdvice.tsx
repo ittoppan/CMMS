@@ -3,7 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { Info, MessageSquare, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { buildRepairAdvice, type RepairAdvice } from "@/lib/repair-advice";
 
 interface RepairAiAdviceProps {
@@ -67,7 +67,7 @@ export default function RepairAiAdvice({
       <div id={panelId} role="status" aria-live="polite" aria-atomic="true">
         {advice && (
           <Card className={`mt-3 ${toneClasses(advice.urgency)}`}>
-            <CardContent className="space-y-3 p-4">
+            <div className="space-y-3 p-4">
               <div className="flex items-start gap-2">
                 <MessageSquare
                   className="mt-0.5 h-4 w-4 shrink-0 text-sky-700"
@@ -132,7 +132,7 @@ export default function RepairAiAdvice({
                   — เป็นแนวทางเบื้องต้น ไม่ใช่การวินิจฉัยขั้นสุดท้าย
                 </span>
               </p>
-            </CardContent>
+            </div>
           </Card>
         )}
       </div>

@@ -5,7 +5,7 @@ import { usePageHero } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
 import { QrScanner } from "@/components/field/QrScanner";
@@ -149,7 +149,7 @@ export default function CalibrationMobilePage() {
         {status === "done" && instr && (
           <div className="mt-5 flex flex-col gap-4">
             <Card>
-              <CardContent className="p-4">
+              <div className="p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-xs text-muted-foreground">{instr.asset_code}</p>
@@ -169,15 +169,15 @@ export default function CalibrationMobilePage() {
                     )}
                   </p>
                 )}
-              </CardContent>
+              </div>
             </Card>
 
             {activeRun ? (
               <Card>
-                <CardHeader>
-                  <CardTitle className="text-sm">มีรอบกำลังดำเนินการ</CardTitle>
-                </CardHeader>
-                <CardContent className="flex items-center justify-between">
+                <div className="border-b p-5">
+                  <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">มีรอบกำลังดำเนินการ</h2>
+                </div>
+                <div className="flex items-center justify-between">
                   <div>
                     <Badge variant="primary">รอบ #{activeRun.id}</Badge>
                     <p className="mt-1 text-xs text-muted-foreground">สถานะ: {activeRun.status}</p>
@@ -185,16 +185,16 @@ export default function CalibrationMobilePage() {
                   <Button size="sm" onClick={() => router.push(`/calibration/run/${activeRun.id}`)}>
                     ดำเนินการต่อ <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
                   </Button>
-                </CardContent>
+                </div>
               </Card>
             ) : (
               <>
                 {lastRun && (
                   <Card>
-                    <CardHeader>
-                      <CardTitle className="text-sm">ผลสอบเทียบล่าสุด</CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex items-center justify-between">
+                    <div className="border-b p-5">
+                      <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ผลสอบเทียบล่าสุด</h2>
+                    </div>
+                    <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         {lastRun.result ? (
                           <Badge variant={lastRun.result === "pass" ? "success" : lastRun.result === "fail" ? "danger" : "warning"}>
@@ -208,7 +208,7 @@ export default function CalibrationMobilePage() {
                       <Button variant="secondary" size="sm" onClick={() => router.push(`/calibration/run/${lastRun.id}`)}>
                         <FileText className="mr-1 h-4 w-4" aria-hidden="true" /> เปิดรอบ
                       </Button>
-                    </CardContent>
+                    </div>
                   </Card>
                 )}
 

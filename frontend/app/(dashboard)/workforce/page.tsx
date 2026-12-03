@@ -6,7 +6,7 @@ import { AlertTriangle, ShieldAlert } from "lucide-react";
 
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Progress } from "@/components/ui/progress";
 import { SectionHeading, KpiCard, LoadingGrid } from "@/components/dashboard/kit";
 import { usePageHero } from "@/lib/i18n";
@@ -151,10 +151,10 @@ export default function WorkforcePage() {
 
           <div className="grid gap-4 lg:grid-cols-2">
             <Card>
-              <CardHeader>
-                <CardTitle>ทักษะที่กำหนดเป็นเงื่อนไข</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทักษะที่กำหนดเป็นเงื่อนไข</h2>
+              </div>
+              <div className="space-y-3">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">ทักษะใน catalog ทั้งหมด</span>
                   <span className="font-medium">{dash?.skills?.total ?? "—"}</span>
@@ -171,14 +171,14 @@ export default function WorkforcePage() {
                   ใบรับรองที่ยังใช้ได้เป็นหลักฐานความสามารถด้วยตัวเอง
                   จึงพอชดเชยทักษะที่กำหนดใบรับรองได้ แม้ยังไม่มีแถวทักษะ
                 </p>
-              </CardContent>
+              </div>
             </Card>
 
             <Card>
-              <CardHeader>
-                <CardTitle>กำลังผลิตที่ใกล้หมดอายุ</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">กำลังผลิตที่ใกล้หมดอายุ</h2>
+              </div>
+              <div className="space-y-3">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-muted-foreground">ใบรับรอง</span>
                   <AndonLamp status={dash?.expiring?.certificates ? "down" : "idle"} size="sm" />
@@ -200,16 +200,16 @@ export default function WorkforcePage() {
                     {dash?.training?.due ?? "—"} / {dash?.training?.overdue ?? "—"}
                   </span>
                 </div>
-              </CardContent>
+              </div>
             </Card>
           </div>
 
           {dash?.readiness && (
             <Card>
-              <CardHeader>
-                <CardTitle>ความพร้อมของงานที่เข้าคิวไว้</CardTitle>
-              </CardHeader>
-              <CardContent className="grid gap-4 sm:grid-cols-3">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความพร้อมของงานที่เข้าคิวไว้</h2>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <p className="text-sm text-muted-foreground">พร้อมมอบหมาย</p>
                   <p className="text-2xl font-semibold text-emerald-600">{dash.readiness.ready}</p>
@@ -222,16 +222,16 @@ export default function WorkforcePage() {
                   <p className="text-sm text-muted-foreground">ติดขัด</p>
                   <p className="text-2xl font-semibold text-red-600">{dash.readiness.blocked}</p>
                 </div>
-              </CardContent>
+              </div>
             </Card>
           )}
 
           {dash?.conflicts && (
             <Card>
-              <CardHeader>
-                <CardTitle>ความขัดแย้งปัจจุบัน</CardTitle>
-              </CardHeader>
-              <CardContent className="grid gap-4 sm:grid-cols-3">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความขัดแย้งปัจจุบัน</h2>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <p className="text-sm text-muted-foreground">ชนงาน (ช่วงเวลาทับกัน)</p>
                   <p className="text-2xl font-semibold">{dash.conflicts.double_booked}</p>
@@ -244,32 +244,32 @@ export default function WorkforcePage() {
                   <p className="text-sm text-muted-foreground">อยู่ระหว่างลา</p>
                   <p className="text-2xl font-semibold">{dash.conflicts.on_leave}</p>
                 </div>
-              </CardContent>
+              </div>
             </Card>
           )}
 
           {dash?.honesty && dash.honesty.length > 0 && (
             <Card>
-              <CardHeader>
-                <CardTitle>ขอบเขตของข้อมูลที่แสดง</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ขอบเขตของข้อมูลที่แสดง</h2>
+              </div>
+              <div className="space-y-2">
                 {dash.honesty.map((h) => (
                   <div key={h.key} className="flex items-start gap-2 text-sm">
                     <AndonLamp status={h.measured ? "ok" : "idle"} size="sm" />
                     <span className="text-muted-foreground">{h.note}</span>
                   </div>
                 ))}
-              </CardContent>
+              </div>
             </Card>
           )}
 
           {cfg && (
             <Card>
-              <CardHeader>
-                <CardTitle>กฎการบังคับใช้ที่มีผลต่อคุณ</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2 text-sm">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">กฎการบังคับใช้ที่มีผลต่อคุณ</h2>
+              </div>
+              <div className="space-y-2 text-sm">
                 <div className="flex items-center justify-between gap-2">
                   <span>ปฏิเสธคนที่ไม่ผ่านคุณสมบัติ</span>
                   <AndonLamp status={cfg.config.block_unqualified ? "down" : "idle"} size="sm" />
@@ -291,7 +291,7 @@ export default function WorkforcePage() {
                     </span>
                   </div>
                 )}
-              </CardContent>
+              </div>
             </Card>
           )}
         </>

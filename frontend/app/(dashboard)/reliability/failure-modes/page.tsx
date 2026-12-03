@@ -8,7 +8,7 @@ import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -208,14 +208,14 @@ function FailureModesInner() {
       {pareto && grouped && (
         <>
           <Card>
-            <CardContent className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-4">
               {summary.map((s) => (
                 <div key={s.label} className="rounded-lg border border-border/60 px-3 py-2">
                   <p className="text-xs text-muted-foreground">{s.label}</p>
                   <p className="text-lg font-semibold tabular-nums">{s.value}</p>
                 </div>
               ))}
-            </CardContent>
+            </div>
           </Card>
 
           <RelSection
@@ -234,12 +234,12 @@ function FailureModesInner() {
             }
           >
             <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="flex items-center gap-2 text-sm">
+              <div className="border-b p-5 pb-2">
+                <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--cmms-text-primary)]">
                   Pareto · {metric === "count" ? "จำนวนเหตุ" : "เวลาหยุดเครื่อง"}
                   <RelLamp status={pareto.status} showStatusCode />
-                </CardTitle>
-                <CardDescription className="flex items-start gap-1.5 text-xs">
+                </h2>
+                <p className="flex items-start gap-1.5 text-xs text-[var(--cmms-text-secondary)]">
                   <CircleHelp size={13} strokeWidth={1.75} aria-hidden="true" className="mt-0.5" />
                   {ABC_HELP}
                   {pareto.cut_points_pct ? (
@@ -247,9 +247,9 @@ function FailureModesInner() {
                       จุดตัดปัจจุบัน: A ≤ {pareto.cut_points_pct.A}% · B ≤ {pareto.cut_points_pct.B}%
                     </span>
                   ) : null}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="pt-4">
+                </p>
+              </div>
+              <div className="pt-4">
                 {pareto.rows.length === 0 ? (
                   <RelEmpty
                     title="ยังไม่มีรูปแบบการเสียในขอบเขตนี้"
@@ -263,7 +263,7 @@ function FailureModesInner() {
                     pageSize={15}
                   />
                 )}
-              </CardContent>
+              </div>
             </Card>
           </RelSection>
 
@@ -278,9 +278,9 @@ function FailureModesInner() {
               />
             ) : (
               <Card>
-                <CardContent className="pt-4">
+                <div className="pt-4">
                   <SimpleDataTable columns={modeColumns} data={grouped.modes} idKey="key" pageSize={15} />
-                </CardContent>
+                </div>
               </Card>
             )}
           </RelSection>
@@ -295,10 +295,10 @@ function FailureModesInner() {
 
       {pareto && grouped && (
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm">แหล่งที่มาของเหตุการณ์ความเสีย</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-1.5 text-sm">
+          <div className="border-b p-5 pb-2">
+            <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">แหล่งที่มาของเหตุการณ์ความเสีย</h2>
+          </div>
+          <div className="space-y-1.5 text-sm">
             <p className="text-xs text-muted-foreground">
               ตาราง: <span className="font-medium">{pareto.source.table}</span> ·{" "}
               {pareto.source.is_fallback ? "ใช้ตารางสำรอง (fallback)" : "ใช้ตารางหลัก"}
@@ -309,7 +309,7 @@ function FailureModesInner() {
             <p className="text-xs text-muted-foreground">
               จำนวนเหตุที่อ่านได้ {pareto.source.count} รายการ
             </p>
-          </CardContent>
+          </div>
         </Card>
       )}
           </div>

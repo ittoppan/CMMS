@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert } from "@/components/ui/alert";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { FormErrorSummary } from "@/components/ui/form-error-summary";
 import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
 import {
@@ -119,7 +119,7 @@ export default function CalibrationCreatePage() {
       />
       <div className="space-y-6">
       <Card className="mx-auto w-full max-w-[640px]">
-        <CardContent className="space-y-5">
+        <div className="space-y-5">
           <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
           {error && <Alert variant="danger" aria-live="assertive">{error}</Alert>}
 
@@ -206,9 +206,9 @@ export default function CalibrationCreatePage() {
             value={certNo}
             onChange={(e) => setCertNo(e.target.value)}
           />
-        </CardContent>
+        </div>
 
-        <CardFooter className="justify-end gap-2">
+        <div className="justify-end gap-2">
           <Button variant="secondary" onClick={() => router.push("/calibration")}>
             {t("action.cancel")}
           </Button>
@@ -216,7 +216,7 @@ export default function CalibrationCreatePage() {
             <Plus className="w-4 h-4" />
             {loading ? t("common.saving") : t("action.save_data")}
           </Button>
-        </CardFooter>
+        </div>
       </Card>
       </div>
     </>

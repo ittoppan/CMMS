@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -336,14 +337,14 @@ export default function DocumentDetailPage() {
 
       {/* Master data */}
       <Card>
-        <CardHeader className="flex-row items-center justify-between">
+        <div className="border-b p-5 flex-row items-center justify-between">
           <div>
-            <CardTitle>ข้อมูลหลักของเอกสาร</CardTitle>
-            <CardDescription>เอกสารหนึ่งฉบับมี revision ที่มีผลบังคับใช้ได้เพียง 1 รายการเสมอ</CardDescription>
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลหลักของเอกสาร</h2>
+            <p className="text-[var(--cmms-text-secondary)]">เอกสารหนึ่งฉบับมี revision ที่มีผลบังคับใช้ได้เพียง 1 รายการเสมอ</p>
           </div>
           <FileText size={18} className="text-[var(--cmms-text-secondary)]" aria-hidden="true" />
-        </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <InfoCell label="ประเภท">{docTypeLabel(d.doc_type, types)}</InfoCell>
           <InfoCell label="เจ้าของเอกสาร">{d.owner_name ?? "—"}</InfoCell>
           <InfoCell label="แผนก">{d.department_name ?? "—"}</InfoCell>
@@ -358,32 +359,32 @@ export default function DocumentDetailPage() {
           <InfoCell label="ต้องรับทราบ">{d.requires_acknowledgement ? "ต้อง" : "ไม่บังคับ"}</InfoCell>
           <InfoCell label="ต้องอบรม">{d.requires_training ? "ต้อง" : "ไม่บังคับ"}</InfoCell>
           {d.description && <div className="sm:col-span-2 lg:col-span-4"><InfoCell label="รายละเอียด">{d.description}</InfoCell></div>}
-        </CardContent>
+        </div>
       </Card>
 
       {/* QR + ack progress */}
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2"><QrCode size={16} aria-hidden="true" /> จุดระบุ QR (CMMS-D)</CardTitle>
-            <CardDescription>ติดฉลากนี้ที่ต้นฉบับกระดาษ ผู้ใช้สแกนแล้วจะเห็นฉบับที่มีผลบังคับใช้เสมอ</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><QrCode size={16} aria-hidden="true" /> จุดระบุ QR (CMMS-D)</h2>
+            <p className="text-[var(--cmms-text-secondary)]">ติดฉลากนี้ที่ต้นฉบับกระดาษ ผู้ใช้สแกนแล้วจะเห็นฉบับที่มีผลบังคับใช้เสมอ</p>
+          </div>
+          <div className="space-y-2">
             <p className="font-mono text-sm">{d.qr_payload ?? d.qr_token ?? "—"}</p>
             <p className="text-xs text-muted-foreground">
               การสแกนไม่ถือเป็นการรับทราบ — ต้องรับทราบในระบบโดยยึด revision ที่อ่านจริง
             </p>
-          </CardContent>
+          </div>
         </Card>
         <Card>
-          <CardHeader className="flex-row items-center justify-between">
+          <div className="border-b p-5 flex-row items-center justify-between">
             <div>
-              <CardTitle>ความคืบหน้าการรับทราบ</CardTitle>
-              <CardDescription>ผูกกับ revision ที่มีผลบังคับใช้</CardDescription>
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความคืบหน้าการรับทราบ</h2>
+              <p className="text-[var(--cmms-text-secondary)]">ผูกกับ revision ที่มีผลบังคับใช้</p>
             </div>
             <CheckCheck size={16} className="text-[var(--cmms-text-secondary)]" aria-hidden="true" />
-          </CardHeader>
-          <CardContent className="space-y-3">
+          </div>
+          <div className="space-y-3">
             {prog?.total ? (
               <>
                 <div className="space-y-2">
@@ -442,7 +443,7 @@ export default function DocumentDetailPage() {
                 </div>
               </div>
             ) : null}
-          </CardContent>
+          </div>
         </Card>
       </div>
 
@@ -492,7 +493,7 @@ export default function DocumentDetailPage() {
                 const myStep = approvals.find((a) => a.decision === "pending");
                 return (
                   <Card key={rev.id} className={cn(rev.id === d.current_effective_revision_id && "border-[var(--cmms-success)]")}>
-                    <CardContent className="space-y-3 pt-6">
+                    <div className="space-y-3 pt-6">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="text-base font-semibold">rev {rev.revision_no}</span>
@@ -575,7 +576,7 @@ export default function DocumentDetailPage() {
                           <ShieldAlert size={12} aria-hidden="true" /> ยังมีผลกระทบที่ไม่ปิด {openImps} รายการ
                         </p>
                       )}
-                    </CardContent>
+                    </div>
                   </Card>
                 );
               })
@@ -593,7 +594,7 @@ export default function DocumentDetailPage() {
                 const days = daysUntilDoc(i.due_date);
                 return (
                   <Card key={i.id}>
-                    <CardContent className="space-y-2 pt-6">
+                    <div className="space-y-2 pt-6">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-medium">{impactAreaLabel(i.impact_area, impactAreas)}</span>
@@ -615,7 +616,7 @@ export default function DocumentDetailPage() {
                           <Button size="sm" disabled={!!busy} onClick={() => updateImpact(i, { status: "completed" })}><CheckCheck size={14} aria-hidden="true" /> ปิดรายการ</Button>
                         </div>
                       )}
-                    </CardContent>
+                    </div>
                   </Card>
                 );
               })
@@ -628,16 +629,16 @@ export default function DocumentDetailPage() {
 
         {tab === "acks" && (
           <Card role="tabpanel" id="doc-panel-acks" aria-labelledby="doc-tab-acks">
-            <CardHeader>
-              <CardTitle>ผู้รับทราบ</CardTitle>
-              <CardDescription>การรับทราบผูกกับ revision ที่อ่านจริง — ป้องกันการรับทราบผิดฉบับจาก offline replay</CardDescription>
-            </CardHeader>
-            <CardContent className="p-0">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผู้รับทราบ</h2>
+              <p className="text-[var(--cmms-text-secondary)]">การรับทราบผูกกับ revision ที่อ่านจริง — ป้องกันการรับทราบผิดฉบับจาก offline replay</p>
+            </div>
+            <div className="p-0">
               {acks.length === 0 ? (
                 <p className="p-4 text-sm text-muted-foreground">ยังไม่มีการมอบหมายผู้รับทราบ</p>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <Table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
                         <th scope="col" className="px-4 py-2.5">ผู้รับทราบ</th>
@@ -669,25 +670,25 @@ export default function DocumentDetailPage() {
                         );
                       })}
                     </tbody>
-                  </table>
+                  </Table>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
         )}
 
         {tab === "links" && (
           <Card role="tabpanel" id="doc-panel-links" aria-labelledby="doc-tab-links">
-            <CardHeader>
-              <CardTitle>ความเชื่อมโยง</CardTitle>
-              <CardDescription>เชื่อมโยงเพื่อการสืบค้นย้อนกลับ (traceability) เท่านั้น — ไม่แก้ข้อมูลเจ้าของระบบอัตโนมัติ</CardDescription>
-            </CardHeader>
-            <CardContent className="p-0">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความเชื่อมโยง</h2>
+              <p className="text-[var(--cmms-text-secondary)]">เชื่อมโยงเพื่อการสืบค้นย้อนกลับ (traceability) เท่านั้น — ไม่แก้ข้อมูลเจ้าของระบบอัตโนมัติ</p>
+            </div>
+            <div className="p-0">
               {d.links.length === 0 ? (
                 <p className="p-4 text-sm text-muted-foreground">ยังไม่มีความเชื่อมโยง</p>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <Table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
                         <th scope="col" className="px-4 py-2.5">ประเภท</th>
@@ -706,28 +707,28 @@ export default function DocumentDetailPage() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </Table>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
         )}
 
         {tab === "training" && (
           <Card role="tabpanel" id="doc-panel-training" aria-labelledby="doc-tab-training">
-            <CardHeader>
-              <CardTitle>หลักสูตรที่ผูกกับเอกสารนี้</CardTitle>
-              <CardDescription>
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">หลักสูตรที่ผูกกับเอกสารนี้</h2>
+              <p className="text-[var(--cmms-text-secondary)]">
                 กำหนดเกณฑ์ผ่าน {cfg?.config?.training_pass_score ?? 80} คะแนน ·
                 ผลการอบรมมีอายุ {cfg?.config?.training_validity ?? 365} วัน
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="p-0">
+              </p>
+            </div>
+            <div className="p-0">
               {d.training.length === 0 ? (
                 <p className="p-4 text-sm text-muted-foreground">ยังไม่มีหลักสูตรอบรมสำหรับเอกสารนี้</p>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <Table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
                         <th scope="col" className="px-4 py-2.5">หลักสูตร</th>
@@ -751,17 +752,17 @@ export default function DocumentDetailPage() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </Table>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
         )}
 
         {tab === "activity" && (
           <Card role="tabpanel" id="doc-panel-activity" aria-labelledby="doc-tab-activity">
-            <CardHeader><CardTitle>ประวัติการใช้งาน (audit trail)</CardTitle></CardHeader>
-            <CardContent className="space-y-2">
+            <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติการใช้งาน (audit trail)</h2></div>
+            <div className="space-y-2">
               {(d.activity ?? []).length === 0 ? (
                 <p className="text-sm text-muted-foreground">ยังไม่มีกิจกรรม</p>
               ) : (
@@ -773,7 +774,7 @@ export default function DocumentDetailPage() {
                   </div>
                 ))
               )}
-            </CardContent>
+            </div>
           </Card>
         )}
       </div>
@@ -993,11 +994,11 @@ export default function DocumentDetailPage() {
       {/* เปลี่ยนสถานะเอกสาร (archive/obsolete) */}
       {can?.revise && !["archived", "obsolete"].includes(d.status) && (
         <Card>
-          <CardHeader>
-            <CardTitle>สถานะระดับเอกสาร</CardTitle>
-            <CardDescription>การเลิกใช้งานเอกสารต้องไม่มี revision ที่ยังใช้งานอยู่</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap items-end gap-2">
+          <div className="border-b p-5">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สถานะระดับเอกสาร</h2>
+            <p className="text-[var(--cmms-text-secondary)]">การเลิกใช้งานเอกสารต้องไม่มี revision ที่ยังใช้งานอยู่</p>
+          </div>
+          <div className="flex flex-wrap items-end gap-2">
             <Select onValueChange={(v) => { if (v === "obsolete") { const r = window.prompt("เหตุผลที่เลิกใช้งานเอกสาร"); if (r) setDocStatus(v, r); } else setDocStatus(v, ""); }}>
               <SelectTrigger className="w-64"><SelectValue placeholder="เลือกสถานะ" /></SelectTrigger>
               <SelectContent>
@@ -1007,7 +1008,7 @@ export default function DocumentDetailPage() {
               </SelectContent>
             </Select>
             <Button variant="outline" disabled={!!busy} onClick={load}><Download size={15} aria-hidden="true" /> รีโหลดสถานะ</Button>
-          </CardContent>
+          </div>
         </Card>
       )}
     </div>

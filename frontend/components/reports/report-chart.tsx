@@ -15,7 +15,7 @@ import {
   YAxis,
 } from "recharts";
 
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { RPT_TONE_COLOR, truncateLabel, type ReportChart, type ChartSeries } from "./report-lib";
 
 /** ตัวกรองสำหรับ Tooltip/recharts — แสดงตัวเลขเป็น locale th-TH */
@@ -41,18 +41,18 @@ export function ReportChart({ chart }: { chart: ReportChart }) {
   if (data.length === 0) {
     return (
       <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm">{chart.title}</CardTitle>
-          {chart.desc && <CardDescription className="text-xs">{chart.desc}</CardDescription>}
-        </CardHeader>
-        <CardContent>
+        <div className="border-b p-5 pb-2">
+          <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{chart.title}</h2>
+          {chart.desc && <p className="text-xs text-[var(--cmms-text-secondary)]">{chart.desc}</p>}
+        </div>
+        <div>
           <div
             className="flex h-40 flex-col items-center justify-center rounded-xl border border-dashed text-center text-sm"
             style={{ borderColor: "var(--cmms-border)", color: "var(--cmms-text-secondary)" }}
           >
             ยังไม่มีข้อมูลในช่วงที่เลือก
           </div>
-        </CardContent>
+        </div>
       </Card>
     );
   }
@@ -83,11 +83,11 @@ export function ReportChart({ chart }: { chart: ReportChart }) {
   if (chart.kind === "line") {
     return (
       <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm">{chart.title}</CardTitle>
-          {chart.desc && <CardDescription className="text-xs">{chart.desc}</CardDescription>}
-        </CardHeader>
-        <CardContent>
+        <div className="border-b p-5 pb-2">
+          <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{chart.title}</h2>
+          {chart.desc && <p className="text-xs text-[var(--cmms-text-secondary)]">{chart.desc}</p>}
+        </div>
+        <div>
           <ResponsiveContainer width="100%" height={260}>
             <LineChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
               {cartesianGrid}
@@ -108,7 +108,7 @@ export function ReportChart({ chart }: { chart: ReportChart }) {
               ))}
             </LineChart>
           </ResponsiveContainer>
-        </CardContent>
+        </div>
       </Card>
     );
   }
@@ -117,11 +117,11 @@ export function ReportChart({ chart }: { chart: ReportChart }) {
   if (chart.kind === "composed") {
     return (
       <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm">{chart.title}</CardTitle>
-          {chart.desc && <CardDescription className="text-xs">{chart.desc}</CardDescription>}
-        </CardHeader>
-        <CardContent>
+        <div className="border-b p-5 pb-2">
+          <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{chart.title}</h2>
+          {chart.desc && <p className="text-xs text-[var(--cmms-text-secondary)]">{chart.desc}</p>}
+        </div>
+        <div>
           <ResponsiveContainer width="100%" height={260}>
             <ComposedChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
               {cartesianGrid}
@@ -156,7 +156,7 @@ export function ReportChart({ chart }: { chart: ReportChart }) {
               )}
             </ComposedChart>
           </ResponsiveContainer>
-        </CardContent>
+        </div>
       </Card>
     );
   }
@@ -166,11 +166,11 @@ export function ReportChart({ chart }: { chart: ReportChart }) {
   const single = chart.keys.length <= 1;
   return (
     <Card>
-      <CardHeader className="pb-2">
-        <CardTitle className="text-sm">{chart.title}</CardTitle>
-        {chart.desc && <CardDescription className="text-xs">{chart.desc}</CardDescription>}
-      </CardHeader>
-      <CardContent>
+      <div className="border-b p-5 pb-2">
+        <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{chart.title}</h2>
+        {chart.desc && <p className="text-xs text-[var(--cmms-text-secondary)]">{chart.desc}</p>}
+      </div>
+      <div>
         <ResponsiveContainer width="100%" height={260}>
           <BarChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
             {cartesianGrid}
@@ -191,7 +191,7 @@ export function ReportChart({ chart }: { chart: ReportChart }) {
             ))}
           </BarChart>
         </ResponsiveContainer>
-      </CardContent>
+      </div>
     </Card>
   );
 }

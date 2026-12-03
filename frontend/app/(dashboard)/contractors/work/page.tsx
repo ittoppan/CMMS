@@ -4,7 +4,7 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -275,8 +275,8 @@ export default function ContractorWorkPage() {
       {/* Assign form */}
       {showAssign && (
         <Card>
-          <CardHeader><CardTitle>มอบหมายงานภายนอกใหม่</CardTitle><CardDescription>งานใหม่เริ่มต้นที่สถานะ requested — บังคับผู้รับเหมาต้องไม่ถูกบล็อก</CardDescription></CardHeader>
-          <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">มอบหมายงานภายนอกใหม่</h2><p className="text-[var(--cmms-text-secondary)]">งานใหม่เริ่มต้นที่สถานะ requested — บังคับผู้รับเหมาต้องไม่ถูกบล็อก</p></div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <span className="block">
               <span className="mb-1 block text-xs font-medium text-muted-foreground">ผู้รับเหมา *</span>
               <Select value={aContractor} onValueChange={setAContractor}>
@@ -375,7 +375,7 @@ export default function ContractorWorkPage() {
                 <Plus size={15} aria-hidden="true" /> {busy === "assign" ? "กำลังสร้าง…" : "สร้างงานภายนอก"}
               </Button>
             </div>
-          </CardContent>
+          </div>
         </Card>
       )}
 
@@ -411,7 +411,7 @@ export default function ContractorWorkPage() {
         {loading ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-56 rounded-2xl" />)}</div>
         ) : items.length === 0 ? (
-          <Card><CardContent className="p-6"><EmptyState title="ไม่พบงานภายนอก" description={search || status ? "ลองปรับเงื่อนไขการกรอง" : "สร้างงานภายนอกแรกเพื่อเริ่มต้น"} icon={<HardHat size={40} />} action={<Button variant="primary" onClick={() => setShowAssign(true)}><Plus size={15} aria-hidden="true" /> มอบหมายงาน</Button>} /></CardContent></Card>
+          <Card><div className="p-6"><EmptyState title="ไม่พบงานภายนอก" description={search || status ? "ลองปรับเงื่อนไขการกรอง" : "สร้างงานภายนอกแรกเพื่อเริ่มต้น"} icon={<HardHat size={40} />} action={<Button variant="primary" onClick={() => setShowAssign(true)}><Plus size={15} aria-hidden="true" /> มอบหมายงาน</Button>} /></div></Card>
         ) : (
           <div className="space-y-6">
             {ACTIVE_STATUSES.map((st) => {
@@ -430,7 +430,7 @@ export default function ContractorWorkPage() {
                       const aLabel = a.assignment_no || `AST${a.id}`;
                       return (
                         <Card key={a.id} className={cn("flex flex-col", a.status === "rework" && "ring-1 ring-[var(--cmms-danger)]")}>
-                          <CardContent className="flex flex-1 flex-col gap-3 p-4">
+                          <div className="flex flex-1 flex-col gap-3 p-4">
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0">
                                 <Link href={`/contractors/${a.contractor_id}`} className="block truncate text-sm font-semibold text-[var(--cmms-primary)] hover:underline">
@@ -492,7 +492,7 @@ export default function ContractorWorkPage() {
                                 </div>
                               )}
                             </div>
-                          </CardContent>
+                          </div>
                         </Card>
                       );
                     })}
@@ -501,7 +501,7 @@ export default function ContractorWorkPage() {
               );
             })}
             {ACTIVE_STATUSES.every((st) => !(grouped[st] || []).length) && (
-              <Card><CardContent className="p-6"><EmptyState title="ไม่มีงานในสถานะดำเนินการ" description="งานที่ปิด/ยกเลิกจะไม่แสดงในบอร์ดนี้" icon={<TriangleAlert size={40} />} /></CardContent></Card>
+              <Card><div className="p-6"><EmptyState title="ไม่มีงานในสถานะดำเนินการ" description="งานที่ปิด/ยกเลิกจะไม่แสดงในบอร์ดนี้" icon={<TriangleAlert size={40} />} /></div></Card>
             )}
           </div>
         )}

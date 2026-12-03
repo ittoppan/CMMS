@@ -7,7 +7,7 @@ import { apiJson, useApiQuery } from "@/lib/api";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { Grid, PageHeader } from "@/components/layout";
 import AndonLamp, { type AndonStatus } from "@/components/AndonLamp";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -261,16 +261,16 @@ export default function InstrumentDetailPage() {
           </Grid>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <CalendarPlus className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 แผนสอบเทียบ
                 <Button variant="secondary" size="sm" className="ml-auto" onClick={() => router.push(`/calibration/plans?asset_id=${assetId}`)}>
                   <Plus className="w-4 h-4" /> เพิ่ม/แก้ไขแผน
                 </Button>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2">
+              </h2>
+            </div>
+            <div className="space-y-2">
               <div className="flex items-end gap-2">
                 <p className="text-sm text-muted-foreground">กำหนดรอบถัดไป (ไม่บังคับระบุ):</p>
                 <Input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className="w-[180px]" />
@@ -286,17 +286,17 @@ export default function InstrumentDetailPage() {
                 emptyTitle="ยังไม่มีแผน"
                 emptyDescription="สร้างแผนสอบเทียบสำหรับเครื่องมือนี้"
               />
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <FlaskConical className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 ประวัติรอบสอบเทียบ
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
+              </h2>
+            </div>
+            <div>
               <SimpleDataTable<Run>
                 columns={runCols}
                 data={runs ?? []}
@@ -308,20 +308,20 @@ export default function InstrumentDetailPage() {
                 emptyTitle="ยังไม่มีรอบสอบเทียบ"
                 emptyDescription="สร้างรอบสอบเทียบจากแผนด้านบน"
               />
-            </CardContent>
+            </div>
           </Card>
 
           {instrument.plan && (
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
+              <div className="border-b p-5">
+                <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                   <TriangleAlert className="h-5 w-5 text-[var(--cmms-warning-dark)]" strokeWidth={1.75} aria-hidden="true" />
                   แผนที่ใช้งานอยู่
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">
+                </h2>
+              </div>
+              <div className="text-sm text-muted-foreground">
                 รหัส {instrument.plan.plan_code} · มาตรฐาน {instrument.plan.standard_name || instrument.plan.standard_code || "-"} · ครั้งล่าสุด {instrument.plan.last_calibration_date || "-"} · ถัดไป {instrument.plan.next_calibration_date || "-"}
-              </CardContent>
+              </div>
             </Card>
           )}
         </>

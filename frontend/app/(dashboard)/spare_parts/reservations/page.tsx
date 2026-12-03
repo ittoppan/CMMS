@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { usePageHero, t } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -111,26 +111,26 @@ export default function ReservationsPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
-          <CardHeader><CardTitle className="text-sm uppercase text-muted-foreground">รายการอะไหล่ทั้งหมด</CardTitle></CardHeader>
-          <CardContent className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-primary">{rows.length}</div></CardContent>
+          <div className="border-b p-5"><h2 className="text-sm uppercase text-muted-foreground font-semibold">รายการอะไหล่ทั้งหมด</h2></div>
+          <div className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-primary">{rows.length}</div></div>
         </Card>
         <Card>
-          <CardHeader><CardTitle className="text-sm uppercase text-muted-foreground">สินค้าที่มีการจอง</CardTitle></CardHeader>
-          <CardContent className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-amber-600">{withReserved.length}</div></CardContent>
+          <div className="border-b p-5"><h2 className="text-sm uppercase text-muted-foreground font-semibold">สินค้าที่มีการจอง</h2></div>
+          <div className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-amber-600">{withReserved.length}</div></div>
         </Card>
         <Card>
-          <CardHeader><CardTitle className="text-sm uppercase text-muted-foreground">ปริมาณจองรวม</CardTitle></CardHeader>
-          <CardContent className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-amber-600">{fmtQty(totalReserved)}</div></CardContent>
+          <div className="border-b p-5"><h2 className="text-sm uppercase text-muted-foreground font-semibold">ปริมาณจองรวม</h2></div>
+          <div className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-amber-600">{fmtQty(totalReserved)}</div></div>
         </Card>
       </div>
 
       <Card>
-        <CardHeader><CardTitle className="text-base">ตารางการจองอะไหล่ (เรียงตามจำนวนจอง)</CardTitle></CardHeader>
-        <CardContent>
+        <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ตารางการจองอะไหล่ (เรียงตามจำนวนจอง)</h2></div>
+        <div>
           {loading ? <p className="text-sm text-muted-foreground">กำลังโหลด…</p> : (
             <SimpleDataTable columns={columns} data={rows} />
           )}
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

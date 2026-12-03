@@ -22,7 +22,7 @@ import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -200,14 +200,14 @@ function OverviewInner() {
           >
             {dash.failure_modes && dash.failure_modes.length > 0 ? (
               <Card>
-                <CardContent className="pt-4">
+                <div className="pt-4">
                   <SimpleDataTable
                     columns={modeColumns}
                     data={dash.failure_modes}
                     idKey="key"
                     pageSize={6}
                   />
-                </CardContent>
+                </div>
               </Card>
             ) : (
               <RelEmpty
@@ -228,13 +228,13 @@ function OverviewInner() {
           </div>
 
           <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm">สภาพเครื่องจักร &amp; เวลาประมวลผล</CardTitle>
-              <CardDescription className="text-xs">
+            <div className="border-b p-5 pb-2">
+              <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">สภาพเครื่องจักร &amp; เวลาประมวลผล</h2>
+              <p className="text-xs text-[var(--cmms-text-secondary)]">
                 สถานะรวมจาก condition snapshot ล่าสุดของแต่ละเครื่อง (ไม่ใช่ค่าความเสียหาย)
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <Stat label="เครื่องที่มี snapshot" value={`${dash.condition?.with_snapshot ?? 0}`} />
               <Stat label="เครื่องที่ไม่มี snapshot" value={`${dash.condition?.without_snapshot ?? 0}`} />
               <Stat label="แจ้งเหตุที่ยัง active" value={`${dash.condition?.active_alarms ?? 0}`} />
@@ -242,7 +242,7 @@ function OverviewInner() {
                 label="เวลาคำนวณ"
                 value={dash.calc_ms === undefined ? "—" : `${dash.calc_ms} ms`}
               />
-            </CardContent>
+            </div>
           </Card>
 
           <RelSection title="หน้าย่อยของโมดูล" description="ทุกหน้าใช้ตัวกรองชุดเดียวกับหน้านี้">

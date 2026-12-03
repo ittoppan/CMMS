@@ -7,7 +7,7 @@ import { useMemo } from "react";
 import QRCode from "qrcode";
 import { qrDarkColor } from "@/lib/qr-color";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Spinner } from "@/components/ui/spinner";
 
 type Asset = {
@@ -166,31 +166,31 @@ export default function QrSheetPage() {
 
       {error && (
         <Card className="w-full qr-sheet-note" style={{ background: "var(--cmms-danger-light)", borderLeftColor: "var(--cmms-danger)", marginBottom: 16 }}>
-          <CardContent className="p-4">
+          <div className="p-4">
             <p className="text-red-700">{error}</p>
-          </CardContent>
+          </div>
         </Card>
       )}
 
       {liffId === "" && machines.length > 0 && (
         <Card className="w-full qr-sheet-note" style={{ background: "var(--cmms-warning-light)", borderLeftColor: "var(--cmms-warning)", marginBottom: 16 }}>
-          <CardContent className="p-4">
+          <div className="p-4">
             <p className="text-sm">
               <b>ยังไม่ได้ตั้ง LIFF ID</b> — QR จะถูกพิมพ์เป็นเพย์โหลดภายใน (CMMS-A-…) ซึ่งกล้องมือถือเปิดไม่ได้
               ให้ตั้งค่า <b>LIFF App ID</b> ในการตั้งค่า LINE ก่อนพิมพ์ แล้วโหลดหน้านี้ใหม่
             </p>
-          </CardContent>
+          </div>
         </Card>
       )}
 
       <Card className="w-full qr-sheet-note" style={{ background: "var(--cmms-bg-muted)", marginBottom: 16 }}>
-        <CardContent className="p-4">
+        <div className="p-4">
           <p className="text-sm text-[var(--cmms-text-secondary)]">
             <b>วิธีติดตั้ง:</b> ปริ้นหน้านี้เป็นกระดาษ A4 แล้วตัดเป็นสติกเกอร์แปะที่ตัวเครื่อง (หรือข้างกล่องสายไฟ)
             — QR เป็นลิงก์ LIFF ของ LINE OA: พนักงานสแกนด้วยกล้องมือถือหรือกล้องใน LINE
             จะเปิดหน้า <b>แจ้งซ่อม · PM · ประวัติ</b> ของเครื่องนั้นทันที
           </p>
-        </CardContent>
+        </div>
       </Card>
 
       <div className="no-print" style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", marginBottom: 12 }}>
@@ -227,7 +227,7 @@ export default function QrSheetPage() {
         )}
         {filtered.map((m) => (
           <Card key={m.code} className="qr-sheet-card">
-            <CardContent className="flex flex-col items-center gap-2 p-3">
+            <div className="flex flex-col items-center gap-2 p-3">
               {qrMap[m.code] ? (
                 <img src={qrMap[m.code]} alt={`QR ${m.code}`} width={170} height={170} />
               ) : (
@@ -238,7 +238,7 @@ export default function QrSheetPage() {
               <p className="font-bold text-[var(--cmms-primary)] text-sm">{m.code}</p>
               <p className="text-sm text-[var(--cmms-text-secondary)]">{m.name}</p>
               <p className="text-xs text-[var(--cmms-text-secondary)] tip">สแกน → เปิด LINE แจ้งซ่อม</p>
-            </CardContent>
+            </div>
           </Card>
         ))}
       </div>

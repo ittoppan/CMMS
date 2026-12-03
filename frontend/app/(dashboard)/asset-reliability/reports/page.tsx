@@ -8,7 +8,7 @@ import { useState } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useApiQuery } from "@/lib/api";
 import { Grid, PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -129,32 +129,32 @@ export default function ReportsPage() {
       <Grid columns={{ minWidth: 240, max: 4 }} gap={3}>
         {REPORTS.map((r) => (
           <Card key={r.key} className={report === r.key ? "border-[var(--cmms-border-focus)] ring-1 ring-[var(--cmms-border-focus)]" : ""}>
-            <CardHeader className="p-4">
-              <CardTitle className="flex items-center gap-2 text-sm">
+            <div className="border-b p-5 p-4">
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--cmms-text-primary)]">
                 <BarChart3 className="h-4 w-4 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 {r.label}
-              </CardTitle>
-              <CardDescription className="text-xs">{r.desc}</CardDescription>
-            </CardHeader>
-            <CardContent className="p-4 pt-0">
+              </h2>
+              <p className="text-xs text-[var(--cmms-text-secondary)]">{r.desc}</p>
+            </div>
+            <div className="p-4 pt-0">
               <Button variant={report === r.key ? "primary" : "secondary"} size="sm" onClick={() => selectReport(r.key)}>
                 {report === r.key ? "กำลังแสดง" : "แสดงรายงาน"}
               </Button>
-            </CardContent>
+            </div>
           </Card>
         ))}
       </Grid>
 
       <Card>
-        <CardHeader className="flex-row items-center justify-between">
+        <div className="border-b p-5 flex-row items-center justify-between">
           <div>
-            <CardTitle className="flex items-center gap-2 text-base">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Gauge className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               <span>{REPORTS.find((r) => r.key === report)?.label}</span>
-            </CardTitle>
-            <CardDescription>
+            </h2>
+            <p className="text-[var(--cmms-text-secondary)]">
               ข้อมูลจริงจากระบบ · เปิดดูในหน้าแยกย่อยได้จากเมนู Reliability
-            </CardDescription>
+            </p>
           </div>
           <div className="w-[240px]">
             <Select value={report} onValueChange={(v) => selectReport(v as ReportKey)}>
@@ -166,8 +166,8 @@ export default function ReportsPage() {
               </SelectContent>
             </Select>
           </div>
-        </CardHeader>
-        <CardContent>
+        </div>
+        <div>
           {isLoading && <Spinner label="กำลังโหลดรายงาน…" />}
           {error && <Alert variant="danger" title="เกิดข้อผิดพลาด" description={error.message} />}
           {!isLoading && !error && data && (
@@ -185,7 +185,7 @@ export default function ReportsPage() {
               <EmptyState title="ไม่มีข้อมูล" description="ยังไม่มีข้อมูลสำหรับรายงานนี้" />
             )
           )}
-        </CardContent>
+        </div>
       </Card>
           </div>
     </>

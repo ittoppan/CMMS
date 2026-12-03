@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
@@ -404,13 +404,13 @@ export default function OnboardingPage() {
         </div>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Rocket className="w-5 h-5 text-[var(--cmms-primary-hover)]" aria-hidden="true" />
               Readiness Check ก่อน Go Live
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
+            </h2>
+          </div>
+          <div className="space-y-3">
             {steps.map((s) => {
               const ok = (s.count ?? 0) >= s.minCount;
               return (
@@ -431,7 +431,7 @@ export default function OnboardingPage() {
               {!allDone && <p className="text-sm text-muted-foreground">กรุณาทำให้ทุกขั้นตอน "ผ่าน" ก่อน Go Live</p>}
               {goLiveDone && <p className="text-sm text-emerald-600 font-medium">ระบบพร้อมใช้งาน — ไปที่ Dashboard เพื่อเริ่มงาน</p>}
             </div>
-          </CardContent>
+          </div>
         </Card>
       </div>
     </>

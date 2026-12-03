@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Grid, PageHeader } from "@/components/layout";
 import { ChevronLeft, ChevronRight, CalendarDays, Clock, BadgeCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StageBadge, stageDotClass } from "@/components/calibration/StageBadge";
 

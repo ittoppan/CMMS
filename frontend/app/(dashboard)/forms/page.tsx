@@ -3,13 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { Grid, PageHeader } from "@/components/layout";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { swalConfirm } from "@/lib/swal";
 import { Input } from "@/components/ui/input";
@@ -241,12 +235,12 @@ export default function FormsPage() {
       <div className="space-y-6">
       {/* ═══ แบบฟอร์มดิจิทัล (formBuilder) ═══ */}
       <Card>
-        <CardHeader className="flex-row items-start justify-between gap-3 space-y-0">
+        <div className="border-b p-5 flex-row items-start justify-between gap-3 space-y-0">
           <div className="space-y-1">
-            <CardTitle>แบบฟอร์มดิจิทัล (ออกแบบ + กรอก + PDF)</CardTitle>
-            <CardDescription>
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">แบบฟอร์มดิจิทัล (ออกแบบ + กรอก + PDF)</h2>
+            <p className="text-[var(--cmms-text-secondary)]">
               สร้างแบบฟอร์มด้วยลาก-วาง ผูกข้อมูลจากฐานข้อมูล แล้วพิมพ์เป็น PDF — ตรง &quot;ออกแบบแบบฟอร์ม&quot;
-            </CardDescription>
+            </p>
           </div>
           {canDesign && (
             <a href="/forms/designer" className={buttonVariants({ size: "sm", className: "min-h-10" })}>
@@ -254,8 +248,8 @@ export default function FormsPage() {
               ออกแบบแบบฟอร์มใหม่
             </a>
           )}
-        </CardHeader>
-        <CardContent>
+        </div>
+        <div>
           {digitalsLoading ? (
             <div className="flex justify-center py-6">
               <Spinner />
@@ -303,14 +297,14 @@ export default function FormsPage() {
               ))}
             </Grid>
           )}
-        </CardContent>
+        </div>
       </Card>
 
       {error && <Alert variant="danger" title="เกิดข้อผิดพลาด" description={error} />}
 
       {/* Filter card */}
       <Card>
-        <CardContent className="flex flex-wrap items-center gap-2 py-4">
+        <div className="flex flex-wrap items-center gap-2 py-4">
           <div className="relative min-w-[220px] flex-1 sm:max-w-[420px]">
             <Search
               size={16}
@@ -339,25 +333,25 @@ export default function FormsPage() {
               ))}
             </SelectContent>
           </Select>
-        </CardContent>
+        </div>
       </Card>
 
       {/* ═══ แบบฟอร์มมาตรฐาน (ไฟล์) ═══ */}
       {loading ? (
         <Card>
-          <CardContent className="flex justify-center py-12">
+          <div className="flex justify-center py-12">
             <Spinner />
-          </CardContent>
+          </div>
         </Card>
       ) : filtered.length === 0 ? (
         <Card>
-          <CardContent className="p-6">
+          <div className="p-6">
             <EmptyState
               icon={<FileText className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />}
               title="ไม่พบแบบฟอร์มที่ค้นหา"
               description="ลองปรับคำค้นหาหรือประเภทไฟล์"
             />
-          </CardContent>
+          </div>
         </Card>
       ) : (
         <Grid columns={{ minWidth: 300, repeat: "fit" }} gap={4}>

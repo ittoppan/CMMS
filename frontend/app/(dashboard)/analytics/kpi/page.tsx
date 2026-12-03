@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -235,7 +235,7 @@ export default function KpiDashboardPage() {
       <div style={layoutStyle("kpi")}>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Card className="cmms-kpi-card blue">
-            <CardContent className="space-y-2">
+            <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[var(--cmms-text-secondary)]">งานซ่อมทั้งหมด</span>
                 <AndonLamp status="ok" size="sm" />
@@ -249,11 +249,11 @@ export default function KpiDashboardPage() {
                 </div>
               )}
               <p className="text-sm text-[var(--cmms-text-secondary)]">ปิดแล้ว {h?.closed_cnt ?? 0} · ค้าง {h?.open_cnt ?? 0}</p>
-            </CardContent>
+            </div>
           </Card>
 
           <Card className="cmms-kpi-card green">
-            <CardContent className="space-y-2">
+            <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[var(--cmms-text-secondary)]">ปิดงานใน SLA (≤120 นาที)</span>
                 <AndonLamp status="ok" size="sm" />
@@ -267,11 +267,11 @@ export default function KpiDashboardPage() {
                 </div>
               )}
               <p className="text-sm text-[var(--cmms-text-secondary)]">ตามเวลารับ-ปิดงาน 15/120 นาที</p>
-            </CardContent>
+            </div>
           </Card>
 
           <Card className="cmms-kpi-card amber">
-            <CardContent className="space-y-2">
+            <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[var(--cmms-text-secondary)]">ค่าใช้จ่ายซ่อมเดือนล่าสุด</span>
                 <AndonLamp status="warn" size="sm" />
@@ -282,11 +282,11 @@ export default function KpiDashboardPage() {
                 <div className="cmms-kpi-value">{fmtBaht(h?.cost_month)}</div>
               )}
               <p className="text-sm text-[var(--cmms-text-secondary)]">รวมช่วงเวลา: {fmtBaht(h?.cost_total)}</p>
-            </CardContent>
+            </div>
           </Card>
 
           <Card className="cmms-kpi-card cyan">
-            <CardContent className="space-y-2">
+            <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[var(--cmms-text-secondary)]">PM ทันกำหนด</span>
                 <AndonLamp status="idle" size="sm" />
@@ -302,7 +302,7 @@ export default function KpiDashboardPage() {
               <p className="text-sm text-[var(--cmms-text-secondary)]">
                 เสร็จ {data?.pm.total_completed ?? 0} · ทัน {data?.pm.on_time ?? 0} · เลท {data?.pm.late ?? 0} · ค้าง {data?.pm.overdue_pending ?? 0}
               </p>
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>
@@ -316,7 +316,7 @@ export default function KpiDashboardPage() {
       <div style={layoutStyle("charts")}>
         <div className="grid items-start gap-6 xl:grid-cols-2">
           <Card>
-            <CardContent className="space-y-4">
+            <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <Zap size={20} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />
                 <h3 className="font-bold">MTBF / MTTR (ล่าสุด)</h3>
@@ -349,12 +349,12 @@ export default function KpiDashboardPage() {
                   </ComposedChart>
                 </ResponsiveContainer>
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           {/* ═══ สถานะงาน ═══ */}
           <Card>
-            <CardContent className="space-y-4">
+            <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <ChartBar size={20} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />
                 <h3 className="font-bold">สถานะงานปัจจุบัน</h3>
@@ -382,7 +382,7 @@ export default function KpiDashboardPage() {
                   <span className="cmms-status-dot" />ค้างรวม {h?.open_cnt ?? 0} งาน
                 </span>
               </div>
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>
@@ -390,7 +390,7 @@ export default function KpiDashboardPage() {
       {/* ═══ ค่าใช้จ่ายรายเดือน ═══ */}
       <div style={layoutStyle("cost")}>
         <Card>
-          <CardContent className="space-y-4">
+          <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <Banknote size={20} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />
               <h3 className="font-bold">ค่าใช้จ่ายซ่อมรายเดือน</h3>
@@ -411,7 +411,7 @@ export default function KpiDashboardPage() {
                 </BarChart>
               </ResponsiveContainer>
             </div>
-          </CardContent>
+          </div>
         </Card>
       </div>
 
@@ -419,7 +419,7 @@ export default function KpiDashboardPage() {
       <div style={layoutStyle("sla_pm")}>
         <div className="grid items-start gap-6 xl:grid-cols-2">
           <Card>
-            <CardContent className="space-y-4">
+            <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Clock size={20} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />
                 <h3 className="font-bold">% งานปิดใน SLA รายเดือน</h3>
@@ -436,11 +436,11 @@ export default function KpiDashboardPage() {
                   </LineChart>
                 </ResponsiveContainer>
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardContent className="space-y-4">
+            <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <CalendarDays size={20} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />
                 <h3 className="font-bold">แผน PM</h3>
@@ -475,7 +475,7 @@ export default function KpiDashboardPage() {
                   ไปที่หน้า &ldquo;ภาระงานช่าง&rdquo; หรือ &ldquo;ปฏิทิน PM&rdquo; เพื่อดูรายละเอียดและดำเนินการ
                 </p>
               </div>
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>

@@ -32,7 +32,7 @@ import { UNBOUND_BODY, UNBOUND_TITLE } from "@/lib/liff-bind-copy";
 import SupportContactStrip from "@/components/SupportContactStrip";
 import { useSupportContact } from "@/lib/use-support-contact";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 
 type Item = {
   id: number;

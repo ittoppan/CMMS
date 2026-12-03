@@ -4,7 +4,7 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { usePageHero } from "@/lib/i18n";
 import { useState, useEffect, useCallback } from "react";
 import { VStack, HStack, PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 
@@ -154,7 +154,7 @@ export default function FeedbackPage() {
         {notice && <Alert variant="info" title="ผลลัพธ์">{notice}</Alert>}
 
         <Card>
-          <CardContent className="p-5">
+          <div className="p-5">
             <VStack gap={4}>
               <h3 className="m-0 text-base font-semibold">ส่งฟีดแบ็กใหม่</h3>
 
@@ -220,11 +220,11 @@ export default function FeedbackPage() {
                 </Button>
               </HStack>
             </VStack>
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardContent className="p-5">
+          <div className="p-5">
             <HStack hAlign="between" vAlign="center" gap={3}>
               <h3 className="m-0 text-base font-semibold">รายการฟีดแบ็ก ({scope === "all" ? "ทั้งหมด" : "ของฉัน"})</h3>
               <Button variant="secondary" size="sm" onClick={fetchList}>
@@ -277,7 +277,7 @@ export default function FeedbackPage() {
                 ))}
               </VStack>
             )}
-          </CardContent>
+          </div>
         </Card>
       </VStack>
           </div>

@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePageHero, t } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -99,15 +99,15 @@ export default function PlantMapPage() {
             const openCount = items.reduce((s, r) => s + Number(r.active_repairs || 0), 0);
             return (
               <Card key={zone}>
-                <CardHeader>
-                  <CardTitle className="flex items-center justify-between text-base">
+                <div className="border-b p-5">
+                  <h2 className="flex items-center justify-between text-base font-semibold text-[var(--cmms-text-primary)]">
                     <span className="flex items-center gap-2"><Factory className="w-4 h-4" aria-hidden="true" />โซน {zone}</span>
                     <Badge variant="neutral" className="font-mono">
                       {items.length} เครื่อง · {openCount} งานเปิด
                     </Badge>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
+                  </h2>
+                </div>
+                <div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
                     {items.map((r) => {
                       const statusKey = (() => {
@@ -153,7 +153,7 @@ export default function PlantMapPage() {
                       );
                     })}
                   </div>
-                </CardContent>
+                </div>
               </Card>
             );
           })}

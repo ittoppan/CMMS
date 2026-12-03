@@ -9,7 +9,7 @@ import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
@@ -253,14 +253,14 @@ function GrowthInner() {
       {growth && (
         <>
           <Card>
-            <CardHeader className="pb-2">
+            <div className="border-b p-5 pb-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle className="text-sm">{growth.count} รายการเชื่อมโยง</CardTitle>
+                <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{growth.count} รายการเชื่อมโยง</h2>
                 <RelLamp status={growth.status} showStatusCode />
               </div>
-              <CardDescription className="text-xs">{growth.note}</CardDescription>
-            </CardHeader>
-            <CardContent className="pt-4">
+              <p className="text-xs text-[var(--cmms-text-secondary)]">{growth.note}</p>
+            </div>
+            <div className="pt-4">
               {rows.length === 0 ? (
                 <RelEmpty
                   title="ยังไม่มีการเปลี่ยนแปลงที่ถูกเชื่อมโยงกับการวัดความเสียหาย"
@@ -273,7 +273,7 @@ function GrowthInner() {
               ) : (
                 <SimpleDataTable columns={columns} data={rows} idKey="link_id" pageSize={15} />
               )}
-            </CardContent>
+            </div>
           </Card>
 
           {growth.auto_claim && (

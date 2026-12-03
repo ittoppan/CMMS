@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Switch } from "@/components/ui/switch";
 import { Send, Smartphone, RefreshCw } from "lucide-react";
 import Link from "next/link";
@@ -159,7 +159,7 @@ export default function PushTemplateEditor() {
   }, [tpls]);
 
   if (loading) {
-    return <Card><CardContent className="flex items-center gap-3 p-6"><Spinner size={18} /> <span className="text-sm text-muted-foreground">โหลดรูปแบบข้อความ…</span></CardContent></Card>;
+    return <Card><div className="flex items-center gap-3 p-6"><Spinner size={18} /> <span className="text-sm text-muted-foreground">โหลดรูปแบบข้อความ…</span></div></Card>;
   }
   if (err) {
     return <Alert variant="danger" title="เกิดข้อผิดพลาด" description={err} />;
@@ -168,7 +168,7 @@ export default function PushTemplateEditor() {
   return (
     <VStack gap={5}>
       <Card>
-        <CardContent className="space-y-3 p-5">
+        <div className="space-y-3 p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <HStack gap={3} vAlign="center">
               <h2 className="text-base font-semibold">รูปแบบข้อความแจ้งเตือน</h2>
@@ -198,14 +198,14 @@ export default function PushTemplateEditor() {
           {dirty.length > 0 && (
             <span className="block text-sm text-warning">มี {dirty.length} รูปแบบที่แก้ไขยังไม่บันทึก</span>
           )}
-        </CardContent>
+        </div>
       </Card>
 
       {Object.entries(byModule).map(([mod, list]) => {
         const open = openModule === mod || dirty.some((d) => list.some((t) => t.id === d.id));
         return (
           <Card key={mod}>
-            <CardContent className="divide-y divide-border p-0">
+            <div className="divide-y divide-border p-0">
               <button
                 type="button"
                 className="flex w-full items-center justify-between gap-3 p-5 text-left"
@@ -225,7 +225,7 @@ export default function PushTemplateEditor() {
                   ))}
                 </VStack>
               )}
-            </CardContent>
+            </div>
           </Card>
         );
       })}

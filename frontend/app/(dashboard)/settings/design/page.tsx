@@ -5,7 +5,7 @@ import { usePageHero } from "@/lib/i18n";
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { VStack, HStack, PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import {
@@ -538,7 +538,7 @@ export default function PageDesignerPage() {
               />
             </VStack>
             <Card style={{ flex: "1 1 220px", maxWidth: 260 }}>
-              <CardContent className="p-4">
+              <div className="p-4">
                 <p className="cmms-eyebrow text-sm text-muted-foreground">
                   LIVE PREVIEW
                 </p>
@@ -567,7 +567,7 @@ export default function PageDesignerPage() {
                     </div>
                   </VStack>
                 </div>
-              </CardContent>
+              </div>
             </Card>
           </HStack>
         </>
@@ -732,7 +732,7 @@ export default function PageDesignerPage() {
               </VStack>
             </VStack>
             <Card style={{ flex: "1 1 320px" }}>
-              <CardContent className="p-6">
+              <div className="p-6">
                 <p className="cmms-eyebrow text-sm text-muted-foreground">
                   LIVE PREVIEW
                 </p>
@@ -751,7 +751,7 @@ export default function PageDesignerPage() {
                     </span>
                   </HStack>
                 </VStack>
-              </CardContent>
+              </div>
             </Card>
           </HStack>
         </>
@@ -765,7 +765,7 @@ export default function PageDesignerPage() {
             desc="ครบทุกหน้าในระบบ — เปิดสตูดิโอเพื่อปรับสี สไตล์ ข้อความ และจัดวาง Layout (ลาก-วาง) เฉพาะหน้านั้น"
           />
           <Card>
-            <CardContent className="space-y-3 p-4">
+            <div className="space-y-3 p-4">
               {Array.from(new Set(ALL_PAGES.map((p) => p.category))).map((cat) => (
                 <div key={cat} className="space-y-1">
                   <p className="cmms-eyebrow text-sm text-muted-foreground">
@@ -802,7 +802,7 @@ export default function PageDesignerPage() {
                   </div>
                 </div>
               ))}
-            </CardContent>
+            </div>
           </Card>
         </>
       )}
@@ -827,7 +827,7 @@ export default function PageDesignerPage() {
         related={[{"href":"/settings","label":"ตั้งค่าระบบ"}]}
       />
         <Card>
-          <CardContent className="space-y-3 p-2">
+          <div className="space-y-3 p-2">
             <HStack hAlign="between" vAlign="center" style={{ padding: "8px 12px 0" }}>
               <VStack gap={0}>
                 <p className="cmms-eyebrow text-sm text-muted-foreground">
@@ -845,7 +845,7 @@ export default function PageDesignerPage() {
             </HStack>
             <hr style={{ borderColor: "var(--cmms-border)" }} />
             {navList}
-          </CardContent>
+          </div>
         </Card>
             </div>
     </>
@@ -883,11 +883,11 @@ export default function PageDesignerPage() {
 
       {loading ? (
         <Card>
-          <CardContent className="p-6">
+          <div className="p-6">
             <p className="text-sm text-muted-foreground">
               กำลังโหลดค่าปัจจุบันจากฐานข้อมูล…
             </p>
-          </CardContent>
+          </div>
         </Card>
       ) : (
         <div className="grid items-start gap-6 lg:grid-cols-[300px_1fr]">

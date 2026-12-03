@@ -10,12 +10,7 @@ import { usePageHero } from "@/lib/i18n";
 import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Grid, PageHeader } from "@/components/layout";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { useCan } from "@/lib/useCan";
 import { Input } from "@/components/ui/input";
@@ -441,13 +436,13 @@ export default function SuppliersPage() {
 
       {/* Filter card */}
       <Card>
-        <CardHeader>
+        <div className="border-b p-5">
           <div className="flex flex-wrap items-center gap-2">
-            <CardTitle className="text-base">ตัวกรอง</CardTitle>
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ตัวกรอง</h2>
             {dirty && <Badge variant="neutral">แก้ไขแล้ว</Badge>}
           </div>
-        </CardHeader>
-        <CardContent className="space-y-3">
+        </div>
+        <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <Select
               value={activeViewId || "__none__"}
@@ -494,19 +489,19 @@ export default function SuppliersPage() {
               />
             </div>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Table card */}
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <Truck className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
             <span>รายชื่อผู้ผลิต</span>
             {!loading && <Badge variant="primary">{filtered.length} ราย</Badge>}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div>
           <SimpleDataTable<Supplier>
             exportFileName="suppliers"
             columns={columns}
@@ -518,7 +513,7 @@ export default function SuppliersPage() {
             emptyTitle="ไม่พบข้อมูล"
             emptyDescription="ลองเปลี่ยนคำค้นหา หรือเพิ่ม Supplier ใหม่"
           />
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

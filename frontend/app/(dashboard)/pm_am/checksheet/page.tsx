@@ -5,7 +5,7 @@ import { usePageHero } from "@/lib/i18n";
 
 import { useState, useEffect, useRef } from "react";
 import { useToast } from "@/components/ToastProvider";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -599,7 +599,7 @@ export default function PMChecksheetPage() {
         ]}
       />
       <Card>
-        <CardContent className="p-4">
+        <div className="p-4">
           <label htmlFor="pm-plan" className="text-sm font-medium text-[var(--cmms-text-primary)]">เลือกแผน PM ที่ต้องการทำเช็คชีท *</label>
           <div className="mt-1.5 w-full max-w-[560px]">
             <Select
@@ -621,7 +621,7 @@ export default function PMChecksheetPage() {
           {plans.length === 0 && (
             <p className="mt-2 text-sm text-[var(--cmms-text-secondary)]">ทำเช็คชีทได้ตั้งแต่วันครบกำหนดเป็นต้นไป (รวมแผนที่เลยกำหนดแล้ว) — แผนที่ยังไม่ถึงวันกำหนดจะยังไม่ขึ้นในรายการ และการบันทึกย้อนหลังต้องระบุหมายเหตุ</p>
           )}
-        </CardContent>
+        </div>
       </Card>
 
       {selectedPlan && (

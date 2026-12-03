@@ -6,7 +6,7 @@ import LiffLangToggle from "../../components/LiffLangToggle";
 import { QrScanner } from "../../components/field/QrScanner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Spinner } from "@/components/ui/spinner";
 import { useToast } from "@/components/ToastProvider";
 import { Wrench, ClipboardList, ScanLine, Boxes, AlertTriangle, ArrowRight, RefreshCw } from "lucide-react";
@@ -138,7 +138,7 @@ export default function ScanLandingPage() {
         }}
       >
         <Card style={{ width: "100%", maxWidth: 480, boxShadow: "0 24px 60px rgba(0,0,0,0.4)" }}>
-          <CardContent className="p-6">
+          <div className="p-6">
             <p className="cmms-eyebrow mb-3 text-center">FIELD SCAN · CMMS-TOPPAN</p>
             <h1 className="mb-3 text-center text-xl font-bold" style={{ color: "var(--cmms-text-primary)" }}>
               สแกน QR เครื่องจักร
@@ -252,13 +252,13 @@ export default function ScanLandingPage() {
                     {activeWos.map((w) => (
                       <Link key={w.id} href={`/field/work/${w.id}`} className="no-underline">
                         <Card className="w-full" style={{ border: "1px solid var(--cmms-border)" }}>
-                          <CardContent className="flex items-center justify-between gap-3 p-3">
+                          <div className="flex items-center justify-between gap-3 p-3">
                             <div className="min-w-0">
                               <p className="m-0 truncate font-semibold text-sm">{w.work_order_no}</p>
                               <p className="m-0 truncate text-sm text-[var(--cmms-text-secondary)]">{w.title}</p>
                             </div>
                             <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-                          </CardContent>
+                          </div>
                         </Card>
                       </Link>
                     ))}
@@ -288,7 +288,7 @@ export default function ScanLandingPage() {
                     <p className="font-bold text-[var(--cmms-warning)]">PM ที่ถึงกำหนด ({pmDue.length})</p>
                     {pmDue.map((p) => (
                       <Card key={p.id} className="w-full" style={{ border: "1px solid var(--cmms-warning)" }}>
-                        <CardContent className="flex items-center justify-between gap-3 p-3">
+                        <div className="flex items-center justify-between gap-3 p-3">
                           <div className="min-w-0">
                             <p className="m-0 truncate text-sm font-semibold">{p.title || `PM #${p.id}`}</p>
                             <p className="m-0 text-sm text-[var(--cmms-text-secondary)]">กำหนด {p.due_date || "-"}</p>
@@ -296,7 +296,7 @@ export default function ScanLandingPage() {
                           <Button size="sm" onClick={() => (window.location.href = `/pm_am/checksheet?plan_id=${p.id}&asset_code=${encodeURIComponent(asset.code)}`)}>
                             ทำเช็คชีท
                           </Button>
-                        </CardContent>
+                        </div>
                       </Card>
                     ))}
                   </div>
@@ -351,11 +351,11 @@ export default function ScanLandingPage() {
                 <h2 className="m-0 text-center">{spare.name}</h2>
                 <p className="m-0 text-[var(--cmms-text-secondary)]">{spare.code} · {spare.unit || "-"}</p>
                 <Card className="w-full" style={{ background: "var(--cmms-bg-muted)" }}>
-                  <CardContent className="p-3 text-center">
+                  <div className="p-3 text-center">
                     <p className="m-0 text-sm text-[var(--cmms-text-secondary)]">สต็อกที่ระบบรู้ล่าสุด (CMMS cache)</p>
                     <p className="m-0 text-2xl font-bold">{spare.last_known_stock ?? "-"}</p>
                     <p className="m-0 text-xs text-[var(--cmms-text-secondary)]">Sage 300 เป็นแหล่งข้อมูลจริง — ตัวเลขนี้ไม่ใช่การตัดสต็อก</p>
-                  </CardContent>
+                  </div>
                 </Card>
                 <Link href={`/spare_parts?q=${encodeURIComponent(spare.code)}`} className="text-sm">ดูรายละเอียดในคลัง</Link>
                 <button type="button" className="text-sm text-[var(--cmms-text-secondary)] underline" onClick={() => { setStatus("idle"); setResult(null); }}>
@@ -363,7 +363,7 @@ export default function ScanLandingPage() {
                 </button>
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
       </div>
     </main>

@@ -8,7 +8,7 @@ import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -203,13 +203,13 @@ function PmInner() {
       <RelFilterBar value={filters} onChange={setFilters} options={scopeOptions ?? null} showBasis={false} />
 
       <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm">หน้าต่างการเปรียบเทียบ</CardTitle>
-          <CardDescription className="text-xs">
+        <div className="border-b p-5 pb-2">
+          <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">หน้าต่างการเปรียบเทียบ</h2>
+          <p className="text-xs text-[var(--cmms-text-secondary)]">
             หน้าต่างก่อน–หลังต้องไม่ทับกัน ระบบจะประเมินทั้งสองหน้าต่างด้วยหน่วยเดียวกันตามที่เลือกไว้ด้านบน
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-3">
+          </p>
+        </div>
+        <div className="space-y-3">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <Input
               type="date"
@@ -246,7 +246,7 @@ function PmInner() {
           <p className="text-xs text-muted-foreground">
             ค่าที่เห็นคือการเปรียบเทียบเชิงสถิติในสองช่วงเวลา ไม่ใช่การสรุปว่า PM เป็นสาเหตุของผลลัพธ์
           </p>
-        </CardContent>
+        </div>
       </Card>
 
       {error && <RelError message={error.message} />}
@@ -255,14 +255,14 @@ function PmInner() {
       {pm && (
         <>
           <Card>
-            <CardHeader className="pb-2">
+            <div className="border-b p-5 pb-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle className="text-sm">ผลเปรียบเทียบ {pm.count} เครื่อง</CardTitle>
+                <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ผลเปรียบเทียบ {pm.count} เครื่อง</h2>
                 <RelLamp status={pm.status} showStatusCode />
               </div>
-              {pm.note && <CardDescription className="text-xs">{pm.note}</CardDescription>}
-            </CardHeader>
-            <CardContent className="pt-4">
+              {pm.note && <p className="text-xs text-[var(--cmms-text-secondary)]">{pm.note}</p>}
+            </div>
+            <div className="pt-4">
               {rows.length === 0 ? (
                 <RelEmpty
                   title="ยังไม่มีเครื่องที่ผ่านเกณฑ์การเปรียบเทียบ"
@@ -274,15 +274,15 @@ function PmInner() {
               ) : (
                 <SimpleDataTable columns={columns} data={rows} idKey="asset_id" pageSize={15} />
               )}
-            </CardContent>
+            </div>
           </Card>
 
           {pm.windows && (
             <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm">หน้าต่างที่ใช้จริง</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-1.5 text-sm">
+              <div className="border-b p-5 pb-2">
+                <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">หน้าต่างที่ใช้จริง</h2>
+              </div>
+              <div className="space-y-1.5 text-sm">
                 <p className="text-xs text-muted-foreground">
                   ก่อน: {(pm.windows.baseline ?? []).join(" → ")}
                 </p>
@@ -292,26 +292,26 @@ function PmInner() {
                 <p className="text-xs text-muted-foreground">
                   แหล่งข้อมูลเหตุเสีย: {pm.failure_source}
                 </p>
-              </CardContent>
+              </div>
             </Card>
           )}
 
           {pm.definition && (
             <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm">นิยามที่ใช้ในการเปรียบเทียบ</CardTitle>
-                <CardDescription className="text-xs">
+              <div className="border-b p-5 pb-2">
+                <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">นิยามที่ใช้ในการเปรียบเทียบ</h2>
+                <p className="text-xs text-[var(--cmms-text-secondary)]">
                   {pm.definition.name_th} · เวอร์ชัน {pm.definition.version}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-1.5 text-sm">
+                </p>
+              </div>
+              <div className="space-y-1.5 text-sm">
                 <p className="text-xs">{pm.definition.definition_th}</p>
                 <p className="text-xs text-muted-foreground">สูตร: {pm.definition.formula_display}</p>
                 <p className="text-xs text-muted-foreground">แหล่งข้อมูล: {pm.definition.data_sources}</p>
                 {pm.definition.limitations && (
                   <p className="text-xs text-muted-foreground">ข้อจำกัด: {pm.definition.limitations}</p>
                 )}
-              </CardContent>
+              </div>
             </Card>
           )}
         </>

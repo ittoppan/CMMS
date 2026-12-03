@@ -8,7 +8,7 @@ import { useToast } from "@/components/ToastProvider";
 import { sendOrEnqueueDetailed } from "@/lib/offlineQueue";
 import { useCan } from "@/lib/useCan";
 import { QrScanner } from "@/components/field/QrScanner";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
@@ -405,10 +405,10 @@ export default function SageIssueCenterPage() {
         {/* คอลัมน์ซ้าย: ฟอร์ม */}
         <div className="space-y-4">
           <Card>
-            <CardHeader>
-              <CardTitle>1. ข้อมูลการเบิกจ่าย</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">1. ข้อมูลการเบิกจ่าย</h2>
+            </div>
+            <div className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="issue-work-order">ใบสั่งงานซ่อม (Work Order) *</Label>
                 <Select
@@ -443,14 +443,14 @@ export default function SageIssueCenterPage() {
                   </SelectContent>
                 </Select>
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle>2. เลือกอะไหล่ (เพิ่มเข้าใบเบิก)</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">2. เลือกอะไหล่ (เพิ่มเข้าใบเบิก)</h2>
+            </div>
+            <div className="space-y-3">
               <div className="relative">
                 <Search size={16} strokeWidth={1.75} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--cmms-text-muted)]" />
                 <Input
@@ -519,7 +519,7 @@ export default function SageIssueCenterPage() {
                   )}
                 </div>
               </div>
-            </CardContent>
+            </div>
           </Card>
         </div>
 

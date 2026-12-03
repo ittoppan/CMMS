@@ -8,7 +8,7 @@ import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -194,14 +194,14 @@ function DqInner() {
       {dq && (
         <>
           <Card>
-            <CardHeader className="pb-2">
+            <div className="border-b p-5 pb-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle className="text-sm">พบ {dq.count} รายการ</CardTitle>
+                <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">พบ {dq.count} รายการ</h2>
                 <RelLamp status={dq.status} showStatusCode />
               </div>
-              <CardDescription className="text-xs">{dq.note}</CardDescription>
-            </CardHeader>
-            <CardContent className="pt-4">
+              <p className="text-xs text-[var(--cmms-text-secondary)]">{dq.note}</p>
+            </div>
+            <div className="pt-4">
               {rows.length === 0 ? (
                 <RelEmpty
                   title="ไม่พบปัญหาคุณภาพข้อมูลในเงื่อนไขนี้"
@@ -214,7 +214,7 @@ function DqInner() {
               ) : (
                 <SimpleDataTable columns={columns} data={rows} idKey="id" pageSize={20} />
               )}
-            </CardContent>
+            </div>
           </Card>
 
           <RelSection
@@ -225,7 +225,7 @@ function DqInner() {
               <RelEmpty title="ไม่มีสรุปรายการตรวจ" />
             ) : (
               <Card>
-                <CardContent className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-3 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-3 lg:grid-cols-4">
                   {Object.entries(byCheck).map(([code, count]) => (
                     <button
                       key={code}
@@ -239,7 +239,7 @@ function DqInner() {
                       <p className="text-lg font-semibold tabular-nums">{count}</p>
                     </button>
                   ))}
-                </CardContent>
+                </div>
               </Card>
             )}
           </RelSection>

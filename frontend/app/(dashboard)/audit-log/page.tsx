@@ -4,7 +4,8 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePageHero, t, useLang } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -242,7 +243,7 @@ export default function AuditLogPage() {
 
       {/* filter bar */}
       <Card>
-        <CardContent className="flex flex-wrap items-end gap-3 py-4">
+        <div className="flex flex-wrap items-end gap-3 py-4">
           <div className="relative min-w-[200px] flex-1 sm:max-w-[320px]">
             <Search
               size={16}
@@ -321,19 +322,19 @@ export default function AuditLogPage() {
             <X className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             ล้างตัวกรอง
           </Button>
-        </CardContent>
+        </div>
       </Card>
 
       {/* table */}
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <History className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
             <span>รายการบันทึก</span>
             {!loading && <Badge variant="primary">{data?.total ?? 0} รายการ</Badge>}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div>
           {loading ? (
             <div className="space-y-2">
               {Array.from({ length: 6 }).map((_, i) => (
@@ -351,7 +352,7 @@ export default function AuditLogPage() {
                 className="hidden overflow-hidden rounded-md border md:block"
               >
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[720px] text-sm">
+                  <Table className="w-full min-w-[720px] text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
                       <th scope="col" className="px-3 py-2 font-semibold">เวลา (GMT+7)</th>
@@ -391,7 +392,7 @@ export default function AuditLogPage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </Table>
                 </div>
               </div>
 
@@ -443,7 +444,7 @@ export default function AuditLogPage() {
               </Button>
             </div>
           )}
-        </CardContent>
+        </div>
       </Card>
 
       {/* detail dialog */}

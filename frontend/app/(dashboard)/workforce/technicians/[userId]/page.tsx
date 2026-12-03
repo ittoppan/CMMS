@@ -8,7 +8,7 @@ import { ArrowLeft, TriangleAlert } from "lucide-react";
 import { PageHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -359,10 +359,10 @@ export default function TechnicianDetailPage({
 
         <div className="grid gap-4 lg:grid-cols-3">
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">กะที่มีผล</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2 text-sm">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">กะที่มีผล</h2>
+            </div>
+            <div className="space-y-2 text-sm">
               {shiftEff ? (
                 <>
                   <div className="text-lg font-semibold">
@@ -388,14 +388,14 @@ export default function TechnicianDetailPage({
               ) : (
                 <p className="text-muted-foreground">ไม่พบข้อมูลกะ</p>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">สรุปหลักฐาน</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2 text-sm">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สรุปหลักฐาน</h2>
+            </div>
+            <div className="space-y-2 text-sm">
               <SummaryLine label="ทักษะที่บันทึก" value={skills.length} />
               <SummaryLine
                 label="ใบรับรองใช้งานได้"
@@ -411,14 +411,14 @@ export default function TechnicianDetailPage({
                 value={auths.filter((a) => a.status === "active" && !a.expired).length}
               />
               <SummaryLine label="ประวัติการอบรม" value={training.length} />
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">สังกัดทีมงาน</CardTitle>
-            </CardHeader>
-            <CardContent>
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สังกัดทีมงาน</h2>
+            </div>
+            <div>
               {(data?.crew_memberships ?? []).length === 0 ? (
                 <p className="text-sm text-muted-foreground">ยังไม่ได้อยู่ในทีมใด</p>
               ) : (
@@ -436,15 +436,15 @@ export default function TechnicianDetailPage({
                   ))}
                 </ul>
               )}
-            </CardContent>
+            </div>
           </Card>
         </div>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="text-base">ทักษะ</CardTitle>
-          </CardHeader>
-          <CardContent>
+          <div className="border-b p-5">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทักษะ</h2>
+          </div>
+          <div>
             <SimpleDataTable<UserSkill>
               columns={skillColumns}
               data={skills}
@@ -456,14 +456,14 @@ export default function TechnicianDetailPage({
               emptyTitle="ยังไม่มีข้อมูลทักษะ"
               emptyDescription="ยังไม่มีหลักฐานทักษะที่บันทึกไว้สำหรับช่างคนนี้"
             />
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="text-base">ใบรับรอง</CardTitle>
-          </CardHeader>
-          <CardContent>
+          <div className="border-b p-5">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ใบรับรอง</h2>
+          </div>
+          <div>
             <SimpleDataTable<Certification>
               columns={certColumns}
               data={certs}
@@ -475,15 +475,15 @@ export default function TechnicianDetailPage({
               emptyTitle="ยังไม่มีใบรับรอง"
               emptyDescription="ยังไม่มีใบรับรองที่บันทึกไว้"
             />
-          </CardContent>
+          </div>
         </Card>
 
         <div className="grid gap-6 lg:grid-cols-2">
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">สิทธิ์ (Authorization)</CardTitle>
-            </CardHeader>
-            <CardContent>
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สิทธิ์ (Authorization)</h2>
+            </div>
+            <div>
               <SimpleDataTable<Authorization>
                 columns={authColumns}
                 data={auths}
@@ -495,14 +495,14 @@ export default function TechnicianDetailPage({
                 emptyTitle="ยังไม่มีสิทธิ์"
                 emptyDescription="ยังไม่มีสิทธิ์ที่บันทึกไว้"
               />
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">ประวัติการอบรม</CardTitle>
-            </CardHeader>
-            <CardContent>
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติการอบรม</h2>
+            </div>
+            <div>
               <SimpleDataTable<TrainingRecord>
                 columns={trainingColumns}
                 data={training}
@@ -514,7 +514,7 @@ export default function TechnicianDetailPage({
                 emptyTitle="ยังไม่มีประวัติอบรม"
                 emptyDescription="ยังไม่มีการอบรมที่บันทึกไว้"
               />
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>

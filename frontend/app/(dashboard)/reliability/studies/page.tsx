@@ -10,7 +10,7 @@ import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -262,10 +262,10 @@ function StudiesInner() {
 
       {studiesQ.data && (
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm">{studies.length} งานวิเคราะห์</CardTitle>
-          </CardHeader>
-          <CardContent className="pt-4">
+          <div className="border-b p-5 pb-2">
+            <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{studies.length} งานวิเคราะห์</h2>
+          </div>
+          <div className="pt-4">
             {studies.length === 0 ? (
               <RelEmpty
                 title="ยังไม่มีงานวิเคราะห์"
@@ -280,7 +280,7 @@ function StudiesInner() {
             ) : (
               <SimpleDataTable columns={columns} data={studies} idKey="id" pageSize={15} />
             )}
-          </CardContent>
+          </div>
         </Card>
       )}
 

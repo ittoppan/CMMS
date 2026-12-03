@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useParams, useRouter } from "next/navigation";
 import { DetailHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -180,7 +181,7 @@ export default function PermitDetailPage() {
 
           {/* Actions หลักตามสถานะ */}
           <Card>
-            <CardContent className="flex flex-wrap items-center gap-2 p-4">
+            <div className="flex flex-wrap items-center gap-2 p-4">
               {p.status === "draft" && canEdit && (
                 <Button onClick={submitAction}><Send size={15} strokeWidth={1.75} aria-hidden="true" /> ส่งขอพิจารณา</Button>
               )}
@@ -217,21 +218,21 @@ export default function PermitDetailPage() {
                   <XCircle size={15} strokeWidth={1.75} aria-hidden="true" /> ยกเลิกใบอนุญาต
                 </Button>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           {/* Stepper */}
           <Card>
-            <CardContent className="p-4">
+            <div className="p-4">
               <StatusStepper steps={STATUS_FLOW} currentKey={p.status} />
-            </CardContent>
+            </div>
           </Card>
 
           <div className="grid gap-5 lg:grid-cols-3">
             {/* ── ข้อมูลทั่วไป ── */}
             <Card>
-              <CardHeader><CardTitle>ข้อมูลใบอนุญาต</CardTitle></CardHeader>
-              <CardContent className="space-y-2.5 text-sm">
+              <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลใบอนุญาต</h2></div>
+              <div className="space-y-2.5 text-sm">
                 <InfoRow label="ประเภทงาน" value={typeName(p.permit_type_code, opts?.permit_types)} />
                 <InfoRow label="เครื่องจักร" value={p.asset_display ? `${p.asset_code} — ${p.asset_display}${p.asset_criticality ? ` [${p.asset_criticality.toUpperCase()}]` : ""}` : "—"} />
                 <InfoRow label="ใบสั่งงาน" value={p.repair_wo_no || (p.repair_id ? `WO-${p.repair_id}` : "—")} />
@@ -246,21 +247,21 @@ export default function PermitDetailPage() {
                 <InfoRow label="ทำงานสร้าง" value={fmt(p.created_at)} />
                 {p.cancel_reason && <InfoRow label="เหตุผลที่ยกเลิก" value={p.cancel_reason} />}
                 {p.rejected_reason && <InfoRow label="เหตุผลการไม่อนุมัติ" value={p.rejected_reason} />}
-              </CardContent>
+              </div>
             </Card>
 
             {/* ── สายอนุมัติ ── */}
             <Card className="lg:col-span-2">
-              <CardHeader className="flex-row items-center justify-between">
+              <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
-                  <CardTitle>สายอนุมัติ</CardTitle>
-                  <CardDescription>
+                  <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สายอนุมัติ</h2>
+                  <p className="text-[var(--cmms-text-secondary)]">
                     {pendingApprovals.length > 0 ? `${pendingApprovals.length} ขั้นรอการตัดสินใจ — backend ตรวจสิทธิ์ผู้ตัดสินใจเสมอ` : "ทุกขั้นตอนตัดสินใจแล้ว"}
-                  </CardDescription>
+                  </p>
                 </div>
                 {canApprove && <Button size="sm" onClick={() => openApproval(pendingApprovals[0].step)}>ตัดสินใจขั้นถัดไป</Button>}
-              </CardHeader>
-              <CardContent className="space-y-2.5">
+              </div>
+              <div className="space-y-2.5">
                 {p.approvals.length === 0 ? (
                   <p className="text-sm text-[var(--cmms-text-secondary)]">ยังไม่มีสายอนุมัติ — ส่งขอพิจารณาเพื่อให้ระบบสร้างขั้นตามประเภทงาน</p>
                 ) : p.approvals.map((a) => (
@@ -283,27 +284,27 @@ export default function PermitDetailPage() {
                     </div>
                   </div>
                 ))}
-              </CardContent>
+              </div>
             </Card>
           </div>
 
           {/* ── ความเสี่ยง ── */}
           <Card>
-            <CardHeader className="flex-row items-center justify-between">
+            <div className="border-b p-5 flex-row items-center justify-between">
               <div>
-                <CardTitle>การประเมินความเสี่ยง (Risk Assessment)</CardTitle>
-                <CardDescription>คะแนน L×S และระดับความเสี่ยงคำนวณโดย backend ตาม risk matrix ที่ตั้งค่าไว้</CardDescription>
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">การประเมินความเสี่ยง (Risk Assessment)</h2>
+                <p className="text-[var(--cmms-text-secondary)]">คะแนน L×S และระดับความเสี่ยงคำนวณโดย backend ตาม risk matrix ที่ตั้งค่าไว้</p>
               </div>
               {["requested", "risk_review", "approved"].includes(p.status) && canEdit && (
                 <Button size="sm" variant="outline" onClick={openRisk}><ClipboardCheck size={15} strokeWidth={1.75} aria-hidden="true" /> แก้ไข</Button>
               )}
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div>
               {!p.risks.length ? (
                 <p className="text-sm text-[var(--cmms-text-secondary)]">ยังไม่มีการประเมินความเสี่ยง</p>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[640px] text-left text-sm">
+                  <Table className="w-full min-w-[640px] text-left text-sm">
                     <thead>
                       <tr className="border-b border-[var(--cmms-border)] text-xs font-semibold text-[var(--cmms-text-secondary)]">
                         <th scope="col" className="px-3 py-2">#</th><th scope="col" className="px-3 py-2">อันตราย</th><th scope="col" className="px-3 py-2">สาเหตุ/ผลกระทบ</th>
@@ -329,7 +330,7 @@ export default function PermitDetailPage() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </Table>
                 </div>
               )}
               {!!p.requirements.length && (
@@ -342,19 +343,19 @@ export default function PermitDetailPage() {
                   </div>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           <div className="grid gap-5 lg:grid-cols-2">
             {/* ── LOTO ── */}
             <Card>
-              <CardHeader className="flex-row items-center justify-between">
+              <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
-                  <CardTitle>จุดตัดพลังงาน (LOTO)</CardTitle>
-                  <CardDescription>{p.isolation_required ? "งานนี้ต้องตัดพลังงานก่อนเริ่มงาน" : "งานนี้ไม่บังคับ LOTO"}</CardDescription>
+                  <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">จุดตัดพลังงาน (LOTO)</h2>
+                  <p className="text-[var(--cmms-text-secondary)]">{p.isolation_required ? "งานนี้ต้องตัดพลังงานก่อนเริ่มงาน" : "งานนี้ไม่บังคับ LOTO"}</p>
                 </div>
-              </CardHeader>
-              <CardContent className="space-y-2.5">
+              </div>
+              <div className="space-y-2.5">
                 {!p.loto.length && <p className="text-sm text-[var(--cmms-text-secondary)]">ยังไม่มีจุดตัดพลังงาน</p>}
                 {p.loto.map((pt) => (
                   <div key={pt.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--cmms-border)] p-3">
@@ -397,18 +398,18 @@ export default function PermitDetailPage() {
                     </ul>
                   </div>
                 )}
-              </CardContent>
+              </div>
             </Card>
 
             {/* ── แก๊ส ── */}
             <Card>
-              <CardHeader className="flex-row items-center justify-between">
+              <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
-                  <CardTitle>การตรวจแก๊ส (Gas Test)</CardTitle>
-                  <CardDescription>{p.gas_test_required ? "งานนี้บังคับตรวจแก๊สก่อนเริ่มงาน" : "งานนี้ไม่บังคับตรวจแก๊ส"}</CardDescription>
+                  <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">การตรวจแก๊ส (Gas Test)</h2>
+                  <p className="text-[var(--cmms-text-secondary)]">{p.gas_test_required ? "งานนี้บังคับตรวจแก๊สก่อนเริ่มงาน" : "งานนี้ไม่บังคับตรวจแก๊ส"}</p>
                 </div>
-              </CardHeader>
-              <CardContent className="space-y-2.5">
+              </div>
+              <div className="space-y-2.5">
                 {!p.gas_tests.length && <p className="text-sm text-[var(--cmms-text-secondary)]">ยังไม่มีผลตรวจแก๊ส</p>}
                 {p.gas_tests.map((g) => (
                   <div key={g.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--cmms-border)] p-3">
@@ -424,20 +425,20 @@ export default function PermitDetailPage() {
                     <Badge variant={g.result === "pass" ? "success" : g.result === "fail" ? "danger" : "neutral"}>{g.result}</Badge>
                   </div>
                 ))}
-              </CardContent>
+              </div>
             </Card>
           </div>
 
           {/* ── คนทำงาน / PPE ── */}
           <div className="grid gap-5 lg:grid-cols-2">
             <Card>
-              <CardHeader className="flex-row items-center justify-between">
+              <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
-                  <CardTitle>ผู้ปฏิบัติงาน</CardTitle>
-                  <CardDescription>{p.worker_auth_required ? "certification ตรวจสอบโดยระบบ — หมดอายุจะถูกบล็อก" : "งานนี้ไม่บังคับตรวจ certification"}</CardDescription>
+                  <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผู้ปฏิบัติงาน</h2>
+                  <p className="text-[var(--cmms-text-secondary)]">{p.worker_auth_required ? "certification ตรวจสอบโดยระบบ — หมดอายุจะถูกบล็อก" : "งานนี้ไม่บังคับตรวจ certification"}</p>
                 </div>
-              </CardHeader>
-              <CardContent className="space-y-2.5">
+              </div>
+              <div className="space-y-2.5">
                 {!p.workers.length && <p className="text-sm text-[var(--cmms-text-secondary)]">ยังไม่มีผู้ปฏิบัติงานลงทะเบียน</p>}
                 {p.workers.map((w) => {
                   const cert = WORKER_CERT_LABELS[w.certification_status] || { th: w.certification_status, tone: "neutral" as Tone };
@@ -462,17 +463,17 @@ export default function PermitDetailPage() {
                     </div>
                   );
                 })}
-              </CardContent>
+              </div>
             </Card>
 
             <Card>
-              <CardHeader className="flex-row items-center justify-between">
+              <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
-                  <CardTitle>การยืนยัน PPE</CardTitle>
-                  <CardDescription>รายการยืนยันว่าผู้ปฏิบัติงานพร้อมใช้อุปกรณ์ป้องกัน</CardDescription>
+                  <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">การยืนยัน PPE</h2>
+                  <p className="text-[var(--cmms-text-secondary)]">รายการยืนยันว่าผู้ปฏิบัติงานพร้อมใช้อุปกรณ์ป้องกัน</p>
                 </div>
-              </CardHeader>
-              <CardContent className="space-y-2.5">
+              </div>
+              <div className="space-y-2.5">
                 {!p.ppe.length && <p className="text-sm text-[var(--cmms-text-secondary)]">ยังไม่มีการยืนยัน PPE</p>}
                 <div className="flex flex-wrap gap-1.5">
                   {p.ppe.map((pp) => (
@@ -484,19 +485,19 @@ export default function PermitDetailPage() {
                     ยืนยันโดย {p.ppe[0].confirmed_by_name || "—"} เมื่อ {fmt(p.ppe[0].confirmed_at)}
                   </p>
                 )}
-              </CardContent>
+              </div>
             </Card>
           </div>
 
           {/* ── Checklist ── */}
           <Card>
-            <CardHeader className="flex-row items-center justify-between">
+            <div className="border-b p-5 flex-row items-center justify-between">
               <div>
-                <CardTitle>Checklist งาน</CardTitle>
-                <CardDescription>ก่อนงาน (pre_work) และหลังงาน (post_work) — ผล pass/fail/na</CardDescription>
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Checklist งาน</h2>
+                <p className="text-[var(--cmms-text-secondary)]">ก่อนงาน (pre_work) และหลังงาน (post_work) — ผล pass/fail/na</p>
               </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
+            </div>
+            <div className="space-y-4">
               {(["pre_work", "post_work"] as const).map((phase) => {
                 const rows = p.checklists.filter((c) => c.phase === phase);
                 return (
@@ -522,14 +523,14 @@ export default function PermitDetailPage() {
                   </div>
                 );
               })}
-            </CardContent>
+            </div>
           </Card>
 
           {/* ── Stop Work / Suspensions ── */}
           {p.stops.length > 0 && (
             <Card>
-              <CardHeader><CardTitle>Stop Work (หยุดงานฉุกเฉิน)</CardTitle></CardHeader>
-              <CardContent className="space-y-2.5">
+              <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Stop Work (หยุดงานฉุกเฉิน)</h2></div>
+              <div className="space-y-2.5">
                 {p.stops.map((s) => (
                   <div key={s.id} className="rounded-xl border border-[var(--cmms-border)] p-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -551,14 +552,14 @@ export default function PermitDetailPage() {
                     )}
                   </div>
                 ))}
-              </CardContent>
+              </div>
             </Card>
           )}
 
           {p.suspensions.length > 0 && (
             <Card>
-              <CardHeader><CardTitle>ประวัติการระงับงาน</CardTitle></CardHeader>
-              <CardContent className="space-y-2">
+              <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติการระงับงาน</h2></div>
+              <div className="space-y-2">
                 {p.suspensions.map((s) => (
                   <div key={s.id} className="flex flex-wrap items-start justify-between gap-2 text-sm">
                     <div>
@@ -570,20 +571,20 @@ export default function PermitDetailPage() {
                     {s.resume_note && <Badge variant="neutral">{s.resume_note}</Badge>}
                   </div>
                 ))}
-              </CardContent>
+              </div>
             </Card>
           )}
 
           {/* ── Safety actions ── */}
           <Card>
-            <CardHeader className="flex-row items-center justify-between">
+            <div className="border-b p-5 flex-row items-center justify-between">
               <div>
-                <CardTitle>Safety Actions</CardTitle>
-                <CardDescription>มาตรการแก้ไข/ป้องกันที่ต้องติดตาม — สถานะเปลี่ยนโดย backend</CardDescription>
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Safety Actions</h2>
+                <p className="text-[var(--cmms-text-secondary)]">มาตรการแก้ไข/ป้องกันที่ต้องติดตาม — สถานะเปลี่ยนโดย backend</p>
               </div>
               {can?.execute && <Button size="sm" onClick={openAction}><FilePlus2 size={14} strokeWidth={1.75} aria-hidden="true" /> เพิ่ม action</Button>}
-            </CardHeader>
-            <CardContent className="space-y-2.5">
+            </div>
+            <div className="space-y-2.5">
               {!p.actions.length && <p className="text-sm text-[var(--cmms-text-secondary)]">ยังไม่มี safety action</p>}
               {p.actions.map((a) => {
                 const st = ACTION_STATUS_LABELS[a.status] || { th: a.status, tone: "neutral" as Tone };
@@ -615,13 +616,13 @@ export default function PermitDetailPage() {
                   </div>
                 );
               })}
-            </CardContent>
+            </div>
           </Card>
 
           {/* ── Timeline ── */}
           <Card>
-            <CardHeader><CardTitle>ประวัติการดำเนินการ (Audit Trail)</CardTitle></CardHeader>
-            <CardContent>
+            <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติการดำเนินการ (Audit Trail)</h2></div>
+            <div>
               {!p.activity.length ? (
                 <p className="text-sm text-[var(--cmms-text-secondary)]">ยังไม่มีกิจกรรม</p>
               ) : (
@@ -640,7 +641,7 @@ export default function PermitDetailPage() {
                   ))}
                 </ol>
               )}
-            </CardContent>
+            </div>
           </Card>
         </div>
       )}
@@ -750,7 +751,7 @@ function Modals({ modal, setModal, p, cfg, opts, run, users, userById, canRunWor
               ระดับความเสี่ยงคำนวณอัตโนมัติจาก L×S ที่ backend ตั้งค่า (1–5 / 1–5)
             </p>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[560px] text-left text-sm">
+              <Table className="w-full min-w-[560px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-[var(--cmms-border)] text-xs uppercase text-[var(--cmms-text-secondary)]">
                     <th scope="col" className="px-2 py-1.5">อันตราย *</th>
@@ -785,7 +786,7 @@ function Modals({ modal, setModal, p, cfg, opts, run, users, userById, canRunWor
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </Table>
             </div>
             <Button variant="secondary" onClick={() => setRows((rs) => [...rs, { hazard: "", cause: "", consequence: "", existing_control: "", likelihood: "2", severity: "2", residual_likelihood: "1", residual_severity: "1" }])}>
               <PlusIcon /> เพิ่มรายการอันตราย

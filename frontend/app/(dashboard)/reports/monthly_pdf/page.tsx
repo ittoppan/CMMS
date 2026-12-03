@@ -3,7 +3,8 @@
 import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { usePageHero } from "@/lib/i18n";
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { DetailHeader } from "@/components/layout";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -260,7 +261,7 @@ export default function MonthlyPdfReportPage() {
       <div style={{ maxWidth: 900, margin: "0 auto", width: "100%" }}>
         <div ref={reportRef}>
           <Card style={{ backgroundColor: "white", color: "var(--tp-navy-dark)" }}>
-            <CardContent className="space-y-6 p-8">
+            <div className="space-y-6 p-8">
               {/* Header เอกสาร */}
               <div className="flex flex-col gap-4 border-b-2 pb-4 sm:flex-row sm:items-center sm:justify-between" style={{ borderColor: "var(--tp-navy-dark)" }}>
                 <div className="flex items-center gap-3">
@@ -317,7 +318,7 @@ export default function MonthlyPdfReportPage() {
               <div className="space-y-3">
                 <p className="text-base font-bold" style={{ color: "var(--tp-navy-dark)" }}>1. สรุปผลการทำ PM และ AM (แผนงานจริง {pmTotal} แผน)</p>
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[640px] text-[13px]" style={{ borderCollapse: "collapse", border: "1px solid var(--cmms-border)" }}>
+                  <Table className="w-full min-w-[640px] text-[13px]" style={{ borderCollapse: "collapse", border: "1px solid var(--cmms-border)" }}>
                   <thead>
                     <tr style={{ backgroundColor: "var(--cmms-bg-muted)", textAlign: "left" }}>
                       <th scope="col" className="px-3 py-2" style={{ border: "1px solid var(--cmms-border)" }}>ความถี่</th>
@@ -360,7 +361,7 @@ export default function MonthlyPdfReportPage() {
                       </tr>
                     )}
                   </tbody>
-                </table>
+                </Table>
                 </div>
                 <p className="text-sm" style={{ color: "var(--cmms-text-muted)" }}>
                   หมายเหตุ: อุปกรณ์ที่ลงทะเบียน {assets} เครื่อง · ค่าใช้จ่ายซ่อมรวมทั้งปี (ใบสั่งงานจริง) ฿{fmt(yearCost)} · เกณฑ์ผ่าน ≥ 95%
@@ -385,7 +386,7 @@ export default function MonthlyPdfReportPage() {
                   <span className="text-sm">( ผจก. ฝ่ายผลิตและวิศวกรรม )</span>
                 </div>
               </div>
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>

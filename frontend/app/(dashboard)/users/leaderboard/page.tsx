@@ -7,7 +7,7 @@ import { useEffect, useState, useCallback } from "react";
 import { Trophy, RefreshCw } from "lucide-react";
 import { usePageHero, t } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
@@ -136,7 +136,7 @@ export default function LeaderboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {top3.map((r, i) => (
           <Card key={r.id} className={`${podiums[i].bg} ring-2 ${podiums[i].ring} text-center shadow-sm`}>
-            <CardContent className="flex flex-col items-center gap-2 pt-6 pb-6">
+            <div className="flex flex-col items-center gap-2 pt-6 pb-6">
               <span className="text-3xl">{podiums[i].icon}</span>
               <Badge className="uppercase font-bold">อันดับ {podiums[i].label}</Badge>
               <Avatar className="h-14 w-14 ring-2 ring-white shadow">
@@ -159,19 +159,19 @@ export default function LeaderboardPage() {
                   <div className="text-xs text-muted-foreground uppercase">คะแนน</div>
                 </div>
               </div>
-            </CardContent>
+            </div>
           </Card>
         ))}
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
           <Trophy className="w-4 h-4 text-amber-500" aria-hidden="true" />
           ตารางจัดอันดับ
-        </CardTitle>
-        </CardHeader>
-        <CardContent>
+        </h2>
+        </div>
+        <div>
           {loading ? (
             <p className="text-sm text-muted-foreground">กำลังโหลด…</p>
           ) : rest.length > 0 ? (
@@ -179,7 +179,7 @@ export default function LeaderboardPage() {
           ) : rows.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-6">ยังไม่มีข้อมูลงานซ่อมสำหรับจัดอันดับ</p>
           ) : null}
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

@@ -8,7 +8,7 @@ import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -124,12 +124,12 @@ function TrendInner() {
       {trend && (
         <>
           <Card>
-            <CardHeader className="pb-2">
+            <div className="border-b p-5 pb-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle className="text-sm">
+                <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">
                   แนวโน้ม ({trend.bucket_size})
                   {trend.truncated && " · ถูกตัดให้พอดีกับจำนวนช่วงสูงสุด"}
-                </CardTitle>
+                </h2>
                 <div className="flex items-center gap-2">
                   <RelLamp status={trend.status} showStatusCode />
                   <Select value={view} onValueChange={setView}>
@@ -143,9 +143,9 @@ function TrendInner() {
                   </Select>
                 </div>
               </div>
-              {trend.note && <CardDescription className="text-xs">{trend.note}</CardDescription>}
-            </CardHeader>
-            <CardContent className="pt-2">
+              {trend.note && <p className="text-xs text-[var(--cmms-text-secondary)]">{trend.note}</p>}
+            </div>
+            <div className="pt-2">
               {buckets.length === 0 ? (
                 <RelEmpty
                   title="ยังไม่มีช่วงเวลาที่มีข้อมูล"
@@ -154,7 +154,7 @@ function TrendInner() {
               ) : (
                 <RelTrendChart buckets={buckets} kind={view === "line" ? "line" : "composed"} />
               )}
-            </CardContent>
+            </div>
           </Card>
 
           <RelSection
@@ -165,9 +165,9 @@ function TrendInner() {
               <RelEmpty title="ไม่มีข้อมูลรายช่วงเวลา" />
             ) : (
               <Card>
-                <CardContent className="pt-4">
+                <div className="pt-4">
                   <SimpleDataTable columns={columns} data={buckets} idKey="bucket" pageSize={12} />
-                </CardContent>
+                </div>
               </Card>
             )}
           </RelSection>

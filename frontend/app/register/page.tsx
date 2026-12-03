@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import ThemeProvider from "@/components/ThemeProvider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { ShieldCheck, LinkIcon, User, AlertCircle } from "lucide-react";
 import SuccessDialog from "@/components/SuccessDialog";
 import SupportContactStrip from "@/components/SupportContactStrip";
@@ -280,7 +280,7 @@ function RegisterContent() {
         </section>
 
         <Card>
-          <CardContent className="p-5">
+          <div className="p-5">
           <ModuleGuide
             name="ลงทะเบียนผูกบัญชี LINE (Register)"
             summary="หน้าสำหรับผูกบัญชี LINE กับบัญชีผู้ใช้ CMMS เพื่อให้แจ้งซ่อม/รับการแจ้งเตือนผ่าน LINE ได้สะดวก (กระบวนการอิงข้อมูลที่กรอกและการยืนยันจากระบบ)"
@@ -424,7 +424,7 @@ function RegisterContent() {
                 </div>
               )}
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <div className="cmms-reg-note">

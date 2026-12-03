@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { usePageHero, t } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -105,28 +105,28 @@ export default function TcoPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
-          <CardHeader><CardTitle className="text-sm uppercase text-muted-foreground">ต้นทุนซ่อมรวมทุกเครื่อง</CardTitle></CardHeader>
-          <CardContent className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-primary">฿{fmt(totalCost)}</div></CardContent>
+          <div className="border-b p-5"><h2 className="text-sm uppercase text-muted-foreground font-semibold">ต้นทุนซ่อมรวมทุกเครื่อง</h2></div>
+          <div className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-primary">฿{fmt(totalCost)}</div></div>
         </Card>
         <Card>
-          <CardHeader><CardTitle className="text-sm uppercase text-muted-foreground">งานซ่อมทั้งหมด</CardTitle></CardHeader>
-          <CardContent className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-primary">{totalRepairs}</div></CardContent>
+          <div className="border-b p-5"><h2 className="text-sm uppercase text-muted-foreground font-semibold">งานซ่อมทั้งหมด</h2></div>
+          <div className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-primary">{totalRepairs}</div></div>
         </Card>
         <Card>
-          <CardHeader><CardTitle className="text-sm uppercase text-muted-foreground">เครื่องที่มีต้นทุนต่อปีสูงกว่า ฿60,000</CardTitle></CardHeader>
-          <CardContent className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-orange-600">{rows.filter((r) => r.annualCost > 60000).length}</div></CardContent>
+          <div className="border-b p-5"><h2 className="text-sm uppercase text-muted-foreground font-semibold">เครื่องที่มีต้นทุนต่อปีสูงกว่า ฿60,000</h2></div>
+          <div className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-orange-600">{rows.filter((r) => r.annualCost > 60000).length}</div></div>
         </Card>
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle className="text-base">ตาราง TCO รายเครื่อง</CardTitle>
-        </CardHeader>
-        <CardContent>
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ตาราง TCO รายเครื่อง</h2>
+        </div>
+        <div>
           {loading ? <p className="text-sm text-muted-foreground">กำลังคำนวณ…</p>
             : rows.length === 0 ? <p className="text-sm text-muted-foreground text-center py-6">ยังไม่มีข้อมูล</p>
             : <SimpleDataTable columns={columns} data={rows} />}
-        </CardContent>
+        </div>
       </Card>
           </div>
     </>

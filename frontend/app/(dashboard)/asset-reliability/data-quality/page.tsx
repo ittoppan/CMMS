@@ -8,7 +8,7 @@ import { useState } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useApiQuery } from "@/lib/api";
 import { Grid, VStack, PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
@@ -76,14 +76,14 @@ export default function DataQualityPage() {
       />
       <Grid columns={{ minWidth: 300, max: 2 }} gap={4}>
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <BadgeCheck className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               <span>คุณภาพข้อมูลใบงานซ่อม (fleet)</span>
               <Badge variant="primary">{fleet.data?.total_wos ?? 0} ใบ</Badge>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
+            </h2>
+          </div>
+          <div>
             {fleet.isLoading && <Spinner label="กำลังโหลด…" />}
             {fleet.error && <Alert variant="danger" title="เกิดข้อผิดพลาด" description={fleet.error.message} />}
             {!fleet.isLoading && !fleet.error && fleet.data && (
@@ -108,18 +108,18 @@ export default function DataQualityPage() {
                 ))}
               </VStack>
             )}
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <CheckCircle2 className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               <span>ตรวจเช็ครายเครื่อง</span>
-            </CardTitle>
-            <CardDescription>ตรวจสอบความครบถ้วนของข้อมูลที่จำเป็นต่อการประเมิน reliability</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
+            </h2>
+            <p className="text-[var(--cmms-text-secondary)]">ตรวจสอบความครบถ้วนของข้อมูลที่จำเป็นต่อการประเมิน reliability</p>
+          </div>
+          <div className="space-y-4">
             <form onSubmit={runAssetCheck} className="flex items-end gap-2">
               <Input label="ID เครื่องจักร" required placeholder="เช่น 89" value={aid} onChange={(e) => setAid(e.target.value)} className="max-w-[220px]" />
               <Button type="submit" variant="secondary">ตรวจเช็ค</Button>
@@ -151,7 +151,7 @@ export default function DataQualityPage() {
                 )}
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
       </Grid>
           </div>

@@ -19,7 +19,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useCan } from "@/lib/useCan";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ToastProvider";
@@ -262,7 +262,7 @@ export default function EquipmentBorrowingPage() {
 
       {/* Filter card */}
       <Card>
-        <CardContent className="flex flex-wrap items-center gap-2 py-4">
+        <div className="flex flex-wrap items-center gap-2 py-4">
           <div className="relative min-w-[220px] flex-1 sm:max-w-[350px]">
             <Search
               size={16}
@@ -282,19 +282,19 @@ export default function EquipmentBorrowingPage() {
           {loading && (
             <Skeleton className="h-6 w-24 rounded-full" />
           )}
-        </CardContent>
+        </div>
       </Card>
 
       {/* Table card */}
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <Wrench className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
             <span>รายการยืม-คืนอุปกรณ์</span>
             {!loading && <Badge variant="primary">{filtered.length} รายการ</Badge>}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div>
           <SimpleDataTable<BorrowRecord>
             columns={columns}
             data={filtered}
@@ -306,7 +306,7 @@ export default function EquipmentBorrowingPage() {
             emptyTitle="ไม่พบข้อมูล"
             emptyDescription="ไม่มีรายการยืม-คืนอุปกรณ์ (ลองปรับตัวกรอง)"
           />
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

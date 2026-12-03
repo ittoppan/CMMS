@@ -5,12 +5,7 @@ import { useState, useMemo, useEffect } from "react";
 import { usePageHero, t } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { Grid, PageHeader } from "@/components/layout";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -258,7 +253,7 @@ export default function MtbfMttrPage() {
 
       {/* Filter card */}
       <Card>
-        <CardContent className="flex flex-wrap items-center gap-2 py-4">
+        <div className="flex flex-wrap items-center gap-2 py-4">
           <div className="relative min-w-[220px] flex-1 sm:max-w-[350px]">
             <Search
               size={16}
@@ -275,19 +270,19 @@ export default function MtbfMttrPage() {
               className="pl-9"
             />
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Table card */}
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <BarChart3 className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
             <span>ข้อมูล MTBF/MTTR</span>
             {!loading && <Badge variant="primary">{filtered.length} รายการ</Badge>}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div>
           <SimpleDataTable<MtbfRecord>
             columns={columns}
             data={filtered}
@@ -299,7 +294,7 @@ export default function MtbfMttrPage() {
             emptyTitle="ไม่พบข้อมูล"
             emptyDescription="ไม่มีบันทึก MTBF/MTTR (ลองปรับตัวกรอง)"
           />
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

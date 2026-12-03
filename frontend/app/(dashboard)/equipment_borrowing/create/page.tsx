@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Alert } from "@/components/ui/alert";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { FormErrorSummary } from "@/components/ui/form-error-summary";
 import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
 import {
@@ -131,7 +131,7 @@ export default function BorrowingCreatePage() {
       />
       <div className="space-y-6">
       <Card className="mx-auto w-full max-w-[640px]">
-        <CardContent className="space-y-5">
+        <div className="space-y-5">
           <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
           {error && <Alert variant="danger" aria-live="assertive">{error}</Alert>}
 
@@ -269,9 +269,9 @@ export default function BorrowingCreatePage() {
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
           />
-        </CardContent>
+        </div>
 
-        <CardFooter className="justify-end gap-2">
+        <div className="justify-end gap-2">
           <Button variant="secondary" onClick={() => router.push("/equipment_borrowing")}>
             ยกเลิก
           </Button>
@@ -279,7 +279,7 @@ export default function BorrowingCreatePage() {
             <Undo2 className="w-4 h-4" />
             {loading ? "กำลังบันทึก…" : "ยืนยันยืมอุปกรณ์"}
           </Button>
-        </CardFooter>
+        </div>
       </Card>
       </div>
     </>

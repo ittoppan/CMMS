@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -351,7 +352,7 @@ export default function PMPlanFormPage() {
       />
 
       <Card>
-        <CardContent className="mx-auto max-w-[720px] space-y-5 p-6">
+        <div className="mx-auto max-w-[720px] space-y-5 p-6">
           {loadErr && <Alert variant="danger" description={loadErr} />}
           {error && <Alert variant="danger" description={error} />}
 
@@ -579,7 +580,7 @@ export default function PMPlanFormPage() {
               <p className="text-xs text-[var(--cmms-text-muted)]">กำลังค้นหาบน Sage 300…</p>
             ) : ppResults.length > 0 ? (
                              <div className="overflow-x-auto rounded-[10px] border" style={{ borderColor: "var(--cmms-border)" }}>
-                 <table className="w-full min-w-[480px] text-sm">
+                 <Table className="w-full min-w-[480px] text-sm">
                   <tbody className="divide-y" style={{ borderColor: "var(--cmms-border)" }}>
                     {ppResults.map((it) => (
                       <tr key={it.item_no}>
@@ -605,7 +606,7 @@ export default function PMPlanFormPage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </Table>
               </div>
             ) : ppSearch.trim() ? (
               <p className="text-xs text-[var(--cmms-text-muted)]">ไม่พบรายการ "{ppSearch.trim()}" — Sage 300 ไม่พร้อมจะแสดงผลจากแคชเท่านั้น</p>
@@ -613,7 +614,7 @@ export default function PMPlanFormPage() {
 
             {plannedParts.length > 0 && (
               <div className="overflow-x-auto rounded-[10px] border" style={{ borderColor: "var(--cmms-border)" }}>
-                <table className="w-full text-sm">
+                <Table className="w-full text-sm">
                   <thead>
                     <tr className="border-b text-left text-xs uppercase text-[var(--cmms-text-muted)]" style={{ borderColor: "var(--cmms-border)" }}>
                       <th scope="col" className="py-2 pl-3 pr-2 font-semibold">Item Code</th>
@@ -648,7 +649,7 @@ export default function PMPlanFormPage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </Table>
               </div>
             )}
           </div>
@@ -659,7 +660,7 @@ export default function PMPlanFormPage() {
               {loading ? "กำลังบันทึก…" : editId ? "บันทึกการแก้ไข" : "บันทึกแผนงาน"}
             </Button>
           </div>
-        </CardContent>
+        </div>
       </Card>
     </div>
   );

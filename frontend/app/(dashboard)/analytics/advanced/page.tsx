@@ -4,7 +4,8 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { DetailHeader } from "@/components/layout";
 import { useState, useEffect, useCallback } from "react";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -88,11 +89,11 @@ function Stat({ label, value, suffix, tone }: { label: string; value: string | n
 function ChartCard({ title, desc, children }: { title: string; desc?: string; children: React.ReactNode }) {
   return (
     <Card>
-      <CardHeader className="pb-2">
-        <CardTitle className="text-sm">{title}</CardTitle>
-        {desc && <CardDescription className="text-xs">{desc}</CardDescription>}
-      </CardHeader>
-      <CardContent>{children}</CardContent>
+      <div className="border-b p-5 pb-2">
+        <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{title}</h2>
+        {desc && <p className="text-xs text-[var(--cmms-text-secondary)]">{desc}</p>}
+      </div>
+      <div>{children}</div>
     </Card>
   );
 }
@@ -266,11 +267,11 @@ function DowntimeTab({ d }: { d: AdvData["downtime"] | undefined }) {
 
       <div className="grid gap-6 xl:grid-cols-2">
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm">เครื่องจักรที่หยุดมากที่สุด</CardTitle>
-            <CardDescription className="text-xs">10 ลำดับแรกจากเวลาหยุดรวม</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
+          <div className="border-b p-5 pb-2">
+            <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">เครื่องจักรที่หยุดมากที่สุด</h2>
+            <p className="text-xs text-[var(--cmms-text-secondary)]">10 ลำดับแรกจากเวลาหยุดรวม</p>
+          </div>
+          <div className="space-y-3">
             {(d.by_asset ?? []).length === 0 && <EmptyBlock />}
             {(d.by_asset ?? []).map((r) => {
               const max = Math.max(1, ...(d.by_asset ?? []).map((x) => x.total_min));
@@ -291,15 +292,15 @@ function DowntimeTab({ d }: { d: AdvData["downtime"] | undefined }) {
                 </div>
               );
             })}
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm">ความพร้อมใช้งานรายเครื่อง</CardTitle>
-            <CardDescription className="text-xs">จาก operating hours จริงในตาราง MTBF/MTTR</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
+          <div className="border-b p-5 pb-2">
+            <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ความพร้อมใช้งานรายเครื่อง</h2>
+            <p className="text-xs text-[var(--cmms-text-secondary)]">จาก operating hours จริงในตาราง MTBF/MTTR</p>
+          </div>
+          <div className="space-y-3">
             {(d.per_asset_availability ?? []).length === 0 && <EmptyBlock msg="ยังไม่มีข้อมูล availability (mtbf_mttr)" />}
             {(d.per_asset_availability ?? []).slice(0, 10).map((r) => (
               <div key={r.code}>
@@ -312,7 +313,7 @@ function DowntimeTab({ d }: { d: AdvData["downtime"] | undefined }) {
                 <MiniBar pct={r.availability_pct} tone={r.availability_pct >= 95 ? "success" : r.availability_pct >= 90 ? "warning" : "danger"} />
               </div>
             ))}
-          </CardContent>
+          </div>
         </Card>
       </div>
     </div>
@@ -352,11 +353,11 @@ function CostTab({ d }: { d: AdvData["cost"] | undefined }) {
 
       <div className="grid gap-6 xl:grid-cols-2">
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm">ค่าใช้จ่ายรายเครื่อง</CardTitle>
-            <CardDescription className="text-xs">10 อันดับสูงสุด (บาท)</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
+          <div className="border-b p-5 pb-2">
+            <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ค่าใช้จ่ายรายเครื่อง</h2>
+            <p className="text-xs text-[var(--cmms-text-secondary)]">10 อันดับสูงสุด (บาท)</p>
+          </div>
+          <div className="space-y-3">
             {(d.by_asset ?? []).length === 0 && <EmptyBlock msg="ยังไม่มีข้อมูลค่าใช้จ่าย" />}
             {(d.by_asset ?? []).map((r) => {
               const max = Math.max(1, ...(d.by_asset ?? []).map((x) => x.total));
@@ -370,15 +371,15 @@ function CostTab({ d }: { d: AdvData["cost"] | undefined }) {
                 </div>
               );
             })}
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm">ค่าใช้จ่ายรายแผนก</CardTitle>
-          </CardHeader>
-                     <CardContent className="overflow-x-auto">
-             <table className="w-full min-w-[560px] text-sm">
+          <div className="border-b p-5 pb-2">
+            <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ค่าใช้จ่ายรายแผนก</h2>
+          </div>
+                     <div className="overflow-x-auto">
+             <Table className="w-full min-w-[560px] text-sm">
                <thead>
                  <tr style={{ color: "var(--cmms-text-secondary)" }}>
                    <th scope="col" className="pb-2 text-left font-medium">แผนก</th>
@@ -398,8 +399,8 @@ function CostTab({ d }: { d: AdvData["cost"] | undefined }) {
                   </tr>
                 ))}
               </tbody>
-            </table>
-          </CardContent>
+            </Table>
+          </div>
         </Card>
       </div>
     </div>
@@ -425,19 +426,19 @@ function SlaTab({ d }: { d: AdvData["sla"] | undefined }) {
       <div className="grid gap-4 sm:grid-cols-2">
         {bars.map((b) => (
           <Card key={b.label}>
-            <CardContent className="space-y-3 p-5">
+            <div className="space-y-3 p-5">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium">{b.label}</p>
                 <span className="text-lg font-bold">{b.pct}%</span>
               </div>
               <MiniBar pct={b.pct} tone={b.tone} />
-            </CardContent>
+            </div>
           </Card>
         ))}
       </div>
 
       <Card>
-        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 p-5 text-sm">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 p-5 text-sm">
           <div>
             <p className="text-xs" style={{ color: "var(--cmms-text-secondary)" }}>เวลาตอบสนองเฉลี่ย</p>
             <p className="text-lg font-bold">{d.avg_response_minutes_done > 0 ? fmtMin(d.avg_response_minutes_done) : fmtMin(d.avg_response_minutes)}</p>
@@ -456,7 +457,7 @@ function SlaTab({ d }: { d: AdvData["sla"] | undefined }) {
               ข้อมูลตอบสนอง (response_time_minutes) ยังไม่มีค่าในระบบ — แสดงเป็นศูนย์
             </p>
           </div>
-        </CardContent>
+        </div>
       </Card>
     </div>
   );
@@ -476,10 +477,10 @@ function PmBreakdownTab({ d }: { d: AdvData["pm_breakdown"] | undefined }) {
       </div>
 
       <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm">สรุป PM คุ้มหรือไม่</CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-wrap items-center gap-4">
+        <div className="border-b p-5 pb-2">
+          <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">สรุป PM คุ้มหรือไม่</h2>
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
           {alt && (
             <Badge variant="neutral" className="gap-1.5">
               ใบงาน {alt.replace(" / ", " / ")}
@@ -492,16 +493,16 @@ function PmBreakdownTab({ d }: { d: AdvData["pm_breakdown"] | undefined }) {
                 ? "กลุ่มเครื่องที่ทำ PM มีสัดส่วนงาน Breakdown ไม่สูงกว่ากลุ่มที่ไม่ได้ทำ — แนวทาง PM ไปในทิศทางที่ถูกต้อง"
                 : "กลุ่มเครื่องที่ทำ PM ยังมีการ Breakdown สูง — ควรรีวิวรายละเอียดตารางด้านล่างเพื่อปรับแผน PM"}
           </p>
-        </CardContent>
+        </div>
       </Card>
 
       <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm">ตาราง PM vs Breakdown รายเครื่อง</CardTitle>
-          <CardDescription className="text-xs">จำนวน PM ที่เสร็จ (pm_am) เทียบกับงาน Breakdown (repair)</CardDescription>
-        </CardHeader>
-        <CardContent className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-sm">
+        <div className="border-b p-5 pb-2">
+          <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ตาราง PM vs Breakdown รายเครื่อง</h2>
+          <p className="text-xs text-[var(--cmms-text-secondary)]">จำนวน PM ที่เสร็จ (pm_am) เทียบกับงาน Breakdown (repair)</p>
+        </div>
+        <div className="overflow-x-auto">
+          <Table className="w-full min-w-[520px] text-sm">
             <thead>
               <tr style={{ color: "var(--cmms-text-secondary)" }}>
                 <th scope="col" className="pb-2 text-left font-medium">เครื่องจักร</th>
@@ -530,8 +531,8 @@ function PmBreakdownTab({ d }: { d: AdvData["pm_breakdown"] | undefined }) {
                 );
               })}
             </tbody>
-          </table>
-        </CardContent>
+          </Table>
+        </div>
       </Card>
     </div>
   );
@@ -550,11 +551,11 @@ function StockTab({ d }: { d: AdvData["stock"] | undefined }) {
 
       <div className="grid gap-6 xl:grid-cols-2">
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm">มูลค่าสต็อกตามซัพพลายเออร์</CardTitle>
-          </CardHeader>
-                     <CardContent className="overflow-x-auto">
-             <table className="w-full min-w-[520px] text-sm">
+          <div className="border-b p-5 pb-2">
+            <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">มูลค่าสต็อกตามซัพพลายเออร์</h2>
+          </div>
+                     <div className="overflow-x-auto">
+             <Table className="w-full min-w-[520px] text-sm">
                <thead>
                  <tr style={{ color: "var(--cmms-text-secondary)" }}>
                    <th scope="col" className="pb-2 text-left font-medium">ซัพพลายเออร์</th>
@@ -574,15 +575,15 @@ function StockTab({ d }: { d: AdvData["stock"] | undefined }) {
                   </tr>
                 ))}
               </tbody>
-            </table>
-          </CardContent>
+            </Table>
+          </div>
         </Card>
 
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm">มูลค่าสต็อกตามหมวด</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
+          <div className="border-b p-5 pb-2">
+            <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">มูลค่าสต็อกตามหมวด</h2>
+          </div>
+          <div className="space-y-3">
             {d.by_category.length === 0 && <EmptyBlock />}
             {d.by_category.map((r) => {
               const max = Math.max(1, ...d.by_category.map((x) => x.value));
@@ -596,16 +597,16 @@ function StockTab({ d }: { d: AdvData["stock"] | undefined }) {
                 </div>
               );
             })}
-          </CardContent>
+          </div>
         </Card>
       </div>
 
       <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm">รายการที่มีมูลค่ามากที่สุด</CardTitle>
-        </CardHeader>
-        <CardContent className="overflow-x-auto">
-          <table className="w-full min-w-[560px] text-sm">
+        <div className="border-b p-5 pb-2">
+          <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">รายการที่มีมูลค่ามากที่สุด</h2>
+        </div>
+        <div className="overflow-x-auto">
+          <Table className="w-full min-w-[560px] text-sm">
             <thead>
               <tr style={{ color: "var(--cmms-text-secondary)" }}>
                 <th scope="col" className="pb-2 text-left font-medium">รหัส</th>
@@ -639,8 +640,8 @@ function StockTab({ d }: { d: AdvData["stock"] | undefined }) {
                 </tr>
               ))}
             </tbody>
-          </table>
-        </CardContent>
+          </Table>
+        </div>
       </Card>
     </div>
   );
@@ -658,12 +659,12 @@ function TechTab({ d }: { d: AdvData["tech"] | undefined }) {
       </div>
 
       <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm">ภาระงานรายช่าง</CardTitle>
-          <CardDescription className="text-xs">อิงใบสั่งงานที่ assign (assigned_to) ในปีที่เลือก</CardDescription>
-        </CardHeader>
-        <CardContent className="overflow-x-auto">
-          <table className="w-full min-w-[640px] text-sm">
+        <div className="border-b p-5 pb-2">
+          <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ภาระงานรายช่าง</h2>
+          <p className="text-xs text-[var(--cmms-text-secondary)]">อิงใบสั่งงานที่ assign (assigned_to) ในปีที่เลือก</p>
+        </div>
+        <div className="overflow-x-auto">
+          <Table className="w-full min-w-[640px] text-sm">
             <thead>
               <tr style={{ color: "var(--cmms-text-secondary)" }}>
                 <th scope="col" className="pb-2 text-left font-medium">ช่าง</th>
@@ -688,8 +689,8 @@ function TechTab({ d }: { d: AdvData["tech"] | undefined }) {
                 </tr>
               ))}
             </tbody>
-          </table>
-        </CardContent>
+          </Table>
+        </div>
       </Card>
     </div>
   );
@@ -741,10 +742,10 @@ function CalibrationTab({ d }: { d: AdvData["calibration"] | undefined }) {
 
       {d.overdue_list.length > 0 && (
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2"><TriangleAlert size={14} className="text-red-500" /> รายการเกินกำหนด</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2">
+          <div className="border-b p-5 pb-2">
+            <h2 className="text-sm flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><TriangleAlert size={14} className="text-red-500" /> รายการเกินกำหนด</h2>
+          </div>
+          <div className="space-y-2">
             {d.overdue_list.map((r) => (
               <div key={r.code ?? r.id} className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm" style={{ background: "var(--cmms-bg-muted)" }}>
                 <Badge variant="danger">{r.code ?? "—"}</Badge>
@@ -752,17 +753,17 @@ function CalibrationTab({ d }: { d: AdvData["calibration"] | undefined }) {
                 <span style={{ color: "var(--cmms-text-secondary)" }}>ถึงกำหนด: {r.next_calibration_date}</span>
               </div>
             ))}
-          </CardContent>
+          </div>
         </Card>
       )}
 
       {d.recent.length > 0 && (
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm">กำหนดสอบเทียบล่าสุด</CardTitle>
-          </CardHeader>
-          <CardContent className="overflow-x-auto">
-            <table className="w-full min-w-[540px] text-sm">
+          <div className="border-b p-5 pb-2">
+            <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">กำหนดสอบเทียบล่าสุด</h2>
+          </div>
+          <div className="overflow-x-auto">
+            <Table className="w-full min-w-[540px] text-sm">
               <thead>
                 <tr style={{ color: "var(--cmms-text-secondary)" }}>
                   <th scope="col" className="pb-2 text-left font-medium">เครื่องจักร</th>
@@ -785,8 +786,8 @@ function CalibrationTab({ d }: { d: AdvData["calibration"] | undefined }) {
                   </tr>
                 ))}
               </tbody>
-            </table>
-          </CardContent>
+            </Table>
+          </div>
         </Card>
       )}
     </div>

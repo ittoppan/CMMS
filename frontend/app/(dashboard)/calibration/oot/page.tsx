@@ -4,7 +4,7 @@ import { usePageHero } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { useApiQuery } from "@/lib/api";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
 import { Activity } from "lucide-react";
@@ -91,14 +91,14 @@ export default function CalibrationOotPage() {
       />
       <div className="space-y-6">
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <Activity className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
             รายการ OOT
             {!isLoading && <Badge variant="primary">{(data ?? []).length} เหตุการณ์</Badge>}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div>
           <SimpleDataTable<OotEvent>
             columns={columns}
             data={data ?? []}
@@ -110,7 +110,7 @@ export default function CalibrationOotPage() {
             emptyTitle="ไม่มีเหตุการณ์ OOT"
             emptyDescription="OOT จะถูกสร้างอัตโนมัติเมื่อผลสอบเทียบไม่ผ่านตามนโยบาย"
           />
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

@@ -10,7 +10,7 @@ import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -387,19 +387,19 @@ function StudyInner({ studyId }: { studyId: number }) {
       )}
 
       <Card>
-        <CardHeader className="pb-1">
+        <div className="border-b p-5 pb-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <CardTitle className="text-sm">รายละเอียดงานวิเคราะห์</CardTitle>
+            <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">รายละเอียดงานวิเคราะห์</h2>
             <span className="inline-flex items-center gap-1.5 text-xs">
               {RL_STUDY_STATUS_LABELS[study.status]?.th ?? study.status}
               <RelLamp status={STUDY_ANDON[study.status] ?? study.status} showStatusCode />
             </span>
           </div>
-          <CardDescription className="text-xs">
+          <p className="text-xs text-[var(--cmms-text-secondary)]">
             งานวิเคราะห์เป็นบันทึกเชิงวิศวกรรม ตัวเลขความเสียหายทั้งหมดมาจากหน้าเครื่องยนต์
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+          </p>
+        </div>
+        <div>
           <Row label="ช่วงเวลาที่ศึกษา" value={`${study.period_start} → ${study.period_end}`} />
           <Row label="วิธีวิเคราะห์" value={study.method || RL_DASH} />
           <Row label="แหล่งข้อมูล" value={study.data_sources || RL_DASH} />
@@ -412,7 +412,7 @@ function StudyInner({ studyId }: { studyId: number }) {
           <Row label="ความสำคัญ" value={RL_PRIORITY_LABELS[study.priority]?.th ?? study.priority} />
           <Row label="ผู้วิเคราะห์ / ผู้ตรวจทาน" value={`${study.analyst_name ?? RL_DASH} / ${study.reviewer_name ?? RL_DASH}`} />
           <Row label="สร้างเมื่อ / แก้ไขล่าสุด" value={`${rlIso(study.created_at)} · ${rlIso(study.updated_at)}`} />
-        </CardContent>
+        </div>
       </Card>
 
       <RelSection
@@ -438,14 +438,14 @@ function StudyInner({ studyId }: { studyId: number }) {
           />
         ) : (
           <Card>
-            <CardContent className="pt-4">
+            <div className="pt-4">
               <SimpleDataTable
                 columns={linkColumns()}
                 data={study.links}
                 idKey="id"
                 pageSize={10}
               />
-            </CardContent>
+            </div>
           </Card>
         )}
       </RelSection>
@@ -462,9 +462,9 @@ function StudyInner({ studyId }: { studyId: number }) {
           />
         ) : (
           <Card>
-            <CardContent className="pt-4">
+            <div className="pt-4">
               <SimpleDataTable columns={actionColumns} data={study.actions} idKey="id" pageSize={10} />
-            </CardContent>
+            </div>
           </Card>
         )}
       </RelSection>
@@ -472,7 +472,7 @@ function StudyInner({ studyId }: { studyId: number }) {
       {study.status_log.length > 0 && (
         <RelSection title="ประวัติการเปลี่ยนสถานะ">
           <Card>
-            <CardContent className="pt-4">
+            <div className="pt-4">
               <ol className="space-y-2">
                 {study.status_log.map((s) => (
                   <li key={s.id} className="flex items-center gap-2 text-xs">
@@ -485,7 +485,7 @@ function StudyInner({ studyId }: { studyId: number }) {
                   </li>
                 ))}
               </ol>
-            </CardContent>
+            </div>
           </Card>
         </RelSection>
       )}

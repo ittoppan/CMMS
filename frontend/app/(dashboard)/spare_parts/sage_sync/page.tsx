@@ -4,7 +4,7 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { usePageHero } from "@/lib/i18n";
 
 import { useState, useEffect, useMemo } from "react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { DetailHeader } from "@/components/layout";
 import { Input } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
@@ -355,7 +355,7 @@ export default function SageSyncConfigPage() {
       {/* Sync Mode Configuration */}
       {syncConfig && (
         <Card>
-          <CardContent className="space-y-4 p-5">
+          <div className="space-y-4 p-5">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <Wrench size={20} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />
@@ -468,13 +468,13 @@ export default function SageSyncConfigPage() {
                 หมวดหมู่ที่เปิดใช้งาน: {categories.filter(c => c.enabled).map(c => c.id).join(" · ") || "—"}
               </p>
             </div>
-          </CardContent>
+          </div>
         </Card>
       )}
 
       {/* Stock Category Selection Matrix */}
       <Card>
-        <CardContent className="space-y-4 p-5">
+        <div className="space-y-4 p-5">
           <div className="space-y-1">
             <h4 className="text-base font-bold tracking-tight">กำหนดประเภทสต็อกที่ต้องการดึงมาจาก Sage 300 ERP</h4>
             <p className="text-sm text-[var(--cmms-text-secondary)]">
@@ -541,12 +541,12 @@ export default function SageSyncConfigPage() {
               ))}
             </div>
           )}
-        </CardContent>
+        </div>
       </Card>
 
       {/* Sync Log History Table */}
       <Card>
-        <CardContent className="space-y-4 p-5">
+        <div className="space-y-4 p-5">
           <div className="flex items-center justify-between">
             <h4 className="text-base font-bold tracking-tight">ประวัติการซิงค์ข้อมูลกับ Sage 300 ERP</h4>
             <button
@@ -573,7 +573,7 @@ export default function SageSyncConfigPage() {
               emptyTitle="ไม่พบประวัติการซิงค์"
             />
           )}
-        </CardContent>
+        </div>
       </Card>
     </div>
   );

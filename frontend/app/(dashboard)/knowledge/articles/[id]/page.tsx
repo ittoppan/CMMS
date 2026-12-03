@@ -12,7 +12,7 @@ import { useDialogA11y } from "@/lib/use-dialog-a11y";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
 import { Textarea } from "@/components/ui/textarea";
@@ -312,7 +312,7 @@ export default function KnowledgeArticleDetailPage() {
       {/* แถบ action ตามสถานะจริง */}
       {(can?.edit || can?.submit || can?.approve || can?.publish || can?.review) && (
         <Card>
-          <CardContent className="flex flex-wrap items-center gap-2 p-4">
+          <div className="flex flex-wrap items-center gap-2 p-4">
             <span className="mr-1 text-xs text-muted-foreground">ดำเนินการ:</span>
 
             {can?.edit && editable && (
@@ -378,7 +378,7 @@ export default function KnowledgeArticleDetailPage() {
             {(article.status === "superseded" || article.status === "archived") && (
               <span className="text-xs text-muted-foreground">ปิดฉบับนี้แล้ว อ่านได้อย่างเดียว</span>
             )}
-          </CardContent>
+          </div>
         </Card>
       )}
 
@@ -387,13 +387,13 @@ export default function KnowledgeArticleDetailPage() {
         <div className="space-y-5 lg:col-span-2">
           {editing ? (
             <Card>
-              <CardHeader>
-                <CardTitle>แก้ไขบทความ</CardTitle>
-                <CardDescription>
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">แก้ไขบทความ</h2>
+                <p className="text-[var(--cmms-text-secondary)]">
                   {article.status === "approved" && "ฉบับนี้อนุมัติแล้ว หากแก้เนื้อหาจริงระบบจะส่งกลับไปเป็นร่างเพื่อทบทวนใหม่"}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
+                </p>
+              </div>
+              <div className="space-y-4">
                 <div className="space-y-1.5">
                   <Label htmlFor="e-summary">สรุป</Label>
                   <Textarea id="e-summary" value={summary} onChange={(e) => setSummary(e.target.value)} rows={2} />
@@ -475,11 +475,11 @@ export default function KnowledgeArticleDetailPage() {
                     ยกเลิก
                   </Button>
                 </div>
-              </CardContent>
+              </div>
             </Card>
           ) : (
             <Card>
-              <CardContent className="space-y-5 p-5">
+              <div className="space-y-5 p-5">
                 <Section title="อาการที่พบ" icon={<AlertTriangle size={14} />}>
                   <Prose text={article.symptoms} />
                 </Section>
@@ -510,19 +510,19 @@ export default function KnowledgeArticleDetailPage() {
                     icon={<GraduationCap size={36} />}
                   />
                 )}
-              </CardContent>
+              </div>
             </Card>
           )}
 
           {/* ความเชื่อมโยงไปยังข้อมูลจริงในระบบ */}
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">เชื่อมโยงไปยังข้อมูลในระบบ</CardTitle>
-              <CardDescription>
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เชื่อมโยงไปยังข้อมูลในระบบ</h2>
+              <p className="text-[var(--cmms-text-secondary)]">
                 Knowledge อ้างอิงข้อมูลเหล่านี้เท่านั้น — ไม่แก้หรือลบข้อมูลต้นทาง
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
+              </p>
+            </div>
+            <div className="space-y-4">
               <div>
                 <h3 className="mb-2 flex items-center gap-1.5 text-xs font-bold  text-muted-foreground">
                   <Link2 size={13} aria-hidden="true" /> เครื่อง / อะไหล่ / งาน ({(article.relations ?? []).length})
@@ -647,7 +647,7 @@ export default function KnowledgeArticleDetailPage() {
                   knowledge.php — หน้านี้เน้นการอ่านเป็นหลัก
                 </Hint>
               )}
-            </CardContent>
+            </div>
           </Card>
         </div>
 
@@ -655,11 +655,11 @@ export default function KnowledgeArticleDetailPage() {
         <div className="space-y-4">
           {/* feedback */}
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">บทความนี้ช่วยได้ไหม?</CardTitle>
-              <CardDescription>คำตอบของคุณใช้จัดลำดับงานทบทวน</CardDescription>
-            </CardHeader>
-            <CardContent>
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">บทความนี้ช่วยได้ไหม?</h2>
+              <p className="text-[var(--cmms-text-secondary)]">คำตอบของคุณใช้จัดลำดับงานทบทวน</p>
+            </div>
+            <div>
               {feedbackState ? (
                 <Alert
                   variant="success"
@@ -694,15 +694,15 @@ export default function KnowledgeArticleDetailPage() {
                   </Button>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           {/* ข้อมูลบทความ */}
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">ข้อมูลบทความ</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2.5 text-sm">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลบทความ</h2>
+            </div>
+            <div className="space-y-2.5 text-sm">
               <Row label="หมวดหมู่" value={article.category_name_th ?? article.category_code ?? "—"} />
               <Row label="แท็ก" value={(article.tags ?? []).length ? (article.tags ?? []).join(", ") : "—"} />
               <Row
@@ -730,20 +730,20 @@ export default function KnowledgeArticleDetailPage() {
               />
               {article.published_at && <Row label="เผยแพร่เมื่อ" value={fmtKnDateTime(article.published_at)} />}
               {article.updated_at && <Row label="แก้ไขล่าสุด" value={fmtKnDateTime(article.updated_at)} />}
-            </CardContent>
+            </div>
           </Card>
 
           {/* สถิติการใช้งานจริง */}
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">การใช้งานจริง</CardTitle>
-              <CardDescription>
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">การใช้งานจริง</h2>
+              <p className="text-[var(--cmms-text-secondary)]">
                 {usage?.has_usage_data
                   ? `นับจากเหตุการณ์ในระบบ ${usage.total_events} ครั้ง`
                   : "ยังไม่มีเหตุการณ์การใช้งาน — สถิติจะไม่แสดงตัวเลขปลอม"}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-2 text-sm">
+              </p>
+            </div>
+            <div className="space-y-2 text-sm">
               {usage?.has_usage_data ? (
                 <>
                   <Row label="การเข้าถึง (ไม่รวมคะแนน)" value={<b className="tabular-nums">{usage.views}</b>} />
@@ -771,16 +771,16 @@ export default function KnowledgeArticleDetailPage() {
               ) : (
                 <Hint>ยังไม่มีข้อมูลการใช้งานสำหรับบทความนี้</Hint>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           {/* ประวัติฉบับ */}
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">ประวัติฉบับ ({(article.versions ?? []).length})</CardTitle>
-              <CardDescription>ฉบับที่เผยแพร่แล้วแก้ไขไม่ได้</CardDescription>
-            </CardHeader>
-            <CardContent>
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติฉบับ ({(article.versions ?? []).length})</h2>
+              <p className="text-[var(--cmms-text-secondary)]">ฉบับที่เผยแพร่แล้วแก้ไขไม่ได้</p>
+            </div>
+            <div>
               <ul className="space-y-1.5">
                 {(article.versions ?? []).map((v) => (
                   <li key={v.id} className="flex items-center justify-between gap-2 text-sm">
@@ -801,18 +801,18 @@ export default function KnowledgeArticleDetailPage() {
                   </li>
                 ))}
               </ul>
-            </CardContent>
+            </div>
           </Card>
 
           {/* ประวัติการทบทวน */}
           {article.reviews && article.reviews.length > 0 && (
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-1.5 text-base">
+              <div className="border-b p-5">
+                <h2 className="flex items-center gap-1.5 text-base font-semibold text-[var(--cmms-text-primary)]">
                   <History size={15} aria-hidden="true" /> ประวัติการทบทวน ({article.reviews.length})
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
+                </h2>
+              </div>
+              <div>
                 <ul className="space-y-2">
                   {article.reviews.map((r) => (
                     <li key={r.id} className="rounded-lg border border-border px-3 py-2 text-xs">
@@ -829,18 +829,18 @@ export default function KnowledgeArticleDetailPage() {
                     </li>
                   ))}
                 </ul>
-              </CardContent>
+              </div>
             </Card>
           )}
 
           {/* เก็บถาวร */}
           {(article.status === "superseded" || can?.publish) && (
             <Card>
-              <CardHeader>
-                <CardTitle className="text-base">เก็บถาวร</CardTitle>
-                <CardDescription>ใช้เมื่อบทความไม่จำเป็นต้องใช้ในหน้างานอีกต่อไป</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-2">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เก็บถาวร</h2>
+                <p className="text-[var(--cmms-text-secondary)]">ใช้เมื่อบทความไม่จำเป็นต้องใช้ในหน้างานอีกต่อไป</p>
+              </div>
+              <div className="space-y-2">
                 {article.status !== "archived" && (
                   <Button
                     variant="secondary"
@@ -865,7 +865,7 @@ export default function KnowledgeArticleDetailPage() {
                   placeholder="เหตุผล (จำเป็น)"
                   aria-label="เหตุผลการเก็บถาวร"
                 />
-              </CardContent>
+              </div>
             </Card>
           )}
         </div>

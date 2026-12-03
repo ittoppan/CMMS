@@ -3,7 +3,7 @@
 import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { usePageHero } from "@/lib/i18n";
 import { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { DetailHeader } from "@/components/layout";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
@@ -146,7 +146,7 @@ export default function ExportExcelReportPage() {
       {/* Export Options Form */}
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
-          <CardContent className="space-y-4">
+          <div className="space-y-4">
             <h3 className="font-bold">1. เลือกชุดข้อมูลและเงื่อนไขการส่งออก</h3>
 
             <div className="space-y-3">
@@ -210,12 +210,12 @@ export default function ExportExcelReportPage() {
                 {busy === "csv" ? "กำลังสร้าง CSV…" : "ส่งออก CSV"}
               </Button>
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         {/* Right Info Card */}
         <Card style={{ background: "var(--cmms-bg-muted)" }}>
-          <CardContent className="space-y-4">
+          <div className="space-y-4">
             <h3 className="font-bold">รูปแบบไฟล์และการนำไปใช้งาน</h3>
             <div className="space-y-3">
               <div className="flex items-center gap-3">
@@ -238,7 +238,7 @@ export default function ExportExcelReportPage() {
                 </div>
               </div>
             </div>
-          </CardContent>
+          </div>
         </Card>
       </div>
     </div>

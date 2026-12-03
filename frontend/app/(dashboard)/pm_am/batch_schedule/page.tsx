@@ -5,7 +5,7 @@ import { usePageHero } from "@/lib/i18n";
 
 import { useState, useMemo, useEffect } from "react";
 import { useToast } from "@/components/ToastProvider";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
@@ -183,7 +183,7 @@ export default function BatchSchedulePage() {
         {/* คอลัมน์ซ้าย: ข้อมูลแผน */}
         <div className="space-y-4">
           <Card>
-            <CardContent className="space-y-4 p-5">
+            <div className="space-y-4 p-5">
               <h2 className="font-bold">1. กำหนดแผน PM</h2>
               <div className="space-y-4">
                 <Input
@@ -230,11 +230,11 @@ export default function BatchSchedulePage() {
                   </Select>
                 </div>
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           <Card className="cmms-kpi-card blue">
-            <CardContent className="flex items-start gap-3 p-5">
+            <div className="flex items-start gap-3 p-5">
               <div className="cmms-icon-tile h-10 w-10 rounded-xl">
                 <Layers size={20} strokeWidth={1.75} aria-hidden="true" />
               </div>
@@ -245,14 +245,14 @@ export default function BatchSchedulePage() {
                   (รอบ {formData.frequency}) เริ่มครั้งแรกวันที่ {formData.startDate || "-"}
                 </p>
               </div>
-            </CardContent>
+            </div>
           </Card>
         </div>
 
         {/* คอลัมน์ขวา: เลือกเครื่องจักร */}
         <div className="space-y-4">
           <Card className="flex max-h-[560px] flex-col">
-            <CardContent className="flex min-h-0 flex-1 flex-col p-5">
+            <div className="flex min-h-0 flex-1 flex-col p-5">
               <h2 className="mb-4 font-bold">2. เลือกเครื่องจักร (Select Assets)</h2>
 
               <div className="relative">
@@ -309,7 +309,7 @@ export default function BatchSchedulePage() {
                   )}
                 </div>
               </div>
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>

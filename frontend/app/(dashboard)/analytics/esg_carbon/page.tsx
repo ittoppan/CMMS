@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Leaf, RefreshCw, Zap, CloudCog } from "lucide-react";
 import { usePageHero, t } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 
@@ -59,58 +59,58 @@ export default function EsgCarbonPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card>
-            <CardHeader>
-              <CardTitle className="text-sm uppercase text-muted-foreground flex items-center gap-2">
+            <div className="border-b p-5">
+              <h2 className="text-sm uppercase text-muted-foreground flex items-center gap-2 font-semibold">
                 <Zap className="w-4 h-4" aria-hidden="true" /> Downtime รวม (ชม.)
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-0 pb-4 text-center">
+              </h2>
+            </div>
+            <div className="pt-0 pb-4 text-center">
               <div className="text-3xl font-black text-primary">{(downtimeHours ?? 0).toLocaleString()}</div>
               <p className="mt-1 text-xs text-muted-foreground">จากงานซ่อมทั้งหมด</p>
-            </CardContent>
+            </div>
           </Card>
           <Card>
-            <CardHeader>
-              <CardTitle className="text-sm uppercase text-muted-foreground flex items-center gap-2">
+            <div className="border-b p-5">
+              <h2 className="text-sm uppercase text-muted-foreground flex items-center gap-2 font-semibold">
                 <Zap className="w-4 h-4" aria-hidden="true" /> พลังงานสูญเสีย (kWh)
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-0 pb-4 text-center">
+              </h2>
+            </div>
+            <div className="pt-0 pb-4 text-center">
               <div className="text-3xl font-black text-amber-600">{totalKwh.toLocaleString()}</div>
               <p className="mt-1 text-xs text-muted-foreground">กำลังไฟเฉลี่ยเป้าหมายเครื่อง {KW_RATING} kW</p>
-            </CardContent>
+            </div>
           </Card>
           <Card>
-            <CardHeader>
-              <CardTitle className="text-sm uppercase text-muted-foreground flex items-center gap-2">
+            <div className="border-b p-5">
+              <h2 className="text-sm uppercase text-muted-foreground flex items-center gap-2 font-semibold">
                 <Leaf className="w-4 h-4" aria-hidden="true" /> CO2 (kg CO2e)
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-0 pb-4 text-center">
+              </h2>
+            </div>
+            <div className="pt-0 pb-4 text-center">
               <div className="text-3xl font-black text-emerald-700">{co2Kg.toLocaleString()}</div>
               <p className="mt-1 text-xs text-muted-foreground">Factor {CO2_FACTOR} kg/kWh</p>
-            </CardContent>
+            </div>
           </Card>
           <Card>
-            <CardHeader>
-              <CardTitle className="text-sm uppercase text-muted-foreground flex items-center gap-2">
+            <div className="border-b p-5">
+              <h2 className="text-sm uppercase text-muted-foreground flex items-center gap-2 font-semibold">
                 <CloudCog className="w-4 h-4" aria-hidden="true" /> CO2 (ตัน)
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="pt-0 pb-4 text-center">
+              </h2>
+            </div>
+            <div className="pt-0 pb-4 text-center">
               <div className="text-3xl font-black text-emerald-700">{co2Ton.toLocaleString()}</div>
               <p className="mt-1 text-xs text-muted-foreground">รายงานในหน่วยตัน CO2e</p>
-            </CardContent>
+            </div>
           </Card>
         </div>
       )}
 
       <Card>
-        <CardContent className="pt-4 text-sm leading-relaxed text-muted-foreground">
+        <div className="pt-4 text-sm leading-relaxed text-muted-foreground">
           การประเมินนี้ใช้สมมติฐานแบบมาตรฐาน (ตัวเลขที่ไม่มีการอ่านจากมิเตอร์จริง): ตราสารแสดงค่าพลังงานประหลัดจาก
           Downtime Hours × อัตราเฉลี่ย 45 kW แล้วแปลงเป็น CO2e ด้วยค่า emissions factor ของสายการไฟฟ้า
           เพื่อผลลัพธ์แม่นยำขึ้นควรเชื่อมข้อมูลมิเตอร์จริงต่อไปแบบ min-max รายเครื่อง
-        </CardContent>
+        </div>
       </Card>
           </div>
     </>

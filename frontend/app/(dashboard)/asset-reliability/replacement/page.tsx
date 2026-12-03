@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
 import { useApiQuery } from "@/lib/api";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
@@ -102,13 +102,13 @@ export default function ReplacementPage() {
 
       {!isLoading && data && (
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Boxes className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               <span>รายการเปลี่ยนชิ้นส่วน</span>
               <Badge variant="primary">{rows.length} รายการ</Badge>
-            </CardTitle>
-            <CardDescription>
+            </h2>
+            <p className="text-[var(--cmms-text-secondary)]">
               <Input
                 label="ค้นหา"
                 isLabelHidden
@@ -117,9 +117,9 @@ export default function ReplacementPage() {
                 onChange={(e) => setQ(e.target.value)}
                 className="max-w-[300px]"
               />
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
+            </p>
+          </div>
+          <div>
             {rows.length > 0 ? (
               <SimpleDataTable
                 columns={columns}
@@ -133,7 +133,7 @@ export default function ReplacementPage() {
             ) : (
               <EmptyState title="ยังไม่มีประวัติเปลี่ยนชิ้นส่วน" description="บันทึกการเปลี่ยนชิ้นส่วนในโปรไฟล์เครื่อง → แท็บ Components" />
             )}
-          </CardContent>
+          </div>
         </Card>
       )}
           </div>

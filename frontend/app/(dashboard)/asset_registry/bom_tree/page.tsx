@@ -9,7 +9,7 @@ import { usePageHero } from "@/lib/i18n";
 import { useState, useEffect, useCallback } from "react";
 import { useToast } from "@/components/ToastProvider";
 import { Grid, PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Dialog } from "@/components/ui/dialog";
@@ -290,10 +290,10 @@ export default function BOMTreePage() {
 
       {loading ? (
         <Card>
-          <CardContent className="flex items-center justify-center gap-3 py-16">
+          <div className="flex items-center justify-center gap-3 py-16">
             <Spinner size={20} label="" />
             <span className="text-sm text-muted-foreground">กำลังโหลดข้อมูล…</span>
-          </CardContent>
+          </div>
         </Card>
       ) : machines.length === 0 ? (
         <Card>
@@ -307,7 +307,7 @@ export default function BOMTreePage() {
         <>
           {/* เลือกเครื่องจักร + ข้อมูลเครื่อง */}
           <Card>
-            <CardContent className="flex flex-wrap items-center gap-6 p-5">
+            <div className="flex flex-wrap items-center gap-6 p-5">
               <div className="flex min-w-0 flex-1 flex-col items-stretch gap-2 sm:min-w-[320px] sm:flex-row sm:items-center sm:gap-3">
                 <p className="whitespace-nowrap text-sm font-medium">เลือกเครื่องจักร:</p>
                 <div className="flex-1">
@@ -360,18 +360,18 @@ export default function BOMTreePage() {
                   </div>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
             {/* แพนซ้าย: BOM tree */}
             <div className="min-w-0 xl:col-span-2">
               <Card className="h-full">
-                <CardHeader className="flex-row items-center justify-between">
-                  <CardTitle>ชิ้นส่วนประกอบของ {machine?.code || "เครื่องจักร"}</CardTitle>
+                <div className="border-b p-5 flex-row items-center justify-between">
+                  <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ชิ้นส่วนประกอบของ {machine?.code || "เครื่องจักร"}</h2>
                   <Badge variant="neutral">{parts.length} ชิ้นส่วน</Badge>
-                </CardHeader>
-                <CardContent className="space-y-3">
+                </div>
+                <div className="space-y-3">
                   {bomLoading ? (
                     <div className="flex justify-center py-10">
                       <Spinner size={20} label="" />
@@ -474,14 +474,14 @@ export default function BOMTreePage() {
                       })}
                     </div>
                   )}
-                </CardContent>
+                </div>
               </Card>
             </div>
 
             {/* แพนขวา: รายละเอียดชิ้นส่วน */}
             <div className="min-w-0">
               <Card className="h-full">
-                <CardContent className="space-y-4 p-5">
+                <div className="space-y-4 p-5">
                   {selectedPart ? (
                     <>
                       <h4 className="text-base font-semibold">รายละเอียดชิ้นส่วน</h4>
@@ -544,7 +544,7 @@ export default function BOMTreePage() {
                       <p className="text-sm text-muted-foreground">คลิกชิ้นส่วนเพื่อดูรายละเอียด</p>
                     </div>
                   )}
-                </CardContent>
+                </div>
               </Card>
             </div>
           </div>

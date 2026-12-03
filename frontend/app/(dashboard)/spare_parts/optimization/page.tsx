@@ -4,7 +4,7 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { usePageHero } from "@/lib/i18n";
 
 import { useState, useEffect, useMemo } from "react";
-import { Card } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { DetailHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";

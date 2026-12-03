@@ -4,7 +4,7 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { DetailHeader } from "@/components/layout";
 import { useState, useEffect, useCallback } from "react";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
@@ -154,7 +154,7 @@ export default function BudgetPage() {
       />
       {/* ── Filter ── */}
       <Card>
-        <CardContent className="pt-5">
+        <div className="pt-5">
           <div className="flex flex-wrap items-end gap-3">
             <div className="min-w-[130px]">
               <label className="mb-1 block text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>ปี</label>
@@ -180,7 +180,7 @@ export default function BudgetPage() {
               ค้นหา
             </button>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* ── Alert summary ── */}
@@ -200,14 +200,14 @@ export default function BudgetPage() {
       )}
 
       {loading && (
-        <Card><CardContent className="space-y-3 p-4"><Skeleton className="h-8 w-1/3" /><Skeleton className="h-56 w-full" /></CardContent></Card>
+        <Card><div className="space-y-3 p-4"><Skeleton className="h-8 w-1/3" /><Skeleton className="h-56 w-full" /></div></Card>
       )}
 
       {/* ── Budget vs Actual chart ── */}
       {!loading && data && (
         <Card>
-          <CardHeader><CardTitle>งบประมาณ vs ใช้จริง ({data.currency === "THB" ? "บาท" : data.currency})</CardTitle><CardDescription>งบ = งบที่ตั้ง + ปรับแล้ว (effective) · เส้น = % ใช้จริงเทียบงบต่อเดือน</CardDescription></CardHeader>
-          <CardContent className="h-[340px]">
+          <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">งบประมาณ vs ใช้จริง ({data.currency === "THB" ? "บาท" : data.currency})</h2><p className="text-[var(--cmms-text-secondary)]">งบ = งบที่ตั้ง + ปรับแล้ว (effective) · เส้น = % ใช้จริงเทียบงบต่อเดือน</p></div>
+          <div className="h-[340px]">
             {series.length === 0 ? <EmptyState icon={<CircleDollarSign size={22} aria-hidden="true" />} title="ยังไม่มีงบประมาณ" description="กด “สร้างงบประมาณ” เพื่อเริ่มตั้งงบรายเดือน" /> : (
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={series}>
@@ -223,18 +223,18 @@ export default function BudgetPage() {
                 </ComposedChart>
               </ResponsiveContainer>
             )}
-          </CardContent>
+          </div>
         </Card>
       )}
 
       {/* ── Budget table ── */}
       {!loading && data && (
         <Card>
-          <CardHeader>
-            <CardTitle>รายการงบประมาณ</CardTitle>
-            <CardDescription>ทั้งหมด {(data.items ?? []).length} รายการ · ประจำปี {year || "ทั้งหมด"}{deptId ? " · เฉพาะแผนกที่เลือก" : ""}</CardDescription>
-          </CardHeader>
-          <CardContent>
+          <div className="border-b p-5">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">รายการงบประมาณ</h2>
+            <p className="text-[var(--cmms-text-secondary)]">ทั้งหมด {(data.items ?? []).length} รายการ · ประจำปี {year || "ทั้งหมด"}{deptId ? " · เฉพาะแผนกที่เลือก" : ""}</p>
+          </div>
+          <div>
             {(data.items ?? []).length === 0 ? (
               <EmptyState icon={<Wallet size={22} aria-hidden="true" />} title="ไม่พบงบประมาณในช่วงนี้"
                 description={manage ? "กดปุ่ม “สร้างงบประมาณ” ที่มุมขวาบนเพื่อเริ่ม" : "ยังไม่มีรายการงบ"} />
@@ -320,17 +320,17 @@ export default function BudgetPage() {
                 </OsTable>
               </Output>
             )}
-          </CardContent>
+          </div>
         </Card>
       )}
 
       {/* ── Rule note ── */}
       {!loading && data && (
         <Card>
-          <CardContent className="flex flex-wrap items-center gap-2 p-4 text-xs" style={{ color: "var(--cmms-text-secondary)" }}>
+          <div className="flex flex-wrap items-center gap-2 p-4 text-xs" style={{ color: "var(--cmms-text-secondary)" }}>
             <AlertTriangle size={14} aria-hidden="true" />
             <span>สถานะ: ½ ร่าง → ยื่นขออนุมัติ → ใช้งานจริง (หลังอนุมัติค่อยเทียบใช้จริง) · ปรับงบได้เฉพาะงบที่ใช้งานจริง · เกณฑ์แจ้งเตือน {data.config.warning_pct}% / เกิน {data.config.exceed_pct}%</span>
-          </CardContent>
+          </div>
         </Card>
       )}
 

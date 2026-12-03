@@ -27,7 +27,7 @@ import {
   WifiOff,
   Zap,
 } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
@@ -155,7 +155,7 @@ export default function InstallPage() {
 
           {/* ส่วนปุ่ม/ขั้นตอนตามสภาพเครื่อง */}
           <Card>
-            <CardContent className="space-y-4 p-5">
+            <div className="space-y-4 p-5">
               {mode === null || !env ? (
                 <HStack gap={3} vAlign="center" style={{ justifyContent: "center", padding: "16px 0" }}>
                   <Spinner size={20} />
@@ -304,13 +304,13 @@ export default function InstallPage() {
                   )}
                 </>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           {/* QR สำหรับจอใหญ่ → มือถือ */}
           {qr && mode !== "installed" && (
             <Card>
-              <CardContent className="space-y-3 p-5">
+              <div className="space-y-3 p-5">
                 <HStack gap={3} vAlign="center">
                   <QrCodeIcon className="h-5 w-5 text-[var(--cmms-primary)]" strokeWidth={1.75} aria-hidden="true" />
                   <h2 className="text-base font-semibold">สแกนด้วยมือถือเพื่อเปิดหน้านี้</h2>
@@ -327,13 +327,13 @@ export default function InstallPage() {
                 <p className="text-sm text-muted-foreground">
                   เปิดกล้องมือถือแล้วสแกน — จากนั้นทำตามขั้นตอนบนหน้าจอมือถือ
                 </p>
-              </CardContent>
+              </div>
             </Card>
           )}
 
           {/* ทำไมควรติดตั้ง */}
           <Card>
-            <CardContent className="space-y-3 p-5">
+            <div className="space-y-3 p-5">
               <HStack gap={3} vAlign="center">
                 <Smartphone className="h-5 w-5 text-[var(--cmms-primary)]" strokeWidth={1.75} aria-hidden="true" />
                 <h2 className="text-base font-semibold">ทำไมควรติดตั้ง</h2>
@@ -353,7 +353,7 @@ export default function InstallPage() {
                   </HStack>
                 ))}
               </VStack>
-            </CardContent>
+            </div>
           </Card>
 
           {/* ท้ายหน้า */}

@@ -6,7 +6,7 @@
 import { useState, useEffect, useRef } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { Grid, PageHeader } from "@/components/layout";
-import { Card } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {

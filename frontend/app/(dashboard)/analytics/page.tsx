@@ -5,7 +5,7 @@ import { DetailHeader } from "@/components/layout";
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -179,7 +179,7 @@ export default function AnalyticsDashboardPage() {
       {/* KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card className="cmms-kpi-card">
-          <CardContent className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <div className="cmms-icon-tile h-12 w-12">
               <Wrench size={24} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -191,11 +191,11 @@ export default function AnalyticsDashboardPage() {
                 <p className="cmms-kpi-value">{workOrders} <span className="text-sm font-normal text-[var(--cmms-text-secondary)]">ใบ</span></p>
               )}
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <Card className="cmms-kpi-card">
-          <CardContent className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <div className="cmms-icon-tile red h-12 w-12">
               <TriangleAlert size={24} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -207,11 +207,11 @@ export default function AnalyticsDashboardPage() {
                 <p className="cmms-kpi-value">{openOrders} <span className="text-sm font-normal text-[var(--cmms-text-secondary)]">ใบ</span></p>
               )}
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <Card className="cmms-kpi-card">
-          <CardContent className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <div className="cmms-icon-tile green h-12 w-12">
               <CheckCircle2 size={24} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -223,11 +223,11 @@ export default function AnalyticsDashboardPage() {
                 <p className="cmms-kpi-value">{completedOrders} <span className="text-sm font-normal text-[var(--cmms-text-secondary)]">ใบ</span></p>
               )}
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <Card className="cmms-kpi-card">
-          <CardContent className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <div className="cmms-icon-tile amber h-12 w-12">
               <Banknote size={24} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -239,14 +239,14 @@ export default function AnalyticsDashboardPage() {
                 <p className="cmms-kpi-value">{totalCost.toLocaleString("th-TH")} <span className="text-sm font-normal text-[var(--cmms-text-secondary)]">บาท</span></p>
               )}
             </div>
-          </CardContent>
+          </div>
         </Card>
       </div>
 
       {/* Second row of KPIs */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card className="cmms-kpi-card">
-          <CardContent className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <div className="cmms-icon-tile h-12 w-12">
               <Clock size={24} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -258,11 +258,11 @@ export default function AnalyticsDashboardPage() {
                 <p className="cmms-kpi-value">{mtbf} <span className="text-sm font-normal text-[var(--cmms-text-secondary)]">ชั่วโมง</span></p>
               )}
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <Card className="cmms-kpi-card">
-          <CardContent className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <div className="cmms-icon-tile amber h-12 w-12">
               <Clock size={24} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -277,11 +277,11 @@ export default function AnalyticsDashboardPage() {
                 </p>
               )}
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <Card className="cmms-kpi-card">
-          <CardContent className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <div className="cmms-icon-tile green h-12 w-12">
               <Wrench size={24} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -293,11 +293,11 @@ export default function AnalyticsDashboardPage() {
                 <p className="cmms-kpi-value">{assets} <span className="text-sm font-normal text-[var(--cmms-text-secondary)]">เครื่อง</span></p>
               )}
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <Card className="cmms-kpi-card">
-          <CardContent className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <div className="cmms-icon-tile h-12 w-12">
               <CheckCircle2 size={24} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -309,14 +309,14 @@ export default function AnalyticsDashboardPage() {
                 <p className="cmms-kpi-value">{pmPlans} <span className="text-sm font-normal text-[var(--cmms-text-secondary)]">แผน</span></p>
               )}
             </div>
-          </CardContent>
+          </div>
         </Card>
       </div>
 
       {/* กราฟรายเดือน: บนจอกว้างวางคู่กัน 2 คอลัมน์ — จำนวนงานกับต้นทุนอ่านเทียบกันได้ในแถวเดียว */}
       <div className="grid gap-6 xl:grid-cols-2">
       <Card>
-        <CardContent className="space-y-4">
+        <div className="space-y-4">
           <div>
             <h3 className="font-bold">งานซ่อมรายเดือน (ปี {year})</h3>
             <p className="text-sm text-[var(--cmms-text-secondary)]">รวม {monthlyData.totalRepair} ใบงาน (เสร็จ + แจ้งซ่อม)</p>
@@ -355,12 +355,12 @@ export default function AnalyticsDashboardPage() {
             )}
           </div>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Cost bar chart */}
       <Card>
-        <CardContent className="space-y-4">
+        <div className="space-y-4">
           <h3 className="font-bold">ค่าใช้จ่ายซ่อมรายเดือน (ปี {year}) — หน่วย: หมื่นบาท</h3>
           <p className="sr-only" role="img" aria-label={`กราฟแท่งค่าใช้จ่ายซ่อมรายเดือน ปี ${year} หน่วยหมื่นบาท`}>{monthlyData.rows.map((m) => `${m.month}: ${m.cost} หมื่นบาท`).join(", ")}</p>
           <div className="flex items-end justify-between gap-1 sm:gap-2" style={{ minHeight: 150 }}>
@@ -392,13 +392,13 @@ export default function AnalyticsDashboardPage() {
               <p className="text-[var(--cmms-text-secondary)]">ไม่มีข้อมูล</p>
             )}
           </div>
-        </CardContent>
+        </div>
       </Card>
       </div>
 
       {/* MTBF/MTTR Line comparison (pure CSS) */}
       <Card>
-        <CardContent className="space-y-4">
+        <div className="space-y-4">
           <h3 className="font-bold">แนวโน้ม MTBF / MTTR รายเดือน (ปี {year})</h3>
           <p className="sr-only" role="img" aria-label={`กราฟเปรียบเทียบ MTBF และ MTTR รายเดือน ปี ${year}`}>{monthlyData.rows.map((m) => `${m.month}: MTBF ${m.mtbf} ชม., MTTR ${m.mttr} ชม.`).join("; ")}</p>
           <div className="flex flex-col gap-2">
@@ -423,7 +423,7 @@ export default function AnalyticsDashboardPage() {
               </div>
             ))}
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       <ProvenanceFooter provenance={provenance} loading={loading} />

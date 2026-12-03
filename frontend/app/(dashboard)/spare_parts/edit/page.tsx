@@ -2,7 +2,7 @@
 
 import { Suspense, useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
@@ -166,7 +166,7 @@ function EditSparePartContent() {
       />
 
       <Card>
-        <CardContent className="space-y-5 p-6">
+        <div className="space-y-5 p-6">
           {loading ? (
             <div className="space-y-4" aria-busy="true">
               <Skeleton className="h-10 w-full" />
@@ -278,7 +278,7 @@ function EditSparePartContent() {
               ) : null}
             </>
           )}
-        </CardContent>
+        </div>
       </Card>
 
       {!loading && !submitted && (

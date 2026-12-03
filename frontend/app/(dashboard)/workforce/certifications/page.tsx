@@ -9,7 +9,7 @@ import { BadgeCheck, TriangleAlert } from "lucide-react";
 import { PageHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -197,11 +197,11 @@ export default function WorkforceCertificationsPage() {
         )}
 
         <Card>
-          <CardHeader className="flex flex-wrap items-end justify-between gap-3">
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5 flex flex-wrap items-end justify-between gap-3">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <BadgeCheck className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               ใบรับรองที่ใกล้หมดอายุ
-            </CardTitle>
+            </h2>
             <div>
               <label htmlFor="ex-days" className="text-xs text-muted-foreground">
                 ดูล่วงหน้า (วัน)
@@ -216,8 +216,8 @@ export default function WorkforceCertificationsPage() {
                 className="mt-1 w-28"
               />
             </div>
-          </CardHeader>
-          <CardContent className="space-y-4">
+          </div>
+          <div className="space-y-4">
             {soonCount > 0 && (
               <Alert variant="warning">
                 <div>
@@ -236,7 +236,7 @@ export default function WorkforceCertificationsPage() {
               emptyTitle="ไม่มีใบรับรองใกล้หมดอายุ"
               emptyDescription={`ไม่มีใบรับรองที่หมดอายุภายใน ${days} วันข้างหน้า`}
             />
-          </CardContent>
+          </div>
         </Card>
       </div>
 

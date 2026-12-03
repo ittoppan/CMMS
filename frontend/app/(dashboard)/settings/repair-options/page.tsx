@@ -7,7 +7,8 @@ import { VStack, HStack, Grid, PageHeader } from "@/components/layout";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -293,7 +294,7 @@ function RepairOptionsSection() {
       {saveMessage && <Alert variant="success" title="สำเร็จ" description={saveMessage} />}
       <Grid columns={{ minWidth: 280 }} gap={6} style={{ alignItems: "start" }}>
         <Card>
-          <CardContent className="space-y-1 p-2">
+          <div className="space-y-1 p-2">
             {Object.entries(OPTION_TYPES).map(([typeId, meta]) => {
               const count = typeCounts[typeId] || 0;
               const isActive = activeType === typeId;
@@ -324,11 +325,11 @@ function RepairOptionsSection() {
                 </button>
               );
             })}
-          </CardContent>
+          </div>
         </Card>
 
         <Card style={{ gridColumn: "span 2" }}>
-          <CardContent className="space-y-5 p-5">
+          <div className="space-y-5 p-5">
             <HStack hAlign="between" vAlign="center" wrap="wrap" gap={3}>
               <VStack gap={0}>
                 <HStack gap={2} vAlign="center">
@@ -351,7 +352,7 @@ function RepairOptionsSection() {
               </div>
             ) : (
               <div style={{ overflowX: "auto" }}>
-                <table style={{ width: "100%", borderCollapse: "collapse" }} className="text-sm">
+                <Table style={{ width: "100%", borderCollapse: "collapse" }} className="text-sm">
                   <thead>
                     <tr style={{ borderBottom: "2px solid var(--cmms-border)" }}>
                       <th scope="col" className="px-2 py-3 text-left text-xs font-semibold text-[var(--cmms-text-secondary)]">ไอคอน</th>
@@ -387,10 +388,10 @@ function RepairOptionsSection() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </Table>
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
       </Grid>
 
@@ -597,10 +598,10 @@ function MasterEntitySection({ entityKey }: { entityKey: "departments" | "locati
     <VStack gap={4}>
       {error ? <Alert variant="danger">{error}</Alert> : null}
       <Card>
-        <CardHeader>
+        <div className="border-b p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <CardTitle className="text-base">{def.label} ({rows.length})</CardTitle>
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">{def.label} ({rows.length})</h2>
               <p className="mt-1 text-sm text-muted-foreground">{def.desc}</p>
             </div>
             <div className="flex gap-2">
@@ -608,8 +609,8 @@ function MasterEntitySection({ entityKey }: { entityKey: "departments" | "locati
               <Button onClick={openCreate}><PlusIcon className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" /> เพิ่มรายการ</Button>
             </div>
           </div>
-        </CardHeader>
-        <CardContent>
+        </div>
+        <div>
           {loading ? (
             <p className="text-sm text-muted-foreground">กำลังโหลด…</p>
           ) : rows.length === 0 ? (
@@ -617,7 +618,7 @@ function MasterEntitySection({ entityKey }: { entityKey: "departments" | "locati
           ) : (
             <SimpleDataTable columns={columns} data={rows} />
           )}
-        </CardContent>
+        </div>
       </Card>
 
       <AnimatedDialog open={dialogOpen} onClose={() => setDialogOpen(false)}>
@@ -695,7 +696,7 @@ export default function RepairOptionsPage() {
 
       <VStack gap={6}>
         <Card>
-          <CardContent className="p-2">
+          <div className="p-2">
             <div className="flex flex-wrap gap-2">
               {TABS.map((t) => {
                 const Icon = t.icon;
@@ -716,7 +717,7 @@ export default function RepairOptionsPage() {
                 );
               })}
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         {tab === "repair_options" && <RepairOptionsSection />}

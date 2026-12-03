@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { usePageHero, t } from "@/lib/i18n";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
 import AndonLamp from "@/components/AndonLamp";
@@ -124,75 +124,75 @@ export default function PMDashboardPage() {
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Card className="cmms-kpi-card red">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <AndonLamp status="down" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">งานเลยกำหนด</p>
               <p className="cmms-kpi-value">{stats.overdue} <span className="cmms-kpi-unit">งาน</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <Card className="cmms-kpi-card amber">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <AndonLamp status="warn" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">กำหนดวันนี้</p>
               <p className="cmms-kpi-value">{stats.dueToday} <span className="cmms-kpi-unit">งาน</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <Card className="cmms-kpi-card green">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <AndonLamp status="ok" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">เสร็จสิ้นแล้ว</p>
               <p className="cmms-kpi-value">{stats.completed} <span className="cmms-kpi-unit">งาน</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <Card className="cmms-kpi-card cyan">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <AndonLamp status="idle" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">กำลังจะครบกำหนด (7 วัน)</p>
               <p className="cmms-kpi-value">{stats.upcoming} <span className="cmms-kpi-unit">งาน</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
       </div>
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Card className="rounded-[var(--cmms-radius)] border" style={{ borderColor: "var(--cmms-border)" }}>
-          <CardContent className="p-4 text-center">
+          <div className="p-4 text-center">
             <p className="text-sm text-[var(--cmms-text-secondary)]">Completion Rate</p>
             <p className="text-2xl font-bold" style={{ color: "var(--cmms-success)" }}>{stats.completionRate}%</p>
-          </CardContent>
+          </div>
         </Card>
         <Card className="rounded-[var(--cmms-radius)] border" style={{ borderColor: "var(--cmms-border)" }}>
-          <CardContent className="p-4 text-center">
+          <div className="p-4 text-center">
             <p className="text-sm text-[var(--cmms-text-secondary)]">PM Compliance</p>
             <p className="text-2xl font-bold" style={{ color: "var(--cmms-primary)" }}>{stats.complianceRate}%</p>
-          </CardContent>
+          </div>
         </Card>
         <Card className="rounded-[var(--cmms-radius)] border" style={{ borderColor: "var(--cmms-border)" }}>
-          <CardContent className="p-4 text-center">
+          <div className="p-4 text-center">
             <p className="text-sm text-[var(--cmms-text-secondary)]">Failed PM</p>
             <p className="text-2xl font-bold" style={{ color: "var(--cmms-danger)" }}>{stats.failedPM}</p>
-          </CardContent>
+          </div>
         </Card>
         <Card className="rounded-[var(--cmms-radius)] border" style={{ borderColor: "var(--cmms-border)" }}>
-          <CardContent className="p-4 text-center">
+          <div className="p-4 text-center">
             <p className="text-sm text-[var(--cmms-text-secondary)]">Open PM Work Orders</p>
             <p className="text-2xl font-bold" style={{ color: "var(--cmms-warning)" }}>{stats.openPMWOs}</p>
-          </CardContent>
+          </div>
         </Card>
       </div>
 
       <Card>
-        <CardContent className="p-5">
+        <div className="p-5">
           <div className="mb-4 flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--cmms-border)" }}>
             <h2 className="font-bold">งาน PM ที่ต้องดำเนินการ</h2>
             <span className="cmms-count-pill">{recentTasks.length} งาน</span>
@@ -236,7 +236,7 @@ export default function PMDashboardPage() {
               ))}
             </div>
           )}
-        </CardContent>
+        </div>
       </Card>
     </div>
   );

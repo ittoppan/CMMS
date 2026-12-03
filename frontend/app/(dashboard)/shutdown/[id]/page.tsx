@@ -20,7 +20,7 @@ import {
 import { PageHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -174,10 +174,10 @@ export default function ShutdownDetailPage() {
         <PageHeader title="กำลังโหลด…" />
         <div className="space-y-6">
         <Card>
-          <CardContent className="space-y-3">
+          <div className="space-y-3">
             <div className="h-5 w-1/3 animate-pulse rounded bg-secondary" />
             <div className="h-4 w-2/3 animate-pulse rounded bg-secondary" />
-          </CardContent>
+          </div>
         </Card>
       </div>
       </>
@@ -302,10 +302,10 @@ export default function ShutdownDetailPage() {
         <TabsContent value="overview">
           <div className="grid gap-4 lg:grid-cols-3">
             <Card className="lg:col-span-2">
-              <CardHeader>
-                <CardTitle>ข้อมูลงาน</CardTitle>
-              </CardHeader>
-              <CardContent className="grid grid-cols-2 gap-4 text-sm">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลงาน</h2>
+              </div>
+              <div className="grid grid-cols-2 gap-4 text-sm">
                 <Info label="วัตถุประสงค์" value={d.objective || "—"} full />
                 <Info label="แผนก" value={d.department_name || "—"} />
                 <Info label="ผู้รับผิดชอบ" value={d.owner_name || "—"} />
@@ -315,13 +315,13 @@ export default function ShutdownDetailPage() {
                 <Info label="สิ้นสุดจริง" value={fmtDateTime(d.actual_end_at)} />
                 <Info label="สร้างโดย" value={d.created_by_name || "—"} />
                 {d.notes && <Info label="บันทึก" value={d.notes} full />}
-              </CardContent>
+              </div>
             </Card>
             <Card>
-              <CardHeader>
-                <CardTitle>เทียบ Baseline</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3 text-sm">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เทียบ Baseline</h2>
+              </div>
+              <div className="space-y-3 text-sm">
                 {!d.baseline_diff.available ? (
                   <p className="text-muted-foreground">{d.baseline_diff.note}</p>
                 ) : (
@@ -346,7 +346,7 @@ export default function ShutdownDetailPage() {
                     </div>
                   </>
                 )}
-              </CardContent>
+              </div>
             </Card>
           </div>
         </TabsContent>
@@ -354,16 +354,16 @@ export default function ShutdownDetailPage() {
         {/* ───────────── scopes ───────────── */}
         <TabsContent value="scopes">
           <Card>
-            <CardHeader className="flex-row items-center justify-between">
-              <CardTitle>ขอบเขตงาน ({d.scopes?.length ?? 0})</CardTitle>
+            <div className="border-b p-5 flex-row items-center justify-between">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ขอบเขตงาน ({d.scopes?.length ?? 0})</h2>
               {can?.plan && (
                 <Button size="sm" onClick={() => setDlg({ t: "scope", scope: null })} disabled={busy}>
                   <Plus className="h-4 w-4" aria-hidden="true" />
                   เพิ่มขอบเขต
                 </Button>
               )}
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div>
               <SimpleDataTable<ScopeRow>
                 columns={scopeColumns(opt, can, (s) => setDlg({ t: "scope", scope: s }), (s) => setDlg({ t: "scope_status", scope: s }), (s) => setDlg({ t: "scope_delete", scope: s }))}
                 data={d.scopes ?? []}
@@ -373,7 +373,7 @@ export default function ShutdownDetailPage() {
                 emptyTitle="ยังไม่มีขอบเขตงาน"
                 emptyDescription="เพิ่มขอบเขตงานเพื่อวางแผนความสัมพันธ์ ความพร้อม และ Critical Path"
               />
-            </CardContent>
+            </div>
           </Card>
         </TabsContent>
 
@@ -381,16 +381,16 @@ export default function ShutdownDetailPage() {
         <TabsContent value="deps">
           <div className="space-y-4">
             <Card>
-              <CardHeader className="flex-row items-center justify-between">
-                <CardTitle>ความสัมพันธ์ก่อน-หลัง ({(d.dependencies ?? []).length})</CardTitle>
+              <div className="border-b p-5 flex-row items-center justify-between">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความสัมพันธ์ก่อน-หลัง ({(d.dependencies ?? []).length})</h2>
                 {can?.plan && (
                   <Button size="sm" onClick={() => setDlg({ t: "dep" })} disabled={busy}>
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     เพิ่มความสัมพันธ์
                   </Button>
                 )}
-              </CardHeader>
-              <CardContent>
+              </div>
+              <div>
                 <SimpleDataTable<DependencyRow>
                   columns={depColumns(d.scopes ?? [], opt, (r) => act(deleteDependency(r.id), "ลบความสัมพันธ์แล้ว"))}
                   data={(d.dependencies ?? []).map((r) => r)}
@@ -400,17 +400,17 @@ export default function ShutdownDetailPage() {
                   emptyTitle="ยังไม่มีความสัมพันธ์"
                   emptyDescription="ระบุงานที่ต้องทำก่อน-หลังเพื่อคำนวณ Critical Path"
                 />
-              </CardContent>
+              </div>
             </Card>
 
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+              <div className="border-b p-5">
+                <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                   <GitBranch className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                   Critical Path Analysis (CPM)
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
+                </h2>
+              </div>
+              <div className="space-y-3">
                 <p className="text-sm text-muted-foreground">{cp.note}</p>
                 {cp.status === "not_estimated" && (
                   <Alert
@@ -438,7 +438,7 @@ export default function ShutdownDetailPage() {
                     emptyTitle="ไม่มีโหนด"
                   />
                 )}
-              </CardContent>
+              </div>
             </Card>
           </div>
         </TabsContent>
@@ -446,16 +446,16 @@ export default function ShutdownDetailPage() {
         {/* ───────────── assets ───────────── */}
         <TabsContent value="assets">
           <Card>
-            <CardHeader className="flex-row items-center justify-between">
-              <CardTitle>เครื่องจักรในงาน ({(d.assets ?? []).length})</CardTitle>
+            <div className="border-b p-5 flex-row items-center justify-between">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เครื่องจักรในงาน ({(d.assets ?? []).length})</h2>
               {can?.plan && (
                 <Button size="sm" onClick={() => setDlg({ t: "asset" })} disabled={busy}>
                   <Plus className="h-4 w-4" aria-hidden="true" />
                   เพิ่มเครื่องจักร
                 </Button>
               )}
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div>
               <SimpleDataTable<SdAsset>
                 columns={assetColumns((a) => setDlg({ t: "asset_delete", asset: a }), can)}
                 data={d.assets ?? []}
@@ -465,26 +465,26 @@ export default function ShutdownDetailPage() {
                 emptyTitle="ยังไม่มีเครื่องจักร"
                 emptyDescription="เพิ่มเครื่องจักรเพื่อประเมินความพร้อมและการกลับเข้าสู่ระบบ"
               />
-            </CardContent>
+            </div>
           </Card>
         </TabsContent>
 
         {/* ───────────── readiness ───────────── */}
         <TabsContent value="readiness">
           <Card>
-            <CardHeader className="flex-row items-center justify-between">
-              <CardTitle className="flex items-center gap-2">
+            <div className="border-b p-5 flex-row items-center justify-between">
+              <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                 <ClipboardCheck className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 ความพร้อม ({rd.pass} ผ่าน · {rd.fail} ไม่ผ่าน · {rd.pending} รอ · {rd.waived} ยกเว้น)
-              </CardTitle>
+              </h2>
               {can?.readiness_manage && (
                 <Button size="sm" variant="outline" onClick={() => act(refreshReadiness(id), "ประเมินความพร้อมใหม่แล้ว")} disabled={busy}>
                   <RefreshCw className="h-4 w-4" aria-hidden="true" />
                   ประเมินใหม่
                 </Button>
               )}
-            </CardHeader>
-            <CardContent className="space-y-3">
+            </div>
+            <div className="space-y-3">
               <p className="text-sm text-muted-foreground">{rd.note}</p>
               {rd.blocking > 0 && (
                 <Alert variant="warning" title={`มี ${rd.blocking} รายการที่ปิดกั้น`} description="รายการที่ปิดกั้นต้องผ่านหรือได้รับอนุมัติยกเว้นก่อนเข้าสู่สถานะ execution" />
@@ -498,26 +498,26 @@ export default function ShutdownDetailPage() {
                 emptyTitle="ยังไม่มีการประเมินความพร้อม"
                 emptyDescription="กดประเมินใหม่เพื่อสร้างรายการตรวจสอบอัตโนมัติจากเครื่องจักรและงานที่วางแผนไว้"
               />
-            </CardContent>
+            </div>
           </Card>
         </TabsContent>
 
         {/* ───────────── startup ───────────── */}
         <TabsContent value="startup">
           <Card>
-            <CardHeader className="flex-row items-center justify-between">
-              <CardTitle className="flex items-center gap-2">
+            <div className="border-b p-5 flex-row items-center justify-between">
+              <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                 <Power className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 การกลับเข้าสู่ระบบ {su?.ready ? "— พร้อม" : ""}
-              </CardTitle>
+              </h2>
               {can?.startup && (
                 <Button size="sm" variant="outline" onClick={() => act(refreshStartup(id), "ประเมินการกลับเข้าสู่ระบบใหม่แล้ว")} disabled={busy}>
                   <RefreshCw className="h-4 w-4" aria-hidden="true" />
                   ประเมินใหม่
                 </Button>
               )}
-            </CardHeader>
-            <CardContent className="space-y-3">
+            </div>
+            <div className="space-y-3">
               <Alert
                 variant="info"
                 title="LOTO ต้องปลดผ่าน Phase 30 เท่านั้น"
@@ -573,26 +573,26 @@ columns={[
                 emptyTitle="ยังไม่มีบันทึกผล"
                 emptyDescription="กดประเมินใหม่เพื่อบันทึกผล"
               />
-            </CardContent>
+            </div>
           </Card>
         </TabsContent>
 
         {/* ───────────── material ───────────── */}
         <TabsContent value="material">
           <Card>
-            <CardHeader className="flex-row items-center justify-between">
-              <CardTitle className="flex items-center gap-2">
+            <div className="border-b p-5 flex-row items-center justify-between">
+              <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                 <Package className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 วัสดุ ({mat?.covered ?? 0} ครบ · {mat?.short ?? 0} ขาด)
-              </CardTitle>
+              </h2>
               {can?.plan && (
                 <Button size="sm" onClick={() => setDlg({ t: "part" })} disabled={busy}>
                   <Plus className="h-4 w-4" aria-hidden="true" />
                   เพิ่มวัสดุ
                 </Button>
               )}
-            </CardHeader>
-            <CardContent className="space-y-3">
+            </div>
+            <div className="space-y-3">
               {mat?.note && <p className="text-sm text-muted-foreground">{mat.note}</p>}
               {!mat?.on_order_available && (
                 <Alert variant="info" title="ไม่แสดงยอด on-order" description="ระบบไม่มีข้อมูลวัสดุที่สั่งซื้อแล้วยังไม่ถึง จึงไม่แสดงยอดดังกล่าว" />
@@ -606,20 +606,20 @@ columns={[
                 emptyTitle="ยังไม่มีวัสดุที่วางแผน"
                 emptyDescription="เพิ่มวัสดุที่ต้องใช้ เพื่อตรวจสอบความเพียงพอกับสต็อกจริงและจองไว้ล่วงหน้า"
               />
-            </CardContent>
+            </div>
           </Card>
         </TabsContent>
 
         {/* ───────────── cost ───────────── */}
         <TabsContent value="cost">
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                 <DollarSign className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 ต้นทุนจากใบงานจริง
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
+              </h2>
+            </div>
+            <div className="space-y-3">
               <p className="text-sm text-muted-foreground">{cost?.note}</p>
               {!cost?.available ? (
                 <Alert variant="info" title="ยังไม่มีข้อมูลต้นทุน" description="เมื่อมีใบงานที่เชื่อมกับขอบเขตงาน ระบบจะสรุปต้นทุนให้ที่นี่" />
@@ -654,20 +654,20 @@ columns={[
                   />
                 </>
               )}
-            </CardContent>
+            </div>
           </Card>
         </TabsContent>
 
         {/* ───────────── activity ───────────── */}
         <TabsContent value="activity">
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                 <History className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 ประวัติการดำเนินการ
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
+              </h2>
+            </div>
+            <div>
               <SimpleDataTable<ActivityRow>
                 columns={[
                   { key: "created_at", header: "เวลา", renderCell: (r) => fmtDateTime(r.created_at) },
@@ -682,7 +682,7 @@ columns={[
                 caption="ประวัติ"
                 emptyTitle="ยังไม่มีประวัติ"
               />
-            </CardContent>
+            </div>
           </Card>
         </TabsContent>
       </Tabs>

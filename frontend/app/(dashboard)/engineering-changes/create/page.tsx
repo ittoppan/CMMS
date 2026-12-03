@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
@@ -152,14 +152,14 @@ export default function CreateEngineeringChangePage() {
       )}
 
       <Card>
-        <CardHeader className="flex-row items-center justify-between">
+        <div className="border-b p-5 flex-row items-center justify-between">
           <div>
-            <CardTitle>รายละเอียด ECR</CardTitle>
-            <CardDescription>ช่องที่มี * ต้องกรอก · เลขที่ ECR ระบบสร้างให้อัตโนมัติ</CardDescription>
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">รายละเอียด ECR</h2>
+            <p className="text-[var(--cmms-text-secondary)]">ช่องที่มี * ต้องกรอก · เลขที่ ECR ระบบสร้างให้อัตโนมัติ</p>
           </div>
           <GitPullRequest size={18} className="text-[var(--cmms-text-secondary)]" aria-hidden="true" />
-        </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2">
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Input
               id="ecr-title"
@@ -230,7 +230,7 @@ export default function CreateEngineeringChangePage() {
                 placeholder="เช่น ผลจากการวิเคราะห์ความเสี่ยง / ข้อกำหนดภายนอก / ปัญหาที่พบ" />
             </Field>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       <Alert variant="warning" title="ECR ไม่แก้ข้อมูลหลักอัตโนมัติ"

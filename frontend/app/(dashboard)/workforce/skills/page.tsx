@@ -8,7 +8,8 @@ import { GraduationCap, TriangleAlert } from "lucide-react";
 import { PageHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -260,13 +261,13 @@ export default function WorkforceSkillsPage() {
 
         {view === "catalog" ? (
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <GraduationCap className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 ทะเบียนทักษะ
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
+              </h2>
+            </div>
+            <div>
               <SimpleDataTable<Skill>
                 columns={catalogColumns}
                 data={skills}
@@ -278,7 +279,7 @@ export default function WorkforceSkillsPage() {
                 emptyTitle="ยังไม่มีทักษะในทะเบียน"
                 emptyDescription="ต้องกำหนดทักษะอย่างน้อยหนึ่งรายการก่อนจะตรวจคุณสมบัติในการมอบหมายงานได้"
               />
-            </CardContent>
+            </div>
           </Card>
         ) : (
           <div className="space-y-4">
@@ -317,7 +318,7 @@ export default function WorkforceSkillsPage() {
             )}
 
             <Card>
-              <CardContent className="pt-6">
+              <div className="pt-6">
                 {matrixLoading ? (
                   <p className="py-8 text-center text-sm text-muted-foreground">กำลังโหลดตาราง…</p>
                 ) : !matrix || matrix.skills.length === 0 || matrix.people.length === 0 ? (
@@ -326,7 +327,7 @@ export default function WorkforceSkillsPage() {
                   </p>
                 ) : (
                   <div className="overflow-x-auto">
-                    <table className="w-full border-collapse text-sm">
+                    <Table className="w-full border-collapse text-sm">
                       <caption className="sr-only">
                         ตารางความครอบคลุมทักษะรายช่าง เขียว = ถึงขั้นต่ำ เทา = ยังไม่บันทึก
                       </caption>
@@ -400,10 +401,10 @@ export default function WorkforceSkillsPage() {
                           </tr>
                         ))}
                       </tbody>
-                    </table>
+                    </Table>
                   </div>
                 )}
-              </CardContent>
+              </div>
             </Card>
           </div>
         )}

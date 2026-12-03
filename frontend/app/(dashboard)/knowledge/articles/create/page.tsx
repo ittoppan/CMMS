@@ -11,7 +11,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
 import { Input } from "@/components/ui/input";
@@ -173,13 +173,13 @@ export default function KnowledgeArticleCreatePage() {
         {/* เนื้อหาหลัก */}
         <div className="space-y-4 lg:col-span-2">
           <Card>
-            <CardHeader>
-              <CardTitle>สิ่งที่ต้องรู้</CardTitle>
-              <CardDescription>
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สิ่งที่ต้องรู้</h2>
+              <p className="text-[var(--cmms-text-secondary)]">
                 เขียนด้วยภาษาที่ช่างคนอื่นจะเข้าใจ และเขียนจากงานที่เคยเจอจริง
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
+              </p>
+            </div>
+            <div className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="title">ชื่อบทความ *</Label>
                 <Input
@@ -262,15 +262,15 @@ export default function KnowledgeArticleCreatePage() {
                   placeholder="ต้องล็อกเครื่อง/ตัดไฟ หรือใช้อุปกรณ์ป้องกันอะไร"
                 />
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle>แท็กความรู้</CardTitle>
-              <CardDescription>ใช้ค้นหาและจัดกลุ่ม — เลือกได้หลายรายการ</CardDescription>
-            </CardHeader>
-            <CardContent>
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">แท็กความรู้</h2>
+              <p className="text-[var(--cmms-text-secondary)]">ใช้ค้นหาและจัดกลุ่ม — เลือกได้หลายรายการ</p>
+            </div>
+            <div>
               {tags.length === 0 ? (
                 <p className="text-sm text-muted-foreground">ยังไม่มีแท็กในระบบ ผู้ดูแลสามารถเพิ่มได้ที่หน้าหมวดหมู่ & แท็ก</p>
               ) : (
@@ -295,17 +295,17 @@ export default function KnowledgeArticleCreatePage() {
                   })}
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
         </div>
 
         {/* ตัวเลือกข้าง */}
         <div className="space-y-4">
           <Card>
-            <CardHeader>
-              <CardTitle>การจัดหมวด</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">การจัดหมวด</h2>
+            </div>
+            <div className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="category">หมวดหมู่ *</Label>
                 <Select value={categoryId} onValueChange={setCategoryId}>
@@ -342,14 +342,14 @@ export default function KnowledgeArticleCreatePage() {
                   </p>
                 )}
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle>ระยะเวลา & ความปลอดภัย</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ระยะเวลา & ความปลอดภัย</h2>
+            </div>
+            <div className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="mins">ใช้เวลาประมาณ (นาที)</Label>
                 <Input
@@ -391,21 +391,21 @@ export default function KnowledgeArticleCreatePage() {
                   ระบบจะตั้งวันทบทวนถัดไปให้อัตโนมัติหลังเผยแพร่
                 </p>
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="text-sm">ขั้นตอนถัดไป</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2 text-sm text-muted-foreground">
+            <div className="border-b p-5">
+              <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ขั้นตอนถัดไป</h2>
+            </div>
+            <div className="space-y-2 text-sm text-muted-foreground">
               <p>บันทึกแล้วบทความจะอยู่ในสถานะ “ร่าง”</p>
               <p>ต้องส่งทบทวน → อนุมัติ → เผยแพร่ จึงจะค้นหาเจอ</p>
               <p className="flex items-start gap-1.5">
                 <Info size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
                 ผู้เขียนอนุมัติบทความตัวเองไม่ได้ (เพื่อให้มีคนตรวจงานจริง)
               </p>
-            </CardContent>
+            </div>
           </Card>
 
           <Button

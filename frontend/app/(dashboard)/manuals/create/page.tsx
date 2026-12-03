@@ -4,13 +4,7 @@ import { useState, useEffect } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { Grid, PageHeader } from "@/components/layout";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -120,11 +114,11 @@ export default function ManualCreatePage() {
       />
       <div className="space-y-6">
         <Card>
-        <CardHeader>
-          <CardTitle>ข้อมูลเอกสาร</CardTitle>
-          <CardDescription>กรอกรายละเอียดคู่มือ/SOP ที่ต้องการเพิ่มเข้าระบบ</CardDescription>
-        </CardHeader>
-        <CardContent>
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลเอกสาร</h2>
+          <p className="text-[var(--cmms-text-secondary)]">กรอกรายละเอียดคู่มือ/SOP ที่ต้องการเพิ่มเข้าระบบ</p>
+        </div>
+        <div>
           <div className="max-w-[640px] space-y-5">
             <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
             {error && (
@@ -207,7 +201,7 @@ export default function ManualCreatePage() {
               </Button>
             </div>
           </div>
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

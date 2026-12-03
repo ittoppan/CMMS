@@ -4,7 +4,7 @@ import { usePageHero } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { useApiQuery } from "@/lib/api";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
@@ -75,16 +75,16 @@ export default function CalibrationDataQualityPage() {
 
       {checks.map(([key, c]) => (
         <Card key={key} className="mb-4">
-          <CardHeader>
-            <CardTitle className="text-sm flex items-center justify-between gap-2">
+          <div className="border-b p-5">
+            <h2 className="text-sm flex items-center justify-between gap-2 font-semibold text-[var(--cmms-text-primary)]">
               <span className="text-base">{c.name}</span>
               <Badge variant={c.count > 0 ? SEVERITY_META[c.severity]?.variant ?? "warning" : "success"}>
                 {c.count > 0 ? `${c.count} รายการ` : (c.severity === "error" ? "ผ่าน" : "ผ่าน")}
               </Badge>
-            </CardTitle>
-          </CardHeader>
+            </h2>
+          </div>
           {c.count > 0 && (
-            <CardContent>
+            <div>
               <SimpleDataTable<Record<string, any>>
                 columns={detailCols(c)}
                 data={firstRows(c)}
@@ -95,7 +95,7 @@ export default function CalibrationDataQualityPage() {
                 emptyTitle="ไม่มีรายการ"
                 emptyDescription=""
               />
-            </CardContent>
+            </div>
           )}
         </Card>
       ))}

@@ -14,7 +14,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
 import { usePageLayout } from "@/lib/pageLayout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
 import { Input } from "@/components/ui/input";
@@ -137,18 +137,18 @@ function HitCard({
 
   return (
     <Card className="transition-colors hover:border-[var(--cmms-primary)]/40">
-      <CardHeader className="pb-3">
+      <div className="border-b p-5 pb-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
-            <CardTitle className="text-base">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">
               <Link href={`/knowledge/articles/${hit.id}`} className="hover:underline">
                 {hit.title}
               </Link>
-            </CardTitle>
-            <CardDescription className="font-mono text-xs">
+            </h2>
+            <p className="font-mono text-xs text-[var(--cmms-text-secondary)]">
               {hit.article_key} · v{hit.version_no}
               {hit.category_code ? ` · ${hit.category_name_th ?? hit.category_code}` : ""}
-            </CardDescription>
+            </p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-1.5">
             <span className={cn("cmms-status", lampTone(KN_STATUS_TONE[hit.status]))}>
@@ -163,8 +163,8 @@ function HitCard({
             )}
           </div>
         </div>
-      </CardHeader>
-      <CardContent className="space-y-3">
+      </div>
+      <div className="space-y-3">
         {hit.summary && <p className="text-sm leading-relaxed text-foreground">{hit.summary}</p>}
         {hit.symptoms && (
           <p className="text-sm text-muted-foreground">
@@ -220,7 +220,7 @@ function HitCard({
         >
           เปิดขั้นตอน <ArrowRight size={14} aria-hidden="true" />
         </Button>
-      </CardContent>
+      </div>
     </Card>
   );
 }
@@ -261,13 +261,13 @@ function FeedbackBar({ articleId, title }: { articleId: number; title: string })
 
   return (
     <Card>
-      <CardHeader>
-        <CardTitle className="text-sm">บทความนี้ช่วยได้ไหม?</CardTitle>
-        <CardDescription>
+      <div className="border-b p-5">
+        <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">บทความนี้ช่วยได้ไหม?</h2>
+        <p className="text-[var(--cmms-text-secondary)]">
           คำตอบของคุณถูกใช้เลือกบทความที่ควรปรับปรุงหรือทบทวน — ไม่บันทึกการค้นหาที่ไม่เกี่ยวข้อง
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3">
+        </p>
+      </div>
+      <div className="space-y-3">
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" size="sm" disabled={busy} onClick={() => send("helpful")}>
             <ThumbsUp size={14} aria-hidden="true" /> {KN_HELPFULNESS_LABELS.helpful}
@@ -297,7 +297,7 @@ function FeedbackBar({ articleId, title }: { articleId: number; title: string })
             เพิ่มความคิดเห็น
           </button>
         )}
-      </CardContent>
+      </div>
     </Card>
   );
 }
@@ -440,11 +440,11 @@ function SearchInner() {
 
             {res.documents.length > 0 && (
               <Card>
-                <CardHeader>
-                  <CardTitle>เอกสารควบคุมที่เกี่ยวข้อง</CardTitle>
-                  <CardDescription>เอกสารในระบบควบคุมเอกสารของ CMMS-TOPPAN เป็นเจ้าของเนื้อหาหลักตามกฎของ Phase 38</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-2">
+                <div className="border-b p-5">
+                  <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เอกสารควบคุมที่เกี่ยวข้อง</h2>
+                  <p className="text-[var(--cmms-text-secondary)]">เอกสารในระบบควบคุมเอกสารของ CMMS-TOPPAN เป็นเจ้าของเนื้อหาหลักตามกฎของ Phase 38</p>
+                </div>
+                <div className="space-y-2">
                   {res.documents.map((d) => (
                     <Link
                       key={`doc-${d.id}`}
@@ -461,7 +461,7 @@ function SearchInner() {
                       </div>
                     </Link>
                   ))}
-                </CardContent>
+                </div>
               </Card>
             )}
 
@@ -471,15 +471,15 @@ function SearchInner() {
 
             {!res.answered && (
               <Card>
-                <CardHeader>
-                  <CardTitle>ช่องว่างความรู้ที่เกี่ยวข้อง</CardTitle>
-                  <CardDescription>ดูว่าคำค้นใกล้เคียงกันเคยถูกบันทึกไว้แล้วหรือยัง</CardDescription>
-                </CardHeader>
-                <CardContent>
+                <div className="border-b p-5">
+                  <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ช่องว่างความรู้ที่เกี่ยวข้อง</h2>
+                  <p className="text-[var(--cmms-text-secondary)]">ดูว่าคำค้นใกล้เคียงกันเคยถูกบันทึกไว้แล้วหรือยัง</p>
+                </div>
+                <div>
                   <Link href="/knowledge/gaps" className={buttonVariants({ variant: "secondary" })}>
                     <FileWarning size={15} aria-hidden="true" /> เปิดรายการช่องว่างความรู้
                   </Link>
-                </CardContent>
+                </div>
               </Card>
             )}
           </div>

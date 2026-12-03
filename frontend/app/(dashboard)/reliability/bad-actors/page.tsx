@@ -9,7 +9,7 @@ import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -291,22 +291,22 @@ function BadActorsInner() {
       {scores && (
         <>
           <Card>
-            <CardContent className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-4">
               <Stat label="เครื่องที่ประเมินแล้ว" value={String(scores.summary?.assets_scored ?? 0)} />
               <Stat label="เครื่องที่ถูกทำเครื่องหมาย" value={String(scores.summary?.assets_flagged ?? 0)} />
               <Stat label="เกณฑ์ที่เปิดใช้" value={String(scores.summary?.criteria_enabled ?? 0)} />
               <Stat label="จำนวนเกณฑ์ทั้งหมด" value={String(criteria.length)} />
-            </CardContent>
+            </div>
           </Card>
 
           {scores.summary?.criteria_enabled === 0 && (
             <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm">ยังไม่มีเกณฑ์ที่เปิดใช้งาน</CardTitle>
-                <CardDescription className="text-xs">
+              <div className="border-b p-5 pb-2">
+                <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ยังไม่มีเกณฑ์ที่เปิดใช้งาน</h2>
+                <p className="text-xs text-[var(--cmms-text-secondary)]">
                   {scores.note}
-                </CardDescription>
-              </CardHeader>
+                </p>
+              </div>
             </Card>
           )}
 
@@ -318,9 +318,9 @@ function BadActorsInner() {
               />
             ) : (
               <Card>
-                <CardContent className="pt-4">
+                <div className="pt-4">
                   <SimpleDataTable columns={scoreColumns} data={rows} idKey="asset_id" pageSize={15} />
-                </CardContent>
+                </div>
               </Card>
             )}
           </RelSection>
@@ -344,14 +344,14 @@ function BadActorsInner() {
               />
             ) : (
               <Card>
-                <CardContent className="pt-4">
+                <div className="pt-4">
                   <SimpleDataTable
                     columns={criterionColumns}
                     data={criteria}
                     idKey="criteria_code"
                     pageSize={10}
                   />
-                </CardContent>
+                </div>
               </Card>
             )}
           </RelSection>

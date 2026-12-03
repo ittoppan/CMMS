@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DetailHeader } from "@/components/layout";
@@ -176,7 +176,7 @@ export default function PMDetailPage() {
             {/* ── ข้อมูลรอบ PM ── */}
             <div className="space-y-4">
               <Card>
-                <CardContent className="space-y-3 p-5">
+                <div className="space-y-3 p-5">
                   <h2 className="flex items-center gap-2 font-bold"><ClipboardList size={16} strokeWidth={1.75} aria-hidden="true" />ข้อมูลรอบ PM</h2>
                   <div className="grid grid-cols-2 gap-3 text-sm">
                     <span className="flex items-center gap-2 text-[var(--cmms-text-secondary)]">
@@ -225,11 +225,11 @@ export default function PMDetailPage() {
                       </>);
                     })()}
                   </div>
-                </CardContent>
+                </div>
               </Card>
 
               <Card>
-                <CardContent className="space-y-2 p-5">
+                <div className="space-y-2 p-5">
                   <h2 className="font-bold">สถานะ</h2>
                   <div className="flex items-center gap-3">
                     <AndonLamp status={pm.status === "completed" ? "ok" : pm.status === "overdue" ? "down" : pm.status === "in_progress" ? "warn" : "idle"} decorative />
@@ -242,17 +242,17 @@ export default function PMDetailPage() {
                   <p className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: "var(--cmms-text-secondary)" }}>
                     <Users size={14} aria-hidden="true" />ช่าง: {pm.assigned_name || "-"}
                   </p>
-                </CardContent>
+                </div>
               </Card>
 
               {pm.plan_id && (
                 <Card>
-                  <CardContent className="p-5">
+                  <div className="p-5">
                     <button onClick={() => router.push(`/pm_am/plans/${pm.plan_id}`)} className="flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm hover:bg-[var(--cmms-bg-muted)]" style={{ borderColor: "var(--cmms-border)" }}>
                       <CalendarDays size={14} aria-hidden="true" />
                       <span className="font-semibold">จากแผนแม่แบบ #{pm.plan_id}</span>
                     </button>
-                  </CardContent>
+                  </div>
                 </Card>
               )}
             </div>
@@ -260,7 +260,7 @@ export default function PMDetailPage() {
             {/* ── เช็คชี้ต + ผลการตรวจ ── */}
             <div className="space-y-4 lg:col-span-2">
               <Card>
-                <CardContent className="space-y-3 p-5">
+                <div className="space-y-3 p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: "var(--cmms-border)" }}>
                     <h2 className="flex items-center gap-2 font-bold"><ClipboardList size={16} strokeWidth={1.75} aria-hidden="true" />ผลการตรวจเช็ค ({checklist.length} รายการ)</h2>
                     <span className="flex items-center gap-4 text-sm">
@@ -295,21 +295,21 @@ export default function PMDetailPage() {
                       ))}
                     </div>
                   )}
-                </CardContent>
+                </div>
               </Card>
 
               {pm.notes && (
                 <Card>
-                  <CardContent className="p-5">
+                  <div className="p-5">
                     <h2 className="mb-2 flex items-center gap-2 font-bold"><FileText size={16} strokeWidth={1.75} aria-hidden="true" />หมายเหตุ</h2>
                     <p className="whitespace-pre-line text-sm" style={{ color: "var(--cmms-text-secondary)" }}>{pm.notes}</p>
-                  </CardContent>
+                  </div>
                 </Card>
               )}
 
               {(pm.operator_signature || pm.reviewer_signature) && (
                 <Card>
-                  <CardContent className="grid grid-cols-2 gap-4 p-5">
+                  <div className="grid grid-cols-2 gap-4 p-5">
                     {pm.operator_signature && (
                       <div>
                         <p className="mb-1 text-sm font-semibold">ลายเซ็นผู้ปฏิบัติงาน</p>
@@ -322,7 +322,7 @@ export default function PMDetailPage() {
                         <img loading="lazy" decoding="async" src={pm.reviewer_signature} alt="ลายเซ็นผู้ตรวจทาน" width={280} height={90} className="cmms-img-signature rounded border bg-white" style={{ borderColor: "var(--cmms-border)" }} />
                       </div>
                     )}
-                  </CardContent>
+                  </div>
                 </Card>
               )}
 

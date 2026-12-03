@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
 import { Label } from "@/components/ui/label";
@@ -366,14 +366,14 @@ function EditWorkOrderContent() {
 
           {/* ── ส่วนที่ 1: สรุปข้อมูลจากผู้แจ้ง (อ่านอย่างเดียว) ── */}
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <FileText className="w-5 h-5 text-sky-600" />
                 <span>ข้อมูลจากผู้แจ้ง</span>
                 <span className="text-xs font-normal text-muted-foreground">(อ่านอย่างเดียว)</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
+              </h2>
+            </div>
+            <div>
               <div className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 <InfoRow label="ผู้แจ้ง" value={woData?.creator_name || woData?.receiver_name || "-"} />
                 <InfoRow label="เครื่องจักร" value={`${woData?.asset_code || "-"} ${woData?.asset_name || ""}`} />
@@ -418,18 +418,18 @@ function EditWorkOrderContent() {
                 </div>
               </div>
 
-            </CardContent>
+            </div>
           </Card>
 
           {/* ── ส่วนที่ 2: ข้อมูลช่างกรอก ── */}
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Wrench className="w-5 h-5 text-sky-600" />
                 <span>ข้อมูลซ่อม (ช่างกรอก)</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-5">
+              </h2>
+            </div>
+            <div className="space-y-5">
               {/* Status + Priority */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
@@ -543,18 +543,18 @@ function EditWorkOrderContent() {
                 value={outsourceBy}
                 onChange={(e) => setOutsourceBy(e.target.value)}
               />
-            </CardContent>
+            </div>
           </Card>
 
           {/* ── ส่วนที่ 3: เวลาหยุดเครื่อง ── */}
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Clock className="w-5 h-5 text-sky-600" />
                 <span>เวลาหยุดเครื่อง</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-5">
+              </h2>
+            </div>
+            <div className="space-y-5">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <span className="text-sm font-medium text-[var(--cmms-text-primary)]">Start Date/Time (วันที่เริ่มซ่อม)</span>
@@ -580,18 +580,18 @@ function EditWorkOrderContent() {
                   onChange={(e) => setDowntimeMinutes(Number(e.target.value) || 0)}
                 />
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           {/* ── ส่วนที่ 4: รูปหลังซ่อม ── */}
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Camera className="w-5 h-5 text-sky-600" />
                 <span>รูปหลังซ่อม (After Image)</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+              </h2>
+            </div>
+            <div className="space-y-4">
               <input
                 ref={afterImageRef}
                 type="file"
@@ -631,18 +631,18 @@ function EditWorkOrderContent() {
                   </button>
                 )}
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           {/* ── อะไหล่ที่เบิกใช้ซ่อม (Spare Parts) ── */}
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Wrench className="w-5 h-5 text-sky-600" />
                 <span>อะไหล่ที่เบิกใช้ซ่อม</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+              </h2>
+            </div>
+            <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <p className="text-sm text-muted-foreground">รายการอะไหล่ที่เบิกจากคลัง (Sage 300) — แสดงรูปและยอดรวม</p>
                 <Button type="button" variant="primary" size="sm" onClick={() => setSpareModalOpen(true)}>
@@ -679,19 +679,19 @@ function EditWorkOrderContent() {
                   ))}
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           {/* ── สรุปค่าใช้จ่าย (อ่านอย่างเดียว) ── */}
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Clock className="w-5 h-5 text-sky-600" />
                 <span>สรุปค่าใช้จ่าย</span>
                 <span className="text-xs font-normal text-muted-foreground">(อ่านอย่างเดียว)</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2 text-sm">
+              </h2>
+            </div>
+            <div className="space-y-2 text-sm">
               {costBreakdown ? (
                 <>
                   {costComponents.map((component) => (
@@ -718,19 +718,19 @@ function EditWorkOrderContent() {
               ) : (
                 <p className="text-sm text-muted-foreground">ยังไม่มีข้อมูลต้นทุนจากระบบกลาง</p>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           {/* ── ลายเซ็นรับงานจากผู้แจ้ง (บังคับเมื่อปิดงาน) ── */}
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Check className="w-5 h-5 text-sky-600" />
                 <span>ลายเซ็นรับงานจากผู้แจ้ง</span>
                 {status === "completed" && <span className="text-destructive text-sm" aria-hidden="true">*</span>}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+              </h2>
+            </div>
+            <div className="space-y-4">
               <p className="text-sm text-muted-foreground">
                 {status === "completed"
                   ? "กรุณาให้ผู้แจ้งเซ็นรับงานจากช่างก่อนปิดงาน"
@@ -763,7 +763,7 @@ function EditWorkOrderContent() {
                   <p className="text-xs text-muted-foreground">มีลายเซ็นเดิมอยู่ในระบบ (เซ็นใหม่เพื่อแทนที่)</p>
                 )}
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           {/* ── ปุ่มบันทึก ── */}

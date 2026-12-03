@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useParams } from "next/navigation";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { ArrowLeft, SquarePen } from "lucide-react";
 import { hydrateDynamicPage } from "@/lib/dynamicPages";

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { apiJson, useApiQuery } from "@/lib/api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import AndonLamp, { type AndonStatus } from "@/components/AndonLamp";
 import { Alert } from "@/components/ui/alert";
@@ -148,14 +148,14 @@ export default function CalibrationSchedulePage() {
       {msg.type === "err" && <Alert variant="danger">{msg.text}</Alert>}
 
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <Scale className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
             รายการสอบเทียบ {data ? `${data.start} ถึง ${data.end}` : ""}
             {!isLoading && <Badge variant="primary">{(data?.items ?? []).length} รายการ</Badge>}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div>
           <SimpleDataTable<ScheduleItem>
             columns={columns}
             data={data?.items ?? []}
@@ -167,7 +167,7 @@ export default function CalibrationSchedulePage() {
             emptyTitle="ไม่มีรายการในมุมมองนี้"
             emptyDescription="ลองเปลี่ยนมุมมอง หรือสร้างแผนสอบเทียบก่อน"
           />
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

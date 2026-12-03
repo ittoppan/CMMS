@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -441,16 +442,16 @@ export default function DocumentsPage() {
         <MyAcks />
 
         <Card>
-          <CardHeader className="flex-row items-center justify-between">
+          <div className="border-b p-5 flex-row items-center justify-between">
             <div>
-              <CardTitle>ทะเบียนเอกสารควบคุม</CardTitle>
-              <CardDescription>
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทะเบียนเอกสารควบคุม</h2>
+              <p className="text-[var(--cmms-text-secondary)]">
                 {items.length} รายการ — ประวัติ revision ที่อนุมัติแล้วเป็น immutable และมีฉบับที่มีผลบังคับใช้ได้เพียง 1 ฉบับต่อเอกสาร
-              </CardDescription>
+              </p>
             </div>
             <FileText size={18} className="text-[var(--cmms-text-secondary)]" aria-hidden="true" />
-          </CardHeader>
-          <CardContent className="p-0">
+          </div>
+          <div className="p-0">
             {loading ? (
               <div className="space-y-2 p-4">
                 {Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-12 rounded-xl" />)}
@@ -466,7 +467,7 @@ export default function DocumentsPage() {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <Table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
                       <th scope="col" className="px-4 py-2.5">เลข / ชื่อเอกสาร</th>
@@ -534,26 +535,26 @@ export default function DocumentsPage() {
                       );
                     })}
                   </tbody>
-                </table>
+                </Table>
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
 
         {/* ฉลาก QR ของเอกสาร — พิมพ์ผ่าน scan.php (CMMS-D) */}
         {can?.publish && (
           <Card className="mt-4">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                 <QrCode size={17} aria-hidden="true" /> ฉลาก QR สำหรับเอกสาร (CMMS-D)
-              </CardTitle>
-              <CardDescription>
+              </h2>
+              <p className="text-[var(--cmms-text-secondary)]">
                 พิมพ์ QR ติดบนต้นฉบับกระดาษ คนในหน้างานสแกนแล้วเห็นฉบับที่มีผลบังคับใช้เสมอ — ระบบจะไม่รับทรางให้อัตโนมัติจากการสแกน
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
+              </p>
+            </div>
+            <div>
               <QrLabelPanel />
-            </CardContent>
+            </div>
           </Card>
         )}
       </div>
@@ -611,20 +612,20 @@ function MyAcks() {
 
   return (
     <Card className="mb-4">
-      <CardHeader className="flex-row items-center justify-between">
+      <div className="border-b p-5 flex-row items-center justify-between">
         <div>
-          <CardTitle className="flex items-center gap-2">
+          <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
             <CheckCheck size={17} aria-hidden="true" /> เอกสารที่ฉันต้องรับทราบ ({items.length})
-          </CardTitle>
-          <CardDescription>
+          </h2>
+          <p className="text-[var(--cmms-text-secondary)]">
             เปิดอ่านฉบับที่มีผลบังคับใช้ก่อน แล้วกดยืนยันรับทราบในหน้าเอกสาร — ระบบผูกการรับทราบกับฉบับที่อ่านจริง
-          </CardDescription>
+          </p>
         </div>
         {items.some((x) => Number(x.overdue ?? 0) > 0) && <AndonBadge tone="down">บางรายการเกินกำหนด</AndonBadge>}
-      </CardHeader>
-      <CardContent className="p-0">
+      </div>
+      <div className="p-0">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+          <Table className="w-full text-sm">
             <thead>
               <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
                 <th scope="col" className="px-4 py-2.5">เลข / ชื่อเอกสาร</th>
@@ -658,9 +659,9 @@ function MyAcks() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </Table>
         </div>
-      </CardContent>
+      </div>
     </Card>
   );
 }
@@ -700,7 +701,7 @@ function QrLabelPanel() {
         prefix ปัจจุบัน: <code className="font-mono">{prefix}</code> — เปิดหน้า QR Sheet เพื่อพิมพ์ฉลากเป็น A4
       </p>
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <Table className="w-full text-sm">
           <thead>
             <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
               <th scope="col" className="px-3 py-2">เลขเอกสาร</th>
@@ -727,7 +728,7 @@ function QrLabelPanel() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       </div>
     </div>
   );

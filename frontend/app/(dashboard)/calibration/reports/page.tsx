@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
 import { useApiQuery } from "@/lib/api";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
@@ -110,28 +110,28 @@ export default function CalibrationReportsPage() {
 
       {summary && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 mb-4">
-          <Card><CardContent className="pt-5"><p className="text-xs text-muted-foreground">รอบทั้งหมด</p>
-            <p className="text-2xl font-bold">{summary.total ?? 0}</p></CardContent></Card>
-          <Card><CardContent className="pt-5"><p className="text-xs text-muted-foreground">ผ่าน</p>
-            <p className="text-2xl font-bold text-[var(--color-success-500)]">{summary.passed ?? 0}</p></CardContent></Card>
-          <Card><CardContent className="pt-5"><p className="text-xs text-muted-foreground">ไม่ผ่าน</p>
-            <p className="text-2xl font-bold text-[var(--color-danger-500)]">{summary.failed ?? 0}</p></CardContent></Card>
-          <Card><CardContent className="pt-5"><p className="text-xs text-muted-foreground">ผ่านมีเงื่อนไข</p>
-            <p className="text-2xl font-bold text-[var(--color-warning-500)]">{summary.conditional ?? 0}</p></CardContent></Card>
-          <Card><CardContent className="pt-5"><p className="text-xs text-muted-foreground">Compliance %</p>
-            <p className="text-2xl font-bold">{summary.compliance_label ?? "N/A"}</p></CardContent></Card>
+          <Card><div className="pt-5"><p className="text-xs text-muted-foreground">รอบทั้งหมด</p>
+            <p className="text-2xl font-bold">{summary.total ?? 0}</p></div></Card>
+          <Card><div className="pt-5"><p className="text-xs text-muted-foreground">ผ่าน</p>
+            <p className="text-2xl font-bold text-[var(--color-success-500)]">{summary.passed ?? 0}</p></div></Card>
+          <Card><div className="pt-5"><p className="text-xs text-muted-foreground">ไม่ผ่าน</p>
+            <p className="text-2xl font-bold text-[var(--color-danger-500)]">{summary.failed ?? 0}</p></div></Card>
+          <Card><div className="pt-5"><p className="text-xs text-muted-foreground">ผ่านมีเงื่อนไข</p>
+            <p className="text-2xl font-bold text-[var(--color-warning-500)]">{summary.conditional ?? 0}</p></div></Card>
+          <Card><div className="pt-5"><p className="text-xs text-muted-foreground">Compliance %</p>
+            <p className="text-2xl font-bold">{summary.compliance_label ?? "N/A"}</p></div></Card>
         </div>
       )}
 
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <FileText className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
             {meta.label}
             {!isLoading && <Badge variant="primary">{(data?.rows ?? []).length} แถว</Badge>}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div>
           {columns.length === 0 && !isLoading ? (
             <Alert variant="info">ไม่มีข้อมูลในรายงานนี้</Alert>
           ) : (
@@ -146,7 +146,7 @@ export default function CalibrationReportsPage() {
               emptyDescription="ลองเลือกช่วงเวลา/filter อื่นหรือเพิ่มข้อมูลก่อน"
             />
           )}
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

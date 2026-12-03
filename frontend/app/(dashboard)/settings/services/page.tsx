@@ -4,7 +4,7 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { usePageHero } from "@/lib/i18n";
 import { useState, useEffect, useCallback } from "react";
 import { VStack, HStack } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -206,7 +206,7 @@ export default function SystemServicesPage() {
             const isBusy = busyKey === s.key;
             return (
               <Card key={s.key}>
-                <CardContent className="flex flex-wrap items-center justify-between gap-4 p-5">
+                <div className="flex flex-wrap items-center justify-between gap-4 p-5">
                   <HStack gap={4} vAlign="center">
                     <span className="text-[28px] leading-none">{s.icon}</span>
                     <VStack gap={1}>
@@ -244,13 +244,13 @@ export default function SystemServicesPage() {
                       </Button>
                     )}
                   </HStack>
-                </CardContent>
+                </div>
               </Card>
             );
           })}
 
           <Card>
-            <CardContent className="space-y-3 p-5">
+            <div className="space-y-3 p-5">
               <VStack gap={1}>
                 <h3 className="text-base font-semibold">External Access — URL สำหรับ LINE</h3>
                 <p className="text-sm text-muted-foreground">
@@ -290,18 +290,18 @@ export default function SystemServicesPage() {
               <p className="text-sm text-muted-foreground">
                 Tunnel URL เปลี่ยนทุกครั้งที่รัน Cloudflare ใหม่ — หลังกด "รัน" ให้รีเฟรชหน้านี้เพื่อดึง URL ล่าสุดมาใส่ Console
               </p>
-            </CardContent>
+            </div>
           </Card>
 
           <Card style={{ background: "var(--cmms-bg-subtle, #f8fafc)" }}>
-            <CardContent className="space-y-2 p-4">
+            <div className="space-y-2 p-4">
               <p className="text-sm font-medium">คำแนะนำการใช้งาน</p>
               <p className="text-sm text-muted-foreground">
                 ลำดับการรันที่ถูกต้อง: ① MySQL → ② PHP API (IIS) → ③ Web App (Next.js) → ④ Cloudflare Tunnel (หรือ ngrok)
                 <br />
                 LINE Webhook จะพร้อมใช้ต่อเมื่อ tunnel + IIS รันพร้อมกัน — Cloudflare Tunnel เหมาะกับ LIFF เพราะไม่มีหน้าเตือน
               </p>
-            </CardContent>
+            </div>
           </Card>
         </VStack>
       )}

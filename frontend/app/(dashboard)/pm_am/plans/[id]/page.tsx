@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { swalConfirm } from "@/lib/swal";
 import { Button } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
@@ -206,7 +206,7 @@ export default function PMPlanViewPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-4">
           <Card>
-            <CardContent className="space-y-3 p-5">
+            <div className="space-y-3 p-5">
               <h2 className="flex items-center gap-2 font-bold"><ClipboardList size={16} strokeWidth={1.75} aria-hidden="true" />ข้อมูลแผน</h2>
               <div className="grid grid-cols-2 gap-3 text-sm">
                 <div><p className="text-[var(--cmms-text-secondary)]">ประเภท</p><p className="font-semibold">{plan.plan_type === "single" ? "เครื่องเดียว" : plan.plan_type === "group" ? "กลุ่มเครื่อง" : "ตามการใช้งาน"}</p></div>
@@ -239,20 +239,20 @@ export default function PMPlanViewPage() {
                   รอบล่าสุดที่เสร็จ: {plan.last_completed_at ? new Date(plan.last_completed_at).toLocaleDateString("th-TH") : "-"}
                 </p>
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           {plan.instructions && (
             <Card>
-              <CardContent className="space-y-2 p-5">
+              <div className="space-y-2 p-5">
                 <h2 className="font-bold">ขั้นตอน / คำแนะนำ</h2>
                 <p className="whitespace-pre-line text-sm" style={{ color: "var(--cmms-text-secondary)" }}>{plan.instructions}</p>
-              </CardContent>
+              </div>
             </Card>
           )}
 
           <Card>
-            <CardContent className="space-y-2 p-5">
+            <div className="space-y-2 p-5">
               <h2 className="font-bold">เครื่องจักร ({plan.assets?.length || 0})</h2>
               {Array.isArray(plan.assets) && plan.assets.length ? (
                 <div className="space-y-1.5">
@@ -266,12 +266,12 @@ export default function PMPlanViewPage() {
                   ))}
                 </div>
               ) : <p className="text-sm text-[var(--cmms-text-muted)]">ยังไม่มีเครื่องจักรในแผน</p>}
-            </CardContent>
+            </div>
           </Card>
 
           {plan.frequency_type === "meter_based" && (
             <Card>
-              <CardContent className="space-y-3 p-5">
+              <div className="space-y-3 p-5">
                 <h2 className="flex items-center gap-2 font-bold"><Gauge size={16} strokeWidth={1.75} aria-hidden="true" />ความคืบหน้าตามมิเตอร์</h2>
                 <p className="text-xs" style={{ color: "var(--cmms-text-secondary)" }}>
                   เป้าหมายรอบถัดไป (โดยประมาณ) = baseline ที่บันทึกจากรอบที่เสร็จล่าสุดของเครื่อง/แผน + {plan.meter_interval != null ? Number(plan.meter_interval).toLocaleString("th-TH") : "-"} {plan.meter_unit || ""}
@@ -315,12 +315,12 @@ export default function PMPlanViewPage() {
                     })}
                   </div>
                 ) : <p className="text-sm text-[var(--cmms-text-muted)]">ยังไม่มีเครื่องจักรในแผน</p>}
-              </CardContent>
+              </div>
             </Card>
           )}
 
           <Card>
-            <CardContent className="space-y-2 p-5">
+            <div className="space-y-2 p-5">
               <h2 className="font-bold">Checklist Templates ({plan.templates?.length || 0})</h2>
               {Array.isArray(plan.templates) && plan.templates.length ? (
                 <div className="space-y-1.5">
@@ -334,43 +334,43 @@ export default function PMPlanViewPage() {
                   ))}
                 </div>
               ) : <p className="text-sm text-[var(--cmms-text-muted)]">ยังไม่มี Checklist Template</p>}
-            </CardContent>
+            </div>
           </Card>
         </div>
 
         <div className="space-y-4 lg:col-span-2">
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             <Card className="cmms-kpi-card green">
-              <CardContent className="p-4 text-center">
+              <div className="p-4 text-center">
                 <p className="text-sm text-[var(--cmms-text-secondary)]">เสร็จสิ้น</p>
                 <p className="cmms-kpi-value">{cycleStats.completed}</p>
-              </CardContent>
+              </div>
             </Card>
             <Card className="cmms-kpi-card blue">
-              <CardContent className="p-4 text-center">
+              <div className="p-4 text-center">
                 <p className="text-sm text-[var(--cmms-text-secondary)]">รอ/กำลังดำเนินการ</p>
                 <p className="cmms-kpi-value">{cycleStats.pending + cycleStats.in_progress}</p>
-              </CardContent>
+              </div>
             </Card>
             <Card className="cmms-kpi-card red">
-              <CardContent className="p-4 text-center">
+              <div className="p-4 text-center">
                 <p className="text-sm text-[var(--cmms-text-secondary)]">เกินกำหนด (ค้าง)</p>
                 <p className="cmms-kpi-value">{cycleStats.overdue}</p>
-              </CardContent>
+              </div>
             </Card>
             <Card className="cmms-kpi-card cyan">
-              <CardContent className="p-4 text-center">
+              <div className="p-4 text-center">
                 <p className="text-sm text-[var(--cmms-text-secondary)]">รอบทั้งหมด</p>
                 <p className="cmms-kpi-value">{cycleStats.total}</p>
                 {(cycleStats.skipped > 0 || cycleStats.cancelled > 0) && (
                   <p className="text-xs text-[var(--cmms-text-muted)]">ข้าม {cycleStats.skipped} · ยกเลิก {cycleStats.cancelled}</p>
                 )}
-              </CardContent>
+              </div>
             </Card>
           </div>
 
           <Card>
-            <CardContent className="p-5">
+            <div className="p-5">
               <div className="mb-3 flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--cmms-border)" }}>
                 <h2 className="flex items-center gap-2 font-bold"><CalendarDays size={16} strokeWidth={1.75} aria-hidden="true" />ประวัติรอบ PM</h2>
                 <span className="cmms-count-pill">{cycleStats.total} รอบ</span>
@@ -432,7 +432,7 @@ export default function PMPlanViewPage() {
                   })}
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>

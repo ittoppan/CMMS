@@ -4,7 +4,7 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { usePageHero } from "@/lib/i18n";
 import { useState, useEffect, useMemo, type ComponentType } from "react";
 import { VStack, HStack, PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -314,7 +314,7 @@ export default function MenuPermissionsPage() {
         {/* ═══════════ คอลัมน์ซ้าย: ตารางสิทธิ์ + ตั้งค่าปุ่มล่าง ═══════════ */}
         <VStack gap={6}>
           <Card>
-            <CardContent className="space-y-5 p-4">
+            <div className="space-y-5 p-4">
               {/* หัวตารางบทบาท */}
               <div style={{ overflowX: "auto" }}>
                 <div style={{
@@ -475,12 +475,12 @@ export default function MenuPermissionsPage() {
                   {saving ? "กำลังบันทึก…" : "บันทึกสิทธิ์เมนูทั้งหมด"}
                 </Button>
               </HStack>
-            </CardContent>
+            </div>
           </Card>
 
           {/* ═══════════ ตั้งค่าปุ่มล่างมือถือต่อบทบาท ═══════════ */}
           <Card>
-            <CardContent className="space-y-4 p-4">
+            <div className="space-y-4 p-4">
               <VStack gap={1}>
                 <h3 className="text-base font-semibold">ปุ่มล่างมือถือ (Bottom Nav)</h3>
                 <p className="text-sm text-muted-foreground">
@@ -615,14 +615,14 @@ export default function MenuPermissionsPage() {
                   </div>
                 );
               })}
-            </CardContent>
+            </div>
           </Card>
         </VStack>
 
         {/* ═══════════ คอลัมน์ขวา: พรีวิวโทรศัพท์ (สดทุกครั้งที่แก้) ═══════════ */}
         <div className="bn-preview-sticky">
           <Card>
-            <CardContent className="space-y-4 p-4">
+            <div className="space-y-4 p-4">
               <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
                 <VStack gap={0}>
                   <h3 className="text-sm font-semibold">พรีวิวมือถือ</h3>
@@ -750,20 +750,20 @@ export default function MenuPermissionsPage() {
                   แถบนี้ตรงกับแถบล่างสุดของแอปบนมือถือ — ปุ่ม "สแกน" จะแสดงตรงกลางเสมอโดยไม่ขึ้นกับลำดับที่เลือก
                 </p>
               </VStack>
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>
 
       <Card className="border-dashed" style={{ background: "var(--cmms-bg-muted)" }}>
-        <CardContent className="space-y-1 p-3">
+        <div className="space-y-1 p-3">
           <p className="text-sm font-bold">หมายเหตุ</p>
           <p className="text-sm text-muted-foreground">
             • ติ๊ก = เมนูนี้แสดงกับบทบาทนั้น ・ ว่าง = ซ่อนเมนู (ปุ่มล่างที่เมนูถูกปิดจะไม่แสดงบนมือถือ)
             {" "}• ปุ่มล่างถ้ายังไม่ตั้งค่า (การ์ดว่าง) จะใช้ค่าเริ่มต้นของบทบาท
             {" "}• การเปลี่ยนแปลงมีผลกับผู้ใช้ที่เปิดแอปใหม่ (รีเฟรช/เข้าสู่ระบบใหม่)
           </p>
-        </CardContent>
+        </div>
       </Card>
       </VStack>
           </div>

@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
 import { useApiQuery } from "@/lib/api";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -95,15 +95,15 @@ export default function AgingPage() {
 
       {!isLoading && data && (
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Hourglass className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               <span>เครื่องที่ถึงเกณฑ์ทบทวนอายุ</span>
               <Badge variant="primary">{rows.length} เครื่อง</Badge>
-            </CardTitle>
-            <CardDescription>เกณฑ์พิจารณา: อายุไม่น้อยกว่า {minYears} ปี (ตั้งค่าได้ที่ Reliability Settings)</CardDescription>
-          </CardHeader>
-          <CardContent>
+            </h2>
+            <p className="text-[var(--cmms-text-secondary)]">เกณฑ์พิจารณา: อายุไม่น้อยกว่า {minYears} ปี (ตั้งค่าได้ที่ Reliability Settings)</p>
+          </div>
+          <div>
             {rows.length > 0 ? (
               <SimpleDataTable
                 columns={columns}
@@ -119,7 +119,7 @@ export default function AgingPage() {
               <EmptyState title="ไม่มีเครื่องเข้าข่าย" description="ยังไม่มีเครื่องจักรที่มีอายุถึงเกณฑ์พิจารณาในระบบ" />
             )}
             <Alert variant="info" className="mt-4" title="ใช้ข้อมูลจริงในการพิจารณา" description="ระบบแสดงเฉพาะข้อเท็จจริง (อายุ รายจ่าย reliability) — ควรตรวจสอบกับวิศวกรก่อนตัดสินใจเรื่องอายุการใช้งานเหลือหรือการต่ออายุ" />
-          </CardContent>
+          </div>
         </Card>
       )}
           </div>

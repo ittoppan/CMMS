@@ -6,13 +6,7 @@ import { useRouter } from "next/navigation";
 import { PageHeader } from "@/components/layout";
 import { assetUrl } from "@/lib/utils";
 import { Grid } from "@/components/layout";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -214,7 +208,7 @@ export default function ManualsPage() {
 
       {/* Filter card */}
       <Card>
-        <CardContent className="flex flex-wrap items-center gap-2 py-4">
+        <div className="flex flex-wrap items-center gap-2 py-4">
           <div className="relative min-w-[220px] flex-1 sm:max-w-[350px]">
             <Search
               size={16}
@@ -231,20 +225,20 @@ export default function ManualsPage() {
               className="pl-9"
             />
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Table card */}
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <BookOpen className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
             <span>รายการเอกสาร</span>
             {!loading && <Badge variant="primary">{filtered.length} รายการ</Badge>}
-          </CardTitle>
-          <CardDescription>ฐานความรู้คู่มือเครื่องจักรและ SOP</CardDescription>
-        </CardHeader>
-        <CardContent>
+          </h2>
+          <p className="text-[var(--cmms-text-secondary)]">ฐานความรู้คู่มือเครื่องจักรและ SOP</p>
+        </div>
+        <div>
           <SimpleDataTable<ManualRecord>
             columns={columns}
             data={filtered}
@@ -256,7 +250,7 @@ export default function ManualsPage() {
             emptyTitle="ไม่พบข้อมูล"
             emptyDescription="ไม่มีเอกสารคู่มือ (ลองปรับตัวกรอง)"
           />
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

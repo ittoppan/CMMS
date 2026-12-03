@@ -7,7 +7,7 @@ import { useState } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { Grid, PageHeader } from "@/components/layout";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -120,11 +120,11 @@ export default function CreateAssetPage() {
       />
       <div className="space-y-6">
       <Card>
-        <CardHeader>
-          <CardTitle>ข้อมูลเครื่องจักร</CardTitle>
-          <CardDescription>ฟอร์มมาตรฐาน F-EN-01 · ช่องที่มี * จำเป็นต้องกรอก</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-5">
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลเครื่องจักร</h2>
+          <p className="text-[var(--cmms-text-secondary)]">ฟอร์มมาตรฐาน F-EN-01 · ช่องที่มี * จำเป็นต้องกรอก</p>
+        </div>
+        <div className="space-y-5">
           <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
           {errorMessage && (
             <Alert variant="danger" title="เกิดข้อผิดพลาด" description={errorMessage} aria-live="assertive" />
@@ -270,8 +270,8 @@ export default function CreateAssetPage() {
               />
             </div>
           </Grid>
-        </CardContent>
-        <CardFooter className="justify-end gap-2">
+        </div>
+        <div className="justify-end gap-2">
           <Button variant="secondary" onClick={() => (window.location.href = "/asset_registry")}>
             ยกเลิก
           </Button>
@@ -279,7 +279,7 @@ export default function CreateAssetPage() {
             <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
             {submitting ? "กำลังบันทึก…" : "บันทึกเครื่องจักร"}
           </Button>
-        </CardFooter>
+        </div>
       </Card>
       </div>
     </>

@@ -9,7 +9,7 @@ import { BookOpenCheck } from "lucide-react";
 import { PageHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -341,10 +341,10 @@ export default function WorkforceTrainingPage() {
         </div>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="text-base">ผลการอบรม</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
+          <div className="border-b p-5">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผลการอบรม</h2>
+          </div>
+          <div className="space-y-4">
             <div className="flex flex-wrap gap-1.5">
               {(["", ...Object.keys(TRAINING_STATUS_LABEL)] as string[]).map((v) => (
                 <button
@@ -373,17 +373,17 @@ export default function WorkforceTrainingPage() {
               emptyTitle="ยังไม่มีผลการอบรม"
               emptyDescription="ยังไม่มีการอบรมที่บันทึกไว้"
             />
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <BookOpenCheck className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               หลักสูตร
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
+            </h2>
+          </div>
+          <div>
             <SimpleDataTable<Course>
               columns={courseColumns}
               data={courses}
@@ -395,7 +395,7 @@ export default function WorkforceTrainingPage() {
               emptyTitle="ยังไม่มีหลักสูตร"
               emptyDescription="ยังไม่ได้กำหนดหลักสูตรในระบบ"
             />
-          </CardContent>
+          </div>
         </Card>
       </div>
 

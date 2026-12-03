@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { apiJson, useApiQuery } from "@/lib/api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -138,13 +138,13 @@ export default function CalibrationPlansPage() {
       {msg.type === "err" && <Alert variant="danger">{msg.text}</Alert>}
 
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <CirclePlus className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
             สร้าง / เปลี่ยนรอบสอบเทียบ
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-6">
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-6">
           <div className="sm:col-span-2">
             <Select value={assetId} onValueChange={(v) => setAssetId(v)}>
               <SelectTrigger aria-label="เครื่องมือวัด"><SelectValue placeholder="เลือกเครื่องมือวัด" /></SelectTrigger>
@@ -176,19 +176,19 @@ export default function CalibrationPlansPage() {
           <Button variant="primary" disabled={!assetId || isPending} onClick={() => savePlan()}>
             <CalendarPlus className="w-4 h-4" /> บันทึกแผน
           </Button>
-        </CardContent>
-        <CardContent className="pt-0 text-xs text-muted-foreground">
+        </div>
+        <div className="pt-0 text-xs text-muted-foreground">
           การเปลี่ยนแปลงรอบสอบเทียบต้องระบุเหตุผลเสมอ (policy ระบบ) — ประวัติการเปลี่ยนจะถูกบันทึกเป็นแผนเวอร์ชันใหม่
-        </CardContent>
+        </div>
       </Card>
 
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             รายการแผนสอบเทียบ
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div>
           <SimpleDataTable<Plan>
             columns={columns}
             data={plans ?? []}
@@ -200,7 +200,7 @@ export default function CalibrationPlansPage() {
             emptyTitle="ยังไม่มีแผนสอบเทียบ"
             emptyDescription="สร้างแผนแรกด้านบน (หรือไปจากหน้าเครื่องมือวัด)"
           />
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

@@ -9,7 +9,7 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { useState, useEffect, useCallback } from "react";
 import { usePageHero, t } from "@/lib/i18n";
 import { useToast } from "@/components/ToastProvider";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
@@ -269,7 +269,7 @@ export default function InspectionsPage() {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {kpiCards.map((k) => (
           <Card key={k.label} className={k.cls ? `cmms-kpi-card ${k.cls}` : "cmms-kpi-card"}>
-            <CardContent className="flex items-center gap-3 p-4">
+            <div className="flex items-center gap-3 p-4">
               <div className="cmms-icon-tile h-11 w-11">
                 <k.icon size={22} strokeWidth={1.75} aria-hidden="true" />
               </div>
@@ -277,14 +277,14 @@ export default function InspectionsPage() {
                 <p className="text-xs text-[var(--cmms-text-secondary)]">{k.label}</p>
                 <h2 className="cmms-kpi-value text-xl">{(k.value).toLocaleString("th-TH", { minimumFractionDigits: (k.suffix ? 1 : 0), maximumFractionDigits: (k.suffix ? 1 : 0) })}{k.suffix && <span className="text-sm font-normal">{k.suffix}</span>}</h2>
               </div>
-            </CardContent>
+            </div>
           </Card>
         ))}
       </div>
 
       {/* ตัวกรอง */}
       <Card>
-        <CardContent className="flex flex-wrap items-end gap-3 p-4">
+        <div className="flex flex-wrap items-end gap-3 p-4">
           <div className="space-y-1.5">
             <span className="text-sm font-medium text-[var(--cmms-text-primary)]">สถานะ</span>
             <Select value={scope} onValueChange={setScope}>
@@ -323,13 +323,13 @@ export default function InspectionsPage() {
             <Input type="date" aria-label="ถึง" className="w-[150px]" value={dateTo} onChange={(e) => setDateTo(e.target.value)} />
           </div>
           <Button variant="secondary" onClick={fetchAll} className="h-9">กรอง</Button>
-        </CardContent>
+        </div>
       </Card>
 
       {/* สร้างรอบ */}
       {showCreate && (
         <Card className="cmms-animate-fadeInUp">
-          <CardContent className="space-y-4 p-5">
+          <div className="space-y-4 p-5">
             <h4 className="font-bold">สร้างรอบตรวจใหม่</h4>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="space-y-1.5">
@@ -400,13 +400,13 @@ export default function InspectionsPage() {
               <Button onClick={createSchedule}><Plus size={16} strokeWidth={1.75} aria-hidden="true" /> สร้างรอบ</Button>
               <Button variant="secondary" onClick={() => setShowCreate(false)}>ยกเลิก</Button>
             </div>
-          </CardContent>
+          </div>
         </Card>
       )}
 
       {/* รายการ */}
       <Card>
-        <CardContent className="space-y-4 p-6">
+        <div className="space-y-4 p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h4 className="font-bold">รอบตรวจ ({schedules.length})</h4>
             <div className="flex flex-wrap gap-2">
@@ -472,7 +472,7 @@ export default function InspectionsPage() {
               </div>
             ))}
           </div>
-        </CardContent>
+        </div>
       </Card>
     </div>
   );

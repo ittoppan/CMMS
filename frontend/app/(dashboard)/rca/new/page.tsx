@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -157,7 +157,7 @@ export default function RcaNewPage() {
 
       {existing && (
         <Card>
-          <CardContent className="flex flex-wrap items-center gap-3 p-4">
+          <div className="flex flex-wrap items-center gap-3 p-4">
             <Activity size={18} className="text-[var(--cmms-primary)]" aria-hidden="true" />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-[var(--cmms-text-primary)]">{existing.event_code} — {existing.asset_name}</p>
@@ -165,16 +165,16 @@ export default function RcaNewPage() {
             </div>
             {sevBadge(existing.severity)}
             <span className="text-xs text-[var(--cmms-text-secondary)]">{fmtDuration(existing.downtime_minutes)}</span>
-          </CardContent>
+          </div>
         </Card>
       )}
 
       <Card>
-        <CardHeader>
-          <CardTitle>ข้อมูลเหตุการณ์</CardTitle>
-          <CardDescription>กรอกรายละเอียดเท่าที่รู้จริง — ช่องว่างบังคับไว้ที่เครื่องหมาย *</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-5">
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลเหตุการณ์</h2>
+          <p className="text-[var(--cmms-text-secondary)]">กรอกรายละเอียดเท่าที่รู้จริง — ช่องว่างบังคับไว้ที่เครื่องหมาย *</p>
+        </div>
+        <div className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <span className="block">
               <span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">เครื่องจักร *</span>
@@ -281,22 +281,22 @@ export default function RcaNewPage() {
               <input value={machineState} onChange={(e) => setMachineState(e.target.value)} placeholder="เช่น กำลังตัด ระหว่างเปลี่ยนแม่พิมพ์" className={inputCls} />
             </label>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       <Card>
-        <CardHeader className="flex-row items-center justify-between space-y-0">
+        <div className="border-b p-5 flex-row items-center justify-between space-y-0">
           <div>
-            <CardTitle>เปิด RCA เสร็จพร้อมกัน</CardTitle>
-            <CardDescription>สร้าง RCA พร้อมบันทึกเหตุการณ์ หรือบันทึกเหตุการณ์อย่างเดียว</CardDescription>
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เปิด RCA เสร็จพร้อมกัน</h2>
+            <p className="text-[var(--cmms-text-secondary)]">สร้าง RCA พร้อมบันทึกเหตุการณ์ หรือบันทึกเหตุการณ์อย่างเดียว</p>
           </div>
           <label className="flex cursor-pointer items-center gap-2">
             <input type="checkbox" checked={makeRca} onChange={(e) => setMakeRca(e.target.checked)} className="h-4 w-4 accent-[var(--cmms-primary)]" />
             <span className="text-sm font-medium text-[var(--cmms-text-primary)]">เปิด RCA</span>
           </label>
-        </CardHeader>
+        </div>
         {makeRca && (
-          <CardContent className="space-y-5">
+          <div className="space-y-5">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="mb-1.5 block text-sm font-medium text-[var(--cmms-text-primary)]">หัวข้อ RCA *</span>
@@ -323,7 +323,7 @@ export default function RcaNewPage() {
                 <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} className={inputCls} />
               </label>
             </div>
-          </CardContent>
+          </div>
         )}
       </Card>
 

@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
@@ -242,7 +242,7 @@ export default function EmailNotifySettings() {
 
       {/* Env status strip */}
       <Card>
-        <CardContent className="flex flex-wrap items-center gap-5 p-4">
+        <div className="flex flex-wrap items-center gap-5 p-4">
           <HStack gap={2} vAlign="center">
             <ShieldCheck size={16} strokeWidth={1.75} aria-hidden="true" style={{ color: envInfo?.smtp_configured ? "var(--cmms-success)" : "var(--cmms-danger)" }} />
             <span className="text-sm font-medium">
@@ -259,7 +259,7 @@ export default function EmailNotifySettings() {
             <Server size={16} strokeWidth={1.75} aria-hidden="true" className="text-[var(--cmms-text-secondary)]" />
             <span className="text-sm font-medium">PHP {envInfo?.php_version ?? "—"}</span>
           </HStack>
-        </CardContent>
+        </div>
       </Card>
 
       <Grid columns={{ minWidth: 340 }} gap={6} style={{ alignItems: "start" }}>
@@ -267,7 +267,7 @@ export default function EmailNotifySettings() {
         <VStack gap={6}>
           {/* SMTP connection settings */}
           <Card>
-            <CardContent className="space-y-4 p-5">
+            <div className="space-y-4 p-5">
               <HStack gap={2} vAlign="center">
                 <Server size={18} strokeWidth={1.75} aria-hidden="true" className="text-[var(--cmms-primary)]" />
                 <VStack gap={0}>
@@ -309,12 +309,12 @@ export default function EmailNotifySettings() {
                   onChange={(e) => setSettingField(f.key, e.target.value)}
                 />
               ))}
-            </CardContent>
+            </div>
           </Card>
 
           {/* Template editor */}
           <Card>
-            <CardContent className="space-y-4 p-5">
+            <div className="space-y-4 p-5">
               <HStack gap={2} vAlign="center">
                 <Paintbrush size={18} strokeWidth={1.75} aria-hidden="true" className="text-[var(--cmms-primary)]" />
                 <VStack gap={0}>
@@ -443,20 +443,20 @@ export default function EmailNotifySettings() {
                   background: testResult.ok ? "var(--cmms-success-bg)" : "var(--cmms-error-bg, #fef2f2)",
                   border: `1px solid ${testResult.ok ? "var(--cmms-success)" : "var(--cmms-danger)"}`,
                 }}>
-                  <CardContent className="p-3">
+                  <div className="p-3">
                     <span className="text-sm font-bold" style={{ color: testResult.ok ? "var(--cmms-success)" : "#b91c1c" }}>
                       {testResult.ok ? "✅ " : "⚠️ "}{testResult.msg}
                     </span>
-                  </CardContent>
+                  </div>
                 </Card>
               )}
-            </CardContent>
+            </div>
           </Card>
         </VStack>
 
         {/* Right: email preview */}
         <Card>
-          <CardContent className="space-y-4 p-5">
+          <div className="space-y-4 p-5">
             <HStack gap={2} vAlign="center">
               <Eye size={18} strokeWidth={1.75} aria-hidden="true" className="text-[var(--cmms-primary)]" />
               <h3 className="text-base font-semibold">พรีวิวอีเมล (กล่องขาเข้า)</h3>
@@ -547,7 +547,7 @@ export default function EmailNotifySettings() {
                 3. ถ้าไม่มี SMTP ระบบจะใช้ mail() ของ PHP (บน Windows/IIS มักส่งไม่ได้ — แนะนำ SMTP)
               </p>
             </VStack>
-          </CardContent>
+          </div>
         </Card>
       </Grid>
     </VStack>

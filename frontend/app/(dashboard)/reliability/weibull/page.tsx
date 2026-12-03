@@ -8,7 +8,7 @@ import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -123,14 +123,14 @@ function WeibullInner() {
             <>
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
                 <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm">พารามิเตอร์</CardTitle>
-                    <CardDescription className="text-xs">
+                  <div className="border-b p-5 pb-2">
+                    <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">พารามิเตอร์</h2>
+                    <p className="text-xs text-[var(--cmms-text-secondary)]">
                       แบบจำลองคำนวณโดย Reliability Engine ·{" "}
                       {model.time_origin === "start" ? "เวลาสะสมจากจุดเริ่ม" : "เวลาสะสมจากจุดศูนย์"}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-1.5 text-sm">
+                    </p>
+                  </div>
+                  <div className="space-y-1.5 text-sm">
                     <Row label="β (รูปร่าง / shape)" value={rlNum(model.beta, 3)} />
                     <Row label="η (สเกล / scale)" value={rlNum(model.eta)} />
                     <Row label="วิธีประมาณ" value={model.method} />
@@ -139,14 +139,14 @@ function WeibullInner() {
                     <Row label="ความคลาดเคลื่อน β" value={rlNum(model.beta_stderr, 3)} />
                     <Row label="สถานะข้อมูล" value={<RelLamp status={model.data_quality} showStatusCode />} />
                     <Row label="บันทึกแคชไว้" value={model.persisted ? "ใช่" : "ไม่"} />
-                  </CardContent>
+                  </div>
                 </Card>
 
                 <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm">การตีความ β</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2 text-sm">
+                  <div className="border-b p-5 pb-2">
+                    <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">การตีความ β</h2>
+                  </div>
+                  <div className="space-y-2 text-sm">
                     <p className="text-xs text-muted-foreground">
                       β บอกรูปร่างของการกระจายอายุความเสีย ไม่ใช่คะแนนคุณภาพของเครื่อง
                     </p>
@@ -160,14 +160,14 @@ function WeibullInner() {
                         ค่าประมาณแบบ Rankit: β = {rlNum(model.rankit_beta, 3)} · η = {rlNum(model.rankit_eta)}
                       </p>
                     )}
-                  </CardContent>
+                  </div>
                 </Card>
 
                 <Card>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm">ข้อจำกัดของแบบจำลอง</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-1.5 text-sm">
+                  <div className="border-b p-5 pb-2">
+                    <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ข้อจำกัดของแบบจำลอง</h2>
+                  </div>
+                  <div className="space-y-1.5 text-sm">
                     {(model.limitations ?? []).length === 0 ? (
                       <p className="text-xs text-muted-foreground">ไม่มีข้อจำกัดเพิ่มเติมจากเอนจิน</p>
                     ) : (
@@ -178,7 +178,7 @@ function WeibullInner() {
                       </ul>
                     )}
                     {model.note && <p className="text-xs text-muted-foreground">{model.note}</p>}
-                  </CardContent>
+                  </div>
                 </Card>
               </div>
 
@@ -188,14 +188,14 @@ function WeibullInner() {
               >
                 {model.curve && model.curve.length > 0 ? (
                   <Card>
-                    <CardContent className="pt-4">
+                    <div className="pt-4">
                       <SimpleDataTable
                         columns={curveColumns}
                         data={model.curve as unknown as Record<string, number | null>[]}
                         idKey="t"
                         pageSize={10}
                       />
-                    </CardContent>
+                    </div>
                   </Card>
                 ) : (
                   <RelEmpty
@@ -209,10 +209,10 @@ function WeibullInner() {
 
           {fit.observations && (
             <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm">ขอบเขตของชุดข้อมูลที่ใช้</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-1.5 text-sm">
+              <div className="border-b p-5 pb-2">
+                <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ขอบเขตของชุดข้อมูลที่ใช้</h2>
+              </div>
+              <div className="space-y-1.5 text-sm">
                 <Row label="จำนวนตัวอย่าง" value={String(fit.observations.count)} />
                 <Row label="เหตุเสีย" value={String(fit.observations.failures)} />
                 <Row label="ตัวอย่างตัดข้อมูล" value={String(fit.observations.censored)} />
@@ -224,7 +224,7 @@ function WeibullInner() {
                       {k}: {v}
                     </p>
                   ))}
-              </CardContent>
+              </div>
             </Card>
           )}
 
@@ -239,9 +239,9 @@ function WeibullInner() {
               />
             ) : (
               <Card>
-                <CardContent className="pt-4">
+                <div className="pt-4">
                   <SimpleDataTable columns={historyColumns} data={history} idKey="fit_uid" pageSize={10} />
-                </CardContent>
+                </div>
               </Card>
             )}
           </RelSection>

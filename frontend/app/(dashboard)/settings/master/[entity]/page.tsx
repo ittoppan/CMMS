@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { usePageHero, t } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
@@ -362,10 +362,10 @@ export default function MasterDataPage() {
       <div className="space-y-6">
       {error ? <Alert variant="danger">{error}</Alert> : null}
       <Card>
-        <CardHeader>
-          <CardTitle className="text-base">{`รายการ${def.label} (${rows.length})`}</CardTitle>
-        </CardHeader>
-        <CardContent>
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">{`รายการ${def.label} (${rows.length})`}</h2>
+        </div>
+        <div>
           {loading ? (
             <p className="text-sm text-muted-foreground">กำลังโหลด…</p>
           ) : rows.length === 0 ? (
@@ -373,7 +373,7 @@ export default function MasterDataPage() {
           ) : (
             <SimpleDataTable columns={columns} data={rows} />
           )}
-        </CardContent>
+        </div>
       </Card>
 
       <AnimatedDialog

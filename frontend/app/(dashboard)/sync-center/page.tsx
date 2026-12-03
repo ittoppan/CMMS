@@ -8,7 +8,7 @@
  */
 import { useCallback, useEffect, useState } from "react";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
@@ -145,10 +145,10 @@ export default function SyncCenterPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         {/* สถานะเครือข่าย */}
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm">{t("sync.menu")}</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3">
+          <div className="border-b p-5 pb-2">
+            <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{t("sync.menu")}</h2>
+          </div>
+          <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
               {offline ? (
                 <WifiOff size={26} className="text-destructive" aria-hidden="true" />
@@ -205,20 +205,20 @@ export default function SyncCenterPage() {
                 </>
               )}
             </Button>
-          </CardContent>
+          </div>
         </Card>
 
         {/* พื้นที่จัดเก็บ */}
         <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2">
+          <div className="border-b p-5 pb-2">
+            <h2 className="text-sm flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
               <HardDrive size={16} aria-hidden="true" />
               {t("sync.attachments_stored")
                 .replace("{n}", String(attCount))
                 .replace("{mb}", (attBytes / (1024 * 1024)).toFixed(1))}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-3 text-sm text-muted-foreground">
+            </h2>
+          </div>
+          <div className="flex flex-col gap-3 text-sm text-muted-foreground">
             <p className="text-xs">{t("sync.saved_offline_note")}</p>
             <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
               <div
@@ -229,17 +229,17 @@ export default function SyncCenterPage() {
             <div className="text-xs">
               {t("sync.browser_cache").replace("{mb}", ((storageUsed || attBytes) / (1024 * 1024)).toFixed(1))}
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         {/* คิวซิงก์ */}
         <Card className="lg:col-span-1">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm">
+          <div className="border-b p-5 pb-2">
+            <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">
               {t("sync.queue.title").replace("{n}", String(items.length))}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-2">
+            </h2>
+          </div>
+          <div className="flex flex-col gap-2">
             {!showList ? (
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <CircleCheckBig size={18} className="text-emerald-500" aria-hidden="true" />
@@ -302,7 +302,7 @@ export default function SyncCenterPage() {
                 )}
               </>
             )}
-          </CardContent>
+          </div>
         </Card>
       </div>
 

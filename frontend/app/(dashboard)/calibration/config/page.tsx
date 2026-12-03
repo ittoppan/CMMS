@@ -5,7 +5,7 @@ import { usePageHero } from "@/lib/i18n";
 import { apiJson, useApiQuery } from "@/lib/api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -80,13 +80,13 @@ export default function CalibrationConfigPage() {
 
       {groupNames.map((group) => (
         <Card key={group}>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Settings className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               {group}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {groups.filter((k) => FIELD_META[k].group === group).map((key) => {
               const meta = FIELD_META[key];
               const isSelect = meta.type === "select";
@@ -117,7 +117,7 @@ export default function CalibrationConfigPage() {
                 </div>
               );
             })}
-          </CardContent>
+          </div>
         </Card>
       ))}
       </div>

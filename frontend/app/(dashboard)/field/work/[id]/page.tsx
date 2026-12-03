@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Spinner } from "@/components/ui/spinner";
 import { ConnectivityStatus } from "@/components/ConnectivityStatus";
 import { useToast } from "@/components/ToastProvider";
@@ -219,11 +219,11 @@ export default function WorkModePage() {
   if (!wo) {
     return (
       <Card>
-        <CardContent className="flex flex-col items-center gap-3 p-8">
+        <div className="flex flex-col items-center gap-3 p-8">
           <AlertTriangle className="h-8 w-8 text-amber-500" aria-hidden="true" />
           <p className="m-0">ไม่พบใบงาน #{woId}</p>
           <Link href="/field">กลับหน้าโหมดภาคสนาม</Link>
-        </CardContent>
+        </div>
       </Card>
     );
   }
@@ -291,25 +291,25 @@ export default function WorkModePage() {
 
       {isDone && (
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <CheckCircle2 className="h-6 w-6 text-[var(--cmms-success)]" aria-hidden="true" />
             <p className="m-0">ใบงานนี้{DONE_STATUSES.includes(status) && status === "completed" ? "ส่งตรวจรับแล้ว" : "ปิดแล้ว"} — ไม่มีรายการให้ทำต่อ</p>
-          </CardContent>
+          </div>
         </Card>
       )}
 
       {/* ───── รายละเอียดปัญหา ───── */}
       <Card>
-        <CardContent className="flex flex-col gap-2 p-4">
+        <div className="flex flex-col gap-2 p-4">
           <h2 className="m-0 text-base font-bold">รายละเอียดงาน</h2>
           <p className="m-0 whitespace-pre-wrap text-sm">{wo.description || wo.failure_report || "— ไม่ระบุ —"}</p>
-        </CardContent>
+        </div>
       </Card>
 
       {/* ───── วินิจฉัย / วิธีแก้ ───── */}
       {!isDone && (
         <Card>
-          <CardContent className="flex flex-col gap-3 p-4">
+          <div className="flex flex-col gap-3 p-4">
             <h2 className="m-0 text-base font-bold">บันทึกการวินิจฉัย</h2>
             <label className="flex flex-col gap-1 text-sm">
               <span className="text-[var(--cmms-text-secondary)]">สาเหตุ (Diagnosis)</span>
@@ -350,13 +350,13 @@ export default function WorkModePage() {
             >
               <Save className="mr-2 h-5 w-5" aria-hidden="true" /> บันทึกผลวินิจฉัย
             </Button>
-          </CardContent>
+          </div>
         </Card>
       )}
 
       {/* ───── รูปหลักฐาน ───── */}
       <Card>
-        <CardContent className="flex flex-col gap-3 p-4">
+        <div className="flex flex-col gap-3 p-4">
           <div className="flex items-center justify-between">
             <h2 className="m-0 flex items-center gap-2 text-base font-bold">
               <Camera className="h-5 w-5" aria-hidden="true" /> รูปหลักฐาน
@@ -404,14 +404,14 @@ export default function WorkModePage() {
           <p className="m-0 text-xs text-[var(--cmms-text-secondary)]">
             รูปจะถูกบีบอัดและเก็บในเครื่องก่อน — อัปโหลดอัตโนมัติเมื่อมีสัญญาณ
           </p>
-        </CardContent>
+        </div>
       </Card>
 
       {/* ───── Pause modal ───── */}
       {pauseOpen && (
         <div ref={pauseDialogRef} tabIndex={-1} className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-label="หยุดพักงาน">
           <Card style={{ width: "100%", maxWidth: 420 }}>
-            <CardContent className="flex flex-col gap-3 p-4">
+            <div className="flex flex-col gap-3 p-4">
               <h2 className="m-0 text-lg font-bold">หยุดพักงาน</h2>
               <label className="flex flex-col gap-1 text-sm">
                 <span className="text-[var(--cmms-text-secondary)]">เหตุผล</span>
@@ -449,7 +449,7 @@ export default function WorkModePage() {
                   ยืนยันหยุดพัก
                 </Button>
               </div>
-            </CardContent>
+            </div>
           </Card>
         </div>
       )}
@@ -458,7 +458,7 @@ export default function WorkModePage() {
       {completeOpen && (
         <div ref={completeDialogRef} tabIndex={-1} className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="field-complete-dialog-title">
           <Card style={{ width: "100%", maxWidth: 460, maxHeight: "92dvh", overflowY: "auto" }}>
-            <CardContent className="flex flex-col gap-3 p-4">
+            <div className="flex flex-col gap-3 p-4">
               <h2 id="field-complete-dialog-title" className="m-0 text-lg font-bold">ปิดงาน — ส่งตรวจรับ</h2>
               <div className="rounded-lg p-3 text-sm" style={{ background: "var(--cmms-warning-light)", color: "var(--cmms-warning-dark)" }}>
                 <AlertTriangle className="mr-1 inline h-4 w-4" aria-hidden="true" />
@@ -510,7 +510,7 @@ export default function WorkModePage() {
                 <Wrench className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
                 หลังปิดงานแล้วหัวหน้างานจะตรวจรับ (verify) ต่อไป
               </p>
-            </CardContent>
+            </div>
           </Card>
         </div>
       )}

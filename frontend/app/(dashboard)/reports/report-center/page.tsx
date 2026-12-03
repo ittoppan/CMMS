@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Wrench } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { DetailHeader } from "@/components/layout";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SectionHeading } from "@/components/dashboard/kit";
@@ -95,7 +95,7 @@ export default function ReportCenterPage() {
             return (
               <Link key={r.href} href={r.href} className="group block transition-transform hover:-translate-y-0.5">
                 <Card className="h-full">
-                  <CardContent className="flex h-full flex-col gap-3">
+                  <div className="flex h-full flex-col gap-3">
                     <div className="flex items-start justify-between">
                       <div className={`cmms-icon-tile h-11 w-11 rounded-xl ${r.tone}`}>
                         <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -111,7 +111,7 @@ export default function ReportCenterPage() {
                       <h3 className="font-bold">{r.title}</h3>
                       <p className="text-sm text-[var(--cmms-text-secondary)]">{r.desc}</p>
                     </div>
-                  </CardContent>
+                  </div>
                 </Card>
               </Link>
             );

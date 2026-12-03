@@ -19,7 +19,7 @@ import { AlertTriangle, Info, RotateCcw, ShieldAlert } from "lucide-react";
 import AndonLamp, { type AndonStatus } from "@/components/AndonLamp";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -188,15 +188,15 @@ export function RelKpiCard({
 
   return (
     <Card className={cn("flex flex-col", className)}>
-      <CardHeader className="pb-2">
+      <div className="border-b p-5 pb-2">
         <div className="flex items-start justify-between gap-2">
-          <CardTitle className="text-sm font-medium text-muted-foreground">
+          <h2 className="text-sm font-medium text-muted-foreground">
             {label}
-          </CardTitle>
+          </h2>
           <AndonLamp status={lamp} size="sm" />
         </div>
-      </CardHeader>
-      <CardContent className="space-y-1.5">
+      </div>
+      <div className="space-y-1.5">
         <p
           className="cmms-kpi-value tabular-nums"
           title={hasValue ? undefined : card.note || "ไม่มีข้อมูลเพียงพอ"}
@@ -229,7 +229,7 @@ export function RelKpiCard({
             ตัวอย่าง: {example}
           </p>
         )}
-      </CardContent>
+      </div>
     </Card>
   );
 }
@@ -252,16 +252,16 @@ export function RelBlockedPanel({ blocked }: { blocked: BlockedKpi[] }) {
   if (!blocked || blocked.length === 0) return null;
   return (
     <Card>
-      <CardHeader className="pb-2">
-        <CardTitle className="flex items-center gap-2 text-sm">
+      <div className="border-b p-5 pb-2">
+        <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--cmms-text-primary)]">
           <ShieldAlert size={16} strokeWidth={1.75} aria-hidden="true" />
           ตัวชี้วัดที่ยังคำนวณไม่ได้ ({blocked.length})
-        </CardTitle>
-        <CardDescription className="text-xs">
+        </h2>
+        <p className="text-xs text-[var(--cmms-text-secondary)]">
           ค่าที่ยังไม่ผ่านเกณฑ์ข้อมูลขั้นต่ำของเอนจิน — ค่าว่างถูกต้อง ไม่ใช่ 0
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-2">
+        </p>
+      </div>
+      <div className="space-y-2">
         {blocked.map((b) => (
           <div
             key={b.kpi_code}
@@ -276,7 +276,7 @@ export function RelBlockedPanel({ blocked }: { blocked: BlockedKpi[] }) {
             </span>
           </div>
         ))}
-      </CardContent>
+      </div>
     </Card>
   );
 }
@@ -298,17 +298,17 @@ export function RelDqPanel({
 }) {
   return (
     <Card>
-      <CardHeader className="pb-2">
+      <div className="border-b p-5 pb-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <CardTitle className="flex items-center gap-2 text-sm">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--cmms-text-primary)]">
             <AlertTriangle size={16} strokeWidth={1.75} aria-hidden="true" />
             คุณภาพข้อมูล
-          </CardTitle>
+          </h2>
           <RelLamp status={status} showStatusCode />
         </div>
-        {note && <CardDescription className="text-xs">{note}</CardDescription>}
-      </CardHeader>
-      <CardContent className="space-y-3">
+        {note && <p className="text-xs text-[var(--cmms-text-secondary)]">{note}</p>}
+      </div>
+      <div className="space-y-3">
         {flags.length > 0 && (
           <ul className="flex flex-wrap gap-1.5">
             {flags.map((f) => (
@@ -339,7 +339,7 @@ export function RelDqPanel({
         ) : (
           <p className="text-xs text-muted-foreground">ไม่พบรายการตรวจคุณภาพข้อมูล</p>
         )}
-      </CardContent>
+      </div>
     </Card>
   );
 }
@@ -400,16 +400,16 @@ export function RelMetaPanel({ meta }: { meta: RelMeta | undefined }) {
 
   return (
     <Card>
-      <CardHeader className="pb-2">
-        <CardTitle className="flex items-center gap-2 text-sm">
+      <div className="border-b p-5 pb-2">
+        <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--cmms-text-primary)]">
           <Info size={16} strokeWidth={1.75} aria-hidden="true" />
           ที่มาของตัวเลข (Lineage)
-        </CardTitle>
-        <CardDescription className="text-xs">
+        </h2>
+        <p className="text-xs text-[var(--cmms-text-secondary)]">
           ค่าทั้งหมดคำนวณจาก Reliability Engine ฝั่งเซิร์ฟเวอร์ตามบริบทนี้
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
+        </p>
+      </div>
+      <div>
         <dl className="grid grid-cols-1 gap-x-6 gap-y-1.5 sm:grid-cols-2">
           {rows.map((r) => (
             <div key={r.label} className="flex items-baseline justify-between gap-3 border-b border-border/40 py-1 last:border-0">
@@ -423,7 +423,7 @@ export function RelMetaPanel({ meta }: { meta: RelMeta | undefined }) {
             หมายเหตุ: การคำนวณนี้ใช้สมมติฐานฐานเวลาปฏิทิน โปรดดูข้อจำกัดของ KPI ในหน้านิยาม
           </p>
         ) : null}
-      </CardContent>
+      </div>
     </Card>
   );
 }
@@ -635,11 +635,11 @@ export function RelFilterBar({
 export function RelLoading({ label = "กำลังโหลดข้อมูล…" }: { label?: string }) {
   return (
     <Card>
-      <CardContent className="space-y-3 pt-6" aria-busy="true" aria-live="polite">
+      <div className="space-y-3 pt-6" aria-busy="true" aria-live="polite">
         <p className="text-sm text-muted-foreground">{label}</p>
         <Skeleton className="h-6 w-40" />
         <Skeleton className="h-32 w-full" />
-      </CardContent>
+      </div>
     </Card>
   );
 }

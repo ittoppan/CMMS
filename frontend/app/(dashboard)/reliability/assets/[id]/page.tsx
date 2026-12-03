@@ -9,7 +9,7 @@ import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -192,15 +192,15 @@ function AssetDetailInner({ assetId }: { assetId: number }) {
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {(dash.cards as DashboardCard[]).map((c) => (
                 <Card key={c.kpi_code} className="flex flex-col">
-                  <CardHeader className="pb-2">
+                  <div className="border-b p-5 pb-2">
                     <div className="flex items-start justify-between gap-2">
-                      <CardTitle className="text-sm font-medium text-muted-foreground">
+                      <h2 className="text-sm font-medium text-muted-foreground">
                         {c.kpi_code}
-                      </CardTitle>
+                      </h2>
                       <RelLamp status={c.status} />
                     </div>
-                  </CardHeader>
-                  <CardContent>
+                  </div>
+                  <div>
                     <p className="cmms-kpi-value tabular-nums">
                       {c.value === null || c.value === undefined ? (
                         <span className="text-muted-foreground">{RL_DASH}</span>
@@ -212,7 +212,7 @@ function AssetDetailInner({ assetId }: { assetId: number }) {
                       )}
                     </p>
                     {c.note && <p className="mt-1 text-xs text-muted-foreground">{c.note}</p>}
-                  </CardContent>
+                  </div>
                 </Card>
               ))}
             </div>
@@ -220,10 +220,10 @@ function AssetDetailInner({ assetId }: { assetId: number }) {
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm">ข้อมูลพื้นฐาน & ต้นทุน</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-1.5 text-sm">
+              <div className="border-b p-5 pb-2">
+                <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ข้อมูลพื้นฐาน & ต้นทุน</h2>
+              </div>
+              <div className="space-y-1.5 text-sm">
                 <Row label="รหัสเครื่อง" value={row?.asset_code ?? RL_DASH} />
                 <Row label="ชื่อ" value={row?.asset_name ?? RL_DASH} />
                 <Row label="ประเภท" value={row?.category ?? RL_DASH} />
@@ -231,21 +231,21 @@ function AssetDetailInner({ assetId }: { assetId: number }) {
                 <Row label="สถานะ" value={row?.status ?? RL_DASH} />
                 <Row label="ชั่วโมงเดินเครื่อง" value={row?.op_hours === null || row?.op_hours === undefined ? RL_DASH : `${rlNum(row.op_hours, 0)} ชม.`} />
                 <Row label="ต้นทุนบำรุง" value={matrixQ.data?.matrix?.cost_visible && row?.cost_available ? rlMoney(row.maintenance_cost) : "ไม่แสดงตามสิทธิ์"} />
-              </CardContent>
+              </div>
             </Card>
 
             <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm">Weibull</CardTitle>
-                <CardDescription className="text-xs">
+              <div className="border-b p-5 pb-2">
+                <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">Weibull</h2>
+                <p className="text-xs text-[var(--cmms-text-secondary)]">
                   {weibull?.fit
                     ? `β = ${rlNum(weibull.fit.beta)} · η = ${rlNum(weibull.fit.eta)} ${weibull.fit.time_origin === "start" ? "ชม." : "วัน"}`
                     : weibull?.status
                       ? `ยังคำนวณไม่ได้ (${weibull.status})`
                       : "กำลังโหลด"}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-1.5 text-sm">
+                </p>
+              </div>
+              <div className="space-y-1.5 text-sm">
                 {weibull?.fit ? (
                   <>
                     <Row label="จำนวนเหตุ" value={String(weibull.fit.failures)} />
@@ -262,14 +262,14 @@ function AssetDetailInner({ assetId }: { assetId: number }) {
                     {weibull?.note ?? "ต้องมีเหตุเสียเพียงพอตามเกณฑ์ของเอนจินก่อนจึงจะประมาณ Weibull ได้"}
                   </p>
                 )}
-              </CardContent>
+              </div>
             </Card>
 
             <Card>
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm">การประเมิน Bad Actor</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-1.5 text-sm">
+              <div className="border-b p-5 pb-2">
+                <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">การประเมิน Bad Actor</h2>
+              </div>
+              <div className="space-y-1.5 text-sm">
                 {badRow ? (
                   <>
                     <Row label="คะแนน" value={rlNum(badRow.score)} />
@@ -281,7 +281,7 @@ function AssetDetailInner({ assetId }: { assetId: number }) {
                     {badQ.data?.scores?.note ?? "ยังไม่มีเกณฑ์ที่เปิดใช้งาน หรือไม่มีข้อมูลเพียงพอให้ประเมิน"}
                   </p>
                 )}
-              </CardContent>
+              </div>
             </Card>
           </div>
 
@@ -300,9 +300,9 @@ function AssetDetailInner({ assetId }: { assetId: number }) {
             <RelSection title="รูปแบบการเสียของเครื่องนี้">
               {modes?.modes && modes.modes.length > 0 ? (
                 <Card>
-                  <CardContent className="pt-4">
+                  <div className="pt-4">
                     <SimpleDataTable columns={modeColumns} data={modes.modes} idKey="key" pageSize={5} />
-                  </CardContent>
+                  </div>
                 </Card>
               ) : (
                 <RelEmpty
@@ -317,9 +317,9 @@ function AssetDetailInner({ assetId }: { assetId: number }) {
             <RelSection title="หลักฐานตามเกณฑ์ Bad Actor">
               {badRow?.evidence && badRow.evidence.length > 0 ? (
                 <Card>
-                  <CardContent className="pt-4">
+                  <div className="pt-4">
                     <SimpleDataTable columns={evidenceColumns} data={badRow.evidence} idKey="metric" pageSize={6} />
-                  </CardContent>
+                  </div>
                 </Card>
               ) : (
                 <RelEmpty

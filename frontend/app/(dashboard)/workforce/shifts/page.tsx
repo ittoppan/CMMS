@@ -8,7 +8,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { PageHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog } from "@/components/ui/dialog";
@@ -417,11 +417,11 @@ export default function WorkforceShiftsPage() {
         )}
 
         <Card>
-          <CardHeader className="flex flex-wrap items-end justify-between gap-3">
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5 flex flex-wrap items-end justify-between gap-3">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <CalendarClock className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               กะทำงานรายบุคคล
-            </CardTitle>
+            </h2>
             {canManage && (
               <div className="flex flex-wrap items-end gap-2">
                 <div className="min-w-[12rem]">
@@ -459,8 +459,8 @@ export default function WorkforceShiftsPage() {
                 </Button>
               </div>
             )}
-          </CardHeader>
-          <CardContent className="space-y-4">
+          </div>
+          <div className="space-y-4">
             <p className="text-sm text-muted-foreground">
               ผู้ที่ไม่มีรายการในตารางนี้จะใช้ค่าเริ่มต้นจากตั้งค่าแผนงาน —
               ลงกะเพื่อให้ตัวเลขความจุและการมอบหมายอิงข้อมูลจริง
@@ -476,17 +476,17 @@ export default function WorkforceShiftsPage() {
               emptyTitle="ยังไม่มีกะรายบุคคล"
               emptyDescription="ทุกช่างกำลังใช้ค่าเริ่มต้นจากตั้งค่าแผนงาน"
             />
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <CalendarClock className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               วันหยุดนักขัตฤกษ์
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
+            </h2>
+          </div>
+          <div className="space-y-3">
             <p className="text-sm text-muted-foreground">
               วันเหล่านี้ถือเป็นวันไม่ทำงาน (นอกเหนือจากวันหยุดรายสัปดาห์) — กะ/ความจุ/การมอบหมายงานจะข้ามวันเหล่านี้
             </p>
@@ -514,12 +514,12 @@ export default function WorkforceShiftsPage() {
                 ))}
               </ul>
             )}
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardHeader className="flex flex-wrap items-end justify-between gap-3">
-            <CardTitle>วันลา</CardTitle>
+          <div className="border-b p-5 flex flex-wrap items-end justify-between gap-3">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">วันลา</h2>
             {canManage && (
               <div className="flex flex-wrap items-end gap-2">
                 <div className="min-w-[12rem]">
@@ -549,8 +549,8 @@ export default function WorkforceShiftsPage() {
                 </Button>
               </div>
             )}
-          </CardHeader>
-          <CardContent className="space-y-4">
+          </div>
+          <div className="space-y-4">
             <div className="flex flex-wrap items-end gap-3">
               <div>
                 <label htmlFor="lv-from" className="text-xs text-muted-foreground">
@@ -590,7 +590,7 @@ export default function WorkforceShiftsPage() {
               emptyTitle="ไม่มีวันลา"
               emptyDescription="ยังไม่มีรายการลาในช่วงวันที่เลือก"
             />
-          </CardContent>
+          </div>
         </Card>
       </div>
 

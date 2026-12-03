@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
@@ -154,7 +154,7 @@ export default function NotificationPrefsPage() {
       <div className="space-y-4 pb-24 lg:pb-8">
         {/* Quiet Hours */}
         <Card>
-          <CardContent className="space-y-4 p-4">
+          <div className="space-y-4 p-4">
             <div className="flex items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-info-light)] text-[var(--cmms-info)]">
                 <Clock size={18} strokeWidth={1.75} aria-hidden="true" />
@@ -201,7 +201,7 @@ export default function NotificationPrefsPage() {
                 {qhSaving ? "กำลังบันทึก…" : "บันทึก Quiet Hours"}
               </Button>
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         {(error || savedMsg) && (
@@ -213,7 +213,7 @@ export default function NotificationPrefsPage() {
         )}
 
         <Card>
-          <CardContent className="space-y-4 p-4">
+          <div className="space-y-4 p-4">
             <div className="flex items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-info-light)] text-[var(--cmms-info)]">
                 <Settings2 size={18} strokeWidth={1.75} aria-hidden="true" />
@@ -306,7 +306,7 @@ export default function NotificationPrefsPage() {
                 </li>
               </ul>
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <div className="flex justify-end">

@@ -7,7 +7,7 @@ import { Suspense, useState, useEffect } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Grid, PageHeader } from "@/components/layout";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -151,11 +151,11 @@ function EditAssetContent() {
       />
       <div className="space-y-6">
       <Card>
-        <CardHeader>
-          <CardTitle>ข้อมูลเครื่องจักร</CardTitle>
-          <CardDescription>ฟอร์มมาตรฐาน F-EN-01 · ช่องที่มี * จำเป็นต้องกรอก</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-5">
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลเครื่องจักร</h2>
+          <p className="text-[var(--cmms-text-secondary)]">ฟอร์มมาตรฐาน F-EN-01 · ช่องที่มี * จำเป็นต้องกรอก</p>
+        </div>
+        <div className="space-y-5">
           {loading ? (
             <p className="text-sm text-muted-foreground">กำลังโหลดข้อมูลเครื่องจักร…</p>
           ) : (
@@ -290,9 +290,9 @@ function EditAssetContent() {
               </Grid>
             </>
           )}
-        </CardContent>
+        </div>
         {!loading && (
-          <CardFooter className="justify-end gap-2">
+          <div className="justify-end gap-2">
             <Button variant="secondary" onClick={() => (window.location.href = "/asset_registry")}>
               ยกเลิก
             </Button>
@@ -300,7 +300,7 @@ function EditAssetContent() {
               <SquarePen size={16} strokeWidth={1.75} aria-hidden="true" />
               {submitting ? "กำลังบันทึก…" : "บันทึกการแก้ไข"}
             </Button>
-          </CardFooter>
+          </div>
         )}
       </Card>
       </div>

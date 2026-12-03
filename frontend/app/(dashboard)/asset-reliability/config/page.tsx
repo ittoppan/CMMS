@@ -8,7 +8,7 @@ import { useState, useEffect } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useApiQuery, apiJson } from "@/lib/api";
 import { Grid, PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -105,17 +105,17 @@ export default function ConfigPage() {
       {!isLoading && data && (
         <Grid columns={{ minWidth: 320, max: 2 }} gap={4}>
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Settings2 className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 <span>ค่าน้ำหนักการประเมินความสำคัญ</span>
-              </CardTitle>
-              <CardDescription>
+              </h2>
+              <p className="text-[var(--cmms-text-secondary)]">
                 น้ำหนักแต่ละปัจจัยใช้ประเมินคะแนน criticality (ข้อมูลจริง ไม่ใช่คำแนะนำอัตโนมัติ) — เปลี่ยนแปลงได้ตามบริบทโรงงาน
                 <span className="block text-xs">ผลรวมของน้ำหนักทั้งหมด: {FACTORS.reduce((s, f) => s + (Number(values[f.code]) || 0), 0)}</span>
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
+              </p>
+            </div>
+            <div className="space-y-4">
               {FACTORS.map((f) => (
                 <Input
                   key={f.code}
@@ -126,17 +126,17 @@ export default function ConfigPage() {
                   hint={`ค่าแนะนำ: ${f.hint}`}
                 />
               ))}
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <CheckCircle2 className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 <span>เกณฑ์และรอบการคำนวณ</span>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+              </h2>
+            </div>
+            <div className="space-y-4">
               {FIELD_DEFS.map((f) => (
                 <Input
                   key={f.key}
@@ -151,7 +151,7 @@ export default function ConfigPage() {
               <div className="flex items-center justify-end gap-2 border-t border-border pt-4">
                 <Button variant="primary" onClick={save} disabled={saving}>{saving ? "กำลังบันทึก…" : "บันทึกการตั้งค่า"}</Button>
               </div>
-            </CardContent>
+            </div>
           </Card>
         </Grid>
       )}

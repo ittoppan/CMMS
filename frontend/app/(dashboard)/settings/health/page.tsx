@@ -4,7 +4,7 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { usePageHero } from "@/lib/i18n";
 import { useState, useEffect, useCallback } from "react";
 import { VStack, HStack } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -72,7 +72,7 @@ function KV({ label, value, tone }: { label: string; value: React.ReactNode; ton
 function SectionCard({ title, ok, ms, children }: { title: string; ok?: boolean; ms?: number; children: React.ReactNode }) {
   return (
     <Card>
-      <CardContent className="p-5">
+      <div className="p-5">
         <HStack hAlign="between" vAlign="center" gap={3}>
           <h3 className="m-0 text-base font-semibold">{title}</h3>
           <span className="text-xs text-muted-foreground">
@@ -84,7 +84,7 @@ function SectionCard({ title, ok, ms, children }: { title: string; ok?: boolean;
         ) : (
           <div className="mt-2 divide-y divide-border">{children}</div>
         )}
-      </CardContent>
+      </div>
     </Card>
   );
 }
@@ -189,7 +189,7 @@ export default function SystemHealthPage() {
             </p>
 
             <Card>
-              <CardContent className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 lg:grid-cols-5">
+              <div className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 lg:grid-cols-5">
                 <KV
                   label="Database ping"
                   value={d.db?.ok ? (d.db.data as { ping_ms?: number })?.ping_ms?.toFixed(1) + " ms" : "—"}
@@ -215,7 +215,7 @@ export default function SystemHealthPage() {
                   value={(d.cmms?.data as { repair?: { open_stale_gt_30d?: number } })?.repair?.open_stale_gt_30d ?? 0}
                   tone={((d.cmms?.data as { repair?: { open_stale_gt_30d?: number } })?.repair?.open_stale_gt_30d ?? 0) > 0 ? "warn" : "ok"}
                 />
-              </CardContent>
+              </div>
             </Card>
 
             {!d.system?.ssl && (

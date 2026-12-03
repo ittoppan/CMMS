@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/layout";
 import SuccessDialog from "@/components/SuccessDialog";
 import { t } from "@/lib/i18n";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -99,7 +99,7 @@ export default function RoleCreatePage() {
       />
       <div className="space-y-6">
       <Card className="mx-auto w-full max-w-[640px]">
-        <CardContent className="space-y-5">
+        <div className="space-y-5">
           <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
           {error && (
             <Alert variant="danger" aria-live="assertive">{error}</Alert>
@@ -131,9 +131,9 @@ export default function RoleCreatePage() {
               onChange={(e) => setDescription(e.target.value)}
             />
           </div>
-        </CardContent>
+        </div>
 
-        <CardFooter className="justify-end gap-2">
+        <div className="justify-end gap-2">
           <Button variant="secondary" onClick={() => router.push("/roles")}>
             {t("action.cancel")}
           </Button>
@@ -141,7 +141,7 @@ export default function RoleCreatePage() {
             <Plus className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             {loading ? t("common.creating") : t("form.roles_create_title")}
           </Button>
-        </CardFooter>
+        </div>
       </Card>
       </div>
     </>

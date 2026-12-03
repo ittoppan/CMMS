@@ -9,7 +9,8 @@ import { useParams } from "next/navigation";
 import { Printer, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Alert } from "@/components/ui/alert";
 
 type RepairRow = Record<string, any>;
@@ -94,17 +95,17 @@ export default function RepairPrintPage() {
       </div>
 
       <Card className="bg-white">
-        <CardHeader className="border-b-2 border-black pb-4">
-          <CardTitle className="flex items-center justify-between gap-4 print:justify-between">
+        <div className="border-b p-5 border-b-2 border-black pb-4">
+          <h2 className="flex items-center justify-between gap-4 print:justify-between font-semibold text-[var(--cmms-text-primary)]">
             <span className="text-lg font-black">TOPPAN</span>
             <span className="text-center">
               <span className="block text-base font-bold">ใบบันทึกงานซ่อม</span>
               <span className="block text-xs text-slate-600">MAINTENANCE RECORD</span>
             </span>
             <span className="text-right text-xs font-bold">F-EN-03 REV.05<br />#{row.id}</span>
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="pt-5 space-y-5">
+          </h2>
+        </div>
+        <div className="pt-5 space-y-5">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <Field label="เลขที่ใบงาน (WO)" value={or(row.work_order_no, `#${row.id}`)} />
             <Field label="สถานะ" value={or(row.status)} />
@@ -138,7 +139,7 @@ export default function RepairPrintPage() {
           <div className="space-y-2">
             <div className="text-xs font-bold uppercase text-slate-600 border-b border-slate-300 pb-1">อะไหล่ที่ใช้</div>
             {parts.length > 0 ? (
-              <table className="w-full text-sm border border-slate-300">
+              <Table className="w-full text-sm border border-slate-300">
                 <thead>
                   <tr className="bg-slate-100 text-left">
                     <th scope="col" className="border border-slate-300 px-2 py-1.5 w-1/3">รหัส</th>
@@ -157,7 +158,7 @@ export default function RepairPrintPage() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </Table>
             ) : (
               <p className="text-sm text-slate-500">— ไม่มีการเบิกใช้อะไหล่ —</p>
             )}
@@ -171,7 +172,7 @@ export default function RepairPrintPage() {
               </div>
             ))}
           </div>
-        </CardContent>
+        </div>
       </Card>
     </div>
   );

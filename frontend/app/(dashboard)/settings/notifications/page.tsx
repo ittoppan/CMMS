@@ -10,7 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Select,
@@ -547,7 +548,7 @@ function OverviewTab({
   return (
     <VStack gap={5}>
       <Card>
-        <CardContent className="space-y-4 p-5">
+        <div className="space-y-4 p-5">
           <div>
             <h3 className="text-base font-semibold">ช่องทางที่เปิดใช้งาน</h3>
             <p className="text-sm text-muted-foreground">
@@ -579,11 +580,11 @@ function OverviewTab({
           <p className="text-xs text-muted-foreground">
             ต้องการตั้งค่าการเชื่อมต่อ (token / SMTP / webhook)? เปิดแท็บช่องทางที่ต้องการด้านบน
           </p>
-        </CardContent>
+        </div>
       </Card>
 
       <Card>
-        <CardContent className="space-y-4 p-5">
+        <div className="space-y-4 p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h3 className="text-base font-semibold">เหตุการณ์และช่องทางที่แจ้ง</h3>
@@ -595,7 +596,7 @@ function OverviewTab({
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] border-separate border-spacing-0 text-sm">
+            <Table className="w-full min-w-[760px] border-separate border-spacing-0 text-sm">
               <thead>
                 <tr>
                   <th scope="col" className="sticky left-0 z-10 bg-[var(--cmms-bg-card)] px-3 py-2 text-left text-xs font-semibold text-muted-foreground">
@@ -633,7 +634,7 @@ function OverviewTab({
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </Table>
           </div>
 
           <div className="flex flex-wrap gap-2 pt-1">
@@ -647,15 +648,15 @@ function OverviewTab({
               <BellRing size={14} strokeWidth={1.75} aria-hidden="true" /> ตั้งค่า Web Push
             </Button>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       <Card>
-        <CardContent className="p-4">
+        <div className="p-4">
           <p className="text-sm text-muted-foreground">
             อย่าลืมกด <strong>บันทึกการตั้งค่า</strong> ด้านบนหลังเปลี่ยนสวิตช์ — สวิตช์จะยังไม่ถูกใช้จนกว่าจะบันทึก
           </p>
-        </CardContent>
+        </div>
       </Card>
     </VStack>
   );
@@ -709,7 +710,7 @@ function LineTab({
     <Grid columns={{ minWidth: 340 }} gap={5} style={{ alignItems: "start" }}>
       <VStack gap={5}>
         <Card>
-          <CardContent className="space-y-4 p-5">
+          <div className="space-y-4 p-5">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-base font-semibold">การเชื่อมต่อ LINE</h3>
@@ -773,13 +774,13 @@ function LineTab({
                 {testResult.msg}
               </p>
             )}
-          </CardContent>
+          </div>
         </Card>
       </VStack>
 
       <VStack gap={5}>
         <Card>
-          <CardContent className="space-y-4 p-5">
+          <div className="space-y-4 p-5">
             <div>
               <h3 className="text-base font-semibold">รูปแบบข้อความ (Flex Template)</h3>
               <p className="text-sm text-muted-foreground">เลือกเหตุการณ์แล้วแก้หัวข้อ เนื้อหา และปุ่ม</p>
@@ -855,11 +856,11 @@ function LineTab({
               value={(tpl.flex_json as string) ?? ""}
               onChange={(e) => onTpl(activeKey, { flex_json: e.target.value })}
             />
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardContent className="space-y-2 p-5">
+          <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <Eye size={16} strokeWidth={1.75} aria-hidden="true" className="text-[var(--cmms-text-secondary)]" />
               <h3 className="text-base font-semibold">ตัวอย่างข้อความ</h3>
@@ -871,7 +872,7 @@ function LineTab({
               </p>
               <p className="mt-2 text-sm font-semibold text-[var(--cmms-primary)]">{fillVars(tpl.btn_label ?? "")}</p>
             </div>
-          </CardContent>
+          </div>
         </Card>
       </VStack>
     </Grid>
@@ -931,7 +932,7 @@ function ChannelTab({
   return (
     <VStack gap={5}>
       <Card>
-        <CardContent className="space-y-4 p-5">
+        <div className="space-y-4 p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h3 className="text-base font-semibold">{title}</h3>
@@ -966,7 +967,7 @@ function ChannelTab({
               {result.msg}
             </p>
           )}
-        </CardContent>
+        </div>
       </Card>
     </VStack>
   );
@@ -1009,7 +1010,7 @@ function NtfyTab({
   return (
     <VStack gap={5}>
       <Card>
-        <CardContent className="space-y-4 p-5">
+        <div className="space-y-4 p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h3 className="text-base font-semibold">ntfy (มือถือ / PWA)</h3>
@@ -1087,7 +1088,7 @@ function NtfyTab({
               {result.msg}
             </p>
           )}
-        </CardContent>
+        </div>
       </Card>
     </VStack>
   );

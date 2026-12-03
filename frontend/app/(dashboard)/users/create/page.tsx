@@ -12,7 +12,7 @@ import { usePageHero } from "@/lib/i18n";
 import { useInlineValidation } from "@/lib/use-inline-validation";
 import { FormErrorSummary } from "@/components/ui/form-error-summary";
 import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -196,7 +196,7 @@ export default function CreateUserPage() {
       />
       <div className="space-y-6">
       <Card className="mx-auto w-full max-w-[880px]">
-        <CardContent className="space-y-5">
+        <div className="space-y-5">
           <FormErrorSummary items={summaryErrors} />
           {errorMessage && (
             <Alert variant="danger" aria-live="assertive">{errorMessage}</Alert>
@@ -409,9 +409,9 @@ export default function CreateUserPage() {
               </div>
             </div>
           </div>
-        </CardContent>
+        </div>
 
-        <CardFooter className="justify-end gap-2">
+        <div className="justify-end gap-2">
           <Button variant="secondary" onClick={() => (window.location.href = "/users")}>
             {t("action.cancel")}
           </Button>
@@ -419,7 +419,7 @@ export default function CreateUserPage() {
             <UserPlus className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             {submitting ? t("common.creating") : t("form.users_create_short")}
           </Button>
-        </CardFooter>
+        </div>
       </Card>
       </div>
     </>

@@ -11,7 +11,7 @@ import { usePageHero } from "@/lib/i18n";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { assetUrl } from "@/lib/utils";
 import { useToast } from "@/components/ToastProvider";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { DetailHeader } from "@/components/layout";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -462,7 +462,7 @@ export default function InspectionRunPage() {
         ]}
       />
       <Card>
-        <CardContent className="p-4">
+        <div className="p-4">
           <div className="max-w-[640px] space-y-1.5">
             <span className="text-sm font-medium text-[var(--cmms-text-primary)]">เลือกรอบตรวจ *</span>
             <Select value={selectedId || "__none__"} onValueChange={(v) => handleSelect(v === "__none__" ? "" : v)} disabled={schedules.length === 0}>
@@ -477,11 +477,11 @@ export default function InspectionRunPage() {
               </SelectContent>
             </Select>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {selectedId && !items.length && !loading && (
-        <Card><CardContent className="p-5"><p className="text-[var(--cmms-text-secondary)]">กำลังโหลดรายการตรวจ — เลือกอีกรอบถ้าหน้ายังว่าง</p></CardContent></Card>
+        <Card><div className="p-5"><p className="text-[var(--cmms-text-secondary)]">กำลังโหลดรายการตรวจ — เลือกอีกรอบถ้าหน้ายังว่าง</p></div></Card>
       )}
 
       {schedule && items.length > 0 && (
@@ -728,12 +728,12 @@ export default function InspectionRunPage() {
       {schedule && items.length === 0 && !loading && (
         <div className="max-w-[860px]">
           <Card>
-            <CardContent className="flex flex-col items-center gap-2 p-10 text-center">
+            <div className="flex flex-col items-center gap-2 p-10 text-center">
               <ListChecks size={32} strokeWidth={1.5} aria-hidden="true" className="text-[var(--cmms-secondary)]" />
               <p className="font-semibold">{schedule.template_title}</p>
               <p className="text-sm text-[var(--cmms-text-secondary)]">Template นี้ยังไม่มีรายการตรวจแก้ไขที่ Template</p>
               <a href="/inspections/templates" className="cmms-btn-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-white">ไปจัดการ Template</a>
-            </CardContent>
+            </div>
           </Card>
         </div>
       )}

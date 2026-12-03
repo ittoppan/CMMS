@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { usePageHero, t } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -64,10 +64,10 @@ export default function OeePage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Card>
-            <CardHeader>
-              <CardTitle className="text-sm font-semibold text-muted-foreground uppercase">Availability (30 วัน)</CardTitle>
-            </CardHeader>
-            <CardContent className="pt-0 text-center py-4">
+            <div className="border-b p-5">
+              <h2 className="text-sm font-semibold text-muted-foreground uppercase">Availability (30 วัน)</h2>
+            </div>
+            <div className="pt-0 text-center py-4">
               {availability !== null ? (
                 <>
                   <div className="text-5xl font-black text-emerald-600">{availability}%</div>
@@ -81,34 +81,34 @@ export default function OeePage() {
                   <p className="mt-2 text-xs text-muted-foreground">ยังไม่มีข้อมูล downtime — ใช้ค่าเริ่มต้น 100%</p>
                 </>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="text-sm font-semibold text-muted-foreground uppercase">Performance / Quality</CardTitle>
-            </CardHeader>
-            <CardContent className="pt-0 text-center py-4">
+            <div className="border-b p-5">
+              <h2 className="text-sm font-semibold text-muted-foreground uppercase">Performance / Quality</h2>
+            </div>
+            <div className="pt-0 text-center py-4">
               <div className="text-5xl font-black text-slate-500">N/A</div>
               <p className="mt-2 text-xs text-muted-foreground">ต้องมีข้อมูล KPI ผลิตจริง + อัตรา QC ผ่าน จากระบบผลิตาภิบาล</p>
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="text-sm font-semibold text-muted-foreground uppercase">OEE รวม</CardTitle>
-            </CardHeader>
-            <CardContent className="pt-0 text-center py-4">
+            <div className="border-b p-5">
+              <h2 className="text-sm font-semibold text-muted-foreground uppercase">OEE รวม</h2>
+            </div>
+            <div className="pt-0 text-center py-4">
               <div className="text-5xl font-black text-slate-500">N/A</div>
               <p className="mt-2 text-xs text-muted-foreground">OEE = A × P × Q (พร้อมแสดงเมื่อครบทั้ง 3 ตัวแปร)</p>
               <Badge className="mt-2 bg-amber-100 text-amber-700">ต้องเชื่อมข้อมูลผลิต</Badge>
-            </CardContent>
+            </div>
           </Card>
         </div>
       )}
 
       <Card>
-        <CardContent className="pt-4">
+        <div className="pt-4">
           <div className="flex gap-3">
             <Lightbulb className="mt-1 h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
             <p className="text-sm leading-relaxed text-muted-foreground">
@@ -117,7 +117,7 @@ export default function OeePage() {
               ระบบจะคำนวณ Performance และ Quality ต่ออัตโนมัติ OEE = A × P × Q
             </p>
           </div>
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

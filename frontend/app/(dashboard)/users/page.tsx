@@ -9,12 +9,7 @@ import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { usePageHero, t } from "@/lib/i18n";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Grid, PageHeader } from "@/components/layout";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -548,13 +543,13 @@ export default function UsersPage() {
       <div style={layoutStyle("content")} className="space-y-4">
         {/* Filter Toolbar */}
         <Card>
-          <CardHeader>
+          <div className="border-b p-5">
             <div className="flex flex-wrap items-center gap-2">
-              <CardTitle className="text-base">ตัวกรอง</CardTitle>
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ตัวกรอง</h2>
               {dirty && <Badge variant="neutral">แก้ไขแล้ว</Badge>}
             </div>
-          </CardHeader>
-          <CardContent className="space-y-3">
+          </div>
+          <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               <Select
                 value={activeViewId || "__none__"}
@@ -617,19 +612,19 @@ export default function UsersPage() {
                 </SelectContent>
               </Select>
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         {/* Table */}
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Users className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               <span>รายชื่อผู้ใช้</span>
               {!loading && <Badge variant="primary">{filtered.length} รายการ</Badge>}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
+            </h2>
+          </div>
+          <div>
             <SimpleDataTable<User>
               columns={columns}
               data={filtered}
@@ -640,7 +635,7 @@ export default function UsersPage() {
               emptyTitle="ไม่พบผู้ใช้"
               emptyDescription="ลองเปลี่ยนตัวกรองหรือเพิ่มผู้ใช้ใหม่"
             />
-          </CardContent>
+          </div>
         </Card>
       </div>
 

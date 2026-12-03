@@ -9,7 +9,7 @@ import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -284,7 +284,7 @@ function AssetsInner() {
             }
           >
             <Card>
-              <CardContent className="pt-4">
+              <div className="pt-4">
                 {shown.length === 0 ? (
                   <RelEmpty
                     title="ไม่พบเครื่องจักรที่ตรงเงื่อนไข"
@@ -302,7 +302,7 @@ function AssetsInner() {
                     pageSize={25}
                   />
                 )}
-              </CardContent>
+              </div>
             </Card>
           </RelSection>
 
@@ -334,7 +334,7 @@ function AssetsInner() {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <RelMetaPanel meta={matrix.meta} />
             <Card>
-              <CardContent className="space-y-2 pt-6 text-sm">
+              <div className="space-y-2 pt-6 text-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">สถานะข้อมูลของตาราง</span>
                   <RelLamp status={matrix.status} showStatusCode />
@@ -348,7 +348,7 @@ function AssetsInner() {
                   แถวที่ขึ้น “ไม่ครบราคา” หมายถึงมีรายการต้นทุนบางรายการที่ไม่มีราคา โดยจำนวนรายการที่ขาดราคาถูกนับ
                   ไว้ที่รายเครื่องในคอลัมน์ “ไม่ครบราคา” ไม่มีการรวมซ้ำในหน้านี้
                 </p>
-              </CardContent>
+              </div>
             </Card>
           </div>
         </>

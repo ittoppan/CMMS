@@ -7,7 +7,7 @@ import { CloudOff, Wifi, RefreshCw, UserCog } from "lucide-react";
 
 import { PageHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { useOnlineStatus, usePendingCount } from "@/lib/offlineQueue";
 import { useApiQuery } from "@/lib/api";
@@ -169,10 +169,10 @@ export default function MyWorkforcePage() {
 
         <div className="grid gap-4 lg:grid-cols-2">
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">ความพร้อมวันนี้</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความพร้อมวันนี้</h2>
+            </div>
+            <div className="space-y-3">
               <div>
                 <label htmlFor="my-date" className="text-xs text-muted-foreground">
                   ตรวจสอบวันที่
@@ -224,14 +224,14 @@ export default function MyWorkforcePage() {
                   {isLoading ? "กำลังโหลด…" : "ไม่มีข้อมูลความพร้อม"}
                 </p>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">กะที่มีผล</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2 text-sm">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">กะที่มีผล</h2>
+            </div>
+            <div className="space-y-2 text-sm">
               {shift ? (
                 <>
                   <div className="text-lg font-semibold">
@@ -254,15 +254,15 @@ export default function MyWorkforcePage() {
               ) : (
                 <p className="text-muted-foreground">ไม่พบข้อมูลกะ</p>
               )}
-            </CardContent>
+            </div>
           </Card>
         </div>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="text-base">ทักษะของฉัน</CardTitle>
-          </CardHeader>
-          <CardContent>
+          <div className="border-b p-5">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทักษะของฉัน</h2>
+          </div>
+          <div>
             {(data?.skills ?? []).length === 0 ? (
               <p className="text-sm text-muted-foreground">
                 ยังไม่มีข้อมูลทักษะที่บันทึกไว้ — การไม่มีข้อมูลไม่ได้แปลว่าไม่มีความสามารถ
@@ -290,15 +290,15 @@ export default function MyWorkforcePage() {
                 ))}
               </ul>
             )}
-          </CardContent>
+          </div>
         </Card>
 
         <div className="grid gap-4 lg:grid-cols-2">
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">ใบรับรองของฉัน</CardTitle>
-            </CardHeader>
-            <CardContent>
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ใบรับรองของฉัน</h2>
+            </div>
+            <div>
               {(data?.certifications ?? []).length === 0 ? (
                 <p className="text-sm text-muted-foreground">ยังไม่มีใบรับรองที่บันทึกไว้</p>
               ) : (
@@ -316,14 +316,14 @@ export default function MyWorkforcePage() {
                   ))}
                 </ul>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">ประวัติการอบรมของฉัน</CardTitle>
-            </CardHeader>
-            <CardContent>
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติการอบรมของฉัน</h2>
+            </div>
+            <div>
               {(data?.training ?? []).length === 0 ? (
                 <p className="text-sm text-muted-foreground">ยังไม่มีประวัติการอบรม</p>
               ) : (
@@ -359,7 +359,7 @@ export default function MyWorkforcePage() {
                   ))}
                 </ul>
               )}
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>

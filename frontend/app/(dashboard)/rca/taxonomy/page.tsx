@@ -3,7 +3,7 @@
 import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { useEffect, useState, useCallback } from "react";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -141,21 +141,21 @@ export default function RcaTaxonomyPage() {
           const active = list.filter((x) => x.is_active);
           return (
             <Card key={k}>
-              <CardHeader className="flex-row items-start justify-between space-y-0">
+              <div className="border-b p-5 flex-row items-start justify-between space-y-0">
                 <div className="space-y-1">
-                  <CardTitle className="flex items-center gap-2">
+                  <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                     <meta.icon size={17} className="text-[var(--cmms-text-secondary)]" aria-hidden="true" />
                     {meta.label}
-                  </CardTitle>
-                  <CardDescription>{meta.desc}</CardDescription>
+                  </h2>
+                  <p className="text-[var(--cmms-text-secondary)]">{meta.desc}</p>
                 </div>
                 {canTax && (
                   <Button variant="secondary" size="sm" onClick={() => openCreate(k)} disabled={busy} aria-label={`เพิ่ม ${meta.label}`}>
                     <Plus size={14} aria-hidden="true" /> เพิ่ม
                   </Button>
                 )}
-              </CardHeader>
-              <CardContent className="pb-3">
+              </div>
+              <div className="pb-3">
                 {loading ? (
                   <div className="space-y-2">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-9 rounded-lg" />)}</div>
                 ) : list.length === 0 ? (
@@ -191,7 +191,7 @@ export default function RcaTaxonomyPage() {
                     ))}
                   </ul>
                 )}
-              </CardContent>
+              </div>
             </Card>
           );
         })}

@@ -8,7 +8,7 @@ import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 import { RelError, RelLoading, RelSection } from "@/components/reliability/shared";
@@ -92,16 +92,16 @@ function ConfigInner() {
       {cfg && (
         <>
           <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm">สิทธิ์ของคุณในพื้นที่นี้</CardTitle>
-              <CardDescription className="text-xs">
+            <div className="border-b p-5 pb-2">
+              <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">สิทธิ์ของคุณในพื้นที่นี้</h2>
+              <p className="text-xs text-[var(--cmms-text-secondary)]">
                 ปุ่มที่แสดงถูกซ่อนตามสิทธิ์ และเซิร์ฟเวอร์ตรวจซ้ำทุกครั้งที่บันทึก
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2">
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2">
               <Permission label="บันทึก/แก้ไข" allowed={configQ.data?.can_write === true} />
               <Permission label="จัดการเกณฑ์และการตั้งค่าระบบ" allowed={configQ.data?.can_admin === true} />
-            </CardContent>
+            </div>
           </Card>
 
           <RelSection
@@ -109,7 +109,7 @@ function ConfigInner() {
             description="ค่าขั้นต่ำเหล่านี้คือเหตุผลที่ตัวเลขบางตัวเป็น NULL แทนที่จะเป็น 0"
           >
             <Card>
-              <CardContent className="pt-4">
+              <div className="pt-4">
                 <SettingRow label="ฐานการคำนวณที่ใช้" value={`${cfg.operating_basis}${cfg.allow_calendar_basis ? " (อนุญาตปฏิทิน)" : ""}`} />
                 <SettingRow label="ฐานเวลาซ่อมที่ใช้" value={cfg.repair_time_basis} />
                 <SettingRow label="จำนวนเหตุขั้นต่ำสำหรับ MTBF" value={cfg.min_failures_for_mtbf} />
@@ -122,26 +122,26 @@ function ConfigInner() {
                 <SettingRow label="ช่วงเลื่อนเริ่มต้น (เดือน)" value={cfg.rolling_default_months} />
                 <SettingRow label="หน้าต่างแจ้งเหตุระดับสูง (วัน)" value={cfg.alarm_window_days} />
                 <SettingRow label="นับแจ้งเหตุเป็นเหตุเสีย" value={boolText(cfg.alarm_as_failure)} />
-              </CardContent>
+              </div>
             </Card>
           </RelSection>
 
           <RelSection title="Weibull" description="เกณฑ์ที่ทำให้ผลวิเคราะห์ไม่สามารถคำนวณและแสดงเป็น NOT_ENOUGH_DATA">
             <Card>
-              <CardContent className="pt-4">
+              <div className="pt-4">
                 <SettingRow label="จำนวนเหตุขั้นต่ำ" value={cfg.weibull_min_failures} />
                 <SettingRow label="จำนวนเหตุสูงสุด" value={cfg.weibull_max_failures} />
                 <SettingRow label="รวมข้อมูลแบบเซิร์สเวิร์ส" value={boolText(cfg.weibull_use_censored)} />
                 <SettingRow label="จุดเริ่มนับเวลา" value={cfg.weibull_time_origin} />
                 <SettingRow label="ระยะเวลาแคช (นาที)" value={cfg.weibull_cache_minutes} />
                 <SettingRow label="ระดับความเสี่ยง" value={cfg.weibull_risk_levels} />
-              </CardContent>
+              </div>
             </Card>
           </RelSection>
 
           <RelSection title="ต้นทุน คำเตือน และการจัดเก็บ">
             <Card>
-              <CardContent className="pt-4">
+              <div className="pt-4">
                 <SettingRow label="การแสดงรายการต้นทุนที่ไม่มีราคา" value={cfg.cost_missing_display} />
                 <SettingRow label="เปิดเกณฑ์เครื่องที่มีปัญหาอัตโนมัติ" value={boolText(cfg.bad_actor_auto_enable)} />
                 <SettingRow label="ประเมินผลหลังการเปลี่ยนแปลงอัตโนมัติ" value={boolText(cfg.growth_auto_claim)} />
@@ -150,7 +150,7 @@ function ConfigInner() {
                 <SettingRow label="เก็บผลการคำนวณไว้อ้างอิง" value={boolText(cfg.snapshot_persist)} />
                 <SettingRow label="อายุผลคำนวณ (ชั่วโมง)" value={cfg.snapshot_ttl_hours} />
                 <SettingRow label="จำนวนแถวต่อหน้าเริ่มต้น" value={cfg.page_default_size} />
-              </CardContent>
+              </div>
             </Card>
           </RelSection>
 
@@ -170,32 +170,32 @@ function ConfigInner() {
           <RelError message={defsQ.error.message} />
         ) : defs.length === 0 ? (
           <Card>
-            <CardContent className="pt-6 text-sm text-muted-foreground">
+            <div className="pt-6 text-sm text-muted-foreground">
               ยังไม่มีนิยาม KPI ในฐานข้อมูล — ต้องรันการติดตั้ง Phase 37 ก่อน
-            </CardContent>
+            </div>
           </Card>
         ) : (
           <div className="space-y-3">
             {defs.map((d) => (
               <Card key={d.kpi_code}>
-                <CardHeader className="pb-1">
+                <div className="border-b p-5 pb-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <CardTitle className="min-w-0 break-words text-sm">
+                    <h2 className="min-w-0 break-words text-sm font-semibold text-[var(--cmms-text-primary)]">
                       {d.name_th ?? d.kpi_code}
                       <span className="ml-2 break-all font-mono text-xs text-muted-foreground">
                         {d.kpi_code} · v{d.version}
                       </span>
-                    </CardTitle>
+                    </h2>
                   </div>
-                </CardHeader>
-                <CardContent className="min-w-0 space-y-1 break-words text-xs">
+                </div>
+                <div className="min-w-0 space-y-1 break-words text-xs">
                   <p className="break-words">{d.definition_th}</p>
                   <p className="break-words text-muted-foreground">สูตร: {d.formula_display}</p>
                   <p className="break-words text-muted-foreground">แหล่งข้อมูล: {d.data_sources}</p>
                   {d.limitations ? (
                     <p className="break-words text-muted-foreground">ข้อจำกัด: {d.limitations}</p>
                   ) : null}
-                </CardContent>
+                </div>
               </Card>
             ))}
           </div>

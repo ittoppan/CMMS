@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
@@ -304,10 +304,10 @@ export default function AiAssistantPage() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[260px_1fr]">
         <Card>
-          <CardHeader>
-            <CardTitle className="text-base">ประวัติแชท</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2">
+          <div className="border-b p-5">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติแชท</h2>
+          </div>
+          <div className="space-y-2">
             <div className="space-y-1">
               <label htmlFor="ai-scope" className="text-xs text-[var(--cmms-text-secondary)]">ขอบเขตคำตอบ</label>
               <Select value={scope} onValueChange={setScope}>
@@ -360,14 +360,14 @@ export default function AiAssistantPage() {
                 <p className="text-xs text-[var(--cmms-text-muted)]">ยังไม่มีประวัติ — เริ่มถามในแชทได้เลย</p>
               )}
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <Card className="flex min-h-[520px] flex-col">
-          <CardHeader>
-            <CardTitle className="text-base">แชท</CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-1 flex-col gap-3">
+          <div className="border-b p-5">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">แชท</h2>
+          </div>
+          <div className="flex flex-1 flex-col gap-3">
             <div className="flex-1 space-y-3 overflow-auto rounded-[var(--cmms-radius-sm)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)]/20 p-3">
               {messages.length === 0 && (
                 <div className="space-y-3">
@@ -443,7 +443,7 @@ export default function AiAssistantPage() {
                 <pre className="whitespace-pre-wrap text-xs">{summary}</pre>
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
       </div>
     </div>

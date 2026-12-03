@@ -7,7 +7,7 @@ import { Grid, PageHeader } from "@/components/layout";
 import { Search, FileCheck2, Scale } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
@@ -275,7 +275,7 @@ export default function CalibrationTrackingPage() {
       )}
 
       <Card>
-        <CardContent className="flex flex-wrap items-center gap-2 py-4">
+        <div className="flex flex-wrap items-center gap-2 py-4">
           <div className="relative min-w-[220px] flex-1 sm:max-w-[350px]">
             <Search
               size={16}
@@ -313,18 +313,18 @@ export default function CalibrationTrackingPage() {
                           : "เกินกำหนด"}
             </button>
           ))}
-        </CardContent>
+        </div>
       </Card>
 
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <Scale className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
             <span>รายการติดตามงานสอบเทียบ</span>
             {!loading && <Badge variant="primary">{filtered.length} รายการ</Badge>}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div>
           <SimpleDataTable<CalRow>
             columns={columns}
             data={filtered}
@@ -336,7 +336,7 @@ export default function CalibrationTrackingPage() {
             emptyTitle="ไม่พบข้อมูล"
             emptyDescription="ลองปรับตัวกรอง หรือเพิ่มแผนสอบเทียบที่เมนูการสอบเทียบ"
           />
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

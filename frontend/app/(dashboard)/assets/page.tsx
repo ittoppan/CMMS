@@ -9,7 +9,7 @@ import { usePageHero } from "@/lib/i18n";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Grid, PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
@@ -373,7 +373,7 @@ export default function AssetsPage() {
       {/* KPI */}
       <Grid columns={{ minWidth: 220, max: 4 }} gap={4}>
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <div className={kpiIconChip} style={{ background: "var(--cmms-primary-light)", color: "var(--cmms-primary)" }}>
               <Building2 size={20} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -381,10 +381,10 @@ export default function AssetsPage() {
               <p className="text-sm text-muted-foreground">เครื่องจักรทั้งหมด</p>
               <h2 className="text-xl font-semibold tabular-nums">{(kpiData.total)} <span className="text-sm font-normal">รายการ</span></h2>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <div className={kpiIconChip} style={{ background: "var(--cmms-success-light)", color: "var(--cmms-success)" }}>
               <CheckCircle2 size={20} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -392,10 +392,10 @@ export default function AssetsPage() {
               <p className="text-sm text-muted-foreground">พร้อมใช้งาน</p>
               <h2 className="text-xl font-semibold tabular-nums">{(kpiData.operational)} <span className="text-sm font-normal">รายการ</span></h2>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <div className={kpiIconChip} style={{ background: "var(--cmms-danger-light)", color: "var(--cmms-danger)" }}>
               <Wrench size={20} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -403,10 +403,10 @@ export default function AssetsPage() {
               <p className="text-sm text-muted-foreground">กำลังซ่อม</p>
               <h2 className="text-xl font-semibold tabular-nums">{(kpiData.underRepair)} <span className="text-sm font-normal">รายการ</span></h2>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <div className={kpiIconChip} style={{ background: "var(--cmms-warning-light)", color: "var(--cmms-warning)" }}>
               <Clock size={20} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -414,13 +414,13 @@ export default function AssetsPage() {
               <p className="text-sm text-muted-foreground">สแตนด์บาย</p>
               <h2 className="text-xl font-semibold tabular-nums">{(kpiData.standby)} <span className="text-sm font-normal">รายการ</span></h2>
             </div>
-          </CardContent>
+          </div>
         </Card>
       </Grid>
 
       {/* Filter + table */}
       <Card>
-        <CardContent className="space-y-4 p-5">
+        <div className="space-y-4 p-5">
           <div className="flex flex-wrap items-end gap-2">
             <div className="relative min-w-[280px] flex-1">
               <Search size={16} strokeWidth={1.75} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--cmms-text-muted)]" />
@@ -523,7 +523,7 @@ export default function AssetsPage() {
               emptyDescription="ลองเปลี่ยนตัวกรอง หรือเพิ่มเครื่องจักรใหม่ในระบบ"
             />
           )}
-        </CardContent>
+        </div>
       </Card>
 
       <Dialog

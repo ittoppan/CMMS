@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { usePageHero, useLang } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 
@@ -319,7 +319,7 @@ function FlowCard({ flow }: { flow: PfFlow }) {
 
   return (
     <Card id={`pf-${flow.id}`} className="scroll-mt-24">
-      <CardContent className="space-y-4 p-5">
+      <div className="space-y-4 p-5">
         <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-muted-foreground">
             <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -377,7 +377,7 @@ function FlowCard({ flow }: { flow: PfFlow }) {
             </div>
           </div>
         )}
-      </CardContent>
+      </div>
     </Card>
   );
 }

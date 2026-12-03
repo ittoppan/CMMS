@@ -4,13 +4,7 @@ import { Suspense, useState, useEffect } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Grid, PageHeader } from "@/components/layout";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -138,11 +132,11 @@ function EditProductionHoursContent() {
       />
       <div className="space-y-6">
         <Card>
-        <CardHeader>
-          <CardTitle>ข้อมูลบันทึก</CardTitle>
-          <CardDescription>ปรับแก้ตัวเลขการใช้งานของวันนี้</CardDescription>
-        </CardHeader>
-        <CardContent>
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลบันทึก</h2>
+          <p className="text-[var(--cmms-text-secondary)]">ปรับแก้ตัวเลขการใช้งานของวันนี้</p>
+        </div>
+        <div>
           {loadingData ? (
             <div className="max-w-[640px] space-y-4">
               <Skeleton className="h-10 w-full" />
@@ -226,7 +220,7 @@ function EditProductionHoursContent() {
               </div>
             </div>
           )}
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

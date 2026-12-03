@@ -4,7 +4,8 @@ import { useMemo } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { cn } from "@/lib/cn";
 import { priorityText } from "@/lib/i18n";
 import { repairStatusLabel } from "@/lib/repair-status";
@@ -162,13 +163,13 @@ export function ReportTableCard({
     <Card>
       {/* ไม่ใส่ชื่อซ้ำ: ผู้เรียกส่วนใหญ่มี SectionHeading "รายละเอียดข้อมูล" อยู่แล้ว */}
       {title && (
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm">{title}</CardTitle>
-        </CardHeader>
+        <div className="border-b p-5 pb-2">
+          <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{title}</h2>
+        </div>
       )}
-      <CardContent className="p-0">
+      <div className="p-0">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] border-collapse text-sm">
+          <Table className="w-full min-w-[640px] border-collapse text-sm">
             <thead>
               <tr className="border-b border-border text-xs text-muted-foreground">
                 {columns.map((c) => (
@@ -223,10 +224,10 @@ export function ReportTableCard({
                 );
               })}
             </tbody>
-          </table>
+          </Table>
         </div>
         <Pagination table={table} onPage={onPage} />
-      </CardContent>
+      </div>
     </Card>
   );
 }

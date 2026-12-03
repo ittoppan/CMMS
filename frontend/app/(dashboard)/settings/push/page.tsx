@@ -12,7 +12,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { VStack, HStack, Grid, PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -157,7 +157,7 @@ export default function PushDevicePage() {
 
     if (phase === "unsupported" || phase === "ios-needs-install") {
       return (
-        <CardContent className="space-y-4 p-5">
+        <div className="space-y-4 p-5">
           <StatusHeader icon={BellOff} tone="warning" title={phase === "ios-needs-install" ? "บน iPhone/iPad ต้องติดตั้งแอปก่อน" : "อุปกรณ์นี้ไม่รองรับการแจ้งเตือนแบบ Push"} />
           {phase === "ios-needs-install" ? (
             <VStack gap={2}>
@@ -176,34 +176,34 @@ export default function PushDevicePage() {
           ) : (
             <Alert variant="info" title="วิธีแก้" description="ใช้ Chrome / Edge / Firefox เวอร์ชันล่าสุด เปิดตัวเว็บ CMMS แล้วค่อยกลับมาหน้านี้ — บนมือถือ Android แนะนำ Chrome" />
           )}
-        </CardContent>
+        </div>
       );
     }
 
     if (phase === "disabled-admin") {
       return (
-        <CardContent className="space-y-4 p-5">
+        <div className="space-y-4 p-5">
           <StatusHeader icon={BellOff} tone="warning" title="การแจ้งเตือนแบบ Push ปิดอยู่ชั่วคราว" />
           <Alert variant="info" title="ผู้ดูแลระบบปิดช่องทางนี้ไว้" description="ปุ่มเปิดจะใช้งานได้เมื่อผู้ดูแลระบบเปิดในหน้า ตั้งค่า → แจ้งเตือน — ส่วนการแจ้งเตือนบนหน้าเว็บ (กระดิ่งมุมขวา) ยังได้รับตามปกติ" />
-        </CardContent>
+        </div>
       );
     }
 
     if (phase === "denied") {
       return (
-        <CardContent className="space-y-4 p-5">
+        <div className="space-y-4 p-5">
           <StatusHeader icon={BellOff} tone="warning" title="สิทธิ์การแจ้งเตือนถูกปิดอยู่" />
           <p className="text-sm text-muted-foreground">
             เคยกด “บล็อก” ไว้ก่อนหน้า — ต้องเปิดจากการตั้งค่าเบราว์เซอร์ก่อน แล้วรีเฟรชหน้านี้
           </p>
           <DeniedGuide />
-        </CardContent>
+        </div>
       );
     }
 
     if (phase === "active") {
       return (
-        <CardContent className="space-y-4 p-5">
+        <div className="space-y-4 p-5">
           <StatusHeader icon={BellRing} tone="success" title="เปิดรับการแจ้งเตือนอยู่ — อุปกรณ์นี้พร้อมใช้งาน" />
           <div className="flex items-start gap-3 rounded-xl border bg-muted/40 p-3" aria-hidden="true">
             <div className="mt-1 rounded-lg bg-[var(--cmms-primary)] px-2 py-1 text-xs font-bold text-white">CMMS</div>
@@ -223,13 +223,13 @@ export default function PushDevicePage() {
               ปิดรับบนอุปกรณ์นี้
             </Button>
           </HStack>
-        </CardContent>
+        </div>
       );
     }
 
     // default / no-sub → การ์ดเปิดใช้งาน (empty state ที่มี action ชัดเจน)
     return (
-      <CardContent className="space-y-5 p-5">
+      <div className="space-y-5 p-5">
         <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed p-6 text-center" style={{ borderColor: "var(--cmms-border)", background: "var(--cmms-bg-muted)" }}>
           <div className="flex h-14 w-14 items-center justify-center rounded-full" style={{ background: "var(--cmms-primary-light)" }} aria-hidden="true">
             <Bell className="h-7 w-7" style={{ color: "var(--cmms-primary)" }} strokeWidth={1.75} />
@@ -248,7 +248,7 @@ export default function PushDevicePage() {
         <p className="break-words text-xs text-muted-foreground">
           กดแล้วเบราว์เซอร์จะถาม “อนุญาตการแจ้งเตือนจาก {host || "CMMS"} หรือไม่” — เลือกอนุญาต
         </p>
-      </CardContent>
+      </div>
     );
   };
 
@@ -279,7 +279,7 @@ export default function PushDevicePage() {
 
         <Grid columns={{ minWidth: 280 }} gap={6} style={{ alignItems: "start" }}>
           <Card>
-            <CardContent className="space-y-4 p-5">
+            <div className="space-y-4 p-5">
               <HStack gap={3} vAlign="center">
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg" style={{ background: "var(--cmms-primary-light)" }} aria-hidden="true">
                   <DeviceIcon className="h-5 w-5" style={{ color: "var(--cmms-primary)" }} strokeWidth={1.75} />
@@ -290,11 +290,11 @@ export default function PushDevicePage() {
                 </VStack>
               </HStack>
               {statusCard()}
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardContent className="space-y-4 p-5">
+            <div className="space-y-4 p-5">
               <HStack gap={3} vAlign="center">
                 <Info className="h-5 w-5 text-[var(--cmms-primary)]" strokeWidth={1.75} aria-hidden="true" />
                 <h3 className="text-base font-semibold">เมื่อเปิดแล้วจะได้รับอะไร</h3>
@@ -315,11 +315,11 @@ export default function PushDevicePage() {
               <p className="text-xs text-muted-foreground" style={{ borderTop: "1px solid var(--cmms-border)", paddingTop: 10 }}>
                 ต้องการปรับรูปแบบข้อความแจ้งเตือน? ผู้ดูแลระบบจัดการได้ที่ <a href="/settings/notifications" className="inline-flex min-h-10 items-center py-1 underline" style={{ color: "var(--cmms-primary)" }}>ตั้งค่ารูปแบบการแจ้งเตือน</a>
               </p>
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardContent className="space-y-4 p-5">
+            <div className="space-y-4 p-5">
               <HStack gap={3} vAlign="center">
                 <Smartphone className="h-5 w-5 text-[var(--cmms-primary)]" strokeWidth={1.75} aria-hidden="true" />
                 <h3 className="text-base font-semibold">อุปกรณ์ที่ลงทะเบียนของฉัน</h3>
@@ -345,7 +345,7 @@ export default function PushDevicePage() {
                   ))}
                 </VStack>
               )}
-            </CardContent>
+            </div>
           </Card>
         </Grid>
       </VStack>

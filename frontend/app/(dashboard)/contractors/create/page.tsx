@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -120,11 +120,11 @@ export default function ContractorCreatePage() {
       />
 
       <Card>
-        <CardHeader>
-          <CardTitle>ข้อมูลบริษัท</CardTitle>
-          <CardDescription>ข้อมูลทะเบียนที่ใช้ตรวจสอบความเป็นนิติบุคคล — ชื่อซ้ำ/เลขผู้เสียภาษีซ้ำถูกบล็อกโดยระบบ</CardDescription>
-        </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลบริษัท</h2>
+          <p className="text-[var(--cmms-text-secondary)]">ข้อมูลทะเบียนที่ใช้ตรวจสอบความเป็นนิติบุคคล — ชื่อซ้ำ/เลขผู้เสียภาษีซ้ำถูกบล็อกโดยระบบ</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <label className="block">
             <span className="mb-1 block text-xs font-medium text-muted-foreground">ชื่อบริษัท/ผู้รับเหมา *</span>
             <input required className={inputCls} value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="เช่น บริษัท เอสที แมชชีน จำกัด" />
@@ -189,15 +189,15 @@ export default function ContractorCreatePage() {
             <span className="mb-1 block text-xs font-medium text-muted-foreground">หมายเหตุ</span>
             <textarea className={inputCls + " h-20 resize-none"} value={notes} onChange={(e) => setNotes(e.target.value)} />
           </label>
-        </CardContent>
+        </div>
       </Card>
 
       <Card>
-        <CardHeader>
-          <CardTitle>หมวดงานบริการ</CardTitle>
-          <CardDescription>เลือกหมวดที่ผู้รับเหมาให้บริการ — ใช้ตรวจใบรับรองพนักงานเมื่อว่าจ้างในหมวดนั้น</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-wrap gap-2">
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">หมวดงานบริการ</h2>
+          <p className="text-[var(--cmms-text-secondary)]">เลือกหมวดที่ผู้รับเหมาให้บริการ — ใช้ตรวจใบรับรองพนักงานเมื่อว่าจ้างในหมวดนั้น</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
           {catsEnabled.map((c: ServiceCategory) => {
             const active = cats.includes(c.key);
             return (
@@ -215,20 +215,20 @@ export default function ContractorCreatePage() {
               </button>
             );
           })}
-        </CardContent>
+        </div>
       </Card>
 
       <Card>
-        <CardHeader className="flex-row items-center justify-between">
+        <div className="border-b p-5 flex-row items-center justify-between">
           <div>
-            <CardTitle>ผู้ติดต่อ</CardTitle>
-            <CardDescription>เพิ่มผู้ติดต่อได้ตอนสร้าง (คนแรก = primary)</CardDescription>
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผู้ติดต่อ</h2>
+            <p className="text-[var(--cmms-text-secondary)]">เพิ่มผู้ติดต่อได้ตอนสร้าง (คนแรก = primary)</p>
           </div>
           <Button variant="secondary" onClick={() => setContacts((p) => [...p, { full_name: "", role: "", phone: "", email: "", line_id: "" }])}>
             <Plus size={15} aria-hidden="true" /> เพิ่มผู้ติดต่อ
           </Button>
-        </CardHeader>
-        <CardContent className="space-y-3">
+        </div>
+        <div className="space-y-3">
           {contacts.map((c, i) => (
             <div key={i} className="grid gap-3 rounded-xl border border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)]/40 p-3 sm:grid-cols-2 lg:grid-cols-5">
               <input aria-label={`ชื่อ-นามสกุลผู้ติดต่อ แถว ${i + 1}`} className={inputCls} value={c.full_name} onChange={(e) => setContact(i, "full_name", e.target.value)} placeholder="ชื่อ-นามสกุล" />
@@ -245,7 +245,7 @@ export default function ContractorCreatePage() {
               </div>
             </div>
           ))}
-        </CardContent>
+        </div>
       </Card>
 
       <div className="flex items-center justify-end gap-2">

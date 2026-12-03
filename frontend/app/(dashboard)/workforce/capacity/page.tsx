@@ -6,7 +6,7 @@ import { Activity, TriangleAlert } from "lucide-react";
 
 import { PageHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
@@ -264,13 +264,13 @@ export default function WorkforceCapacityPage() {
         </div>
 
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Activity className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               กระดานความจุ
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
+            </h2>
+          </div>
+          <div className="space-y-4">
             <div className="flex flex-wrap items-end gap-3">
               <div>
                 <label htmlFor="cap-from" className="text-xs text-muted-foreground">
@@ -333,7 +333,7 @@ export default function WorkforceCapacityPage() {
               emptyTitle="ไม่มีข้อมูลความจุ"
               emptyDescription="ยังไม่มีช่างที่เข้าเกณฑ์ในช่วงวันที่เลือก"
             />
-          </CardContent>
+          </div>
         </Card>
       </div>
           </div>

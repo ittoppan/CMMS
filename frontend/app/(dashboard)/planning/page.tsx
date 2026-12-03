@@ -35,7 +35,8 @@ import { cn } from "@/lib/cn";
 import { useToast } from "@/components/ToastProvider";
 import { AccessDenied } from "@/components/access-denied";
 import { PageHeader } from "@/components/layout";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Button, buttonVariants } from "@/components/ui/button";
 import AndonLamp from "@/components/AndonLamp";
 import { Badge } from "@/components/ui/badge";
@@ -633,13 +634,13 @@ export default function PlanningCenterPage() {
 
       {/* เส้นทางวางแผนทั้งวงจร — หน้าอื่นที่ต้องใช้คู่กัน */}
       <Card>
-        <CardHeader className="space-y-1">
-          <CardTitle className="flex items-center gap-2 text-base"><Layers className="h-5 w-5" /> เส้นทางวางแผนซ่อมบำรุง</CardTitle>
+        <div className="border-b p-5 space-y-1">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]"><Layers className="h-5 w-5" /> เส้นทางวางแผนซ่อมบำรุง</h2>
           <p className="text-xs text-[var(--cmms-text-muted)]">
             คำขอ → อนุมัติเป็นใบงาน → วางรอบเวลา/มอบหมาย (หน้านี้) → กำลังคนและความขัดแย้ง → ลงมือทำ → PM รอบถัดไป
           </p>
-        </CardHeader>
-        <CardContent className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           <Link href="/planning/calendar" className="rounded-lg border border-border px-3 py-2.5 transition-colors hover:bg-[var(--cmms-bg-wash)]">
             <p className="flex items-center gap-2 text-sm font-semibold"><CalendarClock className="h-4 w-4" /> ปฏิทินวางแผน</p>
             <p className="mt-0.5 text-xs text-[var(--cmms-text-secondary)]">ดูรอบเวลารายวัน/สัปดาห์/เดือน และจุดชนกัน</p>
@@ -658,16 +659,16 @@ export default function PlanningCenterPage() {
             <p className="flex items-center gap-2 text-sm font-semibold"><GitCompareArrows className="h-4 w-4" /> ความขัดแย้งกำลังคน</p>
             <p className="mt-0.5 text-xs text-[var(--cmms-text-secondary)]">งานชนกัน/คนเดียวกันถูกจองซ้อน ในมุมกำลังคน</p>
           </Link>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Workload strip */}
       <Card>
-        <CardHeader className="flex-row items-center justify-between space-y-0">
-          <CardTitle className="flex items-center gap-2 text-base"><Users2 className="h-5 w-5" /> ภาระงานของช่าง</CardTitle>
+        <div className="border-b p-5 flex-row items-center justify-between space-y-0">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]"><Users2 className="h-5 w-5" /> ภาระงานของช่าง</h2>
           <span className="text-xs text-[var(--cmms-text-muted)]">{techs.length} คน</span>
-        </CardHeader>
-        <CardContent>
+        </div>
+        <div>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {techs.map((t) => {
               const w = t.workload;
@@ -711,13 +712,13 @@ export default function PlanningCenterPage() {
               );
             })}
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Queue */}
       <Card>
-        <CardHeader className="space-y-3">
-          <CardTitle className="flex items-center gap-2 text-base"><ListChecks className="h-5 w-5" /> คิวงานวางแผน</CardTitle>
+        <div className="border-b p-5 space-y-3">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]"><ListChecks className="h-5 w-5" /> คิวงานวางแผน</h2>
           <div className="flex flex-wrap items-center gap-2">
             <Button
               size="sm"
@@ -749,10 +750,10 @@ export default function PlanningCenterPage() {
               />
             </div>
           </div>
-        </CardHeader>
-        <CardContent className="p-0">
+        </div>
+        <div className="p-0">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <Table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b text-xs uppercase text-[var(--cmms-text-muted)]">
                   {canPlan && <th scope="col" className="w-10 px-3 py-2"><Checkbox aria-label="เลือกทั้งหมด" checked={selectableItems.length > 0 && selectableItems.every((w) => selected.has(w.id))} onCheckedChange={() => {
@@ -855,7 +856,7 @@ export default function PlanningCenterPage() {
                   ))
                 )}
               </tbody>
-            </table>
+            </Table>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-3 py-2 text-xs text-[var(--cmms-text-muted)]">
             <span>
@@ -873,7 +874,7 @@ export default function PlanningCenterPage() {
               </Button>
             )}
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Bulk preview dialog */}

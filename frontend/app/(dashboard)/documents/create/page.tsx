@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
@@ -149,14 +149,14 @@ export default function CreateDocumentPage() {
         description="เอกสารทุกฉบับต้องมี revision — หลังสร้างแล้วให้ไปหน้าเอกสารเพื่อแนบไฟล์และส่งตรวจทาน" />
 
       <Card>
-        <CardHeader className="flex-row items-center justify-between">
+        <div className="border-b p-5 flex-row items-center justify-between">
           <div>
-            <CardTitle>ข้อมูลเอกสาร</CardTitle>
-            <CardDescription>ช่องที่มี * ต้องกรอก</CardDescription>
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลเอกสาร</h2>
+            <p className="text-[var(--cmms-text-secondary)]">ช่องที่มี * ต้องกรอก</p>
           </div>
           <FileText size={18} className="text-[var(--cmms-text-secondary)]" aria-hidden="true" />
-        </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2">
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Input
               id="doc-title"
@@ -294,7 +294,7 @@ export default function CreateDocumentPage() {
                 placeholder="ขอบเขต ผู้ที่เกี่ยวข้อง หรือหมายเหตุสำคัญ" />
             </Field>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       <div className="flex flex-wrap items-center justify-end gap-2">

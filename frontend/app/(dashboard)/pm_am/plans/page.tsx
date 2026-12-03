@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
 import { Input } from "@/components/ui/input";
@@ -227,49 +227,49 @@ export default function PMPlansPage() {
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-5">
         <Card className="cmms-kpi-card blue">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <AndonLamp status="idle" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">แผนทั้งหมด</p>
               <p className="cmms-kpi-value">{plans.length} <span className="cmms-kpi-unit">แผน</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card green">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <AndonLamp status="ok" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">เปิดใช้งาน</p>
               <p className="cmms-kpi-value">{activeCount} <span className="cmms-kpi-unit">แผน</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card amber">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <AndonLamp status="warn" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">ครบกำหนดภายใน 7 วัน</p>
               <p className="cmms-kpi-value">{dueSoonCount} <span className="cmms-kpi-unit">แผน</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card red">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <AndonLamp status={overduePlanCount > 0 ? "down" : "idle"} size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">รอบถัดไปเลยกำหนด (แผนใช้งาน)</p>
               <p className="cmms-kpi-value">{overduePlanCount} <span className="cmms-kpi-unit">แผน</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card cyan">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <AndonLamp status="warn" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">รอบที่สร้างแล้ว</p>
               <p className="cmms-kpi-value">{plans.reduce((s, p) => s + (p.cycle_count || 0), 0)} <span className="cmms-kpi-unit">รอบ</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
       </div>
 
@@ -281,7 +281,7 @@ export default function PMPlansPage() {
 
       {cbm && cbm.summary.pairs > 0 && (
         <Card>
-          <CardContent className="space-y-4 p-5">
+          <div className="space-y-4 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <div className="cmms-icon-tile"><Gauge size={16} strokeWidth={1.75} aria-hidden="true" /></div>
@@ -354,12 +354,12 @@ export default function PMPlansPage() {
                 )}
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
       )}
 
       <Card>
-        <CardContent className="space-y-4 p-5">
+        <div className="space-y-4 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <div className="cmms-icon-tile"><ClipboardList size={16} strokeWidth={1.75} aria-hidden="true" /></div>
@@ -450,7 +450,7 @@ export default function PMPlansPage() {
               })}
             </div>
           )}
-        </CardContent>
+        </div>
       </Card>
     </div>
   );

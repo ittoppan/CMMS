@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { t, useLang, usePageHero } from "@/lib/i18n";
 import { useMenuPermission } from "@/lib/useMenuPermission";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { EmployeeAvatar } from "@/components/ui/employee-avatar";
@@ -310,7 +310,7 @@ export default function MyDashboardPage() {
         {error && <Alert variant="danger" description={error} />}
 
         <Card className="overflow-hidden">
-          <CardContent className="relative flex flex-col gap-4 p-0 sm:flex-row sm:items-center bg-blue-900">
+          <div className="relative flex flex-col gap-4 p-0 sm:flex-row sm:items-center bg-blue-900">
             <div className="relative flex flex-1 items-center gap-4 p-5 bg-blue-900">
               <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-white/80 bg-white shadow-md">
                 <EmployeeAvatar name={displayName} photoUrl={avatar} size={80} />
@@ -339,7 +339,7 @@ export default function MyDashboardPage() {
                 <p className="text-xs font-semibold text-white">Maintenance Today... A Better Tomorrow</p>
               </div>
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
@@ -351,7 +351,7 @@ export default function MyDashboardPage() {
             { key: "pm", label: "งาน PM ที่รอ", value: pmPending, icon: <CalendarDays className="h-5 w-5 text-violet-600" />, sub: "งาน PM ที่ยังไม่เสร็จ", bg: "bg-violet-100", arrow: "bg-violet-100 text-violet-600", href: "/pm_am" },
           ].map((c) => (
             <Card key={c.key}>
-              <CardContent className="flex items-center gap-4 p-4">
+              <div className="flex items-center gap-4 p-4">
                 <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${c.bg}`}>
                   {c.icon}
                 </div>
@@ -363,21 +363,21 @@ export default function MyDashboardPage() {
                 <Link href={c.href} className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${c.arrow}`} aria-label={`ไปที่ ${c.label}`}>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-              </CardContent>
+              </div>
             </Card>
           ))}
         </div>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <Card className="lg:col-span-1">
-            <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5 flex flex-row items-center justify-between gap-2 pb-2">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <ClipboardList className="h-4 w-4" aria-hidden="true" /> {tr("mydash.work_orders")}
-              </CardTitle>
+              </h2>
               <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
                 {loading ? "…" : `${fmtNum(woTotal ?? wo.length)} ${tr("mydash.jobs")}`}
               </span>
-            </CardHeader>
-            <CardContent className="space-y-3">
+            </div>
+            <div className="space-y-3">
               {loading ? (
                 <p className="py-6 text-sm text-[var(--cmms-text-muted)]">กำลังโหลดข้อมูล…</p>
               ) : wo.length === 0 ? (
@@ -425,16 +425,16 @@ export default function MyDashboardPage() {
                   {tr("mydash.view_all")} →
                 </Link>
               </div>
-            </CardContent>
+            </div>
           </Card>
           <Card className="lg:col-span-1">
-            <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5 flex flex-row items-center justify-between gap-2 pb-2">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <BarChart3 className="h-4 w-4" aria-hidden="true" /> {tr("mydash.workload")}
-              </CardTitle>
+              </h2>
               <span className="text-xs text-[var(--cmms-text-muted)]">{tr("mydash.this_month")}</span>
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div>
               {loading ? (
                 <p className="py-6 text-sm text-[var(--cmms-text-muted)]">กำลังโหลด…</p>
               ) : statusTotal === 0 ? (
@@ -473,15 +473,15 @@ export default function MyDashboardPage() {
                   </p>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
           <Card className="lg:col-span-1">
-            <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5 pb-2">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Trophy className="h-4 w-4" aria-hidden="true" /> {tr("mydash.performance")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+              </h2>
+            </div>
+            <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 {perfMetrics.map((m) => (
                   <div key={m.label} className="rounded-lg border p-3" style={{ borderColor: "var(--cmms-border)" }}>
@@ -515,20 +515,20 @@ export default function MyDashboardPage() {
               <p className="text-xs text-[var(--cmms-text-muted)]">
                 {tr("mydash.last_14d")} · {tr("mydash.real_data")}
               </p>
-            </CardContent>
+            </div>
           </Card>
         </div>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <Card className="lg:col-span-1">
-            <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5 flex flex-row items-center justify-between gap-2 pb-2">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Clock className="h-4 w-4" aria-hidden="true" /> {tr("mydash.timeline")}
-              </CardTitle>
+              </h2>
               <Link href="/repair/my_tasks" className="text-xs font-semibold text-[var(--cmms-primary)] hover:underline">
                 {tr("mydash.view_all")} →
               </Link>
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div>
               {loading ? (
                 <p className="py-6 text-sm text-[var(--cmms-text-muted)]">{tr("mydash.loading")}</p>
               ) : upcomingDue.length === 0 ? (
@@ -567,7 +567,7 @@ export default function MyDashboardPage() {
                   })}
                 </ul>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           <Card className="lg:col-span-1 overflow-hidden">
@@ -575,12 +575,12 @@ export default function MyDashboardPage() {
           </Card>
 
           <Card className="lg:col-span-1">
-            <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5 pb-2">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <ZapIcon /> {tr("mydash.quick_actions")}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
+              </h2>
+            </div>
+            <div>
               <div className="grid grid-cols-3 gap-2">
                 {quickActions.slice(0, 3).map((a) => (
                   <Link key={a.label} href={a.href} className={`flex flex-col items-center justify-center gap-1 rounded-xl p-3 text-xs font-semibold transition-opacity hover:opacity-90 ${a.color}`}>
@@ -597,7 +597,7 @@ export default function MyDashboardPage() {
                   </Link>
                 ))}
               </div>
-            </CardContent>
+            </div>
           </Card>
         </div>
 

@@ -17,7 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -802,7 +802,7 @@ export default function SettingsPage() {
                         router.push(p.href);
                       }}
                     >
-                      <CardContent className="flex items-start gap-3 p-4">
+                      <div className="flex items-start gap-3 p-4">
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg" style={{ background: "var(--cmms-primary-light)", color: "var(--cmms-primary)" }}>
                           <PageIcon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                         </div>
@@ -811,7 +811,7 @@ export default function SettingsPage() {
                           <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{p.desc}</p>
                         </div>
                         <ArrowRightIcon className="mt-1 h-4 w-4 shrink-0 text-[var(--cmms-text-muted)] transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} aria-hidden="true" />
-                      </CardContent>
+                      </div>
                     </Card>
                   );
                 })}
@@ -826,7 +826,7 @@ export default function SettingsPage() {
       <div style={layoutStyle("recent")}>
       {recentRows.length > 0 && (
         <Card>
-          <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-4">
             <HStack gap={2} vAlign="center">
               <ClockIcon className="h-4 w-4 text-[var(--cmms-primary)]" strokeWidth={1.75} aria-hidden="true" />
               <span className="font-semibold">แก้ไขล่าสุด</span>
@@ -860,7 +860,7 @@ export default function SettingsPage() {
                 );
               })}
             </div>
-          </CardContent>
+          </div>
         </Card>
       )}
       </div>
@@ -925,7 +925,7 @@ export default function SettingsPage() {
                               openTopic();
                             }}
                           >
-                            <CardContent className="flex items-start gap-3 p-4">
+                            <div className="flex items-start gap-3 p-4">
                               <div
                                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
                                 style={{ background: topic.bgColor, color: topic.color }}
@@ -960,7 +960,7 @@ export default function SettingsPage() {
                                 strokeWidth={1.75}
                                 aria-hidden="true"
                               />
-                            </CardContent>
+                            </div>
                           </Card>
                         );
                       })}
@@ -977,7 +977,7 @@ export default function SettingsPage() {
           <Grid columns={{ minWidth: 240, repeat: "fit" }} gap={6} style={{ alignItems: "start" }}>
             {/* Sidebar: กลุ่มย่อยใน topic */}
             <Card className="lg:sticky lg:top-4">
-              <CardContent className="space-y-2 p-2">
+              <div className="space-y-2 p-2">
                 {/* ปุ่มกลับ */}
                 <button
                   type="button"
@@ -1046,12 +1046,12 @@ export default function SettingsPage() {
                     </button>
                   );
                 })}
-              </CardContent>
+              </div>
             </Card>
 
             {/* Form panel */}
             <Card>
-              <CardContent className="space-y-5 p-5">
+              <div className="space-y-5 p-5">
                 <VStack gap={1}>
                   <h2 className="text-base font-semibold">
                     {searchRows
@@ -1353,7 +1353,7 @@ export default function SettingsPage() {
                     {saving ? "กำลังบันทึก…" : changedRows.length > 0 ? `บันทึก (${changedRows.length} รายการ)` : "บันทึกการตั้งค่า"}
                   </Button>
                 </HStack>
-              </CardContent>
+              </div>
             </Card>
           </Grid>
         )}
@@ -1376,7 +1376,7 @@ export default function SettingsPage() {
                 const changed = oldVal !== newVal;
                 return (
                   <Card key={row.id}>
-                    <CardContent className="space-y-1.5 p-3">
+                    <div className="space-y-1.5 p-3">
                       <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
                         <HStack gap={2} vAlign="center">
                           {isSensitiveKey(row.setting_key) && <LockClosedIcon className="h-4 w-4 text-[var(--cmms-warning)]" strokeWidth={1.75} aria-hidden="true" />}
@@ -1406,7 +1406,7 @@ export default function SettingsPage() {
                       {!changed && (
                         <p className="text-sm text-muted-foreground">คีย์ลับไม่ได้เปลี่ยน — จะคงค่าเดิม</p>
                       )}
-                    </CardContent>
+                    </div>
                   </Card>
                 );
               })}
@@ -1446,7 +1446,7 @@ export default function SettingsPage() {
                 const fakeRow = { id: 0, setting_key: a.setting_key } as SettingRow;
                 return (
                   <Card key={a.id}>
-                    <CardContent className="space-y-1.5 p-3">
+                    <div className="space-y-1.5 p-3">
                       <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
                         <HStack gap={2} vAlign="center">
                           <span className="text-sm font-bold">{meta.label}</span>
@@ -1471,7 +1471,7 @@ export default function SettingsPage() {
                           </p>
                         </div>
                       </div>
-                    </CardContent>
+                    </div>
                   </Card>
                 );
               })}

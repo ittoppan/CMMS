@@ -24,7 +24,8 @@ import { cn } from "@/lib/cn";
 import { useToast } from "@/components/ToastProvider";
 import { AccessDenied } from "@/components/access-denied";
 import { PageHeader } from "@/components/layout";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Button } from "@/components/ui/button";
 import AndonLamp from "@/components/AndonLamp";
 import { Badge } from "@/components/ui/badge";
@@ -275,7 +276,7 @@ export default function PlanningCalendarPage() {
 
       {/* Controls */}
       <Card>
-        <CardContent className="flex flex-wrap items-center gap-2 p-3">
+        <div className="flex flex-wrap items-center gap-2 p-3">
           <div className="flex gap-1">
             {(["day", "week", "month"] as ViewMode[]).map((v) => (
               <Button key={v} size="sm" variant={view === v ? "primary" : "outline"} onClick={() => setView(v)}>
@@ -307,12 +308,12 @@ export default function PlanningCalendarPage() {
               <span className="inline-block h-3 w-4 rounded border border-dashed border-[var(--cmms-text-muted)]" /> PM ครบกำหนด (ยังไม่เปิดใบงาน)
             </span>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Calendar */}
       <Card>
-        <CardContent className="p-0">
+        <div className="p-0">
           {view === "day" ? (
             <>
               <DayTimeline items={byDay[isoDay(anchor)] || []} />
@@ -335,7 +336,7 @@ export default function PlanningCalendarPage() {
             </>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-sm">
+              <Table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b bg-[var(--cmms-bg-muted)]">
                     {gridCells.map((c) => (
@@ -394,20 +395,20 @@ export default function PlanningCalendarPage() {
                     })}
                   </tr>
                 </tbody>
-              </table>
+              </Table>
             </div>
           )}
-        </CardContent>
+        </div>
       </Card>
 
       <div className="grid gap-5 lg:grid-cols-3">
         {/* Workload */}
         <Card>
-          <CardHeader className="flex-row items-center justify-between space-y-0">
-            <CardTitle className="flex items-center gap-2 text-base"><Users2 className="h-5 w-5" /> ภาระงานช่วงนี้</CardTitle>
+          <div className="border-b p-5 flex-row items-center justify-between space-y-0">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]"><Users2 className="h-5 w-5" /> ภาระงานช่วงนี้</h2>
             <span className="text-xs text-[var(--cmms-text-muted)]">{techs.length} คน</span>
-          </CardHeader>
-          <CardContent>
+          </div>
+          <div>
             <div className="space-y-2">
               {techs.map((t) => {
                 const w = t.workload;
@@ -438,15 +439,15 @@ export default function PlanningCalendarPage() {
                 );
               })}
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         {/* Conflicts */}
         <Card className="lg:col-span-2">
-          <CardHeader className="flex-row items-center justify-between space-y-0">
-            <CardTitle className="flex items-center gap-2 text-base"><AlertTriangle className="h-5 w-5" /> จุดขัดแย้งรอบเวลา ({conflicts.length})</CardTitle>
-          </CardHeader>
-          <CardContent>
+          <div className="border-b p-5 flex-row items-center justify-between space-y-0">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]"><AlertTriangle className="h-5 w-5" /> จุดขัดแย้งรอบเวลา ({conflicts.length})</h2>
+          </div>
+          <div>
             {conflicts.length === 0 ? (
               <p className="py-6 text-center text-sm text-[var(--cmms-text-muted)]">ไม่มีงานชนกันในช่วงนี้</p>
             ) : (
@@ -467,7 +468,7 @@ export default function PlanningCalendarPage() {
                 ))}
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
       </div>
 

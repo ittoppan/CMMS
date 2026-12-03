@@ -2,13 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PageHeader } from "@/components/layout";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -298,11 +292,11 @@ export default function FormDesignerPage() {
 
       {/* ═══ Meta ของแบบฟอร์ม ═══ */}
       <Card>
-        <CardHeader>
-          <CardTitle>ข้อมูลแบบฟอร์ม</CardTitle>
-          <CardDescription>โหลดแบบฟอร์มเดิมเพื่อแก้ไข หรือตั้งชื่อแบบฟอร์มใหม่</CardDescription>
-        </CardHeader>
-        <CardContent>
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลแบบฟอร์ม</h2>
+          <p className="text-[var(--cmms-text-secondary)]">โหลดแบบฟอร์มเดิมเพื่อแก้ไข หรือตั้งชื่อแบบฟอร์มใหม่</p>
+        </div>
+        <div>
           <div className="space-y-4">
             <div className="flex flex-wrap items-end gap-3">
               <div className="min-w-[220px] flex-1 space-y-1.5">
@@ -360,13 +354,13 @@ export default function FormDesignerPage() {
               </div>
             )}
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* ═══ พื้นที่ออกแบบ (formBuilder) ═══ */}
       <Card>
-        <CardHeader className="flex-row items-center justify-between gap-2 space-y-0">
-          <CardTitle>พื้นที่ออกแบบ (ลากฟิลด์จากซ้าย)</CardTitle>
+        <div className="border-b p-5 flex-row items-center justify-between gap-2 space-y-0">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">พื้นที่ออกแบบ (ลากฟิลด์จากซ้าย)</h2>
           <div className="flex items-center gap-2">
             {!builderReady && <Spinner size={16} label="" />}
             {builderReady && (
@@ -379,8 +373,8 @@ export default function FormDesignerPage() {
               </button>
             )}
           </div>
-        </CardHeader>
-        <CardContent className="space-y-2">
+        </div>
+        <div className="space-y-2">
           <p className="text-xs text-muted-foreground">
             เลือกฟิลด์ แล้วกดรูปเฟืองเพื่อตั้งค่า — ตรง &quot;ข้อมูลจากฐานข้อมูล&quot; เลือกแหล่งข้อมูล (เครื่องจักร / อะไหล่ / ผู้ใช้ / แผนก) ฟิลด์นั้นจะกลายเป็น dropdown ในหน้าอนุมัติให้เลือกค่าจริง
           </p>
@@ -389,7 +383,7 @@ export default function FormDesignerPage() {
             className="cmms-formbuilder-stage"
             style={{ minHeight: "480px", border: "1px solid var(--cmms-border)", borderRadius: "12px", padding: "16px", background: "var(--cmms-bg-wash)" }}
           />
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

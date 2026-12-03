@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
 import { useApiQuery } from "@/lib/api";
 import { Grid, VStack, PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -122,24 +122,24 @@ export default function AssetReliabilityPage() {
           <Grid columns={{ minWidth: 240, max: 4 }} gap={4}>
             {kpiCards.map((k, i) => (
               <Card key={i}>
-                <CardContent className="flex items-center gap-3 p-4">
+                <div className="flex items-center gap-3 p-4">
                   <div className={`${kpiIconChip} ${k.iconClass}`}>{k.icon}</div>
                   <div className="space-y-1">
                     <p className="text-sm text-muted-foreground">{k.label}</p>
                     <h2 className="text-xl font-semibold tabular-nums">{k.value}</h2>
                   </div>
-                </CardContent>
+                </div>
               </Card>
             ))}
           </Grid>
 
           <Grid columns={{ minWidth: 300, max: 2 }} gap={4}>
             <Card>
-              <CardHeader>
-                <CardTitle>การแจกแจงตามความสำคัญ (A-D)</CardTitle>
-                <CardDescription>จาก asset_registry.criticality — เกณฑ์ทบทวนผ่านหน้าตั้งค่า</CardDescription>
-              </CardHeader>
-              <CardContent role="img" aria-label="กราฟแท่งการแจกแจงตามความสำคัญ A ถึง D">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">การแจกแจงตามความสำคัญ (A-D)</h2>
+                <p className="text-[var(--cmms-text-secondary)]">จาก asset_registry.criticality — เกณฑ์ทบทวนผ่านหน้าตั้งค่า</p>
+              </div>
+              <div role="img" aria-label="กราฟแท่งการแจกแจงตามความสำคัญ A ถึง D">
                 {(["A", "B", "C", "D"] as const).map((l) => {
                   const n = data.by_criticality?.[l] ?? 0;
                   const pct = data.total_assets > 0 ? Math.round((n / data.total_assets) * 100) : 0;
@@ -158,15 +158,15 @@ export default function AssetReliabilityPage() {
                     </div>
                   );
                 })}
-              </CardContent>
+              </div>
             </Card>
 
             <Card>
-              <CardHeader>
-                <CardTitle>สถานะวงจรชีวิต (Lifecycle)</CardTitle>
-                <CardDescription>สถานะปัจจุบันของ asset ทั้งหมด</CardDescription>
-              </CardHeader>
-              <CardContent>
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สถานะวงจรชีวิต (Lifecycle)</h2>
+                <p className="text-[var(--cmms-text-secondary)]">สถานะปัจจุบันของ asset ทั้งหมด</p>
+              </div>
+              <div>
                 {Object.keys(LIFE_LABELS).length > 0 && data.by_lifecycle && Object.keys(data.by_lifecycle).length > 0 ? (
                   <VStack gap={2}>
                     {Object.entries(data.by_lifecycle).map(([st, n]) => (
@@ -181,16 +181,16 @@ export default function AssetReliabilityPage() {
                 ) : (
                   <EmptyState title="ไม่มีข้อมูล" description="ยังไม่มีการตั้งค่าสถานะวงจรชีวิต" />
                 )}
-              </CardContent>
+              </div>
             </Card>
           </Grid>
 
           <Grid columns={{ minWidth: 300, max: 3 }} gap={4}>
             <Card>
-              <CardHeader className="flex-row items-center justify-between">
-                <CardTitle>Fleet Reliability</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
+              <div className="border-b p-5 flex-row items-center justify-between">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Fleet Reliability</h2>
+              </div>
+              <div className="space-y-2">
                 {data.fleet_reliability ? (
                   Object.entries(data.fleet_reliability).map(([k, v]) => (
                     <div key={k} className="flex items-center justify-between text-sm">
@@ -201,14 +201,14 @@ export default function AssetReliabilityPage() {
                 ) : (
                   <p className="text-sm text-muted-foreground">ยังไม่มี summary (อัปเดต MTBF/MTTR แบบ manual) — ดูรายเครื่องในโปรไฟล์</p>
                 )}
-              </CardContent>
+              </div>
             </Card>
 
             <Card>
-              <CardHeader>
-                <CardTitle>ภาพรวมสุขภาพเครื่องจักร</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ภาพรวมสุขภาพเครื่องจักร</h2>
+              </div>
+              <div className="space-y-2">
                 {data.health ? (
                   Object.entries(data.health).map(([k, v]) => (
                     <div key={k} className="flex items-center justify-between text-sm">
@@ -219,14 +219,14 @@ export default function AssetReliabilityPage() {
                 ) : (
                   <p className="text-sm text-muted-foreground">ยังไม่มีข้อมูล health summary</p>
                 )}
-              </CardContent>
+              </div>
             </Card>
 
             <Card>
-              <CardHeader>
-                <CardTitle>ค่าใช้จ่ายซ่อมบำรุง</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ค่าใช้จ่ายซ่อมบำรุง</h2>
+              </div>
+              <div className="space-y-2">
                 {data.cost ? (
                   Object.entries(data.cost).map(([k, v]) => (
                     <div key={k} className="flex items-center justify-between text-sm">
@@ -237,28 +237,28 @@ export default function AssetReliabilityPage() {
                 ) : (
                   <p className="text-sm text-muted-foreground">ยังไม่มีข้อมูลต้นทุน</p>
                 )}
-              </CardContent>
+              </div>
             </Card>
           </Grid>
 
           <Card>
-            <CardHeader className="flex-row items-center justify-between">
+            <div className="border-b p-5 flex-row items-center justify-between">
               <div>
-                <CardTitle>เครื่องที่ควรทบทวน (Criticality Review / Aging)</CardTitle>
-                <CardDescription>
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เครื่องที่ควรทบทวน (Criticality Review / Aging)</h2>
+                <p className="text-[var(--cmms-text-secondary)]">
                   เกณฑ์ทบทวน: {data.config?.ar_criticality_review_days ?? "?"} วัน · อายุพิจารณา: {data.aging?.retirement_min_years ?? "?"} ปี
                   — เป็นเพียงข้อมูลจริงในระบบ ไม่ใช่คำแนะนำอัตโนมัติ
-                </CardDescription>
+                </p>
               </div>
               <Button variant="secondary" size="sm" onClick={() => router.push("/asset-reliability/aging")}>
                 <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" /> ดูทั้งหมด
               </Button>
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div>
               <p className="text-sm text-muted-foreground">
                 เครื่องที่ถึงกำหนดทบทวนความสำคัญ {data.critical_review_due_count ?? 0} เครื่อง · เครื่องที่มีข้อมูลอายุในระบบ {data.aging?.assets_with_dates ?? 0} เครื่อง
               </p>
-            </CardContent>
+            </div>
           </Card>
         </>
       )}

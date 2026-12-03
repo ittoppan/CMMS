@@ -5,7 +5,7 @@ import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { usePageHero, t } from "@/lib/i18n";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
@@ -419,7 +419,7 @@ export default function PMCalendarPage() {
         </Alert>
       )}
       <Card>
-        <CardContent className="space-y-4 p-4">
+        <div className="space-y-4 p-4">
           <div className="flex flex-wrap items-center gap-3">
             <h2 className="flex items-center gap-2 font-bold"><Search size={16} strokeWidth={1.75} aria-hidden="true" />กรอง (Filter)</h2>
             <span className="cmms-count-pill">{filteredTasks.length} งาน</span>
@@ -494,45 +494,45 @@ export default function PMCalendarPage() {
               </Button>
             </div>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Card className="cmms-kpi-card red">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <AndonLamp status="down" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">งานเลยกำหนด (ค้าง)</p>
               <p className="cmms-kpi-value">{overdueCount} <span className="cmms-kpi-unit">งาน</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card amber">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <AndonLamp status="warn" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">งานที่ต้องทำวันนี้</p>
               <p className="cmms-kpi-value">{todayCount} <span className="cmms-kpi-unit">งาน</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card green">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <AndonLamp status="ok" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">เสร็จแล้ว (กำหนดวันนี้)</p>
               <p className="cmms-kpi-value">{completedTodayCount} <span className="cmms-kpi-unit">งาน</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card cyan">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <AndonLamp status="idle" size="sm" decorative />
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">กำลังดำเนินการโดยช่าง</p>
               <p className="cmms-kpi-value">{activeTechCount} <span className="cmms-kpi-unit">คน</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
       </div>
 
@@ -541,22 +541,22 @@ export default function PMCalendarPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-4">
           <Card>
-            <CardContent className="p-4">
+            <div className="p-4">
               <MiniCalendar value={selectedDate} onChange={(d) => setSelectedDate(d)} />
-            </CardContent>
+            </div>
           </Card>
           <Card>
-            <CardContent className="space-y-3 p-4">
+            <div className="space-y-3 p-4">
               <h2 className="font-bold">สัญลักษณ์ (Legend)</h2>
               <div className="flex items-center gap-2"><AndonLamp status="down" size="sm" decorative /><span className="text-sm">เกินกำหนด (Overdue)</span></div>
               <div className="flex items-center gap-2"><AndonLamp status="warn" size="sm" decorative /><span className="text-sm">ถึงกำหนด / กำลังทำ</span></div>
               <div className="flex items-center gap-2"><AndonLamp status="idle" size="sm" decorative /><span className="text-sm">รอดำเนินการ</span></div>
               <div className="flex items-center gap-2"><AndonLamp status="ok" size="sm" decorative /><span className="text-sm">เสร็จสิ้น</span></div>
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardContent className="space-y-3 p-4">
+            <div className="space-y-3 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-bold">วางแผนล่วงหน้า (ภาระงาน)</h2>
                 <div className="flex gap-1">
@@ -593,13 +593,13 @@ export default function PMCalendarPage() {
                 )}
               </div>
               <p className="text-xs text-muted-foreground">“ชน/ซ้อน” = คนเดียวกันมี &gt;1 งานในวันเดียวกัน (ควรตรวจสอบการจัดสรร)</p>
-            </CardContent>
+            </div>
           </Card>
         </div>
 
         <div className="lg:col-span-2">
           <Card className="h-full">
-            <CardContent className="space-y-4 p-5">
+            <div className="space-y-4 p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: "var(--cmms-border)" }}>
                 <div className="flex items-center gap-2">
                   <div className="cmms-icon-tile h-8 w-8 rounded-lg"><ClipboardList size={16} strokeWidth={1.75} aria-hidden="true" /></div>
@@ -680,7 +680,7 @@ export default function PMCalendarPage() {
                   })}
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>

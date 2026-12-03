@@ -13,7 +13,7 @@ import Link from "next/link";
 import { usePageHero } from "@/lib/i18n";
 import { usePageLayout } from "@/lib/pageLayout";
 import AndonBadge from "@/components/AndonBadge";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
 import { useCan } from "@/lib/useCan";
@@ -242,12 +242,12 @@ export default function KnowledgePage() {
       <div style={layoutStyle("content")} className="grid gap-4 lg:grid-cols-3">
         {/* หมวดหมู่ */}
         <Card className="lg:col-span-2">
-          <CardHeader className="flex-row items-center justify-between">
+          <div className="border-b p-5 flex-row items-center justify-between">
             <div>
-              <CardTitle>หมวดหมู่ความรู้</CardTitle>
-              <CardDescription>
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">หมวดหมู่ความรู้</h2>
+              <p className="text-[var(--cmms-text-secondary)]">
                 จัดกลุ่มตามระบบและอุปกรณ์ — เลขคือจำนวนบทความที่เผยแพร่จริง
-              </CardDescription>
+              </p>
             </div>
             <Link
               href="/knowledge/articles"
@@ -256,8 +256,8 @@ export default function KnowledgePage() {
             >
               ดูทั้งหมด <ArrowRight size={14} aria-hidden="true" />
             </Link>
-          </CardHeader>
-          <CardContent className="p-0">
+          </div>
+          <div className="p-0">
             {loading ? (
               <div className="space-y-2 p-4">
                 {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-12 rounded-xl" />)}
@@ -303,17 +303,17 @@ export default function KnowledgePage() {
                 ))}
               </ul>
             )}
-          </CardContent>
+          </div>
         </Card>
 
         {/* สถานะด้านข้าง */}
         <div className="space-y-4">
           <Card>
-            <CardHeader>
-              <CardTitle>ความครอบคลุมของความรู้</CardTitle>
-              <CardDescription>ความเชื่อมโยงไปยังเครื่องและงานจริงในระบบ</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3 text-sm">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความครอบคลุมของความรู้</h2>
+              <p className="text-[var(--cmms-text-secondary)]">ความเชื่อมโยงไปยังเครื่องและงานจริงในระบบ</p>
+            </div>
+            <div className="space-y-3 text-sm">
               {trace ? (
                 <>
                   <div className="flex items-center justify-between gap-2">
@@ -332,15 +332,15 @@ export default function KnowledgePage() {
               ) : (
                 <Skeleton className="h-16 rounded-xl" />
               )}
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle>สถิติการใช้งานจริง</CardTitle>
-              <CardDescription>เกิดจากการค้นหาและการอ่านของผู้ใช้ในระบบ</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-3 text-sm">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สถิติการใช้งานจริง</h2>
+              <p className="text-[var(--cmms-text-secondary)]">เกิดจากการค้นหาและการอ่านของผู้ใช้ในระบบ</p>
+            </div>
+            <div className="space-y-3 text-sm">
               {usage ? (
                 <>
                   <div className="flex items-center justify-between gap-2">
@@ -374,16 +374,16 @@ export default function KnowledgePage() {
               ) : (
                 <Skeleton className="h-20 rounded-xl" />
               )}
-            </CardContent>
+            </div>
           </Card>
 
           {topGaps.length > 0 && (
             <Card>
-              <CardHeader>
-                <CardTitle>ช่องว่างความรู้ (Top gaps)</CardTitle>
-                <CardDescription>คำค้นที่ไม่มีคำตอบ — ควรเขียนบทความ</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-2 text-sm">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ช่องว่างความรู้ (Top gaps)</h2>
+                <p className="text-[var(--cmms-text-secondary)]">คำค้นที่ไม่มีคำตอบ — ควรเขียนบทความ</p>
+              </div>
+              <div className="space-y-2 text-sm">
                 {topGaps.map((g) => (
                   <div key={g.id} className="flex items-center justify-between gap-2">
                     <span className="truncate">{g.search_term}</span>
@@ -391,19 +391,19 @@ export default function KnowledgePage() {
                   </div>
                 ))}
                 <Link href="/knowledge/gaps" className={buttonVariants({ variant: "ghost", size: "sm", className: "min-h-10" })}>ดูทั้งหมด →</Link>
-              </CardContent>
+              </div>
             </Card>
           )}
 
           <Card>
-            <CardHeader>
-              <CardTitle>ทางลัด</CardTitle>
-            </CardHeader>
-            <CardContent className="grid gap-2">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทางลัด</h2>
+            </div>
+            <div className="grid gap-2">
               {KNOWLEDGE_QUICK_LINKS.map((q) => (
                 <QuickLink key={q.href} href={q.href} icon={<q.icon size={15} />} label={q.label} />
               ))}
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>
@@ -411,11 +411,11 @@ export default function KnowledgePage() {
       {/* สถานะการเผยแพร่ */}
       {cat && enabled && Object.keys(cat.status_counts).length > 0 && (
         <Card>
-          <CardHeader>
-            <CardTitle>บทความตามสถานะ</CardTitle>
-            <CardDescription>ฉบับที่เผยแพร่แล้วแก้ไขไม่ได้ ต้องสร้างฉบับใหม่เสมอ</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-2">
+          <div className="border-b p-5">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">บทความตามสถานะ</h2>
+            <p className="text-[var(--cmms-text-secondary)]">ฉบับที่เผยแพร่แล้วแก้ไขไม่ได้ ต้องสร้างฉบับใหม่เสมอ</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
             {Object.entries(cat.status_counts).map(([k, v]) => {
               const isPublished = k === "published";
               return (
@@ -431,7 +431,7 @@ export default function KnowledgePage() {
                 </Link>
               );
             })}
-          </CardContent>
+          </div>
         </Card>
       )}
     </div>

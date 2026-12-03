@@ -10,7 +10,7 @@ import SuccessDialog from "@/components/SuccessDialog";
 import { t } from "@/lib/i18n";
 import { usePageHero } from "@/lib/i18n";
 import { useInlineValidation } from "@/lib/use-inline-validation";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -219,12 +219,12 @@ function EditUserContent() {
       <div className="space-y-6">
       <Card className="mx-auto w-full max-w-[880px]">
         {loading ? (
-          <CardContent>
+          <div>
             <p className="text-sm text-muted-foreground">{t("common.loading_users")}</p>
-          </CardContent>
+          </div>
         ) : (
           <>
-            <CardContent className="space-y-5">
+            <div className="space-y-5">
               {errorMessage && (
                 <Alert variant="danger">{errorMessage}</Alert>
               )}
@@ -438,9 +438,9 @@ function EditUserContent() {
                   </div>
                 </div>
               </div>
-            </CardContent>
+            </div>
 
-            <CardFooter className="justify-end gap-2">
+            <div className="justify-end gap-2">
               <Button variant="secondary" onClick={() => (window.location.href = "/users")}>
                 {t("action.cancel")}
               </Button>
@@ -448,7 +448,7 @@ function EditUserContent() {
                 <SquarePen className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                 {submitting ? t("common.saving") : t("action.save_edit")}
               </Button>
-            </CardFooter>
+            </div>
           </>
         )}
       </Card>

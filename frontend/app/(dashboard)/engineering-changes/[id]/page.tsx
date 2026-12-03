@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -242,14 +243,14 @@ export default function EngineeringChangeDetailPage() {
 
       {/* Master data */}
       <Card>
-        <CardHeader className="flex-row items-center justify-between">
+        <div className="border-b p-5 flex-row items-center justify-between">
           <div>
-            <CardTitle>ข้อมูล ECR</CardTitle>
-            <CardDescription>ECR เป็นการติดตามการเปลี่ยนแปลงเชิงวิศวกรรม ไม่แก้ข้อมูลหลักอัตโนมัติ</CardDescription>
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูล ECR</h2>
+            <p className="text-[var(--cmms-text-secondary)]">ECR เป็นการติดตามการเปลี่ยนแปลงเชิงวิศวกรรม ไม่แก้ข้อมูลหลักอัตโนมัติ</p>
           </div>
           <GitPullRequest size={18} className="text-[var(--cmms-text-secondary)]" aria-hidden="true" />
-        </CardHeader>
-        <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <InfoCell label="ประเภทการเปลี่ยนแปลง">{ecrChangeTypeLabel(d.change_type)}</InfoCell>
           <InfoCell label="ผู้ขอ">{d.requested_name ?? "—"}</InfoCell>
           <InfoCell label="แผนก">{d.department_name ?? "—"}</InfoCell>
@@ -273,20 +274,20 @@ export default function EngineeringChangeDetailPage() {
           {d.reason && <div className="sm:col-span-2 lg:col-span-4"><InfoCell label="เหตุผล">{d.reason}</InfoCell></div>}
           {d.reject_reason && <div className="sm:col-span-2 lg:col-span-4"><InfoCell label="เหตุผลที่ปฏิเสธ">{d.reject_reason}</InfoCell></div>}
           {d.close_summary && <div className="sm:col-span-2 lg:col-span-4"><InfoCell label="สรุปการปิดงาน">{d.close_summary}</InfoCell></div>}
-        </CardContent>
+        </div>
       </Card>
 
       {/* Action bar ตาม state machine */}
       <Card>
-        <CardHeader>
-          <CardTitle>การดำเนินการ</CardTitle>
-          <CardDescription>
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">การดำเนินการ</h2>
+          <p className="text-[var(--cmms-text-secondary)]">
             {actions.length > 0
               ? "ปุ่มด้านล่างคือขั้นตอนถัดไปตามสถานะปัจจุบัน (ระบบตรวจสิทธิ์และกฎธุรกิจซ้ำอีกชั้นที่ฝั่ง server)"
               : d.status === "completed" ? "ปิดงานเรียบร้อยแล้ว" : "ไม่มีขั้นตอนถัดไป"}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-wrap gap-2">
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
           {actions.map((a) => {
             if (a.key === "approve" && !myStep) {
               return (
@@ -354,7 +355,7 @@ export default function EngineeringChangeDetailPage() {
               ปิดงาน
             </Button>
           )}
-        </CardContent>
+        </div>
       </Card>
 
       {/* Tabs */}
@@ -391,11 +392,11 @@ export default function EngineeringChangeDetailPage() {
         {tab === "workflow" && (
           <div className="space-y-3" role="tabpanel" id="ecr-panel-workflow" aria-labelledby="ecr-tab-workflow">
             <Card>
-              <CardHeader>
-                <CardTitle>ไทม์ไลน์สถานะ</CardTitle>
-                <CardDescription>เปลี่ยนทางได้ทางเดียว — ไม่มีการย้อนกลับนอกจากการปฏิเสธที่เปิดกลับเป็นร่าง</CardDescription>
-              </CardHeader>
-              <CardContent>
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ไทม์ไลน์สถานะ</h2>
+                <p className="text-[var(--cmms-text-secondary)]">เปลี่ยนทางได้ทางเดียว — ไม่มีการย้อนกลับนอกจากการปฏิเสธที่เปิดกลับเป็นร่าง</p>
+              </div>
+              <div>
                 <ol className="space-y-2">
                   {[
                     { k: "draft", label: "ร่าง", at: null, done: true },
@@ -427,7 +428,7 @@ export default function EngineeringChangeDetailPage() {
                     title={d.status === "rejected" ? "ECR ถูกปฏิเสธ" : "ECR ถูกยกเลิก"}
                     description={d.reject_reason ?? d.cancel_reason ?? "—"} />
                 )}
-              </CardContent>
+              </div>
             </Card>
           </div>
         )}
@@ -439,7 +440,7 @@ export default function EngineeringChangeDetailPage() {
             ) : (
               (d.impacts ?? []).map((i) => (
                 <Card key={i.id}>
-                  <CardContent className="space-y-2 pt-6">
+                  <div className="space-y-2 pt-6">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-medium">{impactAreas[i.impact_area] ?? i.impact_area}</span>
@@ -466,7 +467,7 @@ export default function EngineeringChangeDetailPage() {
                         <Button size="sm" disabled={!!busy} onClick={() => updateImpact(i, { status: "completed" })}>ปิดรายการ</Button>
                       </div>
                     )}
-                  </CardContent>
+                  </div>
                 </Card>
               ))
             )}
@@ -485,7 +486,7 @@ export default function EngineeringChangeDetailPage() {
             ) : (
               d.links.map((l) => (
                 <Card key={l.id}>
-                  <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 py-4">
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge variant="neutral">{ECR_LINK_TYPE_LABELS[l.link_type] ?? l.link_type}</Badge>
@@ -515,7 +516,7 @@ export default function EngineeringChangeDetailPage() {
                           onClick={() => run("ลบความเชื่อมโยง", { action: "link_remove", link_id: l.id })}>ลบ</Button>
                       </div>
                     )}
-                  </CardContent>
+                  </div>
                 </Card>
               ))
             )}
@@ -527,16 +528,16 @@ export default function EngineeringChangeDetailPage() {
 
         {tab === "approvals" && (
           <Card role="tabpanel" id="ecr-panel-approvals" aria-labelledby="ecr-tab-approvals">
-            <CardHeader>
-              <CardTitle>ขั้นตอนการอนุมัติ</CardTitle>
-              <CardDescription>ECR ระดับ critical จะมีขั้น engineering_approval เพิ่มเสมอ — ผู้ขอห้ามอนุมัติ ECR ของตัวเอง</CardDescription>
-            </CardHeader>
-            <CardContent className="p-0">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ขั้นตอนการอนุมัติ</h2>
+              <p className="text-[var(--cmms-text-secondary)]">ECR ระดับ critical จะมีขั้น engineering_approval เพิ่มเสมอ — ผู้ขอห้ามอนุมัติ ECR ของตัวเอง</p>
+            </div>
+            <div className="p-0">
               {d.approvals.length === 0 ? (
                 <p className="p-4 text-sm text-muted-foreground">ยังไม่เข้าสู่ขั้นตอนการอนุมัติ</p>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <Table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold  text-muted-foreground">
                         <th scope="col" className="px-4 py-2.5">ขั้นที่</th>
@@ -564,25 +565,25 @@ export default function EngineeringChangeDetailPage() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </Table>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
         )}
 
         {tab === "verifications" && (
           <Card role="tabpanel" id="ecr-panel-verifications" aria-labelledby="ecr-tab-verifications">
-            <CardHeader>
-              <CardTitle>ผลการตรวจสอบ</CardTitle>
-              <CardDescription>บันทึกซ้ำได้หลายรอบ — ผลไม่ผ่านจะพากลับไปดำเนินงานจนกว่าจะผ่าน</CardDescription>
-            </CardHeader>
-            <CardContent className="p-0">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผลการตรวจสอบ</h2>
+              <p className="text-[var(--cmms-text-secondary)]">บันทึกซ้ำได้หลายรอบ — ผลไม่ผ่านจะพากลับไปดำเนินงานจนกว่าจะผ่าน</p>
+            </div>
+            <div className="p-0">
               {d.verifications.length === 0 ? (
                 <p className="p-4 text-sm text-muted-foreground">ยังไม่มีผลการตรวจสอบ</p>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <Table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold  text-muted-foreground">
                         <th scope="col" className="px-4 py-2.5">รอบ</th>
@@ -612,17 +613,17 @@ export default function EngineeringChangeDetailPage() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </Table>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
         )}
 
         {tab === "activity" && (
           <Card role="tabpanel" id="ecr-panel-activity" aria-labelledby="ecr-tab-activity">
-            <CardHeader><CardTitle>ประวัติการใช้งาน (audit trail)</CardTitle></CardHeader>
-            <CardContent className="space-y-2">
+            <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติการใช้งาน (audit trail)</h2></div>
+            <div className="space-y-2">
               {(d.activity ?? []).length === 0 ? (
                 <p className="text-sm text-muted-foreground">ยังไม่มีกิจกรรม</p>
               ) : (
@@ -634,7 +635,7 @@ export default function EngineeringChangeDetailPage() {
                   </div>
                 ))
               )}
-            </CardContent>
+            </div>
           </Card>
         )}
       </div>

@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { cn } from "@/lib/cn";
 
 export interface HubGridProps {
@@ -48,7 +48,7 @@ export function HubCard({ icon, title, description, href, onClick, badge, classN
       )}
       style={accentStyle}
     >
-      <CardContent className="flex h-full flex-col gap-3 p-4 sm:p-[18px]">
+      <div className="flex h-full flex-col gap-3 p-4 sm:p-[18px]">
         <div className="flex items-start justify-between gap-3">
           {icon && (
             <div
@@ -80,7 +80,7 @@ export function HubCard({ icon, title, description, href, onClick, badge, classN
             className="pointer-events-none absolute bottom-3.5 right-3.5 -translate-x-1 text-[color:var(--hub-accent,var(--cmms-primary))] opacity-0 transition-[opacity,transform] duration-200 group-hover/card:translate-x-0 group-hover/card:opacity-100"
           />
         ) : null}
-      </CardContent>
+      </div>
     </Card>
   );
 

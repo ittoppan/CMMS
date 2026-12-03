@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Alert } from "@/components/ui/alert";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
@@ -159,7 +159,7 @@ function EditBorrowingContent() {
       />
       <div className="space-y-6">
       <Card className="mx-auto w-full max-w-[640px]">
-        <CardContent className="space-y-5">
+        <div className="space-y-5">
           {loadingData ? (
             <div className="space-y-4">
               <Skeleton className="h-10 w-full" />
@@ -308,10 +308,10 @@ function EditBorrowingContent() {
               />
             </>
           )}
-        </CardContent>
+        </div>
 
         {!loadingData && (
-          <CardFooter className="justify-end gap-2">
+          <div className="justify-end gap-2">
             <Button variant="secondary" onClick={() => router.push("/equipment_borrowing")}>
               ยกเลิก
             </Button>
@@ -319,7 +319,7 @@ function EditBorrowingContent() {
               <SquarePen className="w-4 h-4" />
               {submitting ? "กำลังบันทึก…" : "บันทึกข้อมูล"}
             </Button>
-          </CardFooter>
+          </div>
         )}
       </Card>
       </div>

@@ -5,7 +5,7 @@ import { usePageHero } from "@/lib/i18n";
 
 import { useState, useEffect } from "react";
 import { useToast } from "@/components/ToastProvider";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -256,7 +256,7 @@ export default function InspectionTemplatesPage() {
         />
       ) : (
       <Card>
-        <CardContent className="space-y-4 p-5">
+        <div className="space-y-4 p-5">
           <div className="flex items-center justify-between">
             <h4 className="font-bold">{editingId ? "แก้ไข Template" : "สร้าง Template ใหม่"}</h4>
             {editingId !== null && (
@@ -427,7 +427,7 @@ export default function InspectionTemplatesPage() {
               {editingId ? "บันทึก Template" : "สร้าง Template"}
             </Button>
           </div>
-        </CardContent>
+        </div>
       </Card>
       )}
 
@@ -436,14 +436,14 @@ export default function InspectionTemplatesPage() {
         <h4 className="font-bold">Template ทั้งหมด ({templates.length})</h4>
         {templates.length === 0 && (
           <Card>
-            <CardContent className="p-5">
+            <div className="p-5">
               <p className="text-[var(--cmms-text-secondary)]">ยังไม่มี Template — สร้างชุดแรกเพื่อเริ่มใช้งาน เช่น &quot;ใบตรวจเช็ค CCTV ประจำวัน&quot; (F-EN-49)</p>
-            </CardContent>
+            </div>
           </Card>
         )}
         {templates.map((tpl) => (
           <Card key={tpl.id}>
-            <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px]" style={{ backgroundColor: "var(--cmms-bg-wash)", color: "var(--cmms-primary)" }}>
                   <ClipboardList size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -487,7 +487,7 @@ export default function InspectionTemplatesPage() {
                 </button>
               </div>
               )}
-            </CardContent>
+            </div>
           </Card>
         ))}
       </div>

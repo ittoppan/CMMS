@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
 import { useApiQuery } from "@/lib/api";
 import { Grid, VStack, PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
@@ -122,7 +122,7 @@ export default function CriticalAssetsPage() {
           <Grid columns={{ minWidth: 160, max: 4 }} gap={4}>
             {(["A", "B", "C", "D"] as const).map((l) => (
               <Card key={l}>
-                <CardContent className="flex items-center gap-3 p-4">
+                <div className="flex items-center gap-3 p-4">
                   <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
                     l === "A" ? "bg-[var(--cmms-danger-light)] text-[var(--cmms-danger)]"
                     : l === "B" ? "bg-[var(--cmms-warning-light)] text-[var(--cmms-warning)]"
@@ -135,23 +135,23 @@ export default function CriticalAssetsPage() {
                     <p className="text-sm text-muted-foreground">คลาส {l} · {CRIT_LABEL[l]}</p>
                     <h2 className="text-xl font-semibold tabular-nums">{counts[l]} เครื่อง</h2>
                   </div>
-                </CardContent>
+                </div>
               </Card>
             ))}
           </Grid>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Gauge className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 <span>รายการเครื่องตามความสำคัญ</span>
                 <Badge variant="primary">{rows.length} เครื่อง</Badge>
-              </CardTitle>
-              <CardDescription>
+              </h2>
+              <p className="text-[var(--cmms-text-secondary)]">
                 คลิกแถวเพื่อเปิดโปรไฟล์ Reliability & Lifecycle ของเครื่องนั้น
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
+              </p>
+            </div>
+            <div className="space-y-4">
               <div className="flex flex-wrap items-end gap-3">
                 <Input
                   label="ค้นหา"
@@ -190,7 +190,7 @@ export default function CriticalAssetsPage() {
               ) : (
                 <EmptyState title="ไม่พบข้อมูล" description="ยังไม่มีเครื่องจักรที่ตรงเงื่อนไข" />
               )}
-            </CardContent>
+            </div>
           </Card>
         </>
       )}

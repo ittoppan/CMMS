@@ -4,13 +4,7 @@ import { useState, useEffect } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { Grid, PageHeader } from "@/components/layout";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -137,11 +131,11 @@ export default function MtbfMttrCreatePage() {
       />
       <div className="space-y-6">
         <Card>
-        <CardHeader>
-          <CardTitle>บันทึกข้อมูล</CardTitle>
-          <CardDescription>เลือกเครื่องจักรและรอบเวลา แล้วกรอกตัวเลขการใช้งาน</CardDescription>
-        </CardHeader>
-        <CardContent>
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">บันทึกข้อมูล</h2>
+          <p className="text-[var(--cmms-text-secondary)]">เลือกเครื่องจักรและรอบเวลา แล้วกรอกตัวเลขการใช้งาน</p>
+        </div>
+        <div>
           <div className="max-w-[640px] space-y-5">
             <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
             {error && (
@@ -282,7 +276,7 @@ export default function MtbfMttrCreatePage() {
               </Button>
             </div>
           </div>
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

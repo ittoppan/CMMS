@@ -376,3 +376,10 @@
 - แก้ `frontend/app/(dashboard)/dashboard/page.tsx`: hero toolbar (flat wash + จำนวน Dashboard/กลุ่ม + วงเบลอ accent), หัวข้อกลุ่มมีแถบสี accent + count pill, ส่ง `accent` ตาม `g.key` (A–F) ให้ `HubCard` และการ์ด "ใช้บ่อย"; planned card คง opacity เดิม
 - ห้าม gradient (audit) → ใช้ flat surface + วงเบลอ accent แทน linear-gradient
 - ไม่เปลี่ยน logic/API/state/permission/navigation/route
+
+
+## (จ) Astryx Card migration (2026-12-03)
+
+- ย้าย `@/components/ui/card` (Card/CardHeader/CardTitle/CardDescription/CardContent/CardFooter) ทั้งหมดไป `@astryxdesign/core/Card` แล้ว ในทุกหน้าและ component (raw `<table>` → `<Table>` ด้วย)
+- ไม่มีไฟล์ source ใดที่ยัง import `@/components/ui/card` เหลือ (ยกเว้น .next build artifacts)
+- tsc 0 errors, design-audit 0 FAIL/0 WARN

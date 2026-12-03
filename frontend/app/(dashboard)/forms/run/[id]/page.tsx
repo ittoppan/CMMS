@@ -2,12 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PageHeader } from "@/components/layout";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Alert } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
@@ -493,7 +488,7 @@ export default function FormRunPage() {
       <div className="grid gap-5 md:grid-cols-12">
         <div className="md:col-span-8">
           <Card>
-            <CardContent className="p-5">
+            <div className="p-5">
               <div ref={printRef} className="cmms-print-area rounded-xl bg-white p-6">
                 <div className="space-y-4">
                   <div className="space-y-1 border-b-2 border-border pb-3">
@@ -525,16 +520,16 @@ export default function FormRunPage() {
                   {exporting ? "กำลังสร้าง PDF…" : "สร้าง PDF"}
                 </Button>
               </div>
-            </CardContent>
+            </div>
           </Card>
         </div>
 
         <div className="md:col-span-4">
           <Card>
-            <CardHeader>
-              <CardTitle>ผลการกรอกล่าสุด</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผลการกรอกล่าสุด</h2>
+            </div>
+            <div className="space-y-3">
               {submissions.length === 0 && (
                 <p className="text-xs text-muted-foreground">
                   ยังไม่มีผู้กรอกแบบฟอร์มนี้
@@ -559,7 +554,7 @@ export default function FormRunPage() {
                   </div>
                 </div>
               ))}
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>

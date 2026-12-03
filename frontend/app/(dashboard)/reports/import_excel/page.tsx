@@ -3,7 +3,8 @@
 import { useState, useEffect, useMemo } from "react";
 import { usePageHero } from "@/lib/i18n";
 import Link from "next/link";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Button } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
 import { Badge } from "@/components/ui/badge";
@@ -408,7 +409,7 @@ export default function ImportExcelPage() {
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <Card>
-            <CardContent className="space-y-4">
+            <div className="space-y-4">
               <h3 className="font-bold">1. เลือกชุดข้อมูลและโหมดการนำเข้า</h3>
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {DATASETS.map((d) => {
@@ -458,11 +459,11 @@ export default function ImportExcelPage() {
                   <p className="text-xs text-[var(--cmms-text-secondary)]">ชุดข้อมูลนี้ไม่มีรหัสอ้างอิงสำหรับอัปเดต/ข้ามซ้ำกับระบบ ระบบจะนำเข้าแบบเพิ่มใหม่ตามข้อมูลที่ตรวจผ่าน</p>
                 )}
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardContent className="space-y-4">
+            <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="font-bold">2. ดาวน์โหลดแม่แบบ และอัปโหลดไฟล์ Excel (.xlsx)</h3>
                 <div className="flex flex-wrap items-center gap-2">
@@ -473,10 +474,10 @@ export default function ImportExcelPage() {
               {showPreview && (
                 <div className="space-y-2">
                   <div className="overflow-x-auto rounded-xl border border-[var(--cmms-border)]">
-                    <table className="w-full min-w-[720px] text-sm">
+                    <Table className="w-full min-w-[720px] text-sm">
                       <thead><tr className="border-b border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] text-left"><th scope="col" className="px-3 py-2 font-semibold">คอลัมน์ในแม่แบบ</th>{meta.columns.map((c) => (<th scope="col" key={c} className={"whitespace-nowrap px-3 py-2 font-semibold " + (meta.required.includes(c) ? "text-[var(--cmms-danger)]" : "")}>{c}{meta.required.includes(c) ? " *" : ""}</th>))}</tr></thead>
                       <tbody><tr className="bg-[var(--cmms-bg-card)]"><td className="px-3 py-2 font-semibold text-[var(--cmms-text-secondary)]">ตัวอย่าง</td>{meta.columns.map((c) => (<td key={c} className={"max-w-[180px] truncate px-3 py-2 " + (meta.required.includes(c) ? "font-medium text-[var(--cmms-text-primary)]" : "text-[var(--cmms-text-secondary)]")}>{meta.sample[c] ?? (meta.required.includes(c) ? "ต้องระบุ" : "—")}</td>))}</tr></tbody>
-                    </table>
+                    </Table>
                   </div>
                   <p className="flex items-center gap-2 text-sm text-[var(--cmms-text-secondary)]"><TriangleAlert size={14} strokeWidth={1.75} aria-hidden="true" />คอลัมน์ที่ติด * จำเป็นต้องกรอก — ระบบจับคู่หัวคอลัมน์อัตโนมัติ (ไม่สนเว้นวรรค/ตัวพิมพ์/เครื่องหมาย *) และข้ามคอลัมน์ที่ไม่รู้จัก</p>
                 </div>
@@ -493,12 +494,12 @@ export default function ImportExcelPage() {
                 <Button disabled={validating || !file} onClick={handleValidate}><CheckCircle2 size={16} strokeWidth={1.75} aria-hidden="true" />{validating ? "กำลังตรวจสอบ…" : "ตรวจสอบไฟล์และสรุปผลกระทบ"}</Button>
                 <Button variant="ghost" onClick={resetAll} disabled={validating || importing}><RotateCcw size={16} strokeWidth={1.75} aria-hidden="true" /> เริ่มใหม่</Button>
               </div>
-            </CardContent>
+            </div>
           </Card>
         </div>
 
         <Card style={{ background: "var(--cmms-bg-muted)" }}>
-          <CardContent className="space-y-4">
+          <div className="space-y-4">
             <h3 className="font-bold">ขั้นตอนการนำเข้า</h3>
             <div className="space-y-3">
               {[{ step: "1", text: "เลือกชุดข้อมูลและโหมดจัดการข้อมูลซ้ำ แล้วดาวน์โหลดแม่แบบ" }, { step: "2", text: "เติมข้อมูล ลบบรรทัดตัวอย่างออก แล้วอัปโหลดเพื่อตรวจสอบ" }, { step: "3", text: "ดูพรีวิว/สรุปผลกระทบ (เพิ่ม/อัปเดต/ข้าม/ผิดพลาด) กรองและค้นหาแถวได้" }, { step: "4", text: "ยืนยันเฉพาะแถวที่ผ่าน แล้วไปหน้าข้อมูลหรือดาวน์โหลดรายงานผล" }].map((s) => (
@@ -509,13 +510,13 @@ export default function ImportExcelPage() {
               <div className="flex items-center gap-2 text-sm font-semibold text-[var(--cmms-warning)]"><ShieldAlert size={15} strokeWidth={1.75} aria-hidden="true" />คำแนะนำสำคัญ</div>
               <p className="mt-1 text-sm text-[var(--cmms-text-secondary)]">รหัสเครื่องจักร/ผู้ใช้/แผนก/ซัพพลายเออร์ต้องมีอยู่ในระบบ มิฉะนั้นจะแจ้ง error รายแถว · โหมดอัปเดตใช้รหัสเป็นตัวระบุและอัปเดตข้อมูลตามไฟล์</p>
             </div>
-          </CardContent>
+          </div>
         </Card>
       </div>
 
       {val && (
         <Card>
-          <CardContent className="space-y-4">
+          <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="font-bold">3. ผลการตรวจสอบและสรุปผลกระทบ — {val.dataset_label}</h3>
@@ -550,7 +551,7 @@ export default function ImportExcelPage() {
             </div>
 
             <div className="overflow-x-auto rounded-xl border border-[var(--cmms-border)]">
-              <table className="w-full min-w-[720px] text-sm">
+              <Table className="w-full min-w-[720px] text-sm">
                 <thead><tr className="border-b border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] text-left"><th scope="col" className="px-3 py-2 font-semibold">แถว</th><th scope="col" className="px-3 py-2 font-semibold">สถานะ</th><th scope="col" className="px-3 py-2 font-semibold">การดำเนินการ</th>{val.headers.map((h) => (<th scope="col" key={h.label} className="px-3 py-2 font-semibold">{h.label}{h.required ? " *" : ""}</th>))}<th scope="col" className="px-3 py-2 font-semibold">ข้อผิดพลาด/หมายเหตุ</th></tr></thead>
                 <tbody>
                   {pageRows.map((r) => (
@@ -564,7 +565,7 @@ export default function ImportExcelPage() {
                   ))}
                   {pageRows.length === 0 && <tr><td colSpan={val.headers.length + 4} className="px-3 py-6 text-center text-sm text-[var(--cmms-text-secondary)]">ไม่พบแถวตามตัวกรอง/คำค้น</td></tr>}
                 </tbody>
-              </table>
+              </Table>
             </div>
 
             {totalPages > 1 && (
@@ -574,13 +575,13 @@ export default function ImportExcelPage() {
               </div>
             )}
             <p className="text-sm text-[var(--cmms-text-secondary)]"><TriangleAlert size={14} strokeWidth={1.75} className="mr-1 inline" aria-hidden="true" />ระบบจะดำเนินการเฉพาะแถวที่ผ่าน ({actionableCount} รายการ: เพิ่ม {impact?.insert ?? okCount} / อัปเดต {impact?.update ?? 0} / ข้าม {impact?.skip ?? 0}) และข้ามแถวที่มีปัญหา — ดาวน์โหลดแถว error เพื่อแก้ไขแล้วอัปโหลดใหม่</p>
-          </CardContent>
+          </div>
         </Card>
       )}
 
       {result && (
         <Card>
-          <CardContent className="space-y-4">
+          <div className="space-y-4">
             <div className="flex items-center gap-3"><div className="cmms-icon-tile green h-12 w-12"><CheckCircle2 size={24} strokeWidth={1.75} aria-hidden="true" /></div><div><h3 className="font-bold">ผลการนำเข้า</h3><p className="text-sm text-[var(--cmms-text-secondary)]">เพิ่มใหม่ {result.inserted} · อัปเดต {result.updated ?? 0} · ข้าม {result.skipped ?? 0} · ล้มเหลว {result.failed} (จาก {result.total} รายการ)</p></div></div>
             {(result.inserted > 0 || (result.updated ?? 0) > 0 || (result.skipped ?? 0) > 0) && <Alert variant="success" title={`ดำเนินการสำเร็จ: เพิ่ม ${result.inserted} · อัปเดต ${result.updated ?? 0} · ข้าม ${result.skipped ?? 0}`} />}
             <div className="flex flex-wrap items-center gap-2">
@@ -591,19 +592,19 @@ export default function ImportExcelPage() {
             {result.failed > 0 && (
               <div>
                 <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--cmms-danger)]"><TriangleAlert size={15} strokeWidth={1.75} aria-hidden="true" />รายการที่ไม่ได้นำเข้า ({result.failed})</div>
-                <div className="overflow-x-auto rounded-xl border border-[var(--cmms-border)]"><table className="w-full min-w-[520px] text-sm"><thead><tr className="border-b border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] text-left"><th scope="col" className="px-3 py-2 font-semibold">แถว</th><th scope="col" className="px-3 py-2 font-semibold">สาเหตุ</th></tr></thead><tbody>{result.errors.map((e) => (<tr key={e.row} className="border-b border-[var(--cmms-border)] last:border-0 bg-[var(--cmms-danger-light)]"><td className="px-3 py-2 font-mono text-xs">{e.row}</td><td className="px-3 py-2"><ul className="list-inside list-disc text-xs text-[var(--cmms-danger)]">{e.errors.map((m) => <li key={m}>{m}</li>)}</ul></td></tr>))}</tbody></table></div>
+                <div className="overflow-x-auto rounded-xl border border-[var(--cmms-border)]"><Table className="w-full min-w-[520px] text-sm"><thead><tr className="border-b border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] text-left"><th scope="col" className="px-3 py-2 font-semibold">แถว</th><th scope="col" className="px-3 py-2 font-semibold">สาเหตุ</th></tr></thead><tbody>{result.errors.map((e) => (<tr key={e.row} className="border-b border-[var(--cmms-border)] last:border-0 bg-[var(--cmms-danger-light)]"><td className="px-3 py-2 font-mono text-xs">{e.row}</td><td className="px-3 py-2"><ul className="list-inside list-disc text-xs text-[var(--cmms-danger)]">{e.errors.map((m) => <li key={m}>{m}</li>)}</ul></td></tr>))}</tbody></Table></div>
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
       )}
 
       {history === null ? (<p className="text-sm text-[var(--cmms-text-muted)]">กำลังโหลดประวัติการนำเข้า…</p>) : history.length === 0 ? (<p className="text-sm text-[var(--cmms-text-muted)]">ยังไม่มีประวัติการนำเข้าล่าสุด</p>) : (
         <Card>
-          <CardContent className="space-y-3">
+          <div className="space-y-3">
             <div className="flex items-center gap-2"><div className="cmms-icon-tile h-9 w-9"><History size={16} strokeWidth={1.75} aria-hidden="true" /></div><h3 className="font-bold">ประวัติการนำเข้าล่าสุด</h3></div>
             <div className="overflow-x-auto rounded-xl border border-[var(--cmms-border)]">
-              <table className="w-full min-w-[720px] text-sm">
+              <Table className="w-full min-w-[720px] text-sm">
                 <thead><tr className="border-b border-[var(--cmms-border)] bg-[var(--cmms-bg-muted)] text-left"><th scope="col" className="px-3 py-2 font-semibold">ชุดข้อมูล</th><th scope="col" className="px-3 py-2 font-semibold">ไฟล์</th><th scope="col" className="px-3 py-2 font-semibold">นำเข้า/สำเร็จ</th><th scope="col" className="px-3 py-2 font-semibold">ข้าม/ล้มเหลว</th><th scope="col" className="px-3 py-2 font-semibold">ผู้ทำรายการ</th><th scope="col" className="px-3 py-2 font-semibold">เวลา</th><th scope="col" className="px-3 py-2 font-semibold">หมายเหตุ</th></tr></thead>
                 <tbody>
                   {history.map((h) => {
@@ -611,9 +612,9 @@ export default function ImportExcelPage() {
                     return (<tr key={h.id} className="border-b border-[var(--cmms-border)] last:border-0"><td className="px-3 py-2">{d?.label ?? h.dataset}</td><td className="max-w-[240px] truncate px-3 py-2 text-[var(--cmms-text-secondary)]">{h.file_name || "—"}</td><td className="px-3 py-2 font-semibold text-[var(--cmms-success)]">{h.inserted}</td><td className={"px-3 py-2 " + (h.failed > 0 ? "font-semibold text-[var(--cmms-danger)]" : "text-[var(--cmms-text-secondary)]")}>{h.failed}</td><td className="px-3 py-2 text-[var(--cmms-text-secondary)]">{h.who || "—"}</td><td className="px-3 py-2 text-[var(--cmms-text-secondary)]">{fmtDateTime(h.created_at)}</td><td className="max-w-[260px] truncate px-3 py-2 text-xs text-[var(--cmms-text-secondary)]" title={h.note || ""}>{h.note || "—"}</td></tr>);
                   })}
                 </tbody>
-              </table>
+              </Table>
             </div>
-          </CardContent>
+          </div>
         </Card>
       )}
 

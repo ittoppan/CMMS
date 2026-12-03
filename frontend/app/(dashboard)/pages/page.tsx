@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout";
 import { Grid } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -128,7 +128,7 @@ export default function CustomPagesListPage() {
           </div>
         ) : pages.length === 0 ? (
           <Card>
-            <CardContent>
+            <div>
               <EmptyState
                 icon={<FileText size={28} strokeWidth={1.75} aria-hidden="true" />}
                 title="ยังไม่มีหน้าเว็บที่สร้างเอง"
@@ -142,13 +142,13 @@ export default function CustomPagesListPage() {
                   ) : undefined
                 }
               />
-            </CardContent>
+            </div>
           </Card>
         ) : (
           <Grid columns={{ minWidth: 260, repeat: "fit" }} gap={4}>
             {pages.map((p) => (
               <Card key={p.id} className="transition-shadow hover:shadow-md">
-                <CardContent className="flex h-full flex-col gap-2 p-4">
+                <div className="flex h-full flex-col gap-2 p-4">
                   <div className="flex items-center gap-2">
                     <span
                       aria-hidden="true"
@@ -176,7 +176,7 @@ export default function CustomPagesListPage() {
                       </a>
                     )}
                   </div>
-                </CardContent>
+                </div>
               </Card>
             ))}
           </Grid>

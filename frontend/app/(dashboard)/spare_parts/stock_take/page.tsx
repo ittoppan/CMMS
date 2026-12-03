@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
@@ -255,7 +255,7 @@ export default function StockTakePage() {
         /* ═══════ รายละเอียดรอบที่กำลังนับ ═══════ */
         <div className="space-y-4">
           <Card>
-            <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4">
               <div className="flex items-center gap-3">
                 <ClipboardCheck size={24} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />
                 <div className="space-y-0">
@@ -291,11 +291,11 @@ export default function StockTakePage() {
                   </>
                 )}
               </div>
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardContent className="flex flex-wrap items-center gap-2 p-4">
+            <div className="flex flex-wrap items-center gap-2 p-4">
               <Search size={16} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-[var(--cmms-text-secondary)]" />
               <div className="min-w-[220px] flex-1">
                 <Input
@@ -308,7 +308,7 @@ export default function StockTakePage() {
                 />
               </div>
               <span className="text-sm text-[var(--cmms-text-secondary)]">พบ {filtered.length} รายการ</span>
-            </CardContent>
+            </div>
           </Card>
 
           <div className="space-y-2">
@@ -320,7 +320,7 @@ export default function StockTakePage() {
                 const diff = it.diff;
                 return (
                   <Card key={it.id}>
-                    <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3 p-4">
                       <div className="min-w-[180px] flex-1 space-y-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="text-sm font-bold">{it.code}</span>
@@ -378,7 +378,7 @@ export default function StockTakePage() {
                           {counted ? "บันทึกแล้ว ✓" : busy ? "กำลังบันทึก…" : "บันทึก"}
                         </button>
                       </div>
-                    </CardContent>
+                    </div>
                   </Card>
                 );
               })
@@ -390,16 +390,16 @@ export default function StockTakePage() {
         <div className="space-y-2">
           {rounds.length === 0 ? (
             <Card>
-              <CardContent className="space-y-2 p-6 text-center">
+              <div className="space-y-2 p-6 text-center">
                 <ClipboardCheck size={40} strokeWidth={1.5} aria-hidden="true" className="mx-auto text-[var(--cmms-text-muted)]" />
                 <h3 className="text-lg font-bold tracking-tight">ยังไม่มีรอบนับสต็อก</h3>
                 <p className="text-sm text-[var(--cmms-text-secondary)]">กด "สร้างรอบนับใหม่" เพื่อเริ่มนับสต็อกครั้งแรก</p>
-              </CardContent>
+              </div>
             </Card>
           ) : (
             rounds.map((r) => (
               <Card key={r.id} role="button" tabIndex={0} className="cursor-pointer transition-shadow hover:shadow-[var(--cmms-shadow-md)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]" onClick={() => openRound(r.id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openRound(r.id); } }}>
-                <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 p-4">
                   <div className="flex items-center gap-3">
                     <span className="cmms-andon-chip" style={STATUS_META[r.status]?.style ?? { background: "var(--cmms-bg-muted)", color: "var(--cmms-text-secondary)" }}>
                       {STATUS_META[r.status]?.label ?? r.status}
@@ -430,7 +430,7 @@ export default function StockTakePage() {
                     )}
                     <ChevronRight size={16} strokeWidth={1.75} aria-hidden="true" className="text-[var(--cmms-text-muted)]" />
                   </div>
-                </CardContent>
+                </div>
               </Card>
             ))
           )}

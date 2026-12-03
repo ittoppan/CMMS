@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
@@ -135,7 +135,7 @@ export default function CreateSparePartPage() {
       />
 
       <Card>
-        <CardContent className="space-y-5 p-6">
+        <div className="space-y-5 p-6">
           <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
           {errorMessage && (
             <Alert variant="danger" title="Error" description={errorMessage} aria-live="assertive" />
@@ -247,7 +247,7 @@ export default function CreateSparePartPage() {
               />
             </div>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       <div className="flex justify-end gap-3">

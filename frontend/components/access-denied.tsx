@@ -4,7 +4,7 @@ import { t, useLang } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { ShieldAlert, Home, RefreshCw } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
-import { Card } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 
 /**

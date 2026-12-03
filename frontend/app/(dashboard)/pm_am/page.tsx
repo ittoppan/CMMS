@@ -10,7 +10,7 @@ import { assetUrl } from "@/lib/utils";
 import { apiFetch } from "@/lib/api";
 import { useCan } from "@/lib/useCan";
 import { swalConfirm } from "@/lib/swal";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -597,34 +597,34 @@ export default function PMSchedulePage() {
         />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         <Card className="cmms-kpi-card">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <div className="cmms-icon-tile"><AlertTriangle size={20} strokeWidth={1.75} aria-hidden="true" /></div>
             <div className="space-y-1">
               <p className="text-sm text-[var(--cmms-text-secondary)]">เกินกำหนด (ค้าง)</p>
               <p className="cmms-kpi-value">{stats.overdue} <span className="text-sm font-normal">รายการ</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <div className="cmms-icon-tile h-12 w-12"><Clock3 size={20} strokeWidth={1.75} aria-hidden="true" /></div>
             <div className="space-y-1">
               <p className="text-sm text-[var(--cmms-text-secondary)]">ครบกำหนดวันนี้ / 7 วัน</p>
               <p className="cmms-kpi-value">{stats.dueToday} / {stats.upcoming7} <span className="text-sm font-normal">รายการ</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <div className="cmms-icon-tile h-12 w-12"><ClipboardCheck size={20} strokeWidth={1.75} aria-hidden="true" /></div>
             <div className="space-y-1">
               <p className="text-sm text-[var(--cmms-text-secondary)]">กำลังดำเนินการ</p>
               <p className="cmms-kpi-value">{stats.inProgress} <span className="text-sm font-normal">รายการ</span></p>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <div className="cmms-icon-tile green h-12 w-12"><FileCheck2 size={20} strokeWidth={1.75} aria-hidden="true" /></div>
             <div className="space-y-1">
               <p className="text-sm text-[var(--cmms-text-secondary)]">อัตราปฏิบัติตามแผน (ถึงกำหนดแล้ว)</p>
@@ -634,25 +634,25 @@ export default function PMSchedulePage() {
               </p>
               <p className="text-xs text-[var(--cmms-text-muted)]">ฐาน: งานที่ถึงกำหนดแล้ว (ไม่รวมข้าม/ยกเลิก)</p>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card">
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <div className="cmms-icon-tile h-12 w-12"><CheckCircle2 size={20} strokeWidth={1.75} aria-hidden="true" /></div>
             <div className="space-y-1">
               <p className="text-sm text-[var(--cmms-text-secondary)]">เสร็จสิ้น / ทั้งหมด</p>
               <p className="cmms-kpi-value">{stats.completed} / {stats.total} <span className="text-sm font-normal">รายการ</span></p>
               <p className="text-xs text-[var(--cmms-text-muted)]">ไม่มีกำหนด {stats.noDue} รายการ</p>
             </div>
-          </CardContent>
+          </div>
         </Card>
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle>รายการแผน PM ทั้งหมด</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">รายการแผน PM ทั้งหมด</h2>
+        </div>
+        <div className="space-y-4">
           {notice && <Alert variant={notice.kind === "success" ? "success" : "danger"} description={notice.text} />}
 
           <div className="flex flex-wrap items-end gap-3">
@@ -750,7 +750,7 @@ export default function PMSchedulePage() {
             emptyTitle={tasks.length === 0 ? "ยังไม่มีแผน/รอบ PM" : "ไม่พบรายการตามตัวกรอง"}
             emptyDescription={tasks.length === 0 ? "สร้างแผน PM หรือรอบงานบำรุงรักษาเพื่อเริ่มติดตาม" : "ลองล้างตัวกรองหรือเปลี่ยนคำค้นหา"}
           />
-        </CardContent>
+        </div>
       </Card>
 
       {/* Dialog: เลื่อนกำหนด PM */}
@@ -891,7 +891,7 @@ export default function PMSchedulePage() {
                       : "";
                     return (
                       <Card key={blk.label} className="min-w-0 flex-1" style={{ minWidth: 220 }}>
-                        <CardContent className="flex min-h-[130px] flex-col items-center justify-center gap-2 p-3">
+                        <div className="flex min-h-[130px] flex-col items-center justify-center gap-2 p-3">
                           {src ? (
                             <img loading="lazy" decoding="async" src={src} alt={`ลายเซ็น ${blk.label}`} width={249} height={80} style={{ maxHeight: 80, maxWidth: "100%", objectFit: "contain", background: "var(--cmms-bg-card, #fff)" }} />
                           ) : (
@@ -901,7 +901,7 @@ export default function PMSchedulePage() {
                             <p className="text-sm font-semibold">{blk.label}</p>
                             <p className="text-sm text-[var(--cmms-text-secondary)]">{blk.sub}</p>
                           </div>
-                        </CardContent>
+                        </div>
                       </Card>
                     );
                   })}

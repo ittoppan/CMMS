@@ -9,7 +9,7 @@ import { usePageHero } from "@/lib/i18n";
 import { useState, useEffect } from "react";
 import { useToast } from "@/components/ToastProvider";
 import { Grid, PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -194,20 +194,20 @@ export default function AssetCriticalityPage() {
 
       {loading ? (
         <Card>
-          <CardContent className="flex items-center justify-center gap-3 py-16">
+          <div className="flex items-center justify-center gap-3 py-16">
             <Spinner size={20} label="" />
             <span className="text-sm text-muted-foreground">กำลังโหลดข้อมูลเครื่องจักร…</span>
-          </CardContent>
+          </div>
         </Card>
       ) : (
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
           {/* คอลัมน์ซ้าย: ฟอร์มประเมิน */}
           <div className="min-w-0 xl:col-span-2">
             <Card className="h-full">
-              <CardHeader>
-                <CardTitle>1. เลือกเครื่องจักรและระบุปัจจัยความเสี่ยง</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">1. เลือกเครื่องจักรและระบุปัจจัยความเสี่ยง</h2>
+              </div>
+              <div className="space-y-4">
                 <div className="space-y-1.5">
                   <Label htmlFor="f-asset">เลือกเครื่องจักรที่ต้องการประเมิน <span className="text-destructive" aria-hidden="true">*</span></Label>
                   <Select
@@ -247,7 +247,7 @@ export default function AssetCriticalityPage() {
                     </div>
                   ))}
                 </div>
-              </CardContent>
+              </div>
             </Card>
           </div>
 
@@ -267,7 +267,7 @@ export default function AssetCriticalityPage() {
                   : "var(--cmms-border)",
               }}
             >
-              <CardContent className="flex flex-col items-center gap-3 space-y-0 p-5">
+              <div className="flex flex-col items-center gap-3 space-y-0 p-5">
                 <Calculator
                   size={32}
                   strokeWidth={1.75}
@@ -294,11 +294,11 @@ export default function AssetCriticalityPage() {
                 {currentRank && currentRank !== rank && (
                   <p className="text-sm text-muted-foreground">(ปัจจุบัน: เกรด {currentRank} — ยังไม่บันทึก)</p>
                 )}
-              </CardContent>
+              </div>
             </Card>
 
             <Card>
-              <CardContent className="space-y-3 p-5">
+              <div className="space-y-3 p-5">
                 <h4 className="text-base font-semibold">มาตรการดูแลตามเกรด {rank}</h4>
                 {rank === "A" && (
                   <div className="space-y-2">
@@ -331,7 +331,7 @@ export default function AssetCriticalityPage() {
                   <Scale size={16} strokeWidth={1.75} aria-hidden="true" />
                   {submitting ? "กำลังบันทึก…" : "บันทึกผลการประเมินเกรด"}
                 </Button>
-              </CardContent>
+              </div>
             </Card>
           </div>
         </div>

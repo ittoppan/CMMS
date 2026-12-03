@@ -2,7 +2,7 @@
 
 import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Button } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
 import { BarChart3, FileDown, Table, ChartPie, Upload } from "lucide-react";
@@ -62,7 +62,7 @@ export default function ReportsHubPage() {
 
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
-          <CardContent className="space-y-4">
+          <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="cmms-icon-tile h-12 w-12 rounded-xl">
                 <FileDown size={24} strokeWidth={1.75} aria-hidden="true" />
@@ -80,11 +80,11 @@ export default function ReportsHubPage() {
             <Button onClick={() => (window.location.href = "/reports/monthly_pdf")}>
               เปิดศูนย์ออกรายงาน PDF
             </Button>
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardContent className="space-y-4">
+          <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="cmms-icon-tile green h-12 w-12 rounded-xl">
                 <Table size={24} strokeWidth={1.75} aria-hidden="true" />
@@ -102,11 +102,11 @@ export default function ReportsHubPage() {
             <Button onClick={() => (window.location.href = "/reports/export_excel")}>
               เปิดหน้าส่งออก Excel &amp; CSV
             </Button>
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardContent className="space-y-4">
+          <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="cmms-icon-tile warning h-12 w-12 rounded-xl">
                 <ChartPie size={24} strokeWidth={1.75} aria-hidden="true" />
@@ -124,11 +124,11 @@ export default function ReportsHubPage() {
             <Button variant="secondary" onClick={() => (window.location.href = "/analytics/advanced")}>
               เปิดหน้าวิเคราะห์เจาะลึก
             </Button>
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardContent className="space-y-4">
+          <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="cmms-icon-tile blue h-12 w-12 rounded-xl">
                 <Upload size={24} strokeWidth={1.75} aria-hidden="true" />
@@ -146,7 +146,7 @@ export default function ReportsHubPage() {
             <Button variant="secondary" onClick={() => (window.location.href = "/reports/import_excel")}>
               เปิดหน้านำเข้า Excel
             </Button>
-          </CardContent>
+          </div>
         </Card>
       </div>
     </div>

@@ -8,7 +8,7 @@ import { apiJson, useApiQuery } from "@/lib/api";
 import { Plus, Ruler, Search, QrCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import AndonLamp from "@/components/AndonLamp";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -138,7 +138,7 @@ export default function CalibrationInstrumentsPage() {
       />
       <div className="space-y-6">
       <Card>
-        <CardContent className="flex flex-wrap items-end gap-3 py-4">
+        <div className="flex flex-wrap items-end gap-3 py-4">
           <div className="relative min-w-[240px] flex-1">
             <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             <Input label="ค้นหา" isLabelHidden placeholder="รหัส, ชื่อ, serial…" value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9" />
@@ -159,18 +159,18 @@ export default function CalibrationInstrumentsPage() {
             <QrCode className="w-4 h-4" />
             สแกน QR
           </Button>
-        </CardContent>
+        </div>
       </Card>
 
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <Ruler className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
             <span>รายการเครื่องมือวัด</span>
             {!isLoading && <Badge variant="primary">{filtered.length} รายการ</Badge>}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div>
           <SimpleDataTable<Instrument>
             exportFileName="calibration-instruments"
             columns={columns}
@@ -183,7 +183,7 @@ export default function CalibrationInstrumentsPage() {
             emptyTitle="ไม่พบข้อมูล"
             emptyDescription="ยังไม่มีเครื่องมือวัดในหน้าต่างนี้ (ลองล้างตัวกรอง)"
           />
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

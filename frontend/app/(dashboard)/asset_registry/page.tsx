@@ -9,7 +9,7 @@ import { useState, useEffect, useMemo } from "react";
 import { usePageHero, t, statusText, priorityText } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { Grid, PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
@@ -329,7 +329,7 @@ export default function AssetRegistryPage() {
       {/* KPI */}
       <Grid columns={{ minWidth: 220, max: 4 }} gap={4}>
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <div className={kpiIconChip} style={{ background: "var(--cmms-primary-light)", color: "var(--cmms-primary)" }}>
               <Building2 size={20} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -337,11 +337,11 @@ export default function AssetRegistryPage() {
               <p className="text-sm text-muted-foreground">เครื่องจักรทั้งหมด</p>
               <h2 className="text-xl font-semibold tabular-nums">{assets.length} <span className="text-sm font-normal">เครื่อง</span></h2>
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <div style={{ background: "var(--cmms-success-light)", color: "var(--cmms-success)" }} className={kpiIconChip}>
               <CheckCircle2 size={20} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -349,11 +349,11 @@ export default function AssetRegistryPage() {
               <p className="text-sm text-muted-foreground">เดินเครื่องปกติ</p>
               <h2 className="text-xl font-semibold tabular-nums">{assets.filter(a => a.status === "running").length} <span className="text-sm font-normal">เครื่อง</span></h2>
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <div style={{ background: "var(--cmms-danger-light)", color: "var(--cmms-danger)" }} className={kpiIconChip}>
               <TriangleAlert size={20} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -361,11 +361,11 @@ export default function AssetRegistryPage() {
               <p className="text-sm text-muted-foreground">เครื่องเสีย</p>
               <h2 className="text-xl font-semibold tabular-nums">{assets.filter(a => a.status === "breakdown").length} <span className="text-sm font-normal">เครื่อง</span></h2>
             </div>
-          </CardContent>
+          </div>
         </Card>
 
         <Card>
-          <CardContent className="flex items-center gap-3 p-4">
+          <div className="flex items-center gap-3 p-4">
             <div style={{ background: "var(--cmms-warning-light)", color: "var(--cmms-warning)" }} className={kpiIconChip}>
               <Boxes size={20} strokeWidth={1.75} aria-hidden="true" />
             </div>
@@ -373,13 +373,13 @@ export default function AssetRegistryPage() {
               <p className="text-sm text-muted-foreground">เครื่องจักรคลาส A (วิกฤต)</p>
               <h2 className="text-xl font-semibold tabular-nums">{assets.filter(a => a.criticality === "A").length} <span className="text-sm font-normal">เครื่อง</span></h2>
             </div>
-          </CardContent>
+          </div>
         </Card>
       </Grid>
 
       {/* Filter toolbar */}
       <Card>
-        <CardContent className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="relative min-w-[240px] flex-1">
             <Search size={16} strokeWidth={1.75} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--cmms-text-muted)]" />
             <Input
@@ -414,7 +414,7 @@ export default function AssetRegistryPage() {
               <SelectItem value="standby">พร้อมใช้งาน</SelectItem>
             </SelectContent>
           </Select>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Table */}
