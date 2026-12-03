@@ -435,7 +435,7 @@ pilot ตัวแรกของ component track (ตามแผน (ฉ) ข�
 - API ต่างกันจริง: CMMS รับ `className` (Tailwind) แต่ Astryx รับ `width`/`height` (number = px, string = CSS) + `radius` enum → แปลงขนาดเป็น prop ไม่ใช่ copy class
   - `h-4` → `height={16}`, `w-1/2` → `width="50%"`
   - `h-8` → `height={32}`, `w-3/4` → `width="75%"`
-  - `rounded-[var(--cmms-radius-sm)]` (8px) → `radius={2}` (token radius-2 = 8px)
+  - `rounded-[var(--cmms-radius-sm)]` (8px) → `radius={2}` (ได้จริง 10px = `--radius-element` — ใกล้สุดในสเกลของ Astryx ดูหมายเหตุสเกลในหัวข้อ (ฌ))
 - a11y: CMMS Skeleton ใส่ `aria-busy="true"` ที่ตัว placeholder เอง; Astryx Skeleton เป็น `aria-hidden="true"` โดยสัญญาของ component (บอกให้ "region รอบนอก" เป็นตัวบอกสถานะ busy) → ย้าย `aria-busy="true"` ไปที่ `<div>` ของ `LoadingGrid` แทน — ความหมายเดิม (พื้นที่กำลังโหลด) ครบและไม่ประกาศ placeholder ว่างให้ screen reader
 - ไม่ส่ง `index` (stagger) เพื่อให้จังหวะ pulse เท่าเดิม (เดิมทุกใบกระพริบพร้อมกัน)
 - `Spinner` ไม่มีใช้ใน `kit.tsx` → pilot นี้จึงครอบเฉพาะ Skeleton; mapping ของ Spinner (CMMS = Loader2 + `role="status"` + `aria-live` + label) ยังต้องทำและตรวจเองตอนยกไปใช้จริง
@@ -473,4 +473,35 @@ pilot ตัวแรกของ component track (ตามแผน (ฉ) ข�
 
 - Astryx theme ประกาศ `--color-skeleton: #a5abb9` บน wrapper ของ `<Theme>` — declaration บน element ชนะค่าที่สืบทอดมาจาก `:root` เสมอ แม้จะอยู่ใน layer → หลัง pilot placeholder ของ `budget`/`cost`/`contractors` เข้มขึ้นจาก `#E6EBF2` เป็น `#a5abb9`
 - แก้: ย้ายค่าจริงไปเป็น token ของ CMMS (`--cmms-skeleton: #E6EBF2` ที่ `:root`) แล้ว bridge `--color-skeleton: var(--cmms-skeleton)` — ไม่มี literal ซ้ำสองที่ และไม่มี cycle (ค่าปลายทางเป็นค่าจริง)
-- หมายเหตุ radius: `radius={3}` และ `radius={4}` ของ Astryx ชี้ `--radius-container` เหมือนกัน → `rounded-xl`/`rounded-2xl` เดิมจึงได้ 14px เท่ากันหลัง bridge; `radius={2}` = 8px, `radius={1}` = 4px, `rounded` = 9999px
+- **สเกล radius ของ Astryx Skeleton (ตรวจจาก CSS ที่ build จริง ไม่ใช่จาก docstring ของ .d.ts)**
+
+  | `radius` | class | token | ค่าจริง (toppan theme) |
+  |---|---|---|---|
+  | `none` | `x2u8bby` | — | `0` |
+  | `0` | `xwksslw` | `--radius-none` | `0px` |
+  | `1` | `xx3sua9` | `--radius-inner` | `6px` |
+  | `2` | `xh6dtrn` | `--radius-element` | `10px` |
+  | `3` | `x1hviunn` | `--radius-container` | `12px` → **14px** หลัง bridge |
+  | `4` | `x1hviunn` | `--radius-container` | เท่ากับ `3` (ไม่ใช่ 16px) |
+  | `rounded` | `xjspbzw` | `--radius-full` | `9999px` |
+
+  ยืนยันคำตอบที่ถูกต้อง: `radius={3}` กับ `radius={4}` ชี้ token เดียวกัน (`--radius-container`) จริง → `rounded-xl` (12px) และ `rounded-2xl` (16px) เดิมจึงลงเอยที่ 14px เท่ากันหลัง bridge
+  ของเดิมที่เขียนว่า `radius={2}` = 8px / `radius={1}` = 4px **ไม่ถูก** — นั่นคือค่าใน docstring ของ `Skeleton.d.ts` ซึ่งไม่ตรงกับ token ที่ theme นี้ส่งมา (10px / 6px) ให้ยึด CSS ที่ build แล้วเป็นหลัก
+
+### Skeleton rollout รอบ 2 — analytics 3 หน้า (2026-12-03)
+
+| หน้า | เดิม | ใหม่ |
+|---|---|---|
+| `analytics/advanced` | 4× `h-24 w-full` | `width="100%" height={96}` |
+| `analytics/intelligence` | 4× `h-24 w-full` | `width="100%" height={96}` |
+| `analytics/kpi` | `h-9 w-24` ×3 | `width={96} height={36}` |
+| `analytics/kpi` | `h-9 w-32` | `width={128} height={36}` |
+
+- `aria-busy`: `advanced`/`intelligence` ย้ายไปที่ grid ที่ห่อ skeleton ทั้งบล็อก; `analytics/kpi` ห่อ skeleton ด้วย `<div aria-busy="true">` เฉพาะช่องตัวเลข (การ์ด KPI ยังมี label/ lamp/ หมายเหตุจริงอยู่ข้าง ๆ จึงไม่ควรบอกว่าทั้งการ์ด busy)
+- คงเหลือ 68 ไฟล์ที่ยัง import `@/components/ui/skeleton`
+
+### line endings ของไฟล์นี้
+
+- commit `7025b3cd` เปลี่ยน `docs/UI_MIGRATION.md` ทั้งไฟล์เป็น LF (จาก CRLF) เพราะคำสั่ง sed ที่ใช้ append → diff ออกมาเป็น 476/470 ทั้งที่เนื้อหาเพิ่มจริงแค่ ~9 บรรทัด
+- ปัจจุบันไฟล์เป็น LF ล้วนแล้ว การแก้ไขครั้งถัดไปจึง diff เฉพาะบรรทัดที่เพิ่ม/แก้ (commit นี้พิสูจน์แล้ว)
+- การลบ churn ออกจาก commit ที่ push ขึ้น origin แล้ว ต้อง rewrite history + force-push — ยังไม่ทำเพราะเป็นการเขียนทับประวัติที่แชร์กัน

@@ -6,7 +6,7 @@ import { Card } from "@astryxdesign/core/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Input } from "@/components/ui/input";
 import AndonLamp from "@/components/AndonLamp";
 import { usePageLayout } from "@/lib/pageLayout";
@@ -241,7 +241,7 @@ export default function KpiDashboardPage() {
                 <AndonLamp status="ok" size="sm" />
               </div>
               {loading && !data ? (
-                <Skeleton className="h-9 w-24" />
+                <div aria-busy="true"><Skeleton width={96} height={36} /></div>
               ) : (
                 <div className="cmms-kpi-value">
                   {h?.total ?? 0}
@@ -259,7 +259,7 @@ export default function KpiDashboardPage() {
                 <AndonLamp status="ok" size="sm" />
               </div>
               {loading && !data ? (
-                <Skeleton className="h-9 w-24" />
+                <div aria-busy="true"><Skeleton width={96} height={36} /></div>
               ) : (
                 <div className="cmms-kpi-value">
                   {h?.sla_pct ?? 0}
@@ -277,7 +277,7 @@ export default function KpiDashboardPage() {
                 <AndonLamp status="warn" size="sm" />
               </div>
               {loading && !data ? (
-                <Skeleton className="h-9 w-32" />
+                <div aria-busy="true"><Skeleton width={128} height={36} /></div>
               ) : (
                 <div className="cmms-kpi-value">{fmtBaht(h?.cost_month)}</div>
               )}
@@ -292,7 +292,7 @@ export default function KpiDashboardPage() {
                 <AndonLamp status="idle" size="sm" />
               </div>
               {loading && !data ? (
-                <Skeleton className="h-9 w-24" />
+                <div aria-busy="true"><Skeleton width={96} height={36} /></div>
               ) : (
                 <div className="cmms-kpi-value">
                   {pmOnTime ?? 0}
