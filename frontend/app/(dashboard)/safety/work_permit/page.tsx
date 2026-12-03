@@ -4,7 +4,8 @@ import { useEffect, useState, useCallback } from "react";
 import { usePageHero } from "@/lib/i18n";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -41,7 +42,7 @@ function StatCard({ icon: Icon, label, value, sub, tone }: {
 }) {
   return (
     <Card>
-      <CardContent className="flex items-start justify-between gap-3 p-5">
+      <div className="flex items-start justify-between gap-3 p-5">
         <div className="min-w-0">
           <p className="text-xs font-semibold text-[var(--cmms-text-secondary)]">{label}</p>
           <p className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--cmms-text-primary)]">{value}</p>
@@ -50,7 +51,7 @@ function StatCard({ icon: Icon, label, value, sub, tone }: {
         <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tone}`}>
           <Icon size={19} strokeWidth={1.75} aria-hidden="true" />
         </span>
-      </CardContent>
+      </div>
     </Card>
   );
 }
@@ -139,13 +140,13 @@ export default function WorkPermitPage() {
       )}
 
       <Card>
-        <CardHeader>
-          <CardTitle>รายการใบอนุญาตทำงาน</CardTitle>
-          <CardDescription>
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">รายการใบอนุญาตทำงาน</h2>
+          <p className="text-sm text-[var(--cmms-text-secondary)] mt-1">
             คลิกแถวเพื่อเปิดรายละเอียด — สถานะ = สถานะจริงจากระบบ (ไม่ใช่การจำลอง)
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
+          </p>
+        </div>
+        <div className="space-y-4 p-5">
           <div className="flex flex-wrap items-center gap-2">
             <Select value={filters.status} onValueChange={(v) => setFilters({ ...filters, status: v === "all" ? "" : v })}>
               <SelectTrigger className="w-44" aria-label="สถานะ"><SelectValue placeholder="ทุกสถานะ" /></SelectTrigger>
@@ -189,7 +190,7 @@ export default function WorkPermitPage() {
             />
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[860px] text-left text-sm">
+              <Table className="w-full min-w-[860px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-[var(--cmms-border)] text-xs font-semibold text-[var(--cmms-text-secondary)]">
                     <th scope="col" className="px-3 py-2">เลขที่ใบอนุญาต</th>
@@ -247,10 +248,10 @@ export default function WorkPermitPage() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </Table>
             </div>
           )}
-        </CardContent>
+        </div>
       </Card>
       </div>
     </>

@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -220,16 +221,16 @@ export default function EngineeringChangesPage() {
       {/* ECR list */}
       <div style={layoutStyle("content")}>
         <Card>
-          <CardHeader className="flex-row items-center justify-between">
+          <div className="flex flex-row items-center justify-between border-b p-5">
             <div>
-              <CardTitle>รายการ Engineering Change Request</CardTitle>
-              <CardDescription>
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">รายการ Engineering Change Request</h2>
+              <p className="text-sm text-[var(--cmms-text-secondary)] mt-1">
                 {items.length} รายการ — ECR เป็น traceability เท่านั้น ไม่แก้ข้อมูลหลัก (PM / BOM / RCA / ใบสั่งงาน) อัตโนมัติ
-              </CardDescription>
+              </p>
             </div>
             <GitPullRequest size={18} className="text-[var(--cmms-text-secondary)]" aria-hidden="true" />
-          </CardHeader>
-          <CardContent className="p-0">
+          </div>
+          <div className="p-0">
             {loading ? (
               <div className="space-y-2 p-4">
                 {Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-12 rounded-xl" />)}
@@ -245,7 +246,7 @@ export default function EngineeringChangesPage() {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <Table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
                       <th scope="col" className="px-4 py-2.5">เลขที่ / เรื่อง</th>
@@ -318,10 +319,10 @@ export default function EngineeringChangesPage() {
                       );
                     })}
                   </tbody>
-                </table>
+                </Table>
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
       </div>
     </div>

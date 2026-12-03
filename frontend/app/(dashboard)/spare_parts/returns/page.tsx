@@ -10,7 +10,8 @@ import { useToast } from "@/components/ToastProvider";
 import { useCan } from "@/lib/useCan";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Tabs,
@@ -201,7 +202,7 @@ export default function SpareReturnsPage() {
           ) : (
             <Card className="p-4">
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <Table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
                       <th scope="col" className="py-2 pr-2 font-semibold">รหัส / ชื่ออะไหล่</th>
@@ -234,7 +235,7 @@ export default function SpareReturnsPage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </Table>
               </div>
             </Card>
           )}

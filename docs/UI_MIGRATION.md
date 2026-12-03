@@ -115,7 +115,7 @@
 | /(dashboard)/engineering-changes/[id] | detail | done | cmms-page-hero → DetailHeader (2026-11-20) |
 | /(dashboard)/engineering-changes/create | form | done | cmms-page-hero → PageHeader (2026-11-20) |
 | /(dashboard)/engineering-changes/edit | redirect | skipped | redirect/re-export — ข้าม |
-| /(dashboard)/engineering-changes | list | done | cmms-page-hero → DetailHeader (layoutStyle คงไว้) (2026-11-20) |
+| /(dashboard)/engineering-changes | list | done | cmms-page-hero → DetailHeader (layoutStyle คงไว้) (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/engineering-changes/requests | redirect | skipped | redirect/re-export — ข้าม |
 | /(dashboard)/equipment_borrowing/create | form | done | PageShell → PageHeader (2026-11-20) |
 | /(dashboard)/equipment_borrowing/edit | form | done | PageShell → PageHeader (2026-11-20) |
@@ -227,7 +227,7 @@
 | /(dashboard)/roles | list | done | PageShell → PageHeader (2026-11-20) |
 | /(dashboard)/safety/work_permit/[id] | detail | done | PageShell → DetailHeader (2026-11-20) |
 | /(dashboard)/safety/work_permit/create | form | done | PageShell → PageHeader (2026-11-20) |
-| /(dashboard)/safety/work_permit | list | done | PageShell → PageHeader (2026-11-20) |
+| /(dashboard)/safety/work_permit | list | done | PageShell → PageHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/settings/design | settings | done |  |
 | /(dashboard)/settings/health | settings | done |  |
 | /(dashboard)/settings/master/[entity] | settings | done |  |
@@ -252,7 +252,7 @@
 | /(dashboard)/spare_parts/overview | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
 | /(dashboard)/spare_parts | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
 | /(dashboard)/spare_parts/reservations | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
-| /(dashboard)/spare_parts/returns | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
+| /(dashboard)/spare_parts/returns | list | done | ย้าย PageShell → PageHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/spare_parts/sage_po | list | done | ย้าย hero → DetailHeader (2026-11-20) |
 | /(dashboard)/spare_parts/sage_shipments | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
 | /(dashboard)/spare_parts/sage_sync | list | done | ย้าย hero → DetailHeader (2026-11-20) |
