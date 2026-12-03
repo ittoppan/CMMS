@@ -62,6 +62,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/audit.php';
 require_once __DIR__ . '/permissions.php';
 require_once __DIR__ . '/iot_pure.php';
+require_once __DIR__ . '/iot_rule_math.php';
 
 const IOT_QUALITY_STATES = [
     'VALID', 'INVALID', 'STALE', 'DUPLICATE', 'OUT_OF_ORDER',
@@ -1003,126 +1004,30 @@ function iot_rule_effective_now(PDO $pdo, int $pointId): array {
 }
 
 /* ============================================================
- * RULE ARITHMETIC (pure - no DB, fully testable)
+ * RULE ARITHMETIC — delegated to the pure IotRuleMath seam (iot_rule_math.php)
  *
- * These two functions decide how bad a reading is and when a breach is over. They are
- * deliberately separate from iot_rule_check() so the decisions can be tested without a
- * database, and so the evaluator and the clearing path cannot drift apart.
+ * No DB, no settings, no I/O. The two decisions this engine makes about a reading —
+ * how bad it is, and whether the breach is over — are testable without a database, and
+ * the evaluator (iot_alarm.php) and the clearing path share one implementation instead
+ * of drifting apart.
  * ============================================================ */
 
-/**
- * Which limit did this value cross: 'critical', 'warning', or '' for none.
- *
- * Each metric has its own direction - "higher is worse" is wrong for min, and the same
- * comparison is meaningless for range - so the direction is resolved per metric rather
- * than shared. The returned severity is a fact about the value; whether the rule is
- * allowed to report that severity is decided separately by the caller.
- */
-/** Order severities so "more serious than" is a comparison, not a string guess. */
-function iot_severity_rank(string $s): int {
-    return ['info' => 0, '' => 0, 'warning' => 1, 'critical' => 2][strtolower(trim($s))] ?? 0;
-}
+/** @see IotRuleMath::severityRank() */
+function iot_severity_rank(string $s): int { return IotRuleMath::severityRank($s); }
 
+/** @see IotRuleMath::hitSeverity() */
 function iot_rule_hit_severity(string $metric, float $v, array $rule): string {
-    $metric = strtolower(trim($metric));
-    $warn   = isset($rule['warn_limit']) && $rule['warn_limit'] !== null ? (float)$rule['warn_limit'] : null;
-    $crit   = isset($rule['critical_limit']) && $rule['critical_limit'] !== null ? (float)$rule['critical_limit'] : null;
-    if (!is_finite($v)) {
-        return '';       // no value, no severity: absence is never a measurement
-    }
-
-    switch ($metric) {
-        case 'min':
-            if ($crit !== null && $v <= $crit) { return 'critical'; }
-            if ($warn !== null && $v <= $warn) { return 'warning'; }
-            return '';
-
-        case 'range':
-            if ($crit !== null && $v > $crit) { return 'critical'; }
-            if ($warn !== null && $v < $warn) { return 'warning'; }
-            return '';
-
-        case 'rate_of_change':
-            $rate = (float)($rule['rate_per_minute'] ?? 0);
-            if ($crit !== null && abs($v) >= $crit) { return 'critical'; }
-            if ($rate > 0 && abs($v) >= $rate) { return 'warning'; }
-            return '';
-
-        case 'max':
-        case 'deviation':
-        default:
-            if ($crit !== null && $v >= $crit) { return 'critical'; }
-            if ($warn !== null && $v >= $warn) { return 'warning'; }
-            return '';
-    }
+    return IotRuleMath::hitSeverity($metric, $v, $rule);
 }
 
-/**
- * Apply the rule's severity as a ceiling. A rule a planner marked as a warning must not
- * start reporting critical, but a value that genuinely crossed the critical limit is not
- * downgraded just because the row said "warning".
- */
+/** @see IotRuleMath::effectiveSeverity() */
 function iot_rule_effective_severity(string $ruleSeverity, string $hitSeverity): string {
-    if ($hitSeverity === '') {
-        return $ruleSeverity !== '' ? $ruleSeverity : 'warning';
-    }
-    if (strtolower($ruleSeverity) === 'critical' || $hitSeverity === 'critical') {
-        return 'critical';
-    }
-    return 'warning';
+    return IotRuleMath::effectiveSeverity($ruleSeverity, $hitSeverity);
 }
 
-/**
- * Is the value back inside the band, so the breach can be called over?
- *
- * Hysteresis is the reason this exists as its own check. Without it a value sitting a
- * hair above its limit would flip between breaching and cleared on every sample, and the
- * alarm would never settle. The clearance is still only a statement that the condition
- * stopped - it never closes the alarm.
- */
+/** @see IotRuleMath::backInBand() */
 function iot_rule_back_in_band(string $metric, float $v, array $rule): bool {
-    $metric = strtolower(trim($metric));
-    $warn   = isset($rule['warn_limit']) && $rule['warn_limit'] !== null ? (float)$rule['warn_limit'] : null;
-    $crit   = isset($rule['critical_limit']) && $rule['critical_limit'] !== null ? (float)$rule['critical_limit'] : null;
-    $hyst   = max(0.0, (float)($rule['hysteresis'] ?? 0));
-    if (!is_finite($v)) {
-        return false;      // no value cannot prove anything went back to normal
-    }
-
-    switch ($metric) {
-        case 'min':
-            // it dipped below a floor, so recovery means climbing back past limit + band
-            if ($crit !== null && $v <= $crit + $hyst) { return false; }
-            if ($warn !== null && $v <= $warn + $hyst) { return false; }
-            return true;
-
-        case 'range':
-            if ($warn === null || $crit === null) {
-                return false;   // a range rule with no limits cannot be judged
-            }
-            return $v >= ($warn + $hyst) && $v <= ($crit - $hyst);
-
-        case 'rate_of_change':
-            // Judged on magnitude: the severity side already uses abs(), so using the signed
-            // value here would clear an alarm while the value is still breaching (a steep
-            // negative change would read as "well below the limit").
-            $rate = abs($v);
-            if ($crit !== null) {
-                return $rate < ($crit - $hyst);
-            }
-            return $warn !== null && $rate < ($warn - $hyst);
-
-        case 'max':
-        case 'deviation':
-            if ($crit !== null) {
-                return $v < ($crit - $hyst);
-            }
-            return $warn !== null && $v < ($warn - $hyst);
-
-        default:
-            // missing_data is cleared by the freshness sweep on its own evidence.
-            return false;
-    }
+    return IotRuleMath::backInBand($metric, $v, $rule);
 }
 
 require_once __DIR__ . '/iot_ingest.php';
