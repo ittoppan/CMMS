@@ -216,7 +216,8 @@ body {
   --color-border-emphasized: #CBD5E1;
   --color-neutral: rgba(0, 104, 181, 0.08);
   --color-shadow: rgba(15, 35, 75, 0.08);
-  --color-skeleton: #E6EBF2;
+  --cmms-skeleton: #E6EBF2;
+  --color-skeleton: var(--cmms-skeleton);
   --color-track: #E6EBF2;
 
   --cmms-primary: var(--color-accent);
@@ -4023,4 +4024,8 @@ html {
   --color-background-card: var(--cmms-bg-card);
   --color-border-emphasized: var(--cmms-border);
   --radius-container: var(--cmms-radius-lg);
+  /* Skeleton: Astryx theme ส่ง `--color-skeleton: #a5abb9` บน wrapper ของ <Theme>
+     (declaration บน element ชนะค่าที่สืบทอดมาจาก :root) → placeholder เข้มกว่าเดิม
+     มาก จึงบังคับกลับไปใช้ค่าของ CMMS ที่ประกาศไว้ที่ :root */
+  --color-skeleton: var(--cmms-skeleton);
 }

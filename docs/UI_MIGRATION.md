@@ -464,7 +464,13 @@ pilot ตัวแรกของ component track (ตามแผน (ฉ) ข�
 | `contractors` | `h-28 rounded-2xl` (KPI 4 ใบ) | `height={112} radius={4}` |
 | `contractors` | `h-12 rounded-xl` (แถว 5 แถว) | `height={48} radius={3}` |
 
-- แปลง `rounded-2xl`=16px → `radius={4}`, `rounded-xl`=12px → `radius={3}`, `rounded-[var(--cmms-radius-sm)]`=8px → `radius={2}` ตาม token ของ Astryx
+- แปลง `rounded-2xl` (16px) → `radius={4}` (Astryx map ไปที่ `--radius-container` = 14px หลัง bridge ไม่ใช่ 16px), `rounded-xl`=12px → `radius={3}`, `rounded-[var(--cmms-radius-sm)]`=8px → `radius={2}` ตาม token ของ Astryx
 - a11y: ย้าย `aria-busy="true"` จาก placeholder ไปที่ container ที่ห่อ skeleton (Astryx Skeleton เป็น `aria-hidden` โดยสัญญา) — `budget`/`cost` ใช้ wrapper `div.space-y-3.p-4`, `contractors` ใช้ container ของ KPI/ตาราง
 - เหลืออีก 71 ไฟล์ที่ยัง import `@/components/ui/skeleton` (rollout รอบถัดไป ครั้งละ 3 หน้า)
 - ตรวจ: tsc 0 error, design-audit 0 FAIL/0 WARN (264 หน้า), `scripts/next-build-check.sh` ผ่าน
+
+### เพิ่ม `--color-skeleton` เข้า bridge (แก้ regression จาก pilot)
+
+- Astryx theme ประกาศ `--color-skeleton: #a5abb9` บน wrapper ของ `<Theme>` — declaration บน element ชนะค่าที่สืบทอดมาจาก `:root` เสมอ แม้จะอยู่ใน layer → หลัง pilot placeholder ของ `budget`/`cost`/`contractors` เข้มขึ้นจาก `#E6EBF2` เป็น `#a5abb9`
+- แก้: ย้ายค่าจริงไปเป็น token ของ CMMS (`--cmms-skeleton: #E6EBF2` ที่ `:root`) แล้ว bridge `--color-skeleton: var(--cmms-skeleton)` — ไม่มี literal ซ้ำสองที่ และไม่มี cycle (ค่าปลายทางเป็นค่าจริง)
+- หมายเหตุ radius: `radius={3}` และ `radius={4}` ของ Astryx ชี้ `--radius-container` เหมือนกัน → `rounded-xl`/`rounded-2xl` เดิมจึงได้ 14px เท่ากันหลัง bridge; `radius={2}` = 8px, `radius={1}` = 4px, `rounded` = 9999px
