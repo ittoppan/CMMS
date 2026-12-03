@@ -5,6 +5,7 @@ import { usePageHero } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { useApiQuery } from "@/lib/api";
 import { PageHeader } from "@/components/layout";
+import { Button } from "@astryxdesign/core/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
@@ -39,9 +40,7 @@ export default function CalibrationCertificatesPage() {
       key: "certificate_number",
       header: "เลขใบรับรอง",
       renderCell: (c) => (
-        <button type="button" className="font-medium text-[var(--cmms-primary-hover)] hover:underline" onClick={() => router.push(`/calibration/run/${c.calibration_id}`)}>
-          {c.certificate_number}
-        </button>
+        <Button label={c.certificate_number} variant="ghost" size="sm" onClick={() => router.push(`/calibration/run/${c.calibration_id}`)} />
       ),
     },
     { key: "certificate_date", header: "วันที่ออก", renderCell: (c) => c.certificate_date || "-" },

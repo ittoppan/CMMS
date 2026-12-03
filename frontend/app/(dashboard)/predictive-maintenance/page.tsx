@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/layout";
 import { Card } from "@/components/ui/card";
+import { Button } from "@astryxdesign/core/Button";
 import AndonBadge from "@/components/AndonBadge";
 import { usePageHero } from "@/lib/i18n";
 
@@ -61,7 +62,7 @@ export default function PredictiveMaintenancePage() {
       <div className="flex items-center gap-3 mb-4">
         <label className="text-sm">Horizon (days)</label>
         <input aria-label="Horizon (days)" type="number" value={horizon} onChange={(e) => setHorizon(Number(e.target.value))} className="border rounded px-2 py-1 w-20" />
-        <button onClick={exportCsv} className="border rounded px-3 py-1 text-sm">Export CSV</button>
+        <Button label="Export CSV" onClick={exportCsv} variant="secondary" size="sm" />
       </div>
       {loading ? (
         <p>Loading…</p>

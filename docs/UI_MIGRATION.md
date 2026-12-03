@@ -40,7 +40,7 @@
 
 | path | แบบหน้า | สถานะ | หมายเหตุ |
 |---|---|---|---|
-| /(dashboard)/alert-center | hub | done | migrated (PageShell→PageHeader) |
+| /(dashboard)/alert-center | hub | done | migrated (PageShell→PageHeader); Astryx Button (2026-12-03) |
 | /(dashboard)/analytics/advanced | dashboard | done |  |
 | /(dashboard)/analytics/esg_carbon | dashboard | done |  |
 | /(dashboard)/analytics/intelligence | dashboard | done |  |
@@ -73,7 +73,7 @@
 | /(dashboard)/audit-log | list | done | migrated (PageShell→PageHeader) |
 | /(dashboard)/budget | dashboard | done |  |
 | /(dashboard)/calibration/calendar | dashboard | done | PageShell → PageHeader (2026-11-21) |
-| /(dashboard)/calibration/certificates | list | done | PageShell → PageHeader (2026-11-21) |
+| /(dashboard)/calibration/certificates | list | done | PageShell → PageHeader (2026-11-21); Astryx Button (2026-12-03) |
 | /(dashboard)/calibration/config | settings | done | PageShell → PageHeader (2026-11-21) |
 | /(dashboard)/calibration/create | form | done | PageShell → PageHeader (2026-11-21) |
 | /(dashboard)/calibration/dashboard | dashboard | done | PageShell → PageHeader (2026-11-21) |
@@ -173,7 +173,7 @@
 | /(dashboard)/pm_am/plans/create | form | done | ย้าย hero → PageHeader (2026-11-20) |
 | /(dashboard)/pm_am/plans | list | done | ย้าย hero → PageHeader (2026-11-20) |
 | /(dashboard)/pm_am/view | detail | done | ย้าย hero → DetailHeader (2026-11-20) |
-| /(dashboard)/predictive-maintenance | hub | done | migrated (PageShell→PageHeader) |
+| /(dashboard)/predictive-maintenance | hub | done | migrated (PageShell→PageHeader); Astryx Button (2026-12-03) |
 | /(dashboard)/process-flows | hub | done | migrated (PageShell→PageHeader) |
 | /(dashboard)/profile | hub | done | migrated (PageShell→PageHeader) |
 | /(dashboard)/rca/[id] | detail | done | cmms-page-hero → DetailHeader (2026-11-20) |

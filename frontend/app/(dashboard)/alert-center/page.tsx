@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/layout";
 import { Card } from "@/components/ui/card";
+import { Button } from "@astryxdesign/core/Button";
 import AndonBadge from "@/components/AndonBadge";
 import { usePageHero } from "@/lib/i18n";
 
@@ -61,7 +62,7 @@ export default function AlertCenterPage() {
     <>
       <PageHeader eyebrow={<p className="cmms-eyebrow">{hero.eyebrow}</p>} title={hero.title} description={hero.desc} />
       <div className="space-y-6">
-      <div className="mb-4"><button onClick={exportCsv} className="border rounded px-3 py-1 text-sm">Export CSV</button></div>
+      <div className="mb-4"><Button label="Export CSV" onClick={exportCsv} variant="secondary" size="sm" /></div>
       {loading ? <p>Loading…</p> : alerts.length === 0 ? <p>No active alerts.</p> : (
         <div className="grid gap-3">
           {alerts.map((a, i) => (
