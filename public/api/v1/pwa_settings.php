@@ -37,10 +37,15 @@ const ICON_PATHS = [
         '192' => CMMS_ROOT . '/frontend/public/icons/icon-192.png',
         '512' => CMMS_ROOT . '/frontend/public/icons/icon-512.png',
     ],
+    'standalone' => [
+        '192' => CMMS_ROOT . '/frontend/.next/standalone/public/icons/icon-192.png',
+        '512' => CMMS_ROOT . '/frontend/.next/standalone/public/icons/icon-512.png',
+    ],
 ];
 const SW_PATHS = [
-    'php'      => CMMS_ROOT . '/public/sw.js',
-    'frontend' => CMMS_ROOT . '/frontend/public/sw.js',
+    'php'        => CMMS_ROOT . '/public/sw.js',
+    'frontend'   => CMMS_ROOT . '/frontend/public/sw.js',
+    'standalone' => CMMS_ROOT . '/frontend/.next/standalone/public/sw.js',
 ];
 
 function iconFileInfo(string $absPath): ?array {
@@ -179,11 +184,13 @@ try {
                 exit;
             }
 
-            // ---- เขียนทับทั้ง 2 ชุด PWA ----
+            // ---- เขียนทับทุกชุด PWA (php + next + standalone served dir) ----
             $written = [];
-            foreach (['php', 'next'] as $app) {
+            foreach (['php', 'next', 'standalone'] as $app) {
                 foreach (['192' => $out192, '512' => $out512] as $s => $png) {
                     $abs = ICON_PATHS[$app][$s];
+                    $dir = dirname($abs);
+                    if (!is_dir($dir)) { @mkdir($dir, 0777, true); }
                     if (@file_put_contents($abs, $png) !== false) {
                         $written[] = str_replace('\\', '/', substr($abs, strlen(CMMS_ROOT)));
                     }
@@ -197,7 +204,9 @@ try {
 
             // ---- bump SW cache version ทั้ง 2 ตัว (ล้าง cache เก่า + precache ใหม่) ----
             $swBumped = [];
-            foreach (['frontend', 'php'] as $app) {
+            foreach (['frontend', 'php', 'standalone'] as $app) {
+                $dir = dirname(SW_PATHS[$app]);
+                if (!is_dir($dir)) { @mkdir($dir, 0777, true); }
                 if (bumpSwVersion(SW_PATHS[$app])) {
                     $swBumped[$app] = swVersion(SW_PATHS[$app]);
                 }
