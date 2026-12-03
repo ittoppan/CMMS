@@ -941,7 +941,7 @@ function wp_notify(PDO $pdo, array $wp, string $event, ?string $stepKey = null, 
     require_once __DIR__ . '/../services/NotificationCenterService.php';
     $pid = (int)$wp['id'];
     $no = (string)$wp['permit_no'];
-    $vars = ['permit_no' => $no, 'permit_id' => (string)$pid, 'asset_name' => $wp['asset_display'] ?: $wp['asset_name'] ?: '-',
+    $vars = ['permit_no' => $no, 'permit_id' => (string)$pid, 'asset_name' => ($wp['asset_display'] ?? '') ?: ($wp['asset_name'] ?? '') ?: '-',
              'requester' => $wp['requester_name'] ?: '-', 'permit_type' => $wp['permit_type_code'] ?? $wp['permit_type'] ?? '-',
              'approval_step' => $stepKey ?: '-', 'risk_level' => $wp['risk_level'] ?: '-',
              'reason' => $reason ?: '-', 'valid_until' => $wp['end_at'] ?: '-', 'reporter' => '-', 'instrument' => '-'];

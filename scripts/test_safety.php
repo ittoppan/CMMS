@@ -7,6 +7,7 @@
  *   - wp_risk_level()             default matrix (parent) + custom matrix (child)
  *   - wp_next_permit_no()         per-day sequential permit no (>999 rollover)
  *   - wp_activity()               action whitelist coercion
+ *   - wp_approve_step()           PTW chain: ordering, reject, revision reset, all-approved
  *
  * Runs against a THROWAWAY database = live DB name + "_saftest".
  *   php scripts/test_safety.php [--keep]
@@ -189,8 +190,86 @@ $acts = $pdo->query("SELECT action FROM work_permit_activity WHERE permit_id = $
 check('valid action stored as-is', ($acts[0] ?? '') === 'created');
 check('invalid action coerced to note', ($acts[1] ?? '') === 'note', json_encode($acts));
 
-/* ================================================================= 8. child: custom matrix */
-echo "\n[8] wp_risk_level() custom matrix (child process)\n";
+/* ================================================================= 8. approval chain */
+echo "\n[8] wp_approve_step() approval chain\n";
+$mkPermit = function (string $status, ?string $risk = null) use ($pdo): int {
+    $pdo->prepare('INSERT INTO work_permits (permit_no, status, risk_level, requester_id) VALUES (?,?,?,?)')
+        ->execute(['PTW-APR-' . bin2hex(random_bytes(4)), $status, $risk, 5]);
+    $id = (int)$pdo->lastInsertId();
+    wp_ensure_approval_steps($pdo, $id);
+    return $id;
+};
+$steps = function (int $permitId) use ($pdo): array {
+    $st = $pdo->prepare('SELECT step, step_key, decision, approver_user_id, decided_at FROM permit_approvals WHERE permit_id = ? ORDER BY step');
+    $st->execute([$permitId]);
+    return $st->fetchAll(PDO::FETCH_ASSOC);
+};
+$permitRow = function (int $permitId) use ($pdo): array {
+    $st = $pdo->prepare('SELECT status, approved_at, rejected_reason FROM work_permits WHERE id = ?');
+    $st->execute([$permitId]);
+    return $st->fetch(PDO::FETCH_ASSOC) ?: [];
+};
+$decide = function (int $userId, int $permitId, int $step, string $decision, ?string $comment = null) use ($pdo): array {
+    return wp_approve_step($pdo, $userId, $permitId, $step, $decision, $comment);
+};
+$_SESSION['role_id'] = 6; // safety: allowed on both the supervisor and safety steps
+
+/* 8a. a step may not be decided before its predecessors */
+$pA = $mkPermit('requested', 'medium');
+$chainA = $steps($pA);
+check('chain built by wp_ensure_approval_steps', count($chainA) === 2, json_encode(array_column($chainA, 'step_key')));
+check('default chain is supervisor -> safety', array_column($chainA, 'step_key') === ['supervisor', 'safety']);
+$r = $decide(6, $pA, 2, 'approved');
+check('out-of-order step 2 refused', ($r['error'] ?? '') === 'PRIOR_STEP_PENDING', json_encode($r));
+$rows = $steps($pA);
+check('out-of-order: no row decided', array_column($rows, 'decision') === ['pending', 'pending'], json_encode($rows));
+check('out-of-order: permit stays requested', ($permitRow($pA)['status'] ?? '') === 'requested');
+
+/* 8b. reject at step 1 closes the permit and keeps the reason */
+$pB = $mkPermit('requested', 'medium');
+$r = $decide(6, $pB, 1, 'rejected', 'gas test ไม่ผ่าน');
+$stB = $permitRow($pB);
+check('reject step 1 -> permit rejected', ($r['status'] ?? '') === 'rejected' && ($stB['status'] ?? '') === 'rejected', json_encode($r));
+check('reject stores reason on permit', ($stB['rejected_reason'] ?? '') === 'gas test ไม่ผ่าน', json_encode($stB));
+$rows = $steps($pB);
+check('reject records decision + approver', ($rows[0]['decision'] ?? '') === 'rejected'
+    && (int)($rows[0]['approver_user_id'] ?? 0) === 6 && !empty($rows[0]['decided_at']), json_encode($rows[0]));
+check('reject leaves later step pending', ($rows[1]['decision'] ?? '') === 'pending');
+check('rejected permit refuses further approval', ($decide(6, $pB, 2, 'approved')['error'] ?? '') === 'BAD_TRANSITION');
+
+/* 8c. revision_requested sends the permit back and resets later steps */
+$pC = $mkPermit('requested', 'high'); // high risk appends the manager step
+$chainC = $steps($pC);
+check('high risk chain appends manager step', count($chainC) === 3 && ($chainC[2]['step_key'] ?? '') === 'manager', json_encode(array_column($chainC, 'step_key')));
+$r = $decide(6, $pC, 1, 'approved');
+check('step 1 approved keeps permit requested', ($r['status'] ?? '') === 'requested', json_encode($r));
+$pdo->prepare("UPDATE permit_approvals SET decision = 'approved', approver_user_id = 6, decided_at = NOW()
+               WHERE permit_id = ? AND step = 3")->execute([$pC]);
+$r = $decide(6, $pC, 2, 'revision_requested', 'แนบ JSA เพิ่ม');
+check('revision -> permit back to requested', ($r['status'] ?? '') === 'requested'
+    && ($permitRow($pC)['status'] ?? '') === 'requested', json_encode($r));
+$rows = $steps($pC);
+check('revision records step 2 decision', ($rows[1]['decision'] ?? '') === 'revision_requested', json_encode($rows[1]));
+check('revision resets later step to pending', ($rows[2]['decision'] ?? '') === 'pending'
+    && $rows[2]['decided_at'] === null, json_encode($rows[2]));
+check('revision keeps the earlier approval', ($rows[0]['decision'] ?? '') === 'approved');
+
+/* 8d. approving the last step flips the permit to approved */
+$pD = $mkPermit('requested', 'low');
+$r = $decide(6, $pD, 1, 'approved');
+check('partial approval leaves permit requested', ($r['status'] ?? '') === 'requested', json_encode($r));
+$r = $decide(6, $pD, 2, 'approved');
+$stD = $permitRow($pD);
+check('all steps approved -> permit approved', ($r['status'] ?? '') === 'approved'
+    && ($stD['status'] ?? '') === 'approved', json_encode($r));
+check('all approved stamps approved_at', !empty($stD['approved_at']), json_encode($stD));
+check('every chain row approved', array_column($steps($pD), 'decision') === ['approved', 'approved']);
+$act = $pdo->prepare('SELECT COUNT(*) FROM work_permit_activity WHERE permit_id = ? AND description LIKE ?');
+$act->execute([$pD, '%ครบทุกขั้น%']);
+check('all-approved activity logged', (int)$act->fetchColumn() === 1);
+
+/* ================================================================= 9. child: custom matrix */
+echo "\n[9] wp_risk_level() custom matrix (child process)\n";
 $cmd = '"' . PHP_BINARY . '" ' . escapeshellarg(__FILE__) . ' --child 2>&1';
 $childLines = [];
 $rc = 0;
