@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/layout";
 import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Settings, Save } from "lucide-react";
 
 interface CalConfig { [key: string]: string; }
@@ -55,7 +55,7 @@ export default function CalibrationConfigPage() {
   const groups = Object.keys(FIELD_META);
   const groupNames = [...new Set(groups.map((k) => FIELD_META[k].group))];
 
-  if (isLoading) return <><PageHeader title="ตั้งค่าสอบเทียบ" description="กำลังโหลด…" /><div className="space-y-6"><Skeleton className="h-48 w-full" /></div></>;
+  if (isLoading) return <><PageHeader title="ตั้งค่าสอบเทียบ" description="กำลังโหลด…" /><div aria-busy="true" className="space-y-6"><Skeleton width="100%" height={192} /></div></>;
 
   return (
     <>

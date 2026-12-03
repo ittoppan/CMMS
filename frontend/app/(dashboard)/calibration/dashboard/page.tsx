@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@astryxdesign/core/Card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Alert } from "@/components/ui/alert";
 import AndonLamp from "@/components/AndonLamp";
 import { PermissionDeniedState } from "@/components/ui/state-panel";
@@ -156,7 +156,7 @@ export default function CalibrationDashboardPage() {
               <div className="space-y-1">
                 <p className="text-sm text-muted-foreground">{s.label}</p>
                 {isLoading ? (
-                  <Skeleton className="h-7 w-16" />
+                  <div aria-busy="true"><Skeleton width={64} height={28} /></div>
                 ) : (
                   <div className="cmms-kpi-value">{String(s.value)}</div>
                 )}
@@ -176,7 +176,7 @@ export default function CalibrationDashboardPage() {
           </div>
           <div className="space-y-2">
             {isLoading ? (
-              <Skeleton className="h-8 w-full" />
+              <div aria-busy="true"><Skeleton width="100%" height={32} /></div>
             ) : (
               (data?.overdue ?? []).map((i: Instrument) => (
                 <div key={i.id} className="flex items-center justify-between gap-2 rounded-lg border p-2.5">
@@ -209,7 +209,7 @@ export default function CalibrationDashboardPage() {
           </div>
           <div className="space-y-2">
             {isLoading ? (
-              <Skeleton className="h-8 w-full" />
+              <div aria-busy="true"><Skeleton width="100%" height={32} /></div>
             ) : (
               (data?.due_soon ?? []).map((i: Instrument) => (
                 <div key={i.id} className="flex items-center justify-between gap-2 rounded-lg border p-2.5">
@@ -248,7 +248,7 @@ export default function CalibrationDashboardPage() {
         </div>
         <div className="space-y-2">
           {isLoading ? (
-            <Skeleton className="h-8 w-full" />
+            <div aria-busy="true"><Skeleton width="100%" height={32} /></div>
           ) : (
             (data?.expiring_standards ?? []).map((s) => (
               <div key={s.id} className="flex items-center justify-between gap-2 rounded-lg border p-2.5">

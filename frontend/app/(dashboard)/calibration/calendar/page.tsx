@@ -7,7 +7,7 @@ import { Grid, PageHeader } from "@/components/layout";
 import { ChevronLeft, ChevronRight, CalendarDays, Clock, BadgeCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@astryxdesign/core/Card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { StageBadge, stageDotClass } from "@/components/calibration/StageBadge";
 
 interface CalRow {
@@ -198,10 +198,10 @@ export default function CalibrationCalendar() {
         </div>
 
         {loading ? (
-          <div className="space-y-1 py-2">
-            <Skeleton className="h-16 w-full" />
-            <Skeleton className="h-16 w-full" />
-            <Skeleton className="h-16 w-full" />
+          <div aria-busy="true" className="space-y-1 py-2">
+            <Skeleton width="100%" height={64} />
+            <Skeleton width="100%" height={64} />
+            <Skeleton width="100%" height={64} />
           </div>
         ) : (
           <div className="grid grid-cols-7 gap-1">

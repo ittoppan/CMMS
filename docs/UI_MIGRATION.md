@@ -506,3 +506,16 @@ pilot ตัวแรกของ component track (ตามแผน (ฉ) ข�
 - ปัจจุบันไฟล์เป็น LF ล้วนแล้ว การแก้ไขครั้งถัดไปจึง diff เฉพาะบรรทัดที่เพิ่ม/แก้ (commit นี้พิสูจน์แล้ว)
 - การลบ churn ออกจาก commit ที่ push ขึ้น origin แล้ว ต้อง rewrite history + force-push — ยังไม่ทำเพราะเป็นการเขียนทับประวัติที่แชร์กัน
 - แก้ถาวรแล้ว: เพิ่ม `.gitattributes` (`* text=auto eol=lf`, ยกเว้น `*.bat`/`*.cmd`/`*.ps1` เป็น CRLF) พร้อม commit normalize ที่แก้เฉพาะ line endings — ต่อไปเครื่องมือที่เขียนไฟล์เป็น CRLF จะไม่ทำให้ diff บวมทั้งไฟล์อีก (git แปลงเป็น LF ตอน add ให้เอง)
+
+### Skeleton rollout รอบ 3 — calibration 3 หน้า (2026-12-03)
+
+| หน้า | เดิม | ใหม่ |
+|---|---|---|
+| `calibration/calendar` | 3× `h-16 w-full` | `width="100%" height={64}` |
+| `calibration/config` | `h-48 w-full` | `width="100%" height={192}` |
+| `calibration/dashboard` | `h-7 w-16` | `width={64} height={28}` |
+| `calibration/dashboard` | 3× `h-8 w-full` | `width="100%" height={32}` |
+
+- `aria-busy`: `calendar` อยู่ที่ `<div className="space-y-1 py-2">` ที่ห่อ skeleton ทั้งบล็อก; `config` อยู่ที่ container `space-y-6` ของ empty state; `dashboard` ห่อแต่ละ placeholder ด้วย `<div aria-busy="true">` เพราะการ์ด/ลิสต์รอบ ๆ มี label และจำนวนรายการจริงที่ยังต้องอ่านได้
+- `calibration/calendar` เป็นหน้ารูปแบบพิเศษ (calendar) ตามกฎใน AGENTS.md — รอบนี้แตะเฉพาะ skeleton ไม่แตะหัวหน้า/ระยะห่าง/logic
+- คงเหลือ 65 ไฟล์ที่ยัง import `@/components/ui/skeleton`
