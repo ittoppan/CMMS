@@ -135,15 +135,15 @@ function ecr_transitions(): array {
     ];
 }
 
-function ecr_activity(PDO $pdo, int $ecrId, string $action, string $desc = '', ?string $old = null, ?string $new = null, ?int $uid = null): void {
-    ActivityLog::append($pdo, 'engineering_change_activity', [
+function ecr_activity(PDO $pdo, int $ecrId, string $action, string $desc = '', ?string $old = null, ?string $new = null, ?int $uid = null, ?callable $audit = null): void {
+    ActivityLog::appendGuarded($pdo, 'engineering_change_activity', [
         'ecr_id'       => $ecrId,
         'action'       => $action,
         'description'  => $desc,
         'old_status'   => $old,
         'new_status'   => $new,
         'performed_by' => $uid,
-    ]);
+    ], 'ecr_activity', $audit);
 }
 
 /** ส่ง notification ผ่าน NotificationCenterService (ช่องทางเดียวกับ document) */
@@ -188,8 +188,8 @@ function ecr_assert_transition(array $ecr, string $action): void {
 function ecr_set_status(PDO $pdo, int $ecrId, string $to, int $uid, string $action, string $desc = ''): void {
     $old = ecr_get($pdo, $ecrId)['status'];
     $pdo->prepare('UPDATE engineering_changes SET status = ?, updated_at = NOW() WHERE id = ?')->execute([$to, $ecrId]);
-    ecr_activity($pdo, $ecrId, $action, $desc, $old, $to, $uid);
-    audit_log($pdo, 'engineering_change.' . str_replace('_', '.', $action), 'engineering_change', $ecrId, $desc ?: ('เปลี่ยนสถานะ ' . $old . ' -> ' . $to), ['status' => $old], ['status' => $to], 'info');
+    ecr_activity($pdo, $ecrId, $action, $desc, $old, $to, $uid, static fn() => audit_log($pdo, 'engineering_change.' . str_replace('_', '.', $action), 'engineering_change', $ecrId, $desc ?: ('เปลี่ยนสถานะ ' . $old . ' -> ' . $to), ['status' => $old], ['status' => $to], 'info'));
+
 }
 
 function ecr_create(PDO $pdo, array $in, int $uid): array {
@@ -225,8 +225,8 @@ function ecr_create(PDO $pdo, array $in, int $uid): array {
         date('Y-m-d'), $requiredBy ?: null, $year,
     ]);
     $id = (int)$pdo->lastInsertId();
-    ecr_activity($pdo, $id, 'created', 'สร้าง ECR ' . $no . ' — ' . $title, null, 'draft', $uid);
-    audit_log($pdo, 'engineering_change.create', 'engineering_change', $id, 'สร้าง ECR ' . $no, null, ['title' => $title, 'change_type' => $type], 'info');
+    ecr_activity($pdo, $id, 'created', 'สร้าง ECR ' . $no . ' — ' . $title, null, 'draft', $uid, static fn() => audit_log($pdo, 'engineering_change.create', 'engineering_change', $id, 'สร้าง ECR ' . $no, null, ['title' => $title, 'change_type' => $type], 'info'));
+
     return ecr_get($pdo, $id);
 }
 
@@ -253,8 +253,8 @@ function ecr_update(PDO $pdo, int $id, array $in, int $uid): array {
     if (!$set) return $ecr;
     $val[] = $id;
     $pdo->prepare('UPDATE engineering_changes SET ' . implode(', ', $set) . ', updated_at = NOW() WHERE id = ?')->execute($val);
-    ecr_activity($pdo, $id, 'updated', 'แก้ไขรายละเอียด ECR', $ecr['status'], $ecr['status'], $uid);
-    audit_log($pdo, 'engineering_change.update', 'engineering_change', $id, 'แก้ไขรายละเอียด ECR ' . $ecr['ecr_no'], ['status' => $ecr['status']], $in, 'info');
+    ecr_activity($pdo, $id, 'updated', 'แก้ไขรายละเอียด ECR', $ecr['status'], $ecr['status'], $uid, static fn() => audit_log($pdo, 'engineering_change.update', 'engineering_change', $id, 'แก้ไขรายละเอียด ECR ' . $ecr['ecr_no'], ['status' => $ecr['status']], $in, 'info'));
+
     return ecr_get($pdo, $id);
 }
 
@@ -265,8 +265,8 @@ function ecr_cancel(PDO $pdo, int $id, string $reason, int $uid): array {
     if ($reason === '') throw new DomainException('กรุณาระบุเหตุผลที่ยกเลิก');
     $pdo->prepare('UPDATE engineering_changes SET status = \'cancelled\', cancelled_at = NOW(), cancel_reason = ?, updated_at = NOW() WHERE id = ?')
         ->execute([substr($reason, 0, 1000), $id]);
-    ecr_activity($pdo, $id, 'cancelled', 'ยกเลิก ECR: ' . $reason, $ecr['status'], 'cancelled', $uid);
-    audit_log($pdo, 'engineering_change.cancel', 'engineering_change', $id, 'ยกเลิก ECR ' . $ecr['ecr_no'] . ' — ' . $reason, ['status' => $ecr['status']], ['status' => 'cancelled'], 'warning');
+    ecr_activity($pdo, $id, 'cancelled', 'ยกเลิก ECR: ' . $reason, $ecr['status'], 'cancelled', $uid, static fn() => audit_log($pdo, 'engineering_change.cancel', 'engineering_change', $id, 'ยกเลิก ECR ' . $ecr['ecr_no'] . ' — ' . $reason, ['status' => $ecr['status']], ['status' => 'cancelled'], 'warning'));
+
     ecr_notify($pdo, 'cancelled', [
         'ecr_no' => $ecr['ecr_no'], 'title' => $ecr['title'], 'reason' => $reason, 'ecr_id' => $id,
     ], ['users' => array_values(array_filter([(int)($ecr['requested_by'] ?? 0)])), 'ref_type' => 'engineering_change',
@@ -279,8 +279,8 @@ function ecr_reopen(PDO $pdo, int $id, int $uid): array {
     $ecr = ecr_get($pdo, $id);
     ecr_assert_transition($ecr, 'reopen');
     $pdo->prepare('UPDATE engineering_changes SET status = \'draft\', updated_at = NOW() WHERE id = ?')->execute([$id]);
-    ecr_activity($pdo, $id, 'reopened', 'เปิด ECR กลับเป็นร่างเพื่อแก้ไข', $ecr['status'], 'draft', $uid);
-    audit_log($pdo, 'engineering_change.reopen', 'engineering_change', $id, 'เปิด ECR ' . $ecr['ecr_no'] . ' กลับเป็นร่าง', ['status' => 'rejected'], ['status' => 'draft'], 'warning');
+    ecr_activity($pdo, $id, 'reopened', 'เปิด ECR กลับเป็นร่างเพื่อแก้ไข', $ecr['status'], 'draft', $uid, static fn() => audit_log($pdo, 'engineering_change.reopen', 'engineering_change', $id, 'เปิด ECR ' . $ecr['ecr_no'] . ' กลับเป็นร่าง', ['status' => 'rejected'], ['status' => 'draft'], 'warning'));
+
     return ecr_get($pdo, $id);
 }
 
@@ -293,8 +293,8 @@ function ecr_submit(PDO $pdo, int $id, int $uid): array {
     if (trim((string)($ecr['description'] ?? '')) === '') throw new DomainException('กรุณาระบุรายละเอียดการเปลี่ยนแปลง (description) ก่อนส่ง', 409);
     if (trim((string)($ecr['reason'] ?? '')) === '') throw new DomainException('กรุณาระบุเหตุผล/ความจำเป็น (reason) ก่อนส่ง', 409);
     $pdo->prepare('UPDATE engineering_changes SET status = \'submitted\', submitted_at = NOW(), updated_at = NOW() WHERE id = ?')->execute([$id]);
-    ecr_activity($pdo, $id, 'submitted', 'ส่ง ECR เข้าตรวจทาน', 'draft', 'submitted', $uid);
-    audit_log($pdo, 'engineering_change.submit', 'engineering_change', $id, 'ส่ง ECR ' . $ecr['ecr_no'], ['status' => 'draft'], ['status' => 'submitted'], 'info');
+    ecr_activity($pdo, $id, 'submitted', 'ส่ง ECR เข้าตรวจทาน', 'draft', 'submitted', $uid, static fn() => audit_log($pdo, 'engineering_change.submit', 'engineering_change', $id, 'ส่ง ECR ' . $ecr['ecr_no'], ['status' => 'draft'], ['status' => 'submitted'], 'info'));
+
     ecr_notify($pdo, 'submitted', [
         'ecr_no' => $ecr['ecr_no'], 'title' => $ecr['title'], 'change_type' => ecr_change_types()[(string)$ecr['change_type']] ?? (string)$ecr['change_type'],
         'requester' => (string)($ecr['requested_by'] ?? $uid), 'ecr_id' => $id,
@@ -307,8 +307,8 @@ function ecr_start_review(PDO $pdo, int $id, int $uid): array {
     $ecr = ecr_get($pdo, $id);
     ecr_assert_transition($ecr, 'start_review');
     $pdo->prepare('UPDATE engineering_changes SET status = \'under_review\', review_started_at = NOW(), updated_at = NOW() WHERE id = ?')->execute([$id]);
-    ecr_activity($pdo, $id, 'review_started', 'เริ่มตรวจทาน ECR', 'submitted', 'under_review', $uid);
-    audit_log($pdo, 'engineering_change.review.start', 'engineering_change', $id, 'เริ่มตรวจทาน ECR ' . $ecr['ecr_no'], ['status' => 'submitted'], ['status' => 'under_review'], 'info');
+    ecr_activity($pdo, $id, 'review_started', 'เริ่มตรวจทาน ECR', 'submitted', 'under_review', $uid, static fn() => audit_log($pdo, 'engineering_change.review.start', 'engineering_change', $id, 'เริ่มตรวจทาน ECR ' . $ecr['ecr_no'], ['status' => 'submitted'], ['status' => 'under_review'], 'info'));
+
     ecr_notify($pdo, 'review_required', [
         'ecr_no' => $ecr['ecr_no'], 'title' => $ecr['title'], 'step_key' => 'technical_review', 'ecr_id' => $id,
     ], ['roles' => ecr_roles_for_step($pdo, 'technical_review'), 'exclude_users' => [$uid],
@@ -404,8 +404,8 @@ function ecr_request_approval(PDO $pdo, int $id, int $uid): array {
     if ($err) throw new DomainException(implode(' | ', $err), 409);
     ecr_ensure_approvals($pdo, $id);
     $pdo->prepare('UPDATE engineering_changes SET status = \'pending_approval\', updated_at = NOW() WHERE id = ?')->execute([$id]);
-    ecr_activity($pdo, $id, 'approval_requested', 'ส่งขออนุมัติ ECR', 'impact_assessment', 'pending_approval', $uid);
-    audit_log($pdo, 'engineering_change.approval.request', 'engineering_change', $id, 'ส่งขออนุมัติ ECR ' . $ecr['ecr_no'], ['status' => 'impact_assessment'], ['status' => 'pending_approval'], 'info');
+    ecr_activity($pdo, $id, 'approval_requested', 'ส่งขออนุมัติ ECR', 'impact_assessment', 'pending_approval', $uid, static fn() => audit_log($pdo, 'engineering_change.approval.request', 'engineering_change', $id, 'ส่งขออนุมัติ ECR ' . $ecr['ecr_no'], ['status' => 'impact_assessment'], ['status' => 'pending_approval'], 'info'));
+
     $next = ecr_current_step($pdo, $id);
     ecr_notify($pdo, 'approval_required', [
         'ecr_no' => $ecr['ecr_no'], 'title' => $ecr['title'], 'step_key' => (string)($next['step_key'] ?? ''), 'ecr_id' => $id,
@@ -449,8 +449,8 @@ function ecr_approve_step(PDO $pdo, int $userId, int $ecrId, int $step, string $
     if ($decision === 'rejected') {
         $pdo->prepare('UPDATE engineering_changes SET status = \'rejected\', rejected_at = NOW(), reject_reason = ?, updated_at = NOW() WHERE id = ?')
             ->execute([substr((string)$comment, 0, 1000), $ecrId]);
-        ecr_activity($pdo, $ecrId, 'rejected', 'ไม่ผ่านการอนุมัติ: ' . (string)$comment, 'pending_approval', 'rejected', $userId);
-        audit_log($pdo, 'engineering_change.reject', 'engineering_change', $ecrId, 'ไม่ผ่านการอนุมัติ ECR ' . $ecr['ecr_no'], ['status' => 'pending_approval'], ['status' => 'rejected'], 'warning');
+        ecr_activity($pdo, $ecrId, 'rejected', 'ไม่ผ่านการอนุมัติ: ' . (string)$comment, 'pending_approval', 'rejected', $userId, static fn() => audit_log($pdo, 'engineering_change.reject', 'engineering_change', $ecrId, 'ไม่ผ่านการอนุมัติ ECR ' . $ecr['ecr_no'], ['status' => 'pending_approval'], ['status' => 'rejected'], 'warning'));
+
         ecr_notify($pdo, 'rejected', [
             'ecr_no' => $ecr['ecr_no'], 'title' => $ecr['title'], 'reason' => (string)$comment, 'ecr_id' => $ecrId,
         ], ['users' => array_values(array_filter([(int)($ecr['requested_by'] ?? 0)])), 'ref_type' => 'engineering_change',
@@ -463,8 +463,8 @@ function ecr_approve_step(PDO $pdo, int $userId, int $ecrId, int $step, string $
     if ($allApproved) {
         $pdo->prepare('UPDATE engineering_changes SET status = \'approved\', approved_at = NOW(), approved_by = ?, updated_at = NOW() WHERE id = ?')
             ->execute([$userId, $ecrId]);
-        ecr_activity($pdo, $ecrId, 'approved', 'ผ่านการอนุมัติครบทุกขั้น', 'pending_approval', 'approved', $userId);
-        audit_log($pdo, 'engineering_change.approve', 'engineering_change', $ecrId, 'อนุมัติ ECR ' . $ecr['ecr_no'] . ' ครบทุกขั้น', ['status' => 'pending_approval'], ['status' => 'approved'], 'info');
+        ecr_activity($pdo, $ecrId, 'approved', 'ผ่านการอนุมัติครบทุกขั้น', 'pending_approval', 'approved', $userId, static fn() => audit_log($pdo, 'engineering_change.approve', 'engineering_change', $ecrId, 'อนุมัติ ECR ' . $ecr['ecr_no'] . ' ครบทุกขั้น', ['status' => 'pending_approval'], ['status' => 'approved'], 'info'));
+
         ecr_notify($pdo, 'approved', [
             'ecr_no' => $ecr['ecr_no'], 'title' => $ecr['title'],
             'required_by_date' => (string)($ecr['required_by_date'] ?? 'ไม่กำหนด'), 'ecr_id' => $ecrId,
@@ -474,7 +474,7 @@ function ecr_approve_step(PDO $pdo, int $userId, int $ecrId, int $step, string $
     }
 
     $next = ecr_current_step($pdo, $ecrId);
-    ecr_activity($pdo, $ecrId, 'step_approved', 'อนุมัติขั้น ' . $row['step_key'] . ' แล้ว', 'pending_approval', 'pending_approval', $userId);
+    ecr_activity($pdo, $ecrId, 'step_approved', 'อนุมัติขั้น ' . $row['step_key'] . ' แล้ว', 'pending_approval', 'pending_approval', $userId, static fn() => audit_log($pdo, 'engineering_change.step_approved', 'engineering_change', $ecrId, 'อนุมัติขั้น ' . $row['step_key'] . ' แล้ว', ['status' => 'pending_approval'], ['status' => 'pending_approval'], 'info'));
     if ($next) {
         ecr_notify($pdo, 'approval_required', [
             'ecr_no' => $ecr['ecr_no'], 'title' => $ecr['title'], 'step_key' => (string)$next['step_key'], 'ecr_id' => $ecrId,
@@ -491,8 +491,8 @@ function ecr_reject(PDO $pdo, int $id, string $reason, int $uid): array {
     if ($reason === '') throw new DomainException('กรุณาระบุเหตุผลที่ไม่ผ่าน', 409);
     $pdo->prepare('UPDATE engineering_changes SET status = \'rejected\', rejected_at = NOW(), reject_reason = ?, updated_at = NOW() WHERE id = ?')
         ->execute([substr($reason, 0, 1000), $id]);
-    ecr_activity($pdo, $id, 'rejected', 'ตรวจทานแล้วไม่ผ่าน: ' . $reason, $ecr['status'], 'rejected', $uid);
-    audit_log($pdo, 'engineering_change.reject', 'engineering_change', $id, 'ไม่ผ่านการตรวจทาน ECR ' . $ecr['ecr_no'] . ' — ' . $reason, ['status' => $ecr['status']], ['status' => 'rejected'], 'warning');
+    ecr_activity($pdo, $id, 'rejected', 'ตรวจทานแล้วไม่ผ่าน: ' . $reason, $ecr['status'], 'rejected', $uid, static fn() => audit_log($pdo, 'engineering_change.reject', 'engineering_change', $id, 'ไม่ผ่านการตรวจทาน ECR ' . $ecr['ecr_no'] . ' — ' . $reason, ['status' => $ecr['status']], ['status' => 'rejected'], 'warning'));
+
     ecr_notify($pdo, 'rejected', [
         'ecr_no' => $ecr['ecr_no'], 'title' => $ecr['title'], 'reason' => $reason, 'ecr_id' => $id,
     ], ['users' => array_values(array_filter([(int)($ecr['requested_by'] ?? 0)])),
@@ -511,8 +511,8 @@ function ecr_start_implementation(PDO $pdo, int $id, int $uid, string $plannedCo
     $pdo->prepare('UPDATE engineering_changes SET status = \'implementation\', implementation_started_at = NOW(),
                     planned_completion_date = COALESCE(NULLIF(?, \'\'), planned_completion_date), updated_at = NOW() WHERE id = ?')
         ->execute([$planned ?: null, $id]);
-    ecr_activity($pdo, $id, 'implementation_started', 'เริ่มดำเนินการตาม ECR', 'approved', 'implementation', $uid);
-    audit_log($pdo, 'engineering_change.implementation.start', 'engineering_change', $id, 'เริ่มดำเนินการ ECR ' . $ecr['ecr_no'], ['status' => 'approved'], ['status' => 'implementation'], 'info');
+    ecr_activity($pdo, $id, 'implementation_started', 'เริ่มดำเนินการตาม ECR', 'approved', 'implementation', $uid, static fn() => audit_log($pdo, 'engineering_change.implementation.start', 'engineering_change', $id, 'เริ่มดำเนินการ ECR ' . $ecr['ecr_no'], ['status' => 'approved'], ['status' => 'implementation'], 'info'));
+
     return ecr_get($pdo, $id);
 }
 
@@ -539,8 +539,8 @@ function ecr_mark_implemented(PDO $pdo, int $id, int $uid): array {
     $err = ecr_implementation_blockers($pdo, $id);
     if ($err) throw new DomainException(implode(' | ', $err), 409);
     $pdo->prepare('UPDATE engineering_changes SET status = \'verification\', implemented_at = NOW(), updated_at = NOW() WHERE id = ?')->execute([$id]);
-    ecr_activity($pdo, $id, 'implemented', 'ดำเนินการเสร็จแล้ว รอตรวจสอบผล', 'implementation', 'verification', $uid);
-    audit_log($pdo, 'engineering_change.implemented', 'engineering_change', $id, 'ดำเนินการ ECR ' . $ecr['ecr_no'] . ' เสร็จแล้ว', ['status' => 'implementation'], ['status' => 'verification'], 'info');
+    ecr_activity($pdo, $id, 'implemented', 'ดำเนินการเสร็จแล้ว รอตรวจสอบผล', 'implementation', 'verification', $uid, static fn() => audit_log($pdo, 'engineering_change.implemented', 'engineering_change', $id, 'ดำเนินการ ECR ' . $ecr['ecr_no'] . ' เสร็จแล้ว', ['status' => 'implementation'], ['status' => 'verification'], 'info'));
+
     ecr_notify($pdo, 'implemented', [
         'ecr_no' => $ecr['ecr_no'], 'title' => $ecr['title'], 'ecr_id' => $id,
     ], ['roles' => [1, 2, 6], 'exclude_users' => [$uid], 'ref_type' => 'engineering_change', 'ref_id' => $id, 'source_user_id' => $uid]);
@@ -579,10 +579,10 @@ function ecr_record_verification(PDO $pdo, int $id, array $in, int $uid): array 
         ->execute([$result, $uid, $followUp ? 'implementation' : 'verification', $id]);
     ecr_activity($pdo, $id, 'verification_recorded',
         'ตรวจสอบผลรอบที่ ' . $round . ' = ' . strtoupper($result) . ($followUp ? ' (ต้องแก้ไขต่อ จึงจะปิดงานไม่ได้)' : ''),
-        $ecr['status'], $followUp ? 'implementation' : 'verification', $uid);
-    audit_log($pdo, 'engineering_change.verification', 'engineering_change', $id,
+        $ecr['status'], $followUp ? 'implementation' : 'verification', $uid, static fn() => audit_log($pdo, 'engineering_change.verification', 'engineering_change', $id,
         'ตรวจสอบผล ECR ' . $ecr['ecr_no'] . ' รอบที่ ' . $round . ' = ' . $result, ['status' => $ecr['status']],
-        ['status' => $followUp ? 'implementation' : 'verification', 'result' => $result], $result === 'pass' ? 'info' : 'warning');
+        ['status' => $followUp ? 'implementation' : 'verification', 'result' => $result], $result === 'pass' ? 'info' : 'warning'));
+
     ecr_notify($pdo, 'verification_' . $result, [
         'ecr_no' => $ecr['ecr_no'], 'title' => $ecr['title'], 'ecr_id' => $id,
         'method' => ecr_verification_methods()[$method], 'notes' => $notes, 'reason' => $failReason ?: '-',
@@ -597,8 +597,8 @@ function ecr_rework(PDO $pdo, int $id, int $uid, string $note = ''): array {
     $ecr = ecr_get($pdo, $id);
     ecr_assert_transition($ecr, 'rework');
     $pdo->prepare('UPDATE engineering_changes SET status = \'implementation\', updated_at = NOW() WHERE id = ?')->execute([$id]);
-    ecr_activity($pdo, $id, 'rework', 'ส่งกลับแก้ไข: ' . ($note !== '' ? $note : 'ปรับปรุงหลังตรวจสอบผล'), 'verification', 'implementation', $uid);
-    audit_log($pdo, 'engineering_change.rework', 'engineering_change', $id, 'ส่ง ECR ' . $ecr['ecr_no'] . ' กลับไปแก้ไข', ['status' => 'verification'], ['status' => 'implementation'], 'warning');
+    ecr_activity($pdo, $id, 'rework', 'ส่งกลับแก้ไข: ' . ($note !== '' ? $note : 'ปรับปรุงหลังตรวจสอบผล'), 'verification', 'implementation', $uid, static fn() => audit_log($pdo, 'engineering_change.rework', 'engineering_change', $id, 'ส่ง ECR ' . $ecr['ecr_no'] . ' กลับไปแก้ไข', ['status' => 'verification'], ['status' => 'implementation'], 'warning'));
+
     return ecr_get($pdo, $id);
 }
 
@@ -652,8 +652,8 @@ function ecr_close(PDO $pdo, int $id, string $summary, int $uid): array {
     $pdo->prepare('UPDATE engineering_changes SET status = \'completed\', closed_at = NOW(), closed_by = ?,
                     close_summary = ?, updated_at = NOW() WHERE id = ?')
         ->execute([$uid, $summary, $id]);
-    ecr_activity($pdo, $id, 'completed', 'ปิดงาน ECR: ' . $summary, 'verification', 'completed', $uid);
-    audit_log($pdo, 'engineering_change.close', 'engineering_change', $id, 'ปิด ECR ' . $ecr['ecr_no'], ['status' => 'verification'], ['status' => 'completed'], 'info');
+    ecr_activity($pdo, $id, 'completed', 'ปิดงาน ECR: ' . $summary, 'verification', 'completed', $uid, static fn() => audit_log($pdo, 'engineering_change.close', 'engineering_change', $id, 'ปิด ECR ' . $ecr['ecr_no'], ['status' => 'verification'], ['status' => 'completed'], 'info'));
+
     ecr_notify($pdo, 'completed', [
         'ecr_no' => $ecr['ecr_no'], 'title' => $ecr['title'], 'summary' => $summary, 'ecr_id' => $id,
     ], ['users' => array_values(array_filter([(int)($ecr['requested_by'] ?? 0)])),
@@ -715,8 +715,8 @@ function ecr_impact_add(PDO $pdo, int $ecrId, array $in, int $uid): array {
     ]);
     $id = (int)$pdo->lastInsertId();
     ecr_activity($pdo, $ecrId, 'impact_added',
-        'เพิ่มผลกระทบ: ' . doc_impact_areas()[$area] . ' / ' . doc_severities()[$sev] . ' — ' . $desc, null, null, $uid);
-    audit_log($pdo, 'engineering_change.impact.add', 'engineering_change', $ecrId, 'เพิ่มผลกระทบ ECR ' . $ecr['ecr_no'], null, ['area' => $area, 'severity' => $sev], 'info');
+        'เพิ่มผลกระทบ: ' . doc_impact_areas()[$area] . ' / ' . doc_severities()[$sev] . ' — ' . $desc, null, null, $uid, static fn() => audit_log($pdo, 'engineering_change.impact.add', 'engineering_change', $ecrId, 'เพิ่มผลกระทบ ECR ' . $ecr['ecr_no'], null, ['area' => $area, 'severity' => $sev], 'info'));
+
     return ecr_impact_get($pdo, $id);
 }
 
@@ -750,9 +750,9 @@ function ecr_impact_update(PDO $pdo, int $impactId, array $in, int $uid): array 
     $val[] = $impactId;
     $pdo->prepare('UPDATE engineering_change_impacts SET ' . implode(', ', $set) . ', updated_at = NOW() WHERE id = ?')->execute($val);
     ecr_activity($pdo, (int)$row['ecr_id'], 'impact_updated',
-        'อัปเดตผลกระทบ #' . $impactId . ' → ' . ecr_impact_statuses()[$newStatus], $row['status'], $newStatus, $uid);
-    audit_log($pdo, 'engineering_change.impact.update', 'engineering_change', (int)$row['ecr_id'],
-        'อัปเดตผลกระทบ ECR ' . $ecr['ecr_no'] . ' #' . $impactId, ['status' => $row['status']], ['status' => $newStatus], 'info');
+        'อัปเดตผลกระทบ #' . $impactId . ' → ' . ecr_impact_statuses()[$newStatus], $row['status'], $newStatus, $uid, static fn() => audit_log($pdo, 'engineering_change.impact.update', 'engineering_change', (int)$row['ecr_id'],
+        'อัปเดตผลกระทบ ECR ' . $ecr['ecr_no'] . ' #' . $impactId, ['status' => $row['status']], ['status' => $newStatus], 'info'));
+
     return ecr_impact_get($pdo, $impactId);
 }
 
@@ -763,9 +763,9 @@ function ecr_impact_remove(PDO $pdo, int $impactId, int $uid): array {
         throw new DomainException('ลบผลกระทบไม่ได้หลังเข้าสู่ขั้นอนุมัติ — ให้เปลี่ยนสถานะเป็น not_applicable แทน', 409);
     }
     $pdo->prepare('DELETE FROM engineering_change_impacts WHERE id = ?')->execute([$impactId]);
-    ecr_activity($pdo, (int)$row['ecr_id'], 'impact_removed', 'ลบผลกระทบ #' . $impactId, null, null, $uid);
-    audit_log($pdo, 'engineering_change.impact.remove', 'engineering_change', (int)$row['ecr_id'],
-        'ลบผลกระทบ ECR ' . $ecr['ecr_no'] . ' #' . $impactId, $row, null, 'warning');
+    ecr_activity($pdo, (int)$row['ecr_id'], 'impact_removed', 'ลบผลกระทบ #' . $impactId, null, null, $uid, static fn() => audit_log($pdo, 'engineering_change.impact.remove', 'engineering_change', (int)$row['ecr_id'],
+        'ลบผลกระทบ ECR ' . $ecr['ecr_no'] . ' #' . $impactId, $row, null, 'warning'));
+
     return ['id' => $impactId, 'removed' => true];
 }
 
@@ -815,8 +815,8 @@ function ecr_link_add(PDO $pdo, int $ecrId, array $in, int $uid): array {
         $q->execute([$ecrId, $type, $entityId]);
         $id = (int)$q->fetchColumn();
     }
-    ecr_activity($pdo, $ecrId, 'link_added', 'ผูกลิงก์ ' . ecr_link_types()[$type] . ' #' . $entityId, null, null, $uid);
-    audit_log($pdo, 'engineering_change.link.add', 'engineering_change', $ecrId, 'ผูกลิงก์ ECR ' . $ecr['ecr_no'] . ' → ' . $type . '#' . $entityId, null, ['link_type' => $type, 'entity_id' => $entityId], 'info');
+    ecr_activity($pdo, $ecrId, 'link_added', 'ผูกลิงก์ ' . ecr_link_types()[$type] . ' #' . $entityId, null, null, $uid, static fn() => audit_log($pdo, 'engineering_change.link.add', 'engineering_change', $ecrId, 'ผูกลิงก์ ECR ' . $ecr['ecr_no'] . ' → ' . $type . '#' . $entityId, null, ['link_type' => $type, 'entity_id' => $entityId], 'info'));
+
     return ecr_link_get($pdo, $id);
 }
 
@@ -842,9 +842,9 @@ function ecr_link_update(PDO $pdo, int $linkId, array $in, int $uid): array {
     $pdo->prepare('UPDATE engineering_change_links SET ' . implode(', ', $set) . ', updated_at = NOW() WHERE id = ?')->execute($val);
     ecr_activity($pdo, (int)$row['ecr_id'], 'link_updated',
         'อัปเดตลิงก์ ' . $row['link_type'] . '#' . $row['entity_id'] . ' → ' . ecr_link_action_statuses()[$newStatus],
-        $row['action_status'], $newStatus, $uid);
-    audit_log($pdo, 'engineering_change.link.update', 'engineering_change', (int)$row['ecr_id'],
-        'อัปเดตลิงก์ ECR ' . $ecr['ecr_no'] . ' #' . $linkId, ['action_status' => $row['action_status']], ['action_status' => $newStatus], 'info');
+        $row['action_status'], $newStatus, $uid, static fn() => audit_log($pdo, 'engineering_change.link.update', 'engineering_change', (int)$row['ecr_id'],
+        'อัปเดตลิงก์ ECR ' . $ecr['ecr_no'] . ' #' . $linkId, ['action_status' => $row['action_status']], ['action_status' => $newStatus], 'info'));
+
     return ecr_link_get($pdo, $linkId);
 }
 
@@ -855,9 +855,9 @@ function ecr_link_remove(PDO $pdo, int $linkId, int $uid): array {
         throw new DomainException('ลบลิงก์ไม่ได้หลังอนุมัติแล้ว — ให้ตั้ง action_status = not_applicable แทน', 409);
     }
     $pdo->prepare('DELETE FROM engineering_change_links WHERE id = ?')->execute([$linkId]);
-    ecr_activity($pdo, (int)$row['ecr_id'], 'link_removed', 'ลบลิงก์ ' . $row['link_type'] . '#' . $row['entity_id'], null, null, $uid);
-    audit_log($pdo, 'engineering_change.link.remove', 'engineering_change', (int)$row['ecr_id'],
-        'ลบลิงก์ ECR ' . $ecr['ecr_no'] . ' #' . $linkId, $row, null, 'warning');
+    ecr_activity($pdo, (int)$row['ecr_id'], 'link_removed', 'ลบลิงก์ ' . $row['link_type'] . '#' . $row['entity_id'], null, null, $uid, static fn() => audit_log($pdo, 'engineering_change.link.remove', 'engineering_change', (int)$row['ecr_id'],
+        'ลบลิงก์ ECR ' . $ecr['ecr_no'] . ' #' . $linkId, $row, null, 'warning'));
+
     return ['id' => $linkId, 'removed' => true];
 }
 

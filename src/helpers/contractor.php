@@ -66,8 +66,8 @@ function ctr_assignment_statuses(): array {
     ];
 }
 
-function ctr_activity(PDO $pdo, ?int $contractorId, ?int $assignmentId, string $action, string $desc = '', ?string $old = null, ?string $new = null, ?int $uid = null): void {
-    ActivityLog::append($pdo, 'contractor_activity', [
+function ctr_activity(PDO $pdo, ?int $contractorId, ?int $assignmentId, string $action, string $desc = '', ?string $old = null, ?string $new = null, ?int $uid = null, ?callable $audit = null): void {
+    ActivityLog::appendGuarded($pdo, 'contractor_activity', [
         'contractor_id' => $contractorId,
         'assignment_id' => $assignmentId,
         'action'        => $action,
@@ -75,7 +75,7 @@ function ctr_activity(PDO $pdo, ?int $contractorId, ?int $assignmentId, string $
         'old_status'    => $old,
         'new_status'    => $new,
         'performed_by'  => $uid,
-    ]);
+    ], 'ctr_activity', $audit);
 }
 
 function ctr_notify(PDO $pdo, string $event, string $title, string $message, string $url, ?int $targetUid = null): void {
@@ -158,8 +158,8 @@ function ctr_create(PDO $pdo, array $in, int $uid): array {
         $status, trim((string)($in['notes'] ?? '')), $catsJson,
     ]);
     $id = (int)$pdo->lastInsertId();
-    ctr_activity($pdo, $id, null, 'created', 'สร้างผู้รับเหมา ' . $company, null, $status, $uid);
-    audit_log($pdo, 'contractor.created', 'contractor', $id, 'สร้างผู้รับเหมา ' . $company);
+    ctr_activity($pdo, $id, null, 'created', 'สร้างผู้รับเหมา ' . $company, null, $status, $uid, static fn() => audit_log($pdo, 'contractor.created', 'contractor', $id, 'สร้างผู้รับเหมา ' . $company));
+
     // ผู้ติดต่อเพิ่ม (ถ้าส่งมา) ฝากไว้รอรับรอบเดียว
     foreach (($in['contacts'] ?? []) as $i => $c) {
         if (trim((string)($c['full_name'] ?? '')) === '') continue;
@@ -168,7 +168,7 @@ function ctr_create(PDO $pdo, array $in, int $uid): array {
             ->execute([$id, trim($c['full_name']), trim((string)($c['role'] ?? '')), trim((string)($c['phone'] ?? '')), trim((string)($c['email'] ?? '')), trim((string)($c['line_id'] ?? '')), $i === 0 ? 1 : 0]);
     }
     if (count($in['contacts'] ?? []) > 0)
-        ctr_activity($pdo, $id, null, 'contact_added', 'เพิ่มผู้ติดต่อพร้อมสร้าง (' . count($in['contacts']) . ' ราย)', null, null, $uid);
+        ctr_activity($pdo, $id, null, 'contact_added', 'เพิ่มผู้ติดต่อพร้อมสร้าง (' . count($in['contacts']) . ' ราย)', null, null, $uid, static fn() => audit_log($pdo, 'contractor.contact_added', 'contractor', $id, 'เพิ่มผู้ติดต่อพร้อมสร้าง (' . count($in['contacts']) . ' ราย)'));
     return ['id' => $id, 'code' => $code, 'status' => $status];
 }
 
@@ -195,8 +195,8 @@ function ctr_update(PDO $pdo, int $id, array $in, int $uid): array {
     if ($sets === []) return ['id' => $id];
     $par[] = $id;
     $pdo->prepare('UPDATE contractors SET ' . implode(', ', $sets) . ' WHERE id = ?')->execute($par);
-    ctr_activity($pdo, $id, null, 'updated', 'แก้ไขข้อมูลผู้รับเหมา', null, null, $uid);
-    audit_log($pdo, 'contractor.updated', 'contractor', $id, 'แก้ไขข้อมูลผู้รับเหมา ' . $cur['company_name'], $cur, $in);
+    ctr_activity($pdo, $id, null, 'updated', 'แก้ไขข้อมูลผู้รับเหมา', null, null, $uid, static fn() => audit_log($pdo, 'contractor.updated', 'contractor', $id, 'แก้ไขข้อมูลผู้รับเหมา ' . $cur['company_name'], $cur, $in));
+
     return ['id' => $id];
 }
 
@@ -229,8 +229,8 @@ function ctr_status_change(PDO $pdo, int $id, string $to, int $uid, string $reas
     $pdo->prepare('UPDATE contractors SET ' . implode(', ', $set) . ' WHERE id = ?')->execute($par);
     ctr_sync_active($pdo, $id, $to);
     $desc = 'เปลี่ยนสถานะ ' . ($allowed[$cur['status']] ?? $cur['status']) . ' เป็น ' . ($allowed[$to] ?? $to) . ($reason !== '' ? ' | ' . $reason : '');
-    ctr_activity($pdo, $id, null, 'status_' . $to, $desc, $cur['status'], $to, $uid);
-    audit_log($pdo, 'contractor.status', 'contractor', $id, $desc, $cur['status'], $to);
+    ctr_activity($pdo, $id, null, 'status_' . $to, $desc, $cur['status'], $to, $uid, static fn() => audit_log($pdo, 'contractor.status', 'contractor', $id, $desc, $cur['status'], $to));
+
     if ($to === 'blocked') {
         $cfg = ctr_config($pdo);
         ctr_notify($pdo, 'blocked', 'ผู้รับเหมาถูก' . ($cfg['blacklist_label'] ?? 'บล็อก') . ': ' . $cur['company_name'], "เหตุผล: $reason", '/contractors/' . $id, (int)$cur['internal_owner_id']);
@@ -246,8 +246,8 @@ function ctr_contact_add(PDO $pdo, int $contractorId, array $in, int $uid): arra
     $pdo->prepare('INSERT INTO contractor_contacts (contractor_id, full_name, role, phone, email, line_id, is_primary) VALUES (?,?,?,?,?,?,?)')
         ->execute([$contractorId, trim($in['full_name']), trim((string)($in['role'] ?? '')), trim((string)($in['phone'] ?? '')), trim((string)($in['email'] ?? '')), trim((string)($in['line_id'] ?? '')), (isset($in['is_primary']) && $in['is_primary']) ? 1 : 0]);
     $cid = (int)$pdo->lastInsertId();
-    ctr_activity($pdo, $contractorId, null, 'contact_added', 'เพิ่มผู้ติดต่อ ' . trim($in['full_name']), null, null, $uid);
-    audit_log($pdo, 'contractor.contact_added', 'contractor_contact', $cid, 'เพิ่มผู้ติดต่อผู้รับเหมา');
+    ctr_activity($pdo, $contractorId, null, 'contact_added', 'เพิ่มผู้ติดต่อ ' . trim($in['full_name']), null, null, $uid, static fn() => audit_log($pdo, 'contractor.contact_added', 'contractor_contact', $cid, 'เพิ่มผู้ติดต่อผู้รับเหมา'));
+
     return ['id' => $cid];
 }
 
@@ -264,8 +264,8 @@ function ctr_contact_update(PDO $pdo, int $contactId, array $in, int $uid): arra
     if (array_key_exists('is_active', $in)) { $sets[] = 'is_active = ?'; $par[] = $in['is_active'] ? 1 : 0; }
     $par[] = $contactId;
     $pdo->prepare('UPDATE contractor_contacts SET ' . implode(', ', $sets) . ' WHERE id = ?')->execute($par);
-    ctr_activity($pdo, (int)$row['contractor_id'], null, 'contact_updated', 'แก้ไขผู้ติดต่อ', null, null, $uid);
-    audit_log($pdo, 'contractor.contact_updated', 'contractor_contact', $contactId, 'แก้ไขผู้ติดต่อผู้รับเหมา');
+    ctr_activity($pdo, (int)$row['contractor_id'], null, 'contact_updated', 'แก้ไขผู้ติดต่อ', null, null, $uid, static fn() => audit_log($pdo, 'contractor.contact_updated', 'contractor_contact', $contactId, 'แก้ไขผู้ติดต่อผู้รับเหมา'));
+
     return ['id' => $contactId];
 }
 
@@ -275,8 +275,8 @@ function ctr_contact_delete(PDO $pdo, int $contactId, int $uid): array {
     $row = $st->fetch(PDO::FETCH_ASSOC);
     if (!$row) throw new DomainException('ไม่พบผู้ติดต่อ', 404);
     $pdo->prepare('UPDATE contractor_contacts SET is_active = 0 WHERE id = ?')->execute([$contactId]);
-    ctr_activity($pdo, (int)$row['contractor_id'], null, 'contact_deactivated', 'ปิดใช้งานผู้ติดต่อ ' . ($row['full_name'] ?? ''), null, null, $uid);
-    audit_log($pdo, 'contractor.contact_deactivated', 'contractor_contact', $contactId, 'ปิดใช้งานผู้ติดต่อ (ไม่ลบประวัติ)');
+    ctr_activity($pdo, (int)$row['contractor_id'], null, 'contact_deactivated', 'ปิดใช้งานผู้ติดต่อ ' . ($row['full_name'] ?? ''), null, null, $uid, static fn() => audit_log($pdo, 'contractor.contact_deactivated', 'contractor_contact', $contactId, 'ปิดใช้งานผู้ติดต่อ (ไม่ลบประวัติ)'));
+
     return ['id' => $contactId];
 }
 
@@ -303,8 +303,8 @@ function ctr_doc_add(PDO $pdo, int $contractorId, array $in, int $uid, string $f
                    VALUES (?,?,?,?,?,?,?,?,?,?)')
         ->execute([$contractorId, $docType, $filePath, substr($fileOrig ?: basename($filePath), 0, 255), trim((string)($in['doc_no'] ?? '')), ($in['issue_date'] ?? null) ?: null, ($in['expiry_date'] ?? null) ?: null, $version, trim((string)($in['notes'] ?? '')), $uid]);
     $docId = (int)$pdo->lastInsertId();
-    ctr_activity($pdo, $contractorId, null, 'doc_added', "เพิ่มเอกสาร v$version ($docType)", null, null, $uid);
-    audit_log($pdo, 'contractor.doc_added', 'contractor_document', $docId, "เพิ่มเอกสาร $docType v$version ให้ " . $cur['company_name']);
+    ctr_activity($pdo, $contractorId, null, 'doc_added', "เพิ่มเอกสาร v$version ($docType)", null, null, $uid, static fn() => audit_log($pdo, 'contractor.doc_added', 'contractor_document', $docId, "เพิ่มเอกสาร $docType v$version ให้ " . $cur['company_name']));
+
     return ['id' => $docId, 'version' => $version];
 }
 
@@ -320,8 +320,8 @@ function ctr_doc_update(PDO $pdo, int $docId, array $in, int $uid): array {
     if (array_key_exists('status', $in) && in_array($in['status'], ['active', 'archived'], true)) { $sets[] = 'status = ?'; $par[] = $in['status']; }
     $par[] = $docId;
     $pdo->prepare('UPDATE contractor_documents SET ' . implode(', ', $sets) . ' WHERE id = ?')->execute($par);
-    ctr_activity($pdo, (int)$row['contractor_id'], null, 'doc_updated', 'แก้ไขเอกสาร', null, null, $uid);
-    audit_log($pdo, 'contractor.doc_updated', 'contractor_document', $docId, 'แก้ไขเอกสาร');
+    ctr_activity($pdo, (int)$row['contractor_id'], null, 'doc_updated', 'แก้ไขเอกสาร', null, null, $uid, static fn() => audit_log($pdo, 'contractor.doc_updated', 'contractor_document', $docId, 'แก้ไขเอกสาร'));
+
     return ['id' => $docId];
 }
 
@@ -343,8 +343,8 @@ function ctr_qual_create(PDO $pdo, int $contractorId, array $in, int $uid): arra
                    VALUES (?,?,"draft",?,?,?,?)')
         ->execute([$contractorId, $round, json_encode($dims, JSON_UNESCAPED_UNICODE), trim((string)($in['summary'] ?? '')), json_encode((array)($in['evidence'] ?? []), JSON_UNESCAPED_UNICODE), $uid]);
     $qid = (int)$pdo->lastInsertId();
-    ctr_activity($pdo, $contractorId, null, 'qual_drafted', "สร้างรอบประเมิน #$round", null, null, $uid);
-    audit_log($pdo, 'contractor.qual_drafted', 'contractor_qualification', $qid, "สร้างรอบประเมิน #$round ให้ " . $cur['company_name'] . " (avg=$avg)");
+    ctr_activity($pdo, $contractorId, null, 'qual_drafted', "สร้างรอบประเมิน #$round", null, null, $uid, static fn() => audit_log($pdo, 'contractor.qual_drafted', 'contractor_qualification', $qid, "สร้างรอบประเมิน #$round ให้ " . $cur['company_name'] . " (avg=$avg)"));
+
     return ['id' => $qid, 'round' => $round, 'result_score' => $avg];
 }
 
@@ -357,8 +357,8 @@ function ctr_qual_submit(PDO $pdo, int $qualId, int $uid): array {
     $dims = json_decode((string)($q['dimensions_json'] ?? '[]'), true) ?: [];
     if (count($dims) === 0) throw new DomainException('ต้องกรอกผลประเมินอย่างน้อย 1 มิติก่อนส่ง');
     $pdo->prepare('UPDATE contractor_qualifications SET status = "under_review" WHERE id = ?')->execute([$qualId]);
-    ctr_activity($pdo, (int)$q['contractor_id'], null, 'qual_submitted', 'ส่งรอบประเมิน #' . $q['round'] . ' เพื่อพิจารณา', 'draft', 'under_review', $uid);
-    audit_log($pdo, 'contractor.qual_submitted', 'contractor_qualification', $qualId, 'ส่งรอบประเมินพิจารณา');
+    ctr_activity($pdo, (int)$q['contractor_id'], null, 'qual_submitted', 'ส่งรอบประเมิน #' . $q['round'] . ' เพื่อพิจารณา', 'draft', 'under_review', $uid, static fn() => audit_log($pdo, 'contractor.qual_submitted', 'contractor_qualification', $qualId, 'ส่งรอบประเมินพิจารณา'));
+
     return ['id' => $qualId, 'status' => 'under_review'];
 }
 
@@ -382,8 +382,8 @@ function ctr_qual_review(PDO $pdo, int $qualId, string $decision, int $uid, stri
         elseif ($decision === 'conditional') ctr_status_change($pdo, $cid, 'conditional', $uid, 'ผ่านมีเงื่อนไข: ' . $reason);
     }
     $cur = ctr_contractor($pdo, $cid);
-    ctr_activity($pdo, $cid, null, 'qual_reviewed', 'รอบประเมิน #' . $q['round'] . ' เป็น ' . $decision . ($reason ? ' | ' . $reason : ''), null, $decision, $uid);
-    audit_log($pdo, 'contractor.qual_reviewed', 'contractor_qualification', $qualId, "รอบประเมิน #{$q['round']} เป็น $decision", $q['status'], $decision);
+    ctr_activity($pdo, $cid, null, 'qual_reviewed', 'รอบประเมิน #' . $q['round'] . ' เป็น ' . $decision . ($reason ? ' | ' . $reason : ''), null, $decision, $uid, static fn() => audit_log($pdo, 'contractor.qual_reviewed', 'contractor_qualification', $qualId, "รอบประเมิน #{$q['round']} เป็น $decision", $q['status'], $decision));
+
     ctr_notify($pdo, 'qual_result', 'ผลการประเมินคุณสมบัติ: ' . $cur['company_name'], "รอบ #{$q['round']} เป็น $decision หมดอายุ {$validUntil}", '/contractors/' . $cid, (int)$cur['internal_owner_id']);
     return ['id' => $qualId, 'status' => $decision, 'contractor_id' => $cid];
 }
@@ -410,8 +410,8 @@ function ctr_worker_add(PDO $pdo, int $contractorId, array $in, int $uid): array
     $pdo->prepare('INSERT INTO contractor_workers (contractor_id, full_name, id_number, role, phone) VALUES (?,?,?,?,?)')
         ->execute([$contractorId, trim($in['full_name']), trim((string)($in['id_number'] ?? '')), trim((string)($in['role'] ?? '')), trim((string)($in['phone'] ?? ''))]);
     $wid = (int)$pdo->lastInsertId();
-    ctr_activity($pdo, $contractorId, null, 'worker_added', 'เพิ่มพนักงาน ' . trim($in['full_name']), null, null, $uid);
-    audit_log($pdo, 'contractor.worker_added', 'contractor_worker', $wid, 'เพิ่มพนักงานผู้รับเหมา');
+    ctr_activity($pdo, $contractorId, null, 'worker_added', 'เพิ่มพนักงาน ' . trim($in['full_name']), null, null, $uid, static fn() => audit_log($pdo, 'contractor.worker_added', 'contractor_worker', $wid, 'เพิ่มพนักงานผู้รับเหมา'));
+
     return ['id' => $wid];
 }
 
@@ -427,8 +427,8 @@ function ctr_worker_update(PDO $pdo, int $workerId, array $in, int $uid): array 
     if (array_key_exists('is_active', $in)) { $sets[] = 'is_active = ?'; $par[] = $in['is_active'] ? 1 : 0; }
     $par[] = $workerId;
     $pdo->prepare('UPDATE contractor_workers SET ' . implode(', ', $sets) . ' WHERE id = ?')->execute($par);
-    ctr_activity($pdo, (int)$row['contractor_id'], null, 'worker_updated', 'แก้ไขข้อมูลพนักงาน', null, null, $uid);
-    audit_log($pdo, 'contractor.worker_updated', 'contractor_worker', $workerId, 'แก้ไขข้อมูลพนักงาน');
+    ctr_activity($pdo, (int)$row['contractor_id'], null, 'worker_updated', 'แก้ไขข้อมูลพนักงาน', null, null, $uid, static fn() => audit_log($pdo, 'contractor.worker_updated', 'contractor_worker', $workerId, 'แก้ไขข้อมูลพนักงาน'));
+
     return ['id' => $workerId];
 }
 
@@ -441,8 +441,8 @@ function ctr_cert_add(PDO $pdo, int $workerId, array $in, int $uid): array {
                    VALUES ("contractor", ?, ?, ?, ?, ?, ?, 1)')
         ->execute([$workerId, trim((string)($in['certification_code'] ?? '')), trim((string)($in['certification_name'] ?? '')), ($in['issued_date'] ?? null) ?: null, ($in['expiry_date'] ?? null) ?: null, trim((string)($in['issuing_body'] ?? ''))]);
     $certId = (int)$pdo->lastInsertId();
-    ctr_activity($pdo, (int)$row['contractor_id'], null, 'cert_added', 'เพิ่มใบรับรอง ' . ($in['certification_code'] ?? '') . ' ให้ ' . ($row['full_name'] ?? ''), null, null, $uid);
-    audit_log($pdo, 'contractor.cert_added', 'worker_certification', $certId, 'เพิ่มใบรับรองพนักงานผู้รับเหมา');
+    ctr_activity($pdo, (int)$row['contractor_id'], null, 'cert_added', 'เพิ่มใบรับรอง ' . ($in['certification_code'] ?? '') . ' ให้ ' . ($row['full_name'] ?? ''), null, null, $uid, static fn() => audit_log($pdo, 'contractor.cert_added', 'worker_certification', $certId, 'เพิ่มใบรับรองพนักงานผู้รับเหมา'));
+
     return ['id' => $certId];
 }
 
@@ -452,7 +452,7 @@ function ctr_cert_revoke(PDO $pdo, int $certId, int $uid, string $reason = ''): 
     $row = $st->fetch(PDO::FETCH_ASSOC);
     if (!$row || $row['subject_type'] !== 'contractor') throw new DomainException('ไม่พบใบรับรอง', 404);
     $pdo->prepare('UPDATE worker_certifications SET is_active = 0 WHERE id = ?')->execute([$certId]);
-    audit_log($pdo, 'contractor.cert_revoked', 'worker_certification', $certId, 'เพิกถอนใบรับรอง ' . ($row['certification_code'] ?? '') . ($reason ? ' | ' . $reason : ''));
+    ctr_activity($pdo, (int)$row['contractor_id'], null, 'cert_revoked', 'เพิกถอนใบรับรอง ' . ($row['certification_code'] ?? '') . ($reason ? ' | ' . $reason : ''), null, null, $uid, static fn() => audit_log($pdo, 'contractor.cert_revoked', 'worker_certification', $certId, 'เพิกถอนใบรับรอง ' . ($row['certification_code'] ?? '') . ($reason ? ' | ' . $reason : '')));
     return ['id' => $certId];
 }
 
@@ -500,8 +500,8 @@ function ctr_contract_create(PDO $pdo, int $contractorId, array $in, int $uid): 
             json_encode((array)($in['terms'] ?? []), JSON_UNESCAPED_UNICODE), trim((string)($in['notes'] ?? '')), $uid,
         ]);
     $cid = (int)$pdo->lastInsertId();
-    ctr_activity($pdo, $contractorId, null, 'contract_created', 'สร้างสัญญา ' . trim($in['title']), null, null, $uid);
-    audit_log($pdo, 'contractor.contract_created', 'contractor_contract', $cid, 'สร้างสัญญาผู้รับเหมา');
+    ctr_activity($pdo, $contractorId, null, 'contract_created', 'สร้างสัญญา ' . trim($in['title']), null, null, $uid, static fn() => audit_log($pdo, 'contractor.contract_created', 'contractor_contract', $cid, 'สร้างสัญญาผู้รับเหมา'));
+
     return ['id' => $cid];
 }
 
@@ -520,8 +520,8 @@ function ctr_contract_update(PDO $pdo, int $contractId, array $in, int $uid): ar
     if (count($sets) === 0) return ['id' => $contractId];
     $par[] = $contractId;
     $pdo->prepare('UPDATE contractor_contracts SET ' . implode(', ', $sets) . ' WHERE id = ?')->execute($par);
-    ctr_activity($pdo, (int)$row['contractor_id'], null, 'contract_updated', 'แก้ไขสัญญา', null, null, $uid);
-    audit_log($pdo, 'contractor.contract_updated', 'contractor_contract', $contractId, 'แก้ไขสัญญา');
+    ctr_activity($pdo, (int)$row['contractor_id'], null, 'contract_updated', 'แก้ไขสัญญา', null, null, $uid, static fn() => audit_log($pdo, 'contractor.contract_updated', 'contractor_contract', $contractId, 'แก้ไขสัญญา'));
+
     return ['id' => $contractId];
 }
 
@@ -589,8 +589,8 @@ function ctr_assign(PDO $pdo, array $in, int $uid): array {
         ]);
     $aid = (int)$pdo->lastInsertId();
     ctr_compute_sla($pdo, $aid);
-    ctr_activity($pdo, $contractorId, $aid, 'assigned', 'สร้างงานภายนอก ' . $no . ' ให้ ' . trim($in['title']), null, 'requested', $uid);
-    audit_log($pdo, 'contractor.assignment_created', 'contractor_assignment', $aid, 'สร้างงานภายนอก ' . $no . ' เพื่อ ' . $c['company_name']);
+    ctr_activity($pdo, $contractorId, $aid, 'assigned', 'สร้างงานภายนอก ' . $no . ' ให้ ' . trim($in['title']), null, 'requested', $uid, static fn() => audit_log($pdo, 'contractor.assignment_created', 'contractor_assignment', $aid, 'สร้างงานภายนอก ' . $no . ' เพื่อ ' . $c['company_name']));
+
     return ['id' => $aid, 'assignment_no' => $no, 'status' => 'requested'];
 }
 
@@ -724,8 +724,8 @@ function ctr_assignment_status(PDO $pdo, int $id, string $to, int $uid, string $
     ctr_compute_sla($pdo, $id);
     $label = ctr_assignment_statuses();
     $desc = 'สถานะงาน ' . $a['assignment_no'] . ': ' . ($label[$old] ?? $old) . ' เป็น ' . ($label[$to] ?? $to) . (trim($note) !== '' ? ' | ' . $note : '');
-    ctr_activity($pdo, (int)$a['contractor_id'], $id, 'status_' . $to, $desc, $old, $to, $uid);
-    audit_log($pdo, 'contractor.assignment_status', 'contractor_assignment', $id, $desc, $old, $to);
+    ctr_activity($pdo, (int)$a['contractor_id'], $id, 'status_' . $to, $desc, $old, $to, $uid, static fn() => audit_log($pdo, 'contractor.assignment_status', 'contractor_assignment', $id, $desc, $old, $to));
+
     ctr_notify($pdo, 'assignment_status', 'สถานะงานภายนอก: ' . $a['assignment_no'], $desc, '/contractors/work?assignment=' . $id, (int)$a['internal_owner_id']);
     return ['id' => $id, 'status' => $to, 'old' => $old];
 }
@@ -738,8 +738,8 @@ function ctr_bind_permit(PDO $pdo, int $assignmentId, int $permitId, int $uid): 
     $st->execute([$permitId]);
     if (!$st->fetchColumn()) throw new DomainException('ไม่พบใบอนุญาต', 404);
     $pdo->prepare('UPDATE contractor_assignments SET permit_id = ?, permit_required = 1 WHERE id = ?')->execute([$permitId, $assignmentId]);
-    ctr_activity($pdo, (int)$a['contractor_id'], $assignmentId, 'permit_bound', 'ผูกใบอนุญาต #' . $permitId . ' กับงาน ' . $a['assignment_no'], null, null, $uid);
-    audit_log($pdo, 'contractor.permit_bound', 'contractor_assignment', $assignmentId, 'ผูกใบอนุญาต ' . $permitId . ' กับ ' . $a['assignment_no']);
+    ctr_activity($pdo, (int)$a['contractor_id'], $assignmentId, 'permit_bound', 'ผูกใบอนุญาต #' . $permitId . ' กับงาน ' . $a['assignment_no'], null, null, $uid, static fn() => audit_log($pdo, 'contractor.permit_bound', 'contractor_assignment', $assignmentId, 'ผูกใบอนุญาต ' . $permitId . ' กับ ' . $a['assignment_no']));
+
     return ['id' => $assignmentId, 'permit_id' => $permitId];
 }
 
@@ -774,8 +774,8 @@ function ctr_inspect(PDO $pdo, int $assignmentId, array $in, int $uid): array {
         ctr_assignment_status($pdo, $assignmentId, 'accepted', $uid, 'ผลตรวจรับรอบ ' . $round . ': ' . ($in['result'] ?? '') . (trim((string)($in['defect'] ?? '')) ? ' | ' . $in['defect'] : ''));
     }
     $cur = ctr_contractor($pdo, (int)$a['contractor_id']);
-    ctr_activity($pdo, (int)$a['contractor_id'], $assignmentId, 'inspection_round' . $round, 'ตรวจรับรอบ ' . $round . ' เป็น ' . ($in['result'] ?? '') . ($reworkRequired ? ' (แก้ไขใหม่)' : ''), null, $in['result'], $uid);
-    audit_log($pdo, 'contractor.inspection', 'contractor_acceptance', $accId, 'ตรวจรับงาน ' . $a['assignment_no'] . ' รอบ ' . $round . ' เป็น ' . ($in['result'] ?? '') . ($reworkRequired ? ' (แก้ไขใหม่)' : ''));
+    ctr_activity($pdo, (int)$a['contractor_id'], $assignmentId, 'inspection_round' . $round, 'ตรวจรับรอบ ' . $round . ' เป็น ' . ($in['result'] ?? '') . ($reworkRequired ? ' (แก้ไขใหม่)' : ''), null, $in['result'], $uid, static fn() => audit_log($pdo, 'contractor.inspection', 'contractor_acceptance', $accId, 'ตรวจรับงาน ' . $a['assignment_no'] . ' รอบ ' . $round . ' เป็น ' . ($in['result'] ?? '') . ($reworkRequired ? ' (แก้ไขใหม่)' : '')));
+
     ctr_notify($pdo, 'acceptance_result', 'ผลตรวจรับ: ' . $a['assignment_no'], 'รอบ ' . $round . ' เป็น ' . ($in['result'] ?? '') . ($in['defect'] ?? ''), '/contractors/work?assignment=' . $assignmentId, (int)$cur['internal_owner_id']);
     return ['id' => $accId, 'round' => $round, 'assignment_status' => $reworkRequired ? 'rework' : 'accepted'];
 }
@@ -801,8 +801,8 @@ function ctr_action_create(PDO $pdo, int $contractorId, array $in, int $uid): ar
             json_encode((array)($in['evidence'] ?? []), JSON_UNESCAPED_UNICODE), $uid,
         ]);
     $aid = (int)$pdo->lastInsertId();
-    ctr_activity($pdo, $contractorId, isset($in['assignment_id']) ? (int)$in['assignment_id'] : null, 'action_created', 'สร้างมาตรการแก้ไข ' . $no . ' ให้ ' . trim($in['issue']), null, null, $uid);
-    audit_log($pdo, 'contractor.action_created', 'contractor_corrective_action', $aid, 'สร้างมาตรการแก้ไข ' . $no);
+    ctr_activity($pdo, $contractorId, isset($in['assignment_id']) ? (int)$in['assignment_id'] : null, 'action_created', 'สร้างมาตรการแก้ไข ' . $no . ' ให้ ' . trim($in['issue']), null, null, $uid, static fn() => audit_log($pdo, 'contractor.action_created', 'contractor_corrective_action', $aid, 'สร้างมาตรการแก้ไข ' . $no));
+
     return ['id' => $aid, 'action_no' => $no];
 }
 
@@ -814,8 +814,8 @@ function ctr_action_verify(PDO $pdo, int $actionId, int $uid, string $note = '')
     if ($row['status'] !== 'completed') throw new DomainException('ต้องทำมาตรการให้เสร็จก่อน verify');
     $pdo->prepare('UPDATE contractor_corrective_actions SET status = "verified", verified_by = ?, verified_at = NOW(), root_cause = COALESCE(?, root_cause) WHERE id = ?')
         ->execute([$uid, trim($note) ?: null, $actionId]);
-    ctr_activity($pdo, (int)$row['contractor_id'], (int)($row['assignment_id'] ?? 0) ?: null, 'action_verified', 'verify มาตรการแก้ไข ' . ($row['action_no'] ?? '') . ($note ? ' | ' . $note : ''), 'completed', 'verified', $uid);
-    audit_log($pdo, 'contractor.action_verified', 'contractor_corrective_action', $actionId, 'verify มาตรการแก้ไข', 'completed', 'verified');
+    ctr_activity($pdo, (int)$row['contractor_id'], (int)($row['assignment_id'] ?? 0) ?: null, 'action_verified', 'verify มาตรการแก้ไข ' . ($row['action_no'] ?? '') . ($note ? ' | ' . $note : ''), 'completed', 'verified', $uid, static fn() => audit_log($pdo, 'contractor.action_verified', 'contractor_corrective_action', $actionId, 'verify มาตรการแก้ไข', 'completed', 'verified'));
+
     return ['id' => $actionId, 'status' => 'verified'];
 }
 
@@ -831,8 +831,8 @@ function ctr_action_transition(PDO $pdo, int $actionId, string $to, int $uid, st
     if (!in_array($to, ['completed', 'cancelled'], true)) throw new DomainException('สถานะปลายทางไม่ถูกต้อง');
     if ($to === 'cancelled' && trim($note) === '') throw new DomainException('การยกเลิกมาตรการต้องระบุเหตุผล');
     $pdo->prepare('UPDATE contractor_corrective_actions SET status = ? WHERE id = ?')->execute([$to, $actionId]);
-    ctr_activity($pdo, (int)$row['contractor_id'], (int)($row['assignment_id'] ?? 0) ?: null, 'action_' . $to, 'มาตรการแก้ไข ' . ($row['action_no'] ?? '') . ' เป็น ' . $to . ($note ? ' | ' . $note : ''), $old, $to, $uid);
-    audit_log($pdo, 'contractor.action_' . $to, 'contractor_corrective_action', $actionId, $to, $old, $to);
+    ctr_activity($pdo, (int)$row['contractor_id'], (int)($row['assignment_id'] ?? 0) ?: null, 'action_' . $to, 'มาตรการแก้ไข ' . ($row['action_no'] ?? '') . ' เป็น ' . $to . ($note ? ' | ' . $note : ''), $old, $to, $uid, static fn() => audit_log($pdo, 'contractor.action_' . $to, 'contractor_corrective_action', $actionId, $to, $old, $to));
+
     return ['id' => $actionId, 'status' => $to];
 }
 
@@ -856,8 +856,8 @@ function ctr_review_create(PDO $pdo, int $contractorId, array $in, int $uid): ar
             trim((string)($in['result'] ?? '')), $score, trim((string)($in['comment'] ?? '')), $uid, $uid,
         ]);
     $rid = (int)$pdo->lastInsertId();
-    ctr_activity($pdo, $contractorId, null, 'review_created', 'สร้างรีวิวผลงานราย' . $period . ($score !== null ? " (score=$score)" : ''), null, null, $uid);
-    audit_log($pdo, 'contractor.review_created', 'contractor_review', $rid, 'สร้างรีวิวผลงาน');
+    ctr_activity($pdo, $contractorId, null, 'review_created', 'สร้างรีวิวผลงานราย' . $period . ($score !== null ? " (score=$score)" : ''), null, null, $uid, static fn() => audit_log($pdo, 'contractor.review_created', 'contractor_review', $rid, 'สร้างรีวิวผลงาน'));
+
     return ['id' => $rid];
 }
 

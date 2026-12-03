@@ -96,16 +96,16 @@ function doc_entity_labels(): array {
     ];
 }
 
-function doc_activity(PDO $pdo, ?int $docId, ?int $revId, string $action, string $desc = '', ?string $old = null, ?string $new = null, ?int $uid = null): void {
-    ActivityLog::append($pdo, 'document_activity', [
+function doc_activity(PDO $pdo, ?int $docId, ?int $revId, string $action, string $desc = '', ?string $old = null, ?string $new = null, ?int $uid = null, ?callable $audit = null): void {
+    ActivityLog::appendGuarded($pdo, 'document_activity', [
         'document_id'  => $docId,
         'revision_id'  => $revId,
         'action'       => $action,
-        'description'  => $desc,
-        'old_status'   => $old,
-        'new_status'   => $new,
-        'performed_by' => $uid,
-    ]);
+        'description'   => $desc,
+        'old_status'    => $old,
+        'new_status'    => $new,
+        'performed_by'  => $uid,
+    ], 'doc_activity', $audit);
 }
 
 /**
@@ -320,8 +320,8 @@ function doc_create(PDO $pdo, array $in, int $uid): array {
         throw new DomainException('สร้างเอกสารไม่สำเร็จ: ' . $e->getMessage(), 409);
     }
 
-    doc_activity($pdo, $id, $revId, 'document_created', 'สร้างเอกสารควบคุม ' . $docNo . ' (rev ' . $label . ')', null, 'draft', $uid);
-    audit_log($pdo, 'document.create', 'document', $id, 'สร้างเอกสารควบคุม ' . $docNo, null, ['doc_no' => $docNo, 'doc_type' => $type], 'info');
+    doc_activity($pdo, $id, $revId, 'document_created', 'สร้างเอกสารควบคุม ' . $docNo . ' (rev ' . $label . ')', null, 'draft', $uid, static fn() => audit_log($pdo, 'document.create', 'document', $id, 'สร้างเอกสารควบคุม ' . $docNo, null, ['doc_no' => $docNo, 'doc_type' => $type], 'info'));
+
     return [
         'id' => $id, 'doc_no' => $docNo, 'doc_type' => $type, 'title' => $title,
         'status' => 'draft', 'revision_id' => $revId, 'revision_no' => $label,
@@ -358,8 +358,8 @@ function doc_update(PDO $pdo, int $id, array $in, int $uid): array {
     $val[] = $id;
     $pdo->prepare('UPDATE controlled_documents SET ' . implode(', ', $set) . ' WHERE id = ?')->execute($val);
 
-    doc_activity($pdo, $id, null, 'document_updated', 'แก้ไขข้อมูลหลักเอกสาร', null, null, $uid);
-    audit_log($pdo, 'document.update', 'document', $id, 'แก้ไขข้อมูลหลักเอกสาร ' . $doc['doc_no'], $doc, $in, 'info');
+    doc_activity($pdo, $id, null, 'document_updated', 'แก้ไขข้อมูลหลักเอกสาร', null, null, $uid, static fn() => audit_log($pdo, 'document.update', 'document', $id, 'แก้ไขข้อมูลหลักเอกสาร ' . $doc['doc_no'], $doc, $in, 'info'));
+
     return ['id' => $id, 'updated' => count($set)];
 }
 
@@ -389,8 +389,8 @@ function doc_set_status(PDO $pdo, int $id, string $to, int $uid, string $reason 
         $pdo->prepare('UPDATE controlled_documents SET current_effective_revision_id = NULL WHERE id = ?')->execute([$id]);
     }
 
-    doc_activity($pdo, $id, null, 'document_status', 'สถานะเอกสาร: ' . $doc['status'] . ' → ' . $to . ($reason ? ' (' . $reason . ')' : ''), $doc['status'], $to, $uid);
-    audit_log($pdo, 'document.status', 'document', $id, 'เปลี่ยนสถานะเอกสาร ' . $doc['doc_no'] . ' → ' . $to, ['status' => $doc['status']], ['status' => $to, 'reason' => $reason], 'info');
+    doc_activity($pdo, $id, null, 'document_status', 'สถานะเอกสาร: ' . $doc['status'] . ' → ' . $to . ($reason ? ' (' . $reason . ')' : ''), $doc['status'], $to, $uid, static fn() => audit_log($pdo, 'document.status', 'document', $id, 'เปลี่ยนสถานะเอกสาร ' . $doc['doc_no'] . ' → ' . $to, ['status' => $doc['status']], ['status' => $to, 'reason' => $reason], 'info'));
+
     return ['id' => $id, 'status' => $to];
 }
 
@@ -458,10 +458,10 @@ function doc_rev_create(PDO $pdo, int $documentId, array $in, int $uid): array {
         ]);
     $revId = (int)$pdo->lastInsertId();
 
-    doc_activity($pdo, $documentId, $revId, 'revision_created', 'สร้าง revision ' . $label . ' — ' . $summary, null, 'draft', $uid);
-    audit_log($pdo, 'document.revision.create', 'document_revision', $revId,
+    doc_activity($pdo, $documentId, $revId, 'revision_created', 'สร้าง revision ' . $label . ' — ' . $summary, null, 'draft', $uid, static fn() => audit_log($pdo, 'document.revision.create', 'document_revision', $revId,
         'สร้าง revision ' . $label . ' ของ ' . $doc['doc_no'], null,
-        ['document_id' => $documentId, 'revision_no' => $label, 'content_hash' => $file['content_hash']], 'info');
+        ['document_id' => $documentId, 'revision_no' => $label, 'content_hash' => $file['content_hash']], 'info'));
+
     return [
         'id' => $revId, 'document_id' => $documentId, 'revision_no' => $label, 'status' => 'draft',
         'file_path' => $file['file_path'], 'file_name' => $file['file_name'], 'file_type' => $file['file_type'],
@@ -492,8 +492,8 @@ function doc_rev_update(PDO $pdo, int $revId, array $in, int $uid): array {
     if (!$set) throw new DomainException('ไม่มีข้อมูลที่จะแก้ไข');
     $val[] = $revId;
     $pdo->prepare('UPDATE document_revisions SET ' . implode(', ', $set) . ' WHERE id = ?')->execute($val);
-    doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_updated', 'แก้ไข revision ' . $rev['revision_no'], null, null, $uid);
-    audit_log($pdo, 'document.revision.update', 'document_revision', $revId, 'แก้ไข revision ' . $rev['revision_no'], null, $in, 'info');
+    doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_updated', 'แก้ไข revision ' . $rev['revision_no'], null, null, $uid, static fn() => audit_log($pdo, 'document.revision.update', 'document_revision', $revId, 'แก้ไข revision ' . $rev['revision_no'], null, $in, 'info'));
+
     return ['id' => $revId, 'revision_no' => $rev['revision_no'], 'status' => 'draft'];
 }
 
@@ -507,8 +507,8 @@ function doc_rev_submit(PDO $pdo, int $revId, int $uid): array {
         ->execute([$uid, $revId]);
     doc_rev_ensure_approvals($pdo, $revId);
     $doc = doc_get($pdo, (int)$rev['document_id']);
-    doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_submitted', 'ส่งตรวจทาน revision ' . $rev['revision_no'], $rev['status'], 'under_review', $uid);
-    audit_log($pdo, 'document.revision.submit', 'document_revision', $revId, 'ส่งตรวจทาน revision ' . $rev['revision_no'], null, ['status' => 'under_review'], 'info');
+    doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_submitted', 'ส่งตรวจทาน revision ' . $rev['revision_no'], $rev['status'], 'under_review', $uid, static fn() => audit_log($pdo, 'document.revision.submit', 'document_revision', $revId, 'ส่งตรวจทาน revision ' . $rev['revision_no'], null, ['status' => 'under_review'], 'info'));
+
 
     $step1 = $pdo->prepare('SELECT step_key FROM document_approvals WHERE revision_id = ? ORDER BY step ASC LIMIT 1');
     $step1->execute([$revId]);
@@ -592,9 +592,9 @@ function doc_rev_approve_step(PDO $pdo, int $userId, int $revId, int $step, stri
     if ($decision === 'rejected') {
         $pdo->prepare('UPDATE document_revisions SET status = \'rejected\', rejected_at = NOW(), reject_reason = ? WHERE id = ?')
             ->execute([substr((string)$comment, 0, 500), $revId]);
-        doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_rejected', 'ไม่ผ่านการอนุมัติ: ' . (string)$comment, 'under_review', 'rejected', $userId);
-        audit_log($pdo, 'document.revision.reject', 'document_revision', $revId,
-            'revision ' . $rev['revision_no'] . ' ของ ' . $doc['doc_no'] . ' ไม่ผ่านการอนุมัติ', null, ['comment' => $comment], 'warning');
+        doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_rejected', 'ไม่ผ่านการอนุมัติ: ' . (string)$comment, 'under_review', 'rejected', $userId, static fn() => audit_log($pdo, 'document.revision.reject', 'document_revision', $revId,
+            'revision ' . $rev['revision_no'] . ' ของ ' . $doc['doc_no'] . ' ไม่ผ่านการอนุมัติ', null, ['comment' => $comment], 'warning'));
+
         doc_notify($pdo, 'document', 'revision_rejected', [
             'doc_no' => $doc['doc_no'], 'title' => $doc['title'], 'revision_no' => $rev['revision_no'],
             'document_id' => (int)$rev['document_id'], 'reason' => (string)$comment,
@@ -611,9 +611,9 @@ function doc_rev_approve_step(PDO $pdo, int $userId, int $revId, int $step, stri
             ->execute([$userId, $revId]);
         $newStatus = 'approved';
         $doc = doc_get($pdo, (int)$rev['document_id']);
-        doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_approved', 'ผ่านการอนุมัติครบทุกขั้น (ยังไม่มีผลบังคับใช้)', $rev['status'], 'approved', $userId);
-        audit_log($pdo, 'document.revision.approve', 'document_revision', $revId,
-            'อนุมัติ revision ' . $rev['revision_no'] . ' ของ ' . $doc['doc_no'], null, ['status' => 'approved'], 'info');
+        doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_approved', 'ผ่านการอนุมัติครบทุกขั้น (ยังไม่มีผลบังคับใช้)', $rev['status'], 'approved', $userId, static fn() => audit_log($pdo, 'document.revision.approve', 'document_revision', $revId,
+            'อนุมัติ revision ' . $rev['revision_no'] . ' ของ ' . $doc['doc_no'], null, ['status' => 'approved'], 'info'));
+
         doc_notify($pdo, 'document', 'revision_approved', [
             'doc_no' => $doc['doc_no'], 'title' => $doc['title'], 'revision_no' => $rev['revision_no'],
             'document_id' => (int)$rev['document_id'], 'effective_date' => (string)($rev['effective_date'] ?? 'ยังไม่กำหนด'),
@@ -622,7 +622,7 @@ function doc_rev_approve_step(PDO $pdo, int $userId, int $revId, int $step, stri
     } else {
         $pdo->prepare('UPDATE document_revisions SET status = \'pending_approval\' WHERE id = ?')->execute([$revId]);
         $newStatus = 'pending_approval';
-        doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_step_approved', 'อนุมัติขั้น ' . $row['step_key'] . ' แล้ว', $rev['status'], $newStatus, $userId);
+        doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_step_approved', 'อนุมัติขั้น ' . $row['step_key'] . ' แล้ว', $rev['status'], $newStatus, $userId, static fn() => audit_log($pdo, 'document.revision.step_approved', 'document_revision', $revId, 'อนุมัติขั้น ' . $row['step_key'] . ' แล้ว', ['status' => $rev['status']], ['status' => $newStatus], 'info'));
         $n = ApprovalChain::currentStep($pdo, 'document_approvals', 'revision_id', $revId);
         if ($n) {
             doc_notify($pdo, 'document', 'approval_required', [
@@ -643,9 +643,9 @@ function doc_rev_schedule(PDO $pdo, int $revId, int $uid, string $effectiveDate)
     }
     $d = doc_validate_effective_date($pdo, $rev, $effectiveDate);
     $pdo->prepare('UPDATE document_revisions SET effective_date = ? WHERE id = ?')->execute([$d, $revId]);
-    doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_scheduled', 'กำหนดวันที่มีผล ' . $d, null, $effectiveDate, $uid);
-    audit_log($pdo, 'document.revision.schedule', 'document_revision', $revId,
-        'กำหนดวันที่มีผล revision ' . $rev['revision_no'] . ' = ' . $d, null, ['effective_date' => $d], 'info');
+    doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_scheduled', 'กำหนดวันที่มีผล ' . $d, null, $effectiveDate, $uid, static fn() => audit_log($pdo, 'document.revision.schedule', 'document_revision', $revId,
+        'กำหนดวันที่มีผล revision ' . $rev['revision_no'] . ' = ' . $d, null, ['effective_date' => $d], 'info'));
+
     return ['id' => $revId, 'effective_date' => $d, 'status' => 'approved'];
 }
 
@@ -731,7 +731,7 @@ function doc_rev_effective(PDO $pdo, int $revId, int $uid, string $effectiveDate
             $pdo->prepare('UPDATE document_revisions SET status = \'superseded\', superseded_at = NOW(), superseded_by_revision_id = ? WHERE id = ?')
                 ->execute([$revId, (int)$current['id']]);
             doc_activity($pdo, (int)$rev['document_id'], (int)$current['id'], 'revision_superseded',
-                'ถูกแทนที่โดย rev.' . $rev['revision_no'], 'effective', 'superseded', $uid);
+                'ถูกแทนที่โดย rev.' . $rev['revision_no'], 'effective', 'superseded', $uid, static fn() => audit_log($pdo, 'document.revision.superseded', 'document_revision', (int)$current['id'], 'ถูกแทนที่โดย rev.' . $rev['revision_no'], ['status' => 'effective'], ['status' => 'superseded'], 'info'));
         }
         $pdo->prepare('UPDATE document_revisions SET status = \'effective\', effective_at = NOW(), effective_by = ?, effective_date = ? WHERE id = ?')
             ->execute([$uid, $d, $revId]);
@@ -751,10 +751,10 @@ function doc_rev_effective(PDO $pdo, int $revId, int $uid, string $effectiveDate
     }
     doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_effective',
         'ประกาศใช้ rev.' . $rev['revision_no'] . ' มีผล ' . $d . ($supersededNo ? ' (แทนที่ rev.' . $supersededNo . ')' : ''),
-        'approved', 'effective', $uid);
-    audit_log($pdo, 'document.revision.effective', 'document_revision', $revId,
+        'approved', 'effective', $uid, static fn() => audit_log($pdo, 'document.revision.effective', 'document_revision', $revId,
         'ประกาศใช้ revision ' . $rev['revision_no'] . ' ของ ' . $doc['doc_no'] . ' เมื่อ ' . $d,
-        ['status' => 'approved'], ['status' => 'effective', 'effective_date' => $d, 'superseded_revision_no' => $supersededNo], 'info');
+        ['status' => 'approved'], ['status' => 'effective', 'effective_date' => $d, 'superseded_revision_no' => $supersededNo], 'info'));
+
 
     doc_notify($pdo, 'document', 'revision_effective', [
         'doc_no' => $doc['doc_no'], 'title' => $doc['title'], 'revision_no' => $rev['revision_no'],
@@ -809,9 +809,9 @@ function doc_rev_obsolete(PDO $pdo, int $revId, int $uid, string $reason): array
             ->execute([(int)$rev['document_id']]);
     }
     $doc = doc_get($pdo, (int)$rev['document_id']);
-    doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_obsolete', 'เลิกใช้ rev.' . $rev['revision_no'] . ': ' . $reason, $rev['status'], 'obsolete', $uid);
-    audit_log($pdo, 'document.revision.obsolete', 'document_revision', $revId,
-        'เลิกใช้ revision ' . $rev['revision_no'] . ' ของ ' . $doc['doc_no'], ['status' => $rev['status']], ['status' => 'obsolete', 'reason' => $reason], 'warning');
+    doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_obsolete', 'เลิกใช้ rev.' . $rev['revision_no'] . ': ' . $reason, $rev['status'], 'obsolete', $uid, static fn() => audit_log($pdo, 'document.revision.obsolete', 'document_revision', $revId,
+        'เลิกใช้ revision ' . $rev['revision_no'] . ' ของ ' . $doc['doc_no'], ['status' => $rev['status']], ['status' => 'obsolete', 'reason' => $reason], 'warning'));
+
     doc_notify($pdo, 'document', 'revision_obsolete', [
         'doc_no' => $doc['doc_no'], 'title' => $doc['title'], 'document_id' => (int)$rev['document_id'], 'reason' => $reason,
     ], ['roles' => [1, 2, 6], 'ref_type' => 'document', 'ref_id' => (int)$rev['document_id'], 'source_user_id' => $uid]);
