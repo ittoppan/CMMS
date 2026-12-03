@@ -54,7 +54,7 @@ export default function LiffLangToggle({
               fontSize: 13,
               fontWeight: 700,
               cursor: "pointer",
-              background: active ? "var(--cmms-primary, #0057A8)" : "transparent",
+              background: active ? "var(--cmms-primary, #0068B5)" : "transparent",
               color: active ? "#fff" : "var(--cmms-text-secondary, #475569)",
               transition: "background-color 150ms ease, color 150ms ease",
             }}
