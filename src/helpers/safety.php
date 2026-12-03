@@ -21,6 +21,7 @@
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/audit.php';
 require_once __DIR__ . '/idempotency.php';
+require_once __DIR__ . '/next_no.php';
 
 /* ════════════════ 1. CONFIG / สถานะ / helper ════════════════ */
 
@@ -74,14 +75,8 @@ function wp_roles_safety(): array { return [1, 2, 6]; }
 /** สร้างหมายเลขใบอนุญาต {prefix}-{YYYYMMDD}-{NNN} (เร่งลำดับจริง ไม่ใช้ rand) */
 function wp_next_permit_no(PDO $pdo): string {
     $prefix = wp_config($pdo)['permit_no_prefix'];
-    $base = $prefix . '-' . date('Ymd') . '-';
-    // เทียบเฉพาะเลขท้ายแบบตัวเลข — MAX() แบบ lexical จะเรียง '999' เกิน '1000'
-    // (และ regex \d{3}$ อ่าน '1000' ได้แค่ '000') ทำให้ออกรหัสซ้ำ (permit_no ไม่มี UNIQUE)
-    $st = $pdo->prepare('SELECT MAX(CAST(SUBSTRING(permit_no, ?) AS UNSIGNED)) FROM work_permits WHERE permit_no LIKE ?');
-    $st->execute([strlen($base) + 1, $base . '%']);
-    $max = $st->fetchColumn();
-    $seq = ($max === null || $max === false) ? 1 : ((int)$max + 1);
-    return $base . str_pad((string)$seq, 3, '0', STR_PAD_LEFT);
+    // {prefix}-{YYYYMMDD}-{NNN} — delete-safe และ rollover เกิน 999 อยู่ใน NextNo
+    return next_no($pdo, 'work_permits', 'permit_no', $prefix, date('Ymd'));
 }
 
 /** อ่านใบอนุญาต + join (detail) */

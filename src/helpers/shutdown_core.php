@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/next_no.php';
 /* Split from shutdown.php (2026-10-17) - always loaded via the shutdown.php barrel file */
 
 /** Allowed shutdown status transitions. The backend owns this; the UI only renders it. */
@@ -154,14 +155,7 @@ function sd_table_exists(PDO $pdo, string $table): bool {
 
 /** SD-YYYYMM-NNN, monotonic within the month. */
 function sd_next_no(PDO $pdo): string {
-    $prefix = 'SD-' . date('Ym') . '-';
-    // เทียบเฉพาะเลขท้ายแบบตัวเลข — ORDER BY shutdown_no DESC แบบ lexical จะเรียง
-    // '...-999' เกิน '...-1000' และ regex (\d+)$ อ่าน '1000' ได้ถูกแต่ลำดับยังเพี้ยน
-    $st = $pdo->prepare('SELECT MAX(CAST(SUBSTRING(shutdown_no, ?) AS UNSIGNED)) FROM sd_shutdowns WHERE shutdown_no LIKE ?');
-    $st->execute([strlen($prefix) + 1, $prefix . '%']);
-    $max = $st->fetchColumn();
-    $seq = ($max === null || $max === false) ? 1 : ((int)$max + 1);
-    return $prefix . str_pad((string)$seq, 3, '0', STR_PAD_LEFT);
+    return next_no($pdo, 'sd_shutdowns', 'shutdown_no', 'SD', date('Ym'));
 }
 
 

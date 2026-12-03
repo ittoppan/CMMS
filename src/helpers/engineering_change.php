@@ -22,6 +22,7 @@
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/audit.php';
 require_once __DIR__ . '/document_control.php';
+require_once __DIR__ . '/next_no.php';
 
 /* ───────────────────────── 1. CONFIG / สถานะ ───────────────────────── */
 
@@ -163,16 +164,7 @@ function ecr_get_by_no(PDO $pdo, string $ecrNo): array {
 /** เลข ECR {PREFIX}-{YYYY}-{NNN} */
 function ecr_next_no(PDO $pdo, int $year = 0): string {
     $year = $year > 0 ? $year : (int)date('Y');
-    $prefix = 'ECR';
-    for ($i = 0; $i < 12; $i++) {
-        $st = $pdo->prepare('SELECT COUNT(*) FROM engineering_changes WHERE ecr_no LIKE ?');
-        $st->execute([$prefix . '-' . $year . '-%']);
-        $no = sprintf('%s-%s-%03d', $prefix, $year, ((int)$st->fetchColumn()) + 1 + $i);
-        $chk = $pdo->prepare('SELECT COUNT(*) FROM engineering_changes WHERE ecr_no = ?');
-        $chk->execute([$no]);
-        if ((int)$chk->fetchColumn() === 0) return $no;
-    }
-    throw new DomainException('สร้างเลข ECR ไม่สำเร็จ กรุณาลองใหม่', 409);
+    return next_no($pdo, 'engineering_changes', 'ecr_no', 'ECR', (string)$year);
 }
 
 function ecr_assert_transition(array $ecr, string $action): void {

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/next_no.php';
 /* ───────────────────────── 1. CONFIG / สถานะ / helper ───────────────────────── */
 
 function doc_config(PDO $pdo): array {
@@ -150,17 +151,8 @@ function doc_rev_get(PDO $pdo, int $id): array {
 
 /** เลขเอกสาร {PREFIX}-{YYYY}-{NNN} — prefix มาจาก doc_type */
 function doc_next_no(PDO $pdo, string $docType): string {
-    $year = (int)date('Y');
     $prefix = strtoupper(substr(preg_replace('/[^a-z0-9]+/i', '', $docType) ?: 'DOC', 0, 4));
-    for ($i = 0; $i < 12; $i++) {
-        $st = $pdo->prepare('SELECT COUNT(*) FROM controlled_documents WHERE doc_no LIKE ?');
-        $st->execute([$prefix . '-' . $year . '-%']);
-        $no = sprintf('%s-%s-%03d', $prefix, $year, ((int)$st->fetchColumn()) + 1 + $i);
-        $chk = $pdo->prepare('SELECT COUNT(*) FROM controlled_documents WHERE doc_no = ?');
-        $chk->execute([$no]);
-        if ((int)$chk->fetchColumn() === 0) return $no;
-    }
-    throw new DomainException('สร้างเลขเอกสารไม่สำเร็จ กรุณาลองใหม่', 409);
+    return next_no($pdo, 'controlled_documents', 'doc_no', $prefix, date('Y'));
 }
 
 /** เลข revision แบบความหมาย (semantic): คืน [major, minor, "major.minor"] */

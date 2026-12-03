@@ -17,6 +17,7 @@
  */
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/audit.php';
+require_once __DIR__ . '/next_no.php';
 
 /* ───────────────────────── 1. CONFIG / สถานะ / helper ───────────────────────── */
 
@@ -104,17 +105,8 @@ function ctr_contractor(PDO $pdo, int $id): array {
 }
 
 function ctr_next_no(PDO $pdo, string $table, string $prefix, string $column = ''): string {
-    // รูปแบบ {PREFIX}-{YYYY}-{NNN}
-    $table = preg_replace('/[^a-z_]/i', '', $table);
-    $column = preg_replace('/[^a-z_]/i', '', $column);
-    $year = date('Y');
-    $base = $prefix . '-' . $year . '-';
-    // COUNT(*)+1 จะได้รหัสซ้ำเมื่อมีแถวถูกลบ (COUNT ลดแต่รหัสเดิมยังอยู่) — ใช้ MAX ของเลขท้ายแทน
-    $st = $pdo->prepare("SELECT MAX(CAST(SUBSTRING(`$column`, ?) AS UNSIGNED)) FROM `$table` WHERE `$column` LIKE ?");
-    $st->execute([strlen($base) + 1, $base . '%']);
-    $max = $st->fetchColumn();
-    $seq = ($max === null || $max === false) ? 1 : ((int)$max + 1);
-    return sprintf('%s-%s-%03d', $prefix, $year, $seq);
+    // รูปแบบ {PREFIX}-{YYYY}-{NNN} — ลำดับ/การกันรหัสซ้ำอยู่ใน NextNo seam
+    return next_no($pdo, $table, $column, $prefix, date('Y'));
 }
 
 /** สถานะที่มีสิทธิ์อนุมัติระดับ admin (ใช้ guard ที่ API แยกจากกัน) */
