@@ -268,6 +268,28 @@ $act = $pdo->prepare('SELECT COUNT(*) FROM work_permit_activity WHERE permit_id 
 $act->execute([$pD, '%ครบทุกขั้น%']);
 check('all-approved activity logged', (int)$act->fetchColumn() === 1);
 
+/* 8e. role gate: safety step needs safety role (6/1/2); role 7 forbidden */
+$pE = $mkPermit('requested', 'medium');
+$_SESSION['role_id'] = 6;
+$r = $decide(6, $pE, 1, 'approved');
+check('role-gate: step1 approved by role 6', ($r['status'] ?? '') === 'requested', json_encode($r));
+$_SESSION['role_id'] = 7;
+$r = $decide(7, $pE, 2, 'approved');
+check('role 7 cannot approve safety step', ($r['error'] ?? '') === 'FORBIDDEN_STEP', json_encode($r));
+$rows = $steps($pE);
+check('role 7 leaves safety step pending', ($rows[1]['decision'] ?? '') === 'pending', json_encode($rows));
+$_SESSION['role_id'] = 6;
+$r = $decide(6, $pE, 2, 'approved');
+check('role 6 can approve safety step', ($r['status'] ?? '') === 'approved', json_encode($r));
+$pF = $mkPermit('requested', 'medium');
+$_SESSION['role_id'] = 6;
+$r = $decide(6, $pF, 1, 'approved');
+check('role-gate setup step1 by role 6 (2)', ($r['status'] ?? '') === 'requested', json_encode($r));
+$_SESSION['role_id'] = 1;
+$r = $decide(1, $pF, 2, 'approved');
+check('role 1 can approve safety step', ($r['status'] ?? '') === 'approved', json_encode($r));
+$_SESSION['role_id'] = 6;
+
 /* ================================================================= 9. child: custom matrix */
 echo "\n[9] wp_risk_level() custom matrix (child process)\n";
 $cmd = '"' . PHP_BINARY . '" ' . escapeshellarg(__FILE__) . ' --child 2>&1';
