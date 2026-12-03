@@ -3,7 +3,8 @@
 import { ModuleGuide } from "@/components/dashboard/module-guide";
 import { useEffect, useState, useCallback } from "react";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
@@ -115,7 +116,7 @@ export default function RcaEventsPage() {
       />
 
       <Card>
-        <CardContent className="flex flex-wrap items-end gap-3 p-4">
+        <div className="flex flex-wrap items-end gap-3 p-4">
           <div className="relative min-w-[220px] flex-1">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--cmms-text-muted)]" aria-hidden="true" />
             <input
@@ -159,7 +160,7 @@ export default function RcaEventsPage() {
           </Select>
           <Button onClick={submitSearch}>ค้นหา</Button>
           <Button variant="ghost" onClick={reset}>รีเซ็ต</Button>
-        </CardContent>
+        </div>
       </Card>
 
       {loading ? (
@@ -168,15 +169,15 @@ export default function RcaEventsPage() {
         </div>
       ) : list.length === 0 ? (
         <Card>
-          <CardContent>
+          <div className="p-5">
             <EmptyState icon={<Activity size={40} />} title="ไม่พบเหตุการณ์" description="ลองเปลี่ยนตัวกรอง หรือบันทึกเหตุการณ์ความเสียหายใหม่" />
-          </CardContent>
+          </div>
         </Card>
       ) : (
         <Card>
-          <CardContent className="p-0">
+          <div className="p-0">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[900px] text-left text-sm">
+              <Table className="w-full min-w-[900px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-[var(--cmms-border)] text-xs  text-[var(--cmms-text-secondary)]">
                     <th scope="col" className="px-4 py-3">เหตุการณ์</th>
@@ -230,9 +231,9 @@ export default function RcaEventsPage() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </Table>
             </div>
-          </CardContent>
+          </div>
           {data && (
             <Pagination page={data.page} pageCount={data.pages} totalItems={data.total} pageSize={data.per} onPageChange={setPage} />
           )}

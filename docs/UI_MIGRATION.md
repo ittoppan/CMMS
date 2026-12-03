@@ -177,7 +177,7 @@
 | /(dashboard)/process-flows | hub | done | migrated (PageShell→PageHeader) |
 | /(dashboard)/profile | hub | done | migrated (PageShell→PageHeader) |
 | /(dashboard)/rca/[id] | detail | done | cmms-page-hero → DetailHeader (2026-11-20) |
-| /(dashboard)/rca/events | list | done | cmms-page-hero → DetailHeader (2026-11-20) |
+| /(dashboard)/rca/events | list | done | cmms-page-hero → DetailHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/rca/new | form | done | cmms-page-hero → DetailHeader (2026-11-20) |
 | /(dashboard)/rca | dashboard | done | cmms-page-hero → DetailHeader (2026-11-20) |
 | /(dashboard)/rca/taxonomy | list | done | cmms-page-hero → DetailHeader (2026-11-20) |
@@ -236,7 +236,7 @@
 | /(dashboard)/settings/notification-rules | settings | done |  |
 | /(dashboard)/settings/notifications | settings | done |  |
 | /(dashboard)/settings | settings | done | 2026-12-02 จัดหมวดใหม่ทั้งหน้า: หน้าย่อยแบ่ง 5 หมวด (ข้อมูลหลัก/สิทธิ์/แจ้งเตือน/แอป/ระบบ) · กลุ่มตั้งค่าแบ่ง 4 หมวด + การ์ดแบบย่อ · sidebar ในโหมดแก้ไขใช้ชื่อไทย + sticky |
-| /(dashboard)/settings/permission-diff | settings | done |  |
+| /(dashboard)/settings/permission-diff | settings | done | Astryx Card + Table (2026-12-03) |
 | /(dashboard)/settings/push | settings | done |  |
 | /(dashboard)/settings/pwa | settings | done |  |
 | /(dashboard)/settings/repair-options | settings | done |  |
@@ -261,7 +261,7 @@
 | /(dashboard)/supervisor/plan | list | done | ย้าย ui/page-header → PageHeader (2026-11-20) |
 | /(dashboard)/supervisor/queue | list | done | ย้าย ui/page-header → PageHeader (2026-11-20) |
 | /(dashboard)/supervisor/review | list | done | ย้าย ui/page-header → PageHeader (2026-11-20) |
-| /(dashboard)/supervisor/verify | list | done | ย้าย ui/page-header → PageHeader (2026-11-20) |
+| /(dashboard)/supervisor/verify | list | done | ย้าย ui/page-header → PageHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/suppliers/create | form | done | PageShell → PageHeader (2026-11-20) |
 | /(dashboard)/suppliers/edit | form | done | PageShell → PageHeader (2026-11-20) |
 | /(dashboard)/suppliers | list | done | PageShell → PageHeader (2026-11-20) |

@@ -10,7 +10,8 @@ import { VerifyDialog, CloseButton, ReopenDialog, ResumeButton } from "@/compone
 import { RefreshCw, CheckCircle2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Alert } from "@/components/ui/alert";
 import { PageHeader } from "@/components/layout";
 
@@ -115,7 +116,7 @@ export default function SupervisorVerifyPage() {
       <Card>
         <div className="border-b px-4 py-3 text-base font-bold">รอตรวจรับ ({pending.length})</div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <Table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b bg-[var(--cmms-bg-muted)] text-xs uppercase text-[var(--cmms-text-muted)]">
                 <th scope="col" className="px-3 py-2.5">งาน</th>
@@ -135,14 +136,14 @@ export default function SupervisorVerifyPage() {
                 pending.map(renderRow)
               )}
             </tbody>
-          </table>
+          </Table>
         </div>
       </Card>
 
       <Card>
         <div className="border-b px-4 py-3 text-base font-bold">ตรวจรับแล้ว / ปิดใบงาน ({done.length})</div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <Table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b bg-[var(--cmms-bg-muted)] text-xs uppercase text-[var(--cmms-text-muted)]">
                 <th scope="col" className="px-3 py-2.5">งาน</th>
@@ -184,7 +185,7 @@ export default function SupervisorVerifyPage() {
                 ))
               )}
             </tbody>
-          </table>
+          </Table>
         </div>
       </Card>
 

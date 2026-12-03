@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -98,21 +99,19 @@ export default function PermissionDiffPage() {
           </div>
 
           {shown.map((r) => (
-            <Card key={r.id}>
-              <CardHeader>
-                <CardTitle className="flex items-center justify-between">
-                  <span>{r.name} (role {r.id})</span>
-                  <span className="text-sm font-normal text-muted-foreground">
-                    เมนูที่ได้รับ {r.granted_menus} · drift {r.drift_count}
-                  </span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
+            <Card key={r.id} className="p-4">
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-semibold">{r.name} (role {r.id})</span>
+                <span className="text-sm font-normal text-muted-foreground">
+                  เมนูที่ได้รับ {r.granted_menus} · drift {r.drift_count}
+                </span>
+              </div>
+              <div>
                 {r.drift.length === 0 ? (
                   <p className="text-sm text-muted-foreground">ไม่พบ drift ในบทบาทนี้</p>
                 ) : (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-sm">
+                    <Table className="w-full text-sm">
                       <thead>
                         <tr className="border-b">
                           <th scope="col" className="text-left p-2">เมนู</th>
@@ -133,10 +132,10 @@ export default function PermissionDiffPage() {
                           </tr>
                         ))}
                       </tbody>
-                    </table>
+                    </Table>
                   </div>
                 )}
-              </CardContent>
+              </div>
             </Card>
           ))}
         </div>
