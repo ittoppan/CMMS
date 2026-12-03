@@ -2,8 +2,9 @@
 /* ═══════════ PM ═══════════ */
 
 function rpt_build_pm(PDO $pdo, array $user, array $opts): array {
+    $ctx = rpt_context($pdo, $user, $opts, ['where' => '', 'params' => []], 'p.due_date');
     $pm = kpi_pm_metrics($pdo, $opts);
-    $range = kpi_parse_range($opts);
+    $range = $ctx['range'];
 
     $kpi = [
         rpt_kpi('due', 'ถึงกำหนด (Due)', (int)$pm['due_total'], 'รายการ', '', 'number'),
@@ -23,7 +24,7 @@ function rpt_build_pm(PDO $pdo, array $user, array $opts): array {
             $pdo->query("SELECT p.frequency_type AS `key`, COUNT(*) AS cnt FROM pm_am p GROUP BY p.frequency_type ORDER BY cnt DESC")->fetchAll(PDO::FETCH_ASSOC)),
     ];
 
-    $pg = rpt_page_params($opts);
+    $pg = $ctx['pageParams'];
     $groupBy = $pg['group_by'];
 
     if ($groupBy !== '') {
@@ -59,7 +60,7 @@ function rpt_build_pm(PDO $pdo, array $user, array $opts): array {
                     a.code AS asset_code, a.name AS asset_name, u.full_name AS assigned_name
                 FROM pm_am p
                 LEFT JOIN asset_registry a ON a.id = p.asset_id
-                LEFT JOIN users u ON u.id = p.assigned_to' . ($range ? str_replace('r.', 'p.', kpi_range_sql($range, 'p.due_date')) : '') . '
+                LEFT JOIN users u ON u.id = p.assigned_to' . $ctx['rangeSql'] . '
                 ORDER BY p.due_date ASC LIMIT ' . $pg['limit'] . ' OFFSET ' . $pg['offset'];
         $pms = [];
         if ($range) {
@@ -98,10 +99,10 @@ function rpt_build_pm(PDO $pdo, array $user, array $opts): array {
 /* ═══════════ INSPECTIONS ═══════════ */
 
 function rpt_build_inspections(PDO $pdo, array $user, array $opts): array {
-    $range = kpi_parse_range($opts);
-    $w = rpt_repair_where($pdo, ['asset_id' => $opts['asset_id'] ?? '', 'role_id' => -1]);
-    $doneSql = kpi_range_sql($range, 's.completed_at');
-    $params = $range ? [$range['start'], $range['end']] : [];
+    $ctx = rpt_context($pdo, $user, $opts, ['where' => '', 'params' => []], 's.completed_at');
+    $range = $ctx['range'];
+    $doneSql = $ctx['rangeSql'];
+    $params = $ctx['params'];
 
     $assetWhere = '';
     $assetParams = [];
@@ -159,7 +160,7 @@ function rpt_build_inspections(PDO $pdo, array $user, array $opts): array {
         ]),
     ];
 
-    $pg = rpt_page_params($opts);
+    $pg = $ctx['pageParams'];
     $sel = 'SELECT s.id, a.code AS asset_code, a.name AS asset_name, t.code AS template_code, t.title AS template_title,
                 s.due_date, s.started_at, s.completed_at, s.status, s.result, s.fail_count,
                 u.full_name AS inspector_name,
@@ -203,11 +204,12 @@ function rpt_build_inspections(PDO $pdo, array $user, array $opts): array {
 /* ═══════════ ASSETS ═══════════ */
 
 function rpt_build_assets(PDO $pdo, array $user, array $opts): array {
+    $ctx = rpt_context($pdo, $user, $opts, ['where' => '', 'params' => []]);
     $h = kpi_asset_health($pdo);
-    $range = kpi_parse_range($opts);
-    $rangeSql = $range ? ' AND r.created_at BETWEEN ? AND ?' : '';
-    $params = $range ? [$range['start'], $range['end']] : [];
-    $canCost = kpi_can_see_cost(kpi_resolve_role($pdo, $user));
+    $range = $ctx['range'];
+    $rangeSql = $ctx['rangeSql'];
+    $params = $ctx['params'];
+    $canCost = $ctx['canCost'];
 
     $kpi = [
         rpt_kpi('total', 'เครื่องจักรทั้งหมด', (int)$h['total_assets'], 'เครื่อง', '', 'number'),
@@ -310,7 +312,7 @@ function rpt_build_spare_parts(PDO $pdo, array $user, array $opts): array {
             rpt_top_parts($pdo, $w, $range, $params, 'cost')),
     ];
 
-    $pg = rpt_page_params($opts);
+    $pg = $ctx['pageParams'];
     $groupBy = $pg['group_by'];
     if ($groupBy === 'asset') {
         $sel = 'SELECT a.code AS asset_code, a.name AS asset_name,

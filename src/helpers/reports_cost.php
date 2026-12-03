@@ -28,7 +28,7 @@ function rpt_build_cost(PDO $pdo, array $user, array $opts): array {
             array_map(fn($r) => ['label' => ($r['code'] ?? '-'), 'cost' => (float)$r['cost']], array_slice($c['by_asset'], 0, 10))),
     ];
 
-    $pg = rpt_page_params($opts);
+    $pg = $ctx['pageParams'];
     $groupBy = $pg['group_by'];
     if ($groupBy === 'department') {
         $sel = 'SELECT COALESCE(d.name, "ไม่ระบุ") AS dim_label, COUNT(*) AS cnt,
@@ -147,7 +147,7 @@ function rpt_build_downtime(PDO $pdo, array $user, array $opts): array {
             array_map(fn($r) => ['label' => ($r['failure_code'] ?? $r['failure_name'] ?? '-'), 'dt' => round((float)$r['dt'] / 60, 1)], array_slice($d['by_failure_type'], 0, 8))),
     ];
 
-    $pg = rpt_page_params($opts);
+    $pg = $ctx['pageParams'];
     $groupBy = $pg['group_by'];
     if ($groupBy === 'asset') {
         $st = $pdo->prepare('SELECT a.id AS asset_id, a.code AS code, a.name AS name, COALESCE(SUM(COALESCE(r.downtime_minutes,0)),0) AS minutes,
@@ -203,9 +203,10 @@ function rpt_build_downtime(PDO $pdo, array $user, array $opts): array {
 /* ═══════════ TECHNICIANS ═══════════ */
 
 function rpt_build_technicians(PDO $pdo, array $user, array $opts): array {
-    $range = kpi_parse_range($opts);
-    $rangeSql = kpi_range_sql($range, 'r.created_at');
-    $params = $range ? [$range['start'], $range['end']] : [];
+    $ctx = rpt_context($pdo, $user, $opts, ['where' => '', 'params' => []]);
+    $range = $ctx['range'];
+    $rangeSql = $ctx['rangeSql'];
+    $params = $ctx['params'];
 
     $techSt = $pdo->query('SELECT id, full_name FROM users WHERE is_active = 1 AND (role_id IN (3,7) OR LOWER(role) IN ("technician","operate","foreman")) ORDER BY full_name')->fetchAll(PDO::FETCH_ASSOC);
     $techIds = array_column($techSt, 'id');

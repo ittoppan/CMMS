@@ -2,18 +2,18 @@
 /* ═══════════ CENTER (Report Center summary) ═══════════ */
 
 function rpt_build_center(PDO $pdo, array $user, array $opts): array {
-    $roleId = kpi_resolve_role($pdo, $user);
-    $canCost = kpi_can_see_cost($roleId);
+    $ctx = rpt_context($pdo, $user, $opts, ['where' => '', 'params' => []], 'r.created_at');
+    $roleId = $ctx['roleId'];
+    $canCost = $ctx['canCost'];
     $core = kpi_core_metrics($pdo, $opts);
     $pm = kpi_pm_metrics($pdo, $opts);
     $assets = kpi_asset_health($pdo);
-    $range = kpi_parse_range($opts);
+    $range = $ctx['range'];
 
-    $req = rpt_request_where($pdo, $opts);
-    $reqWhere = $req['where'];
-    $reqParams = $req['params'];
-    $reqRange = kpi_range_sql($range, 'mr.created_at');
-    $reqParams = array_merge($reqParams, $range ? [$range['start'], $range['end']] : []);
+    $reqCtx = rpt_context($pdo, $user, $opts, rpt_request_where($pdo, $opts), 'mr.created_at');
+    $reqWhere = $reqCtx['where']['where'];
+    $reqParams = $reqCtx['params'];
+    $reqRange = $reqCtx['rangeSql'];
     $st = $pdo->prepare('SELECT COUNT(*) AS total,
             SUM(CASE WHEN mr.status = "open" THEN 1 ELSE 0 END) AS open_cnt,
             SUM(CASE WHEN mr.work_order_id IS NOT NULL THEN 1 ELSE 0 END) AS converted
@@ -81,10 +81,10 @@ function rpt_build_center(PDO $pdo, array $user, array $opts): array {
 function if_e(bool $cond, array $item): ?array { return $cond ? $item : null; }
 
 function cf_status_counts(PDO $pdo, array $opts): array {
-    $w = rpt_repair_where($pdo, $opts);
-    $range = kpi_parse_range($opts);
-    $rangeSql = kpi_range_sql($range, 'r.created_at');
-    $params = array_merge($w['params'], $range ? [$range['start'], $range['end']] : []);
+    $ctx = rpt_context($pdo, $opts, $opts, null, 'r.created_at');
+    $w = $ctx['where'];
+    $rangeSql = $ctx['rangeSql'];
+    $params = $ctx['params'];
     $st = $pdo->prepare('SELECT r.status AS `key`, COUNT(*) AS cnt FROM repair r' . $w['where'] . $rangeSql . ' GROUP BY r.status ORDER BY cnt DESC');
     $st->execute($params);
     return $st->fetchAll(PDO::FETCH_ASSOC);
@@ -130,7 +130,7 @@ function rpt_build_work_orders(PDO $pdo, array $user, array $opts): array {
         ], cf_monthly_wo($pdo, $w, $range, $params, $range)),
     ];
 
-    $pg = rpt_page_params($opts);
+    $pg = $ctx['pageParams'];
     $table = null;
 
     if ($pg['group_by'] !== '') {
@@ -247,10 +247,11 @@ function cf_monthly_wo(PDO $pdo, array $w, ?array $range, array $params, ?array 
 /* ═══════════ REQUESTS (Maintenance Request) ═══════════ */
 
 function rpt_build_requests(PDO $pdo, array $user, array $opts): array {
-    $range = kpi_parse_range($opts);
-    $w = rpt_request_where($pdo, $opts);
-    $rangeSql = kpi_range_sql($range, 'mr.created_at');
-    $params = array_merge($w['params'], $range ? [$range['start'], $range['end']] : []);
+    $ctx = rpt_context($pdo, $user, $opts, rpt_request_where($pdo, $opts), 'mr.created_at');
+    $range = $ctx['range'];
+    $w = $ctx['where'];
+    $rangeSql = $ctx['rangeSql'];
+    $params = $ctx['params'];
     $whereFull = $w['where'] . $rangeSql;
 
     $aggSql = 'SELECT COUNT(*) AS total,
@@ -285,7 +286,7 @@ function rpt_build_requests(PDO $pdo, array $user, array $opts): array {
         rpt_chart('status', 'แยกตามสถานะ', 'bar', 'key', [['key' => 'cnt', 'name' => 'จำนวน', 'tone' => 'primary']], cf_req_group($pdo, $w, $range, $params, 'mr.status', 'key')),
     ];
 
-    $pg = rpt_page_params($opts);
+    $pg = $ctx['pageParams'];
     $sel = 'SELECT mr.id, mr.request_code, mr.title, mr.priority, mr.status,
                 a.code AS asset_code, a.name AS asset_name, d.name AS department,
                 u.full_name AS requested_by, mr.created_at, mr.reviewed_at,
