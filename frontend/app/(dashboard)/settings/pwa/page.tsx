@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { apiFetch } from "@/lib/api";
 import {
   Image as ImageIcon,
   RefreshCw as ArrowPathIcon,
@@ -91,7 +92,7 @@ export default function PwaSettingsPage() {
     try {
       const fd = new FormData();
       fd.append("icon", file);
-      const res = await fetch("/api/v1/pwa_settings.php", { method: "POST", body: fd });
+      const res = await apiFetch("/api/v1/pwa_settings.php", { method: "POST", body: fd });
       const json = await res.json();
       if (!res.ok || !json?.success) throw new Error(json?.error || "อัปโหลดไม่สำเร็จ");
       setSuccess(
