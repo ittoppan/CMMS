@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./tower.css";
+import "@astryxdesign/core/reset.css";
+import "@astryxdesign/core/astryx.css";
 import PwaRegister from "../components/PwaRegister";
 import SplashScreen from "../components/SplashScreen";
 import Providers from "../components/Providers";
+import AstryxThemeProvider from "../components/AstryxThemeProvider";
 
 export const metadata: Metadata = {
   title: "CMMS-TOPPAN — Enterprise Maintenance Suite",
@@ -92,7 +95,9 @@ export default function RootLayout({
         </div>
         <PwaRegister />
         <SplashScreen />
-        <Providers>{children}</Providers>
+        <AstryxThemeProvider>
+          <Providers>{children}</Providers>
+        </AstryxThemeProvider>
       </body>
     </html>
   );
