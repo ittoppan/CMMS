@@ -1288,6 +1288,23 @@ function failure_wo_options(PDO $pdo, int $limit = 200): array {
  * - firstRoot()/demoteOtherRoots(): บังคับให้ is_root มีจุดเดียว
  */
 class RcaTree {
+    /**
+     * Snapshot ของ RCA tree ทั้งก้อน (causes/whys + evidence + measurements + actions + links + effectiveness)
+     * ใช้แทนการเรียกทีละส่วนในจุดที่ต้องประกอบ RCA detail — ค่าเหมือนเรียกฟังก์ชันเดิมทุกตัว
+     */
+    public static function context(PDO $pdo, int $rcaId): array {
+        $causes = self::children($pdo, $rcaId);
+        return [
+            'causes'        => $causes,
+            'whys'          => $causes,
+            'evidence'      => failure_rca_evidence($pdo, $rcaId),
+            'measurements'  => failure_rca_measurements($pdo, $rcaId),
+            'actions'       => failure_rca_actions($pdo, $rcaId),
+            'links'         => failure_rca_links($pdo, $rcaId),
+            'effectiveness' => failure_rca_effectiveness($pdo, $rcaId),
+        ];
+    }
+
     public static function children(PDO $pdo, int $rcaId): array {
         $st = $pdo->prepare('SELECT * FROM rca_why WHERE rca_id = ? ORDER BY level ASC, id ASC');
         $st->execute([$rcaId]);
