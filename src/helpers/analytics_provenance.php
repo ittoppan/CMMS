@@ -53,7 +53,7 @@ function analytics_provenance(PDO $pdo, array $params = []): array {
     try {
         $st = $pdo->prepare("SELECT COUNT(*) AS c,
                                     SUM(CASE WHEN status='completed' THEN 1 ELSE 0 END) AS comp,
-                                    SUM(CASE WHEN status='completed' AND completed_at IS NOT NULL AND completed_at <= due_date THEN 1 ELSE 0 END) AS ontime,
+                                    SUM(CASE WHEN status='completed' AND completed_at IS NOT NULL AND DATE(completed_at) <= due_date THEN 1 ELSE 0 END) AS ontime,
                                     SUM(CASE WHEN status='pending' AND due_date < CURDATE() THEN 1 ELSE 0 END) AS overdue,
                                     MAX(COALESCE(completed_at, created_at)) AS mx
                              FROM pm_am WHERE YEAR(created_at) = ?");
