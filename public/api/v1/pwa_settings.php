@@ -30,16 +30,22 @@ define('CMMS_ROOT', dirname(__DIR__, 3)); // C:\inetpub\wwwroot\cmms-tpt
 // ตำแหน่งไฟล์ไอคอนทั้ง 2 ชุด (PHP PWA + Next PWA)
 const ICON_PATHS = [
     'php' => [
-        '192' => CMMS_ROOT . '/public/icons/icon-192.png',
-        '512' => CMMS_ROOT . '/public/icons/icon-512.png',
+        '192'      => CMMS_ROOT . '/public/icons/icon-192.png',
+        '512'      => CMMS_ROOT . '/public/icons/icon-512.png',
+        'maskable' => CMMS_ROOT . '/public/icons/icon-maskable-512.png',
+        'favicon'  => CMMS_ROOT . '/public/favicon.ico',
     ],
     'next' => [
-        '192' => CMMS_ROOT . '/frontend/public/icons/icon-192.png',
-        '512' => CMMS_ROOT . '/frontend/public/icons/icon-512.png',
+        '192'      => CMMS_ROOT . '/frontend/public/icons/icon-192.png',
+        '512'      => CMMS_ROOT . '/frontend/public/icons/icon-512.png',
+        'maskable' => CMMS_ROOT . '/frontend/public/icons/icon-maskable-512.png',
+        'favicon'  => CMMS_ROOT . '/frontend/public/favicon.ico',
     ],
     'standalone' => [
-        '192' => CMMS_ROOT . '/frontend/.next/standalone/public/icons/icon-192.png',
-        '512' => CMMS_ROOT . '/frontend/.next/standalone/public/icons/icon-512.png',
+        '192'      => CMMS_ROOT . '/frontend/.next/standalone/public/icons/icon-192.png',
+        '512'      => CMMS_ROOT . '/frontend/.next/standalone/public/icons/icon-512.png',
+        'maskable' => CMMS_ROOT . '/frontend/.next/standalone/public/icons/icon-maskable-512.png',
+        'favicon'  => CMMS_ROOT . '/frontend/.next/standalone/public/favicon.ico',
     ],
 ];
 const SW_PATHS = [
@@ -108,6 +114,48 @@ function resizeSquare(string $srcAbsPath, int $size): ?string {
     return $ok ? $png : null;
 }
 
+/** สร้าง maskable icon: cover crop → scale 80% → กึ่งกลางบน canvas โปร่งใส (safe zone ~20%) */
+function resizeMaskable(string $srcAbsPath, int $size): ?string {
+    $img = @imagecreatefromstring((string)file_get_contents($srcAbsPath));
+    if (!$img) return null;
+    $w = imagesx($img);
+    $h = imagesy($img);
+    $side = min($w, $h);
+    $srcX = (int)(($w - $side) / 2);
+    $srcY = (int)(($h - $side) / 2);
+
+    $inner = (int)round($size * 0.8);
+    $scaled = imagecreatetruecolor($inner, $inner);
+    imagealphablending($scaled, false);
+    imagesavealpha($scaled, true);
+    $transparent = imagecolorallocatealpha($scaled, 0, 0, 0, 127);
+    imagefill($scaled, 0, 0, $transparent);
+    imagecopyresampled($scaled, $img, 0, 0, $srcX, $srcY, $inner, $inner, $side, $side);
+
+    $canvas = imagecreatetruecolor($size, $size);
+    imagealphablending($canvas, false);
+    imagesavealpha($canvas, true);
+    $bg = imagecolorallocatealpha($canvas, 0, 0, 0, 127);
+    imagefill($canvas, 0, 0, $bg);
+    $offset = (int)(($size - $inner) / 2);
+    imagecopy($canvas, $scaled, $offset, $offset, 0, 0, $inner, $inner);
+
+    ob_start();
+    $ok = imagepng($canvas, null, 9);
+    $png = ob_get_clean();
+    imagedestroy($img);
+    imagedestroy($scaled);
+    imagedestroy($canvas);
+    return $ok ? $png : null;
+}
+
+/** สร้าง favicon.ico (PNG embedded) จาก PNG bytes */
+function pngToIco(string $pngBytes, int $size): string {
+    $header = pack('vvv', 0, 1, 1);
+    $entry = pack('CCCCvvVV', $size >= 256 ? 0 : $size, $size >= 256 ? 0 : $size, 0, 0, 1, 32, strlen($pngBytes), 6 + 16);
+    return $header . $entry . $pngBytes;
+}
+
 try {
     $pdo = getDb();
     $method = $_SERVER['REQUEST_METHOD'];
@@ -174,20 +222,23 @@ try {
                 exit;
             }
 
-            // ---- resize เป็น 192 + 512 (cover center crop, PNG) ----
+            // ---- resize เป็น 192 + 512 (cover center crop, PNG) + maskable + favicon ----
             $out192 = resizeSquare($tmpFile, 192);
             $out512 = resizeSquare($tmpFile, 512);
+            $outMaskable = resizeMaskable($tmpFile, 512);
+            $outFavicon = resizeSquare($tmpFile, 32);
             if (isset($_FILES['icon'])) { /* multipart tmp */ } else { @unlink($tmpFile); }
-            if ($out192 === null || $out512 === null) {
+            if ($out192 === null || $out512 === null || $outMaskable === null || $outFavicon === null) {
                 http_response_code(400);
                 echo json_encode(['error' => 'แปลงภาพไม่สำเร็จ (GD resize ล้มเหลว)']);
                 exit;
             }
 
             // ---- เขียนทับทุกชุด PWA (php + next + standalone served dir) ----
+            // 192 + 512 + maskable (PNG) + favicon (ICO)
             $written = [];
             foreach (['php', 'next', 'standalone'] as $app) {
-                foreach (['192' => $out192, '512' => $out512] as $s => $png) {
+                foreach (['192' => $out192, '512' => $out512, 'maskable' => $outMaskable] as $s => $png) {
                     $abs = ICON_PATHS[$app][$s];
                     $dir = dirname($abs);
                     if (!is_dir($dir)) { @mkdir($dir, 0777, true); }
@@ -195,10 +246,17 @@ try {
                         $written[] = str_replace('\\', '/', substr($abs, strlen(CMMS_ROOT)));
                     }
                 }
+                // favicon.ico (PNG embedded)
+                $favAbs = ICON_PATHS[$app]['favicon'];
+                $favDir = dirname($favAbs);
+                if (!is_dir($favDir)) { @mkdir($favDir, 0777, true); }
+                if (@file_put_contents($favAbs, pngToIco($outFavicon, 32)) !== false) {
+                    $written[] = str_replace('\\', '/', substr($favAbs, strlen(CMMS_ROOT)));
+                }
             }
-            if (count($written) < 4) {
+            if (count($written) < 6) {
                 http_response_code(500);
-                echo json_encode(['error' => 'เขียนไฟล์ไอคอนไม่ครบ 4 ตำแหน่ง', 'written' => $written]);
+                echo json_encode(['error' => 'เขียนไฟล์ไอคอนไม่ครบ', 'written' => $written]);
                 exit;
             }
 
