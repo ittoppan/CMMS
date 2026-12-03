@@ -426,3 +426,18 @@
 | 5 | Select / Input / Textarea / Label | ฟอร์มทั้งระบบ ผูก validation | ต้องคง `aria-describedby`/`aria-invalid` และข้อความ error เดิมทุกจุด |
 
 เริ่มที่ Spinner/Skeleton โมดูล `dashboard` (ไฟล์เดียว: `components/dashboard/kit.tsx`) แล้ววัดผลก่อนขยาย
+
+## (ช) Spinner/Skeleton pilot — `components/dashboard/kit.tsx` (2026-12-03)
+
+pilot ตัวแรกของ component track (ตามแผน (ฉ) ข้อ 5) — ไฟล์เดียว, ไม่มี interaction, ไม่แตะ state/API
+
+- `Skeleton`: `@/components/ui/skeleton` → `@astryxdesign/core/Skeleton` เฉพาะใน `LoadingGrid` (2 จุด)
+- API ต่างกันจริง: CMMS รับ `className` (Tailwind) แต่ Astryx รับ `width`/`height` (number = px, string = CSS) + `radius` enum → แปลงขนาดเป็น prop ไม่ใช่ copy class
+  - `h-4` → `height={16}`, `w-1/2` → `width="50%"`
+  - `h-8` → `height={32}`, `w-3/4` → `width="75%"`
+  - `rounded-[var(--cmms-radius-sm)]` (8px) → `radius={2}` (token radius-2 = 8px)
+- a11y: CMMS Skeleton ใส่ `aria-busy="true"` ที่ตัว placeholder เอง; Astryx Skeleton เป็น `aria-hidden="true"` โดยสัญญาของ component (บอกให้ "region รอบนอก" เป็นตัวบอกสถานะ busy) → ย้าย `aria-busy="true"` ไปที่ `<div>` ของ `LoadingGrid` แทน — ความหมายเดิม (พื้นที่กำลังโหลด) ครบและไม่ประกาศ placeholder ว่างให้ screen reader
+- ไม่ส่ง `index` (stagger) เพื่อให้จังหวะ pulse เท่าเดิม (เดิมทุกใบกระพริบพร้อมกัน)
+- `Spinner` ไม่มีใช้ใน `kit.tsx` → pilot นี้จึงครอบเฉพาะ Skeleton; mapping ของ Spinner (CMMS = Loader2 + `role="status"` + `aria-live` + label) ยังต้องทำและตรวจเองตอนยกไปใช้จริง
+- หน้าได้รับผล: `dashboard/list` (cards=4), `workforce` (cards=6) — ยังเหลืออีก 74 ไฟล์ที่ import `@/components/ui/skeleton` (rollout รอบถัดไป)
+- ตรวจ: tsc 0 error, design-audit 0 FAIL/0 WARN (264 หน้า), `scripts/next-build-check.sh` ผ่าน

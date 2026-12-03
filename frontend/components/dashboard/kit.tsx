@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@astryxdesign/core/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { cn } from "@/lib/cn";
 import {
   RANGE_OPTIONS,
@@ -380,11 +380,11 @@ export function StatusLabel({ status, overdue_days }: { status: string; overdue_
 
 export function LoadingGrid({ cards = 4 }: { cards?: number }) {
   return (
-    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div aria-busy="true" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {Array.from({ length: cards }).map((_, i) => (
         <Card padding={0} key={i} className="space-y-3 p-4">
-          <Skeleton className="h-4 w-1/2" />
-          <Skeleton className="h-8 w-3/4" />
+          <Skeleton width="50%" height={16} radius={2} />
+          <Skeleton width="75%" height={32} radius={2} />
         </Card>
       ))}
     </div>
