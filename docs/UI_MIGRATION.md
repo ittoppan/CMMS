@@ -441,3 +441,30 @@ pilot ตัวแรกของ component track (ตามแผน (ฉ) ข�
 - `Spinner` ไม่มีใช้ใน `kit.tsx` → pilot นี้จึงครอบเฉพาะ Skeleton; mapping ของ Spinner (CMMS = Loader2 + `role="status"` + `aria-live` + label) ยังต้องทำและตรวจเองตอนยกไปใช้จริง
 - หน้าได้รับผล: `dashboard/list` (cards=4), `workforce` (cards=6) — ยังเหลืออีก 74 ไฟล์ที่ import `@/components/ui/skeleton` (rollout รอบถัดไป)
 - ตรวจ: tsc 0 error, design-audit 0 FAIL/0 WARN (264 หน้า), `scripts/next-build-check.sh` ผ่าน
+
+## (ฌ) Token bridge ของ card chrome + Skeleton rollout 3 หน้า (2026-12-03)
+
+### bridge `--color-*` → `--cmms-*` (ปิด finding (ฉ) ข้อ 2)
+
+- เพิ่มท้าย `frontend/app/globals.css` — selector `[data-astryx-theme]` (element ที่ `<Theme>` ของ Astryx ห่อ content, และ `<html>` จาก root sync)
+  - `--color-background-card: var(--cmms-bg-card)` (Astryx Card ใช้ตัวนี้ที่ `background-color`)
+  - `--color-border-emphasized: var(--cmms-border)` (Astryx Card ใช้ตัวนี้ที่ `border-color` ไม่ใช่ `--color-border`)
+  - `--radius-container: var(--cmms-radius-lg)` (Card ตั้ง `--_card-radius: var(--radius-container)`)
+- ผล: การ์ดกลับไปตรงกับ CMMS Card เดิมเป๊ะ — bg `#ffffff` (`--cmms-bg-card`), border 1px `#e6ebf2` (`--cmms-border`), radius 14px (`--cmms-radius-lg`) และตาม preset ใน `:root` (block ท้ายไฟล์) / ค่าที่ `ThemeProvider` เขียนทับ
+- ไม่ใช้ `!important`: `astryx.css` ถูกครอบ `@layer astryx-base` และ `globals.css` ประกาศลำดับ layer ไว้ก่อน (`reset, theme, base, components, utilities`) → `astryx-base` ตกไปอยู่ layer สุดท้าย (แพ้ทุก layer) ส่วน rule ของเราไม่ครอบ layer จึงชนะเสมอ
+- ไม่เกิด cycle `--cmms-bg-card` ↔ `--color-background-card`: `--cmms-*` ทั้งสามตัวมีค่าจริงใน `:root` block ท้ายไฟล์ (`#ffffff` / `#e6ebf2` / `14px`) ซึ่งมาหลัง declaration เดิมที่อ้าง `--color-*` — cascade จึงเลือกค่าจริงก่อน bridge อ่าน (ห้ามลบ block นั้น ไม่งั้น var จะวน)
+- ยังไม่ bridge token อื่นโดยเจตนา: component อื่นของ Astryx ยังใช้ neutral theme (เช่น `--color-skeleton` ของ Skeleton ยังเป็น `#CCD3DB` ไม่ใช่ `#E6EBF2`) — ต้องตัดสินใจแยกถ้าจะทำให้เหมือน CMMS Spinner/Skeleton เดิม 100%
+
+### Skeleton rollout 3 หน้าแรก
+
+| หน้า | เดิม | ใหม่ |
+|---|---|---|
+| `budget` | `h-8 w-1/3` + `h-56 w-full` | `height={32} width="33.3333%"` + `height={224} width="100%"` |
+| `cost` | `h-8 w-1/3` + `h-24 w-full` | `height={32} width="33.3333%"` + `height={96} width="100%"` |
+| `contractors` | `h-28 rounded-2xl` (KPI 4 ใบ) | `height={112} radius={4}` |
+| `contractors` | `h-12 rounded-xl` (แถว 5 แถว) | `height={48} radius={3}` |
+
+- แปลง `rounded-2xl`=16px → `radius={4}`, `rounded-xl`=12px → `radius={3}`, `rounded-[var(--cmms-radius-sm)]`=8px → `radius={2}` ตาม token ของ Astryx
+- a11y: ย้าย `aria-busy="true"` จาก placeholder ไปที่ container ที่ห่อ skeleton (Astryx Skeleton เป็น `aria-hidden` โดยสัญญา) — `budget`/`cost` ใช้ wrapper `div.space-y-3.p-4`, `contractors` ใช้ container ของ KPI/ตาราง
+- เหลืออีก 71 ไฟล์ที่ยัง import `@/components/ui/skeleton` (rollout รอบถัดไป ครั้งละ 3 หน้า)
+- ตรวจ: tsc 0 error, design-audit 0 FAIL/0 WARN (264 หน้า), `scripts/next-build-check.sh` ผ่าน

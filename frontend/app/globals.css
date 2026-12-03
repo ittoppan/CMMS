@@ -4002,3 +4002,25 @@ html {
     scroll-padding-bottom: 0;
   }
 }
+
+/* ==========================================================================
+   Astryx → CMMS token bridge  (docs/UI_MIGRATION.md (ฉ) ข้อ 2)
+   --------------------------------------------------------------------------
+   Astryx Card/Skeleton อ่านสี/มุมโค้งจาก token ของตัวเอง
+   (`--color-background-card`, `--color-border-emphasized`, `--radius-container`)
+   ซึ่งมาจาก neutral theme ไม่ใช่ `--cmms-*` — ทำให้การ์ดไม่ตาม theme preset
+   และได้ radius 12px แทน 14px ของเดิม
+
+   bridge เฉพาะ 3 ตัวที่ "chrome ของการ์ด" ใช้จริง เพื่อให้ผลเหมือน CMMS Card เดิม
+   เป๊ะ (bg = --cmms-bg-card, border = --cmms-border, radius = --cmms-radius-lg)
+   ไม่แตะ token อื่นของ Astryx (component อื่นยังใช้ theme ของตัวเอง)
+
+   ทำงานได้เพราะ `--cmms-*` เป็นค่าจริงที่ :root (block preset ท้ายไฟล์) และ
+   astryx.css อยู่ใน `@layer astryx-base` ซึ่งอยู่ในลำดับ layer สุดท้าย →
+   rule ที่ไม่ครอบ layer นี้ชนะเสมอ ไม่ต้องใช้ !important
+   ========================================================================== */
+[data-astryx-theme] {
+  --color-background-card: var(--cmms-bg-card);
+  --color-border-emphasized: var(--cmms-border);
+  --radius-container: var(--cmms-radius-lg);
+}

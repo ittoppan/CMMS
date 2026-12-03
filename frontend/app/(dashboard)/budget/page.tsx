@@ -8,7 +8,7 @@ import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Output, OsTable, OsTHead, OsTBody, OsRow, OsHeadCell, OsCell } from "@/components/ui/os-table";
 import {
@@ -200,7 +200,7 @@ export default function BudgetPage() {
       )}
 
       {loading && (
-        <Card padding={0}><div className="space-y-3 p-4"><Skeleton className="h-8 w-1/3" /><Skeleton className="h-56 w-full" /></div></Card>
+        <Card padding={0}><div aria-busy="true" className="space-y-3 p-4"><Skeleton width="33.3333%" height={32} /><Skeleton width="100%" height={224} /></div></Card>
       )}
 
       {/* ── Budget vs Actual chart ── */}

@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -145,7 +145,7 @@ export default function ContractorsPage() {
 
       {/* KPI */}
       <div style={layoutStyle("kpi")} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {loading && !d ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-28 rounded-2xl" />) : null}
+        {loading && !d ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} aria-busy="true" height={112} radius={4} />) : null}
         {d && (
           <>
             <KpiCard label="ผู้รับเหมาที่ใช้งาน" value={d.active_contractors} sub="ผ่านคุณสมบัติแล้ว" lamp={d.active_contractors > 0 ? "ok" : "idle"} tone="success" />
@@ -208,8 +208,8 @@ export default function ContractorsPage() {
           </div>
           <div className="p-0">
             {loading ? (
-              <div className="space-y-2 p-4">
-                {Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-12 rounded-xl" />)}
+              <div aria-busy="true" className="space-y-2 p-4">
+                {Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} height={48} radius={3} />)}
               </div>
             ) : items.length === 0 ? (
               <div className="p-6">
