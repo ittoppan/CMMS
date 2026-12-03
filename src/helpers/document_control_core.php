@@ -574,15 +574,17 @@ function doc_rev_approve_step(PDO $pdo, int $userId, int $revId, int $step, stri
     if (!in_array($rev['status'], ['under_review', 'pending_approval'], true)) {
         throw new DomainException('อนุมัติได้เฉพาะช่วง under_review / pending_approval (สถานะปัจจุบัน: ' . $rev['status'] . ')', 409);
     }
-    $row = ApprovalChain::rowAtStep($pdo, 'document_approvals', 'revision_id', $revId, $step);
-    if (!$row) throw new DomainException('ไม่พบขั้นอนุมัติที่ระบุ', 404);
-    if ($row['decision'] !== 'pending') throw new DomainException('ขั้นนี้ตัดสินใจไปแล้ว', 409);
-    if (!doc_rev_can_approve_step($pdo, $userId, (string)$row['step_key'])) {
-        throw new DomainException('บทบาทของคุณอนุมัติขั้นนี้ไม่ได้', 403);
-    }
-    if (ApprovalChain::priorPending($pdo, 'document_approvals', 'revision_id', $revId, $step) > 0) {
-        throw new DomainException('ยังอนุมัติขั้นก่อนหน้าไม่ครบ — ห้ามข้ามลำดับ', 409);
-    }
+    $gate = ApprovalChain::check(
+        $pdo, 'document_approvals', 'revision_id', $revId, $step,
+        ['row', 'pending', 'permission', 'order'],
+        fn(array $r): bool => doc_rev_can_approve_step($pdo, $userId, (string)$r['step_key'])
+    );
+    $row = $gate['row'];
+    if ($gate['reason'] === 'step_not_found') throw new DomainException('ไม่พบขั้นอนุมัติที่ระบุ', 404);
+    if ($gate['reason'] === 'already_decided') throw new DomainException('ขั้นนี้ตัดสินใจไปแล้ว', 409);
+    if ($gate['reason'] === 'forbidden_step') throw new DomainException('บทบาทของคุณอนุมัติขั้นนี้ไม่ได้', 403);
+    if ($gate['reason'] === 'prior_pending') throw new DomainException('ยังอนุมัติขั้นก่อนหน้าไม่ครบ — ห้ามข้ามลำดับ', 409);
+    if ($row === null) throw new DomainException('ไม่พบขั้นอนุมัติที่ระบุ', 404);
 
     $doc = doc_get($pdo, (int)$rev['document_id']);
     ApprovalChain::decided($pdo, 'document_approvals', (int)$row['id'], $decision, $comment, $userId);

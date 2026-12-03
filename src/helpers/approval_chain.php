@@ -11,6 +11,10 @@
  * The chain's rows and the parent's status stay with each module: what lives here is the
  * ordering rule, so a step cannot be decided before its predecessors and a chain is only
  * "approved" when every row is.
+ *
+ * check() is the gate those modules run before recording a decision. Each module lists the
+ * checks in its own precedence and maps a reason back to its own response, so the rules
+ * live once while every module keeps the error shape its API callers already depend on.
  */
 
 class ApprovalChain {
@@ -74,6 +78,15 @@ class ApprovalChain {
         return $total > 0 && $total === (int)($row['ok'] ?? 0);
     }
 
+    /**
+     * Separation of duties: whoever raised the parent may not also sign it. A missing
+     * requester (0 / null) never conflicts, matching the modules that store nothing.
+     */
+    public static function selfApproval(int $actorId, int $requesterId): bool
+    {
+        return $requesterId > 0 && $actorId === $requesterId;
+    }
+
     /** The first step still pending, in step order. */
     public static function currentStep(PDO $pdo, string $table, string $fk, int $parentId): ?array {
         $t = self::col($table); $f = self::col($fk);
@@ -81,6 +94,82 @@ class ApprovalChain {
         $st->execute([$parentId]);
         $row = $st->fetch(PDO::FETCH_ASSOC);
         return $row ?: null;
+    }
+
+    /**
+     * Run the checks a module applies before it may record a decision, in that module's
+     * own order, and report the first one that refuses.
+     *
+     * $order is precedence, not policy: it decides which fault a doubly-invalid request
+     * reports, and that is part of each module's API contract. Permits and documents ask
+     * ['row','pending','permission','order']; engineering changes ask
+     * ['row','pending','order','permission','sod'].
+     *
+     *   row        the chain has this step            -> step_not_found
+     *   pending    the step is still undecided        -> already_decided
+     *   permission $canApprove($row) allows the actor -> forbidden_step
+     *   order      no earlier step is waiting         -> prior_pending
+     *   sod        the actor is not the requester     -> requester_conflict
+     *
+     * @param string[] $order
+     * @param callable|null $canApprove fn(array $row): bool
+     * @return array{reason: ?string, row: ?array<string,mixed>}
+     */
+    public static function check(
+        PDO $pdo,
+        string $table,
+        string $fk,
+        int $parentId,
+        int $step,
+        array $order,
+        ?callable $canApprove = null,
+        ?int $actorId = null,
+        ?int $requesterId = null
+    ): array {
+        $row = null;
+        $loaded = false;
+        foreach ($order as $name) {
+            if (!$loaded) {
+                $row = self::rowAtStep($pdo, $table, $fk, $parentId, $step);
+                $loaded = true;
+            }
+            // only the ordering rule can answer without a row
+            if ($row === null && $name !== 'order') {
+                return ['reason' => 'step_not_found', 'row' => null];
+            }
+            if ($name === 'row') {
+                continue;
+            }
+            if ($name === 'pending') {
+                if ((string)($row['decision'] ?? '') !== 'pending') {
+                    return ['reason' => 'already_decided', 'row' => $row];
+                }
+                continue;
+            }
+            if ($name === 'permission') {
+                if ($canApprove === null) {
+                    throw new DomainException('ต้องระบุ canApprove เมื่อจะตรวจสิทธิ์ขั้นอนุมัติ');
+                }
+                if (!(bool)$canApprove($row)) {
+                    return ['reason' => 'forbidden_step', 'row' => $row];
+                }
+                continue;
+            }
+            if ($name === 'order') {
+                if (self::priorPending($pdo, $table, $fk, $parentId, $step) > 0) {
+                    return ['reason' => 'prior_pending', 'row' => $row];
+                }
+                continue;
+            }
+            if ($name === 'sod') {
+                if (self::selfApproval((int)$actorId, (int)$requesterId)) {
+                    return ['reason' => 'requester_conflict', 'row' => $row];
+                }
+                continue;
+            }
+            throw new DomainException('ไม่รู้จักการตรวจสอบขั้นอนุมัติ: ' . $name);
+        }
+        return ['reason' => null, 'row' => $row];
     }
 
     /**

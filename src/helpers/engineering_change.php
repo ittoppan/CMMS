@@ -422,17 +422,23 @@ function ecr_approve_step(PDO $pdo, int $userId, int $ecrId, int $step, string $
     $ecr = ecr_get($pdo, $ecrId);
     ecr_assert_transition($ecr, 'approve');
     if (!in_array($decision, ['approved', 'rejected'], true)) throw new DomainException('decision ต้องเป็น approved หรือ rejected');
-    $row = ApprovalChain::rowAtStep($pdo, 'engineering_change_approvals', 'ecr_id', $ecrId, $step);
-    if (!$row) throw new DomainException('ไม่พบขั้นอนุมัติที่ระบุ', 404);
-    if ($row['decision'] !== 'pending') throw new DomainException('ขั้นนี้ตัดสินใจไปแล้ว', 409);
-    $cur = ecr_current_step($pdo, $ecrId);
-    if (!$cur || (int)$cur['step'] !== $step) throw new DomainException('ต้องอนุมัติเรียงลำดับขั้น — ขั้นที่รออยู่คือขั้น ' . (int)($cur['step'] ?? 0), 409);
-    if (!ecr_can_approve_step($pdo, $userId, (string)$row['step_key'])) {
-        throw new DomainException('บทบาทของคุณอนุมัติขั้นนี้ไม่ได้', 403);
+    // ECR asks the checks in its own order: order of steps, then permission, then SoD
+    $gate = ApprovalChain::check(
+        $pdo, 'engineering_change_approvals', 'ecr_id', $ecrId, $step,
+        ['row', 'pending', 'order', 'permission', 'sod'],
+        fn(array $r): bool => ecr_can_approve_step($pdo, $userId, (string)$r['step_key']),
+        $userId, (int)($ecr['requested_by'] ?? 0)
+    );
+    $row = $gate['row'];
+    if ($gate['reason'] === 'step_not_found') throw new DomainException('ไม่พบขั้นอนุมัติที่ระบุ', 404);
+    if ($gate['reason'] === 'already_decided') throw new DomainException('ขั้นนี้ตัดสินใจไปแล้ว', 409);
+    if ($gate['reason'] === 'prior_pending') {
+        $cur = ecr_current_step($pdo, $ecrId);
+        throw new DomainException('ต้องอนุมัติเรียงลำดับขั้น — ขั้นที่รออยู่คือขั้น ' . (int)($cur['step'] ?? 0), 409);
     }
-    if ((int)($ecr['requested_by'] ?? 0) === $userId) {
-        throw new DomainException('ผู้ขอเปลี่ยนแปลงไม่สามารถอนุมัติ ECR ของตัวเองได้ (หลักการแยกหน้าที่)', 403);
-    }
+    if ($gate['reason'] === 'forbidden_step') throw new DomainException('บทบาทของคุณอนุมัติขั้นนี้ไม่ได้', 403);
+    if ($gate['reason'] === 'requester_conflict') throw new DomainException('ผู้ขอเปลี่ยนแปลงไม่สามารถอนุมัติ ECR ของตัวเองได้ (หลักการแยกหน้าที่)', 403);
+    if ($row === null) throw new DomainException('ไม่พบขั้นอนุมัติที่ระบุ', 404);
     // ตรวจเงื่อนไขก่อนเขียนทุกครั้ง — ไม่เขียนค้างบางส่วนเมื่อ throw
     if ($decision === 'rejected' && trim((string)$comment) === '') {
         throw new DomainException('กรุณาระบุเหตุผลที่ไม่ผ่าน', 409);

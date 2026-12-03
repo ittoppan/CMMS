@@ -397,14 +397,22 @@ function wp_approve_step(PDO $pdo, int $userId, int $permitId, int $step, string
     if (!in_array($wp['status'], ['requested', 'approved', 'risk_review'], true)) {
         return ['error' => 'BAD_TRANSITION', 'detail' => 'อนุมัติได้เฉพาะช่วง requested/risk_review/approved'];
     }
-    $row = ApprovalChain::rowAtStep($pdo, 'permit_approvals', 'permit_id', $permitId, $step);
-    if (!$row) return ['error' => 'STEP_NOT_FOUND'];
-    if ($row['decision'] !== 'pending') return ['error' => 'ALREADY_DECIDED'];
-    if (!wp_can_approve_step($pdo, $userId, $row['step_key'])) return ['error' => 'FORBIDDEN_STEP'];
-    // ห้ามข้ามขั้นก่อนหน้า
-    if (ApprovalChain::priorPending($pdo, 'permit_approvals', 'permit_id', $permitId, $step) > 0) {
-        return ['error' => 'PRIOR_STEP_PENDING'];
+    $gate = ApprovalChain::check(
+        $pdo, 'permit_approvals', 'permit_id', $permitId, $step,
+        ['row', 'pending', 'permission', 'order'],
+        static fn(array $r): bool => wp_can_approve_step($pdo, $userId, (string)$r['step_key'])
+    );
+    $row = $gate['row'];
+    if ($gate['reason'] !== null) {
+        return ['error' => match ($gate['reason']) {
+            'step_not_found' => 'STEP_NOT_FOUND',
+            'already_decided' => 'ALREADY_DECIDED',
+            'forbidden_step' => 'FORBIDDEN_STEP',
+            'prior_pending' => 'PRIOR_STEP_PENDING',
+            default => 'BAD_STATE',
+        }];
     }
+    if ($row === null) return ['error' => 'STEP_NOT_FOUND'];
 
     if ($decision === 'rejected') {
         ApprovalChain::decided($pdo, 'permit_approvals', (int)$row['id'], $decision, $comment, $userId, false);
