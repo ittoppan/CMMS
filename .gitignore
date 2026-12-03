@@ -99,6 +99,7 @@ frontend/tests/e2e/fixtures/.e2e-seed-wo.json
 /drawer-*.png
 /403-*.png
 /tmp/
+/tmp-qa/
 /artifacts/
 /wig-err.txt
 /wig-out.json
