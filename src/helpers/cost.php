@@ -293,11 +293,12 @@ function cost_wo_breakdown(PDO $pdo, int $woId): array {
 
 /** สรุปต้นทุนรวมตามช่วง/ตัวกรอง — คอมโพเนนต์ + availability + (ใช้ร่วม dashboard/report/export) */
 function cost_summary(PDO $pdo, array $opts): array {
-    $cfg = cost_config($pdo);
-    $range = kpi_parse_range($opts);
-    $flt = cost_filters($pdo, $opts);
-    $wh = cost_where($flt, $range);
-    $c = cost_comp_sql($pdo);
+    $ctx = cost_context($pdo, $opts);
+    $cfg = $ctx['cfg'];
+    $range = $ctx['range'];
+    $flt = $ctx['filters'];
+    $wh = $ctx['where'];
+    $c = $ctx['comps'];
 
     $st = $pdo->prepare("SELECT
         COUNT(*)                                               AS wo_count,
@@ -379,12 +380,12 @@ function cost_summary(PDO $pdo, array $opts): array {
 
 /** แนวโน้มรายเดือน (มี/ไม่มีช่วงระบุ — ถ้าไม่มีใช้ย้อนหลัง เท่า range เดิม/12 เดือน) */
 function cost_trend(PDO $pdo, array $opts, ?array $range = null): array {
-    $cfg = cost_config($pdo);
-    $range = $range ?? kpi_parse_range($opts);
-
-    $flt = cost_filters($pdo, $opts);
-    $wh = cost_where($flt, $range);
-    $c = cost_comp_sql($pdo);
+    $ctx = cost_context($pdo, $opts, $range);
+    $cfg = $ctx['cfg'];
+    $range = $ctx['range'];
+    $flt = $ctx['filters'];
+    $wh = $ctx['where'];
+    $c = $ctx['comps'];
 
     $st = $pdo->prepare("SELECT
         YEAR(r.created_at) AS y, MONTH(r.created_at) AS m,
@@ -447,11 +448,12 @@ function cost_trend(PDO $pdo, array $opts, ?array $range = null): array {
 
 /** ต้นทุนแยกประเภทงาน (PM/AM vs Corrective vs Improvement) — ratio PM ทั้งหมด */
 function cost_by_type(PDO $pdo, array $opts): array {
-    $cfg = cost_config($pdo);
-    $range = kpi_parse_range($opts);
-    $flt = cost_filters($pdo, $opts);
-    $wh = cost_where($flt, $range);
-    $c = cost_comp_sql($pdo);
+    $ctx = cost_context($pdo, $opts);
+    $cfg = $ctx['cfg'];
+    $range = $ctx['range'];
+    $flt = $ctx['filters'];
+    $wh = $ctx['where'];
+    $c = $ctx['comps'];
 
     $st = $pdo->prepare("SELECT
         r.maintenance_type AS mt,
@@ -495,11 +497,12 @@ function cost_by_type(PDO $pdo, array $opts): array {
 
 /** ต้นทุนแยกแผนก */
 function cost_by_department(PDO $pdo, array $opts, int $limit = 10): array {
-    $cfg = cost_config($pdo);
-    $range = kpi_parse_range($opts);
-    $flt = cost_filters($pdo, $opts);
-    $wh = cost_where($flt, $range);
-    $c = cost_comp_sql($pdo);
+    $ctx = cost_context($pdo, $opts);
+    $cfg = $ctx['cfg'];
+    $range = $ctx['range'];
+    $flt = $ctx['filters'];
+    $wh = $ctx['where'];
+    $c = $ctx['comps'];
 
     $st = $pdo->prepare("SELECT
         r.department_id AS dept_id, COALESCE(r.department_name, '(ไม่ระบุแผนก)') AS dept_name,
@@ -529,11 +532,12 @@ function cost_by_department(PDO $pdo, array $opts, int $limit = 10): array {
 
 /** ต้นทุนแยกเครื่องจักร (จัดอันดับ) */
 function cost_by_asset(PDO $pdo, array $opts, int $limit = 10): array {
-    $cfg = cost_config($pdo);
-    $range = kpi_parse_range($opts);
-    $flt = cost_filters($pdo, $opts);
-    $wh = cost_where($flt, $range);
-    $c = cost_comp_sql($pdo);
+    $ctx = cost_context($pdo, $opts);
+    $cfg = $ctx['cfg'];
+    $range = $ctx['range'];
+    $flt = $ctx['filters'];
+    $wh = $ctx['where'];
+    $c = $ctx['comps'];
 
     $st = $pdo->prepare("SELECT
         r.asset_id AS aid, COALESCE(r.asset_code, '(ไม่ระบุเครื่อง)') AS acode, COALESCE(r.asset_name, '') AS aname,
@@ -566,11 +570,12 @@ function cost_by_asset(PDO $pdo, array $opts, int $limit = 10): array {
 
 /** เครื่องจักรต้นทุนสูง — เกณฑ์จาก opts['high_cost_threshold'] (default 50000) */
 function cost_high_assets(PDO $pdo, array $opts): array {
-    $cfg = cost_config($pdo);
-    $range = kpi_parse_range($opts);
-    $flt = cost_filters($pdo, $opts);
-    $wh = cost_where($flt, $range);
-    $c = cost_comp_sql($pdo);
+    $ctx = cost_context($pdo, $opts);
+    $cfg = $ctx['cfg'];
+    $range = $ctx['range'];
+    $flt = $ctx['filters'];
+    $wh = $ctx['where'];
+    $c = $ctx['comps'];
     $threshold = max(0.0, (float)($opts['high_cost_threshold'] ?? 50000));
 
     $st = $pdo->prepare("SELECT
@@ -612,9 +617,7 @@ function cost_parts_filter(PDO $pdo, array $opts): array {
 
 /** อะไหล่ที่ใช้ต้นทุนสูงสุด (JOIN spare_parts เพื่อได้ sage_item/category) */
 function cost_parts_list(PDO $pdo, array $opts, int $limit = 10): array {
-    $range = kpi_parse_range($opts);
-    $flt = cost_parts_filter($pdo, $opts);
-    $wh = cost_where($flt, $range);
+    $wh = cost_context($pdo, $opts, null, true)['where'];
 
     $st = $pdo->prepare("SELECT
         COALESCE(rsp.sage_item_code, sp.sage_item_no, sp.code, CONCAT('#', rsp.spare_part_id)) AS item_code,
@@ -649,9 +652,7 @@ function cost_parts_list(PDO $pdo, array $opts, int $limit = 10): array {
 
 /** อะไหล่ที่ใช้ซ้ำข้ามใบงาน (>= 2 WO ในช่วง) — สัญญาณเสียซ้ำ / สต็อกชิ้นส่วนบ่อย */
 function cost_repeat_parts(PDO $pdo, array $opts, int $limit = 10): array {
-    $range = kpi_parse_range($opts);
-    $flt = cost_parts_filter($pdo, $opts);
-    $wh = cost_where($flt, $range);
+    $wh = cost_context($pdo, $opts, null, true)['where'];
 
     $st = $pdo->prepare("SELECT
         COALESCE(rsp.sage_item_code, sp.sage_item_no, sp.code, CONCAT('#', rsp.spare_part_id)) AS item_code,
@@ -706,12 +707,13 @@ function cost_breakdown(PDO $pdo, array $opts): array {
     $o['maintenance_type'] = 'corrective';
     $summary = cost_summary($pdo, $o);
     // ทุบเฉพาะแผงสาเหตุ: breakdown โดยตรง + urgency — ใช้ is_breakdown ตรง ๆ
-    $range = kpi_parse_range($opts);
-    $flt = cost_filters($pdo, $opts);
+    $ctx = cost_context($pdo, $opts);
+    $range = $ctx['range'];
+    $flt = $ctx['filters'];
     $isBreakdown = true;
     $flt['sql'] .= (strpos($flt['sql'], 'WHERE') === false ? ' WHERE r.is_breakdown = 1' : ' AND r.is_breakdown = 1');
     $wh = cost_where($flt, $range);
-    $c = cost_comp_sql($pdo);
+    $c = $ctx['comps'];
     $st = $pdo->prepare("SELECT
         COUNT(*) AS wo_count,
         SUM({$c['total']}) AS total,
@@ -729,11 +731,11 @@ function cost_breakdown(PDO $pdo, array $opts): array {
 }
 
 function cost_breakdown_by_asset(PDO $pdo, array $opts, int $limit = 10): array {
-    $range = kpi_parse_range($opts);
-    $flt = cost_filters($pdo, $opts);
+    $ctx = cost_context($pdo, $opts);
+    $flt = $ctx['filters'];
     $flt['sql'] .= (strpos($flt['sql'], 'WHERE') === false ? ' WHERE r.is_breakdown = 1' : ' AND r.is_breakdown = 1');
-    $wh = cost_where($flt, $range);
-    $c = cost_comp_sql($pdo);
+    $wh = cost_where($flt, $ctx['range']);
+    $c = $ctx['comps'];
     $st = $pdo->prepare("SELECT
         r.asset_id AS aid, COALESCE(r.asset_code, '(ไม่ระบุเครื่อง)') AS acode, COALESCE(r.asset_name, '') AS aname,
         COUNT(*) AS wo_count,
@@ -1144,4 +1146,26 @@ function budget_cancel(PDO $pdo, int $id, int $uid): void {
     $row = budget_find($pdo, $id);
     if (!in_array($row['status'], ['draft', 'submitted'], true)) throw new DomainException('ยกเลิกได้เฉพาะงบ draft/submitted');
     $pdo->prepare('UPDATE budget_plan SET status = "cancelled", updated_at = NOW() WHERE id = ?')->execute([$id]);
+}
+
+/* ═══════════════════════ 5. CostContext seam (deepening) ═══════════════════════ */
+
+/**
+ * รวม setup ที่ทุก aggregate ทำซ้ำ: config + range + filter + where + component SQL
+ * @param array|null $range  ระบุช่วงเวลาเอง (เช่น cost_trend ที่รับ range มาจาก caller)
+ * @param bool $partsFilter  ใช้ cost_parts_filter() (ตาราง repair_spare_parts) แทน cost_filters()
+ */
+function cost_context(PDO $pdo, array $opts, ?array $range = null, bool $partsFilter = false): array {
+    $cfg = cost_config($pdo);
+    $range = $range ?? kpi_parse_range($opts);
+    $flt = $partsFilter ? cost_parts_filter($pdo, $opts) : cost_filters($pdo, $opts);
+    $wh = cost_where($flt, $range);
+    $c = cost_comp_sql($pdo);
+    return [
+        'cfg'     => $cfg,
+        'range'   => $range,
+        'filters' => $flt,
+        'where'   => $wh,
+        'comps'   => $c,
+    ];
 }
