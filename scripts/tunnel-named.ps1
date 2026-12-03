@@ -81,17 +81,19 @@ if ($hostname -eq "") {
     exit 1
 }
 
-# ---- ปิด process เก่า (ทุก instance) ----
-$old = Get-Process cloudflared -ErrorAction SilentlyContinue
+# ---- ปิด process เก่า (เฉพาะ named tunnel ที่ใช้ config.yml นี้ — ไม่แตะ managed tunnel service) ----
+$old = Get-CimInstance Win32_Process -Filter "Name='cloudflared.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -match 'config\.yml' -or $_.CommandLine -match 'cmms-tpt' }
 foreach ($p in $old) {
-    try { Stop-Process -Id $p.Id -Force -ErrorAction Stop; Write-Log "stopped old cloudflared PID $($p.Id)" } catch {}
+    try { Stop-Process -Id $p.ProcessId -Force -ErrorAction Stop; Write-Log "stopped old cloudflared PID $($p.ProcessId)" } catch {}
 }
 Start-Sleep -Seconds 2
 
 # ---- สตาร์ท named tunnel (background) ----
 $cfLog = Join-Path $logDir "cloudflared.log"
 if (Test-Path -LiteralPath $cfLog) { Set-Content -LiteralPath $cfLog -Value "" -Encoding utf8 }
-$cfArgs = "tunnel --config `"$cfgFile`" run $tunnelId --no-autoupdate --logfile `"$cfLog`""
+# ลำดับ args สำคัญ: --no-autoupdate / --logfile เป็น tunnel command options (ต้องอยู่ก่อน 'run') — ถ้าวางหลัง run cloudflared 2026.7.x จะ error "flag provided but not defined"
+$cfArgs = "tunnel --config `"$cfgFile`" --no-autoupdate --logfile `"$cfLog`" run"
 $p = Start-Process -FilePath $cfExe -ArgumentList $cfArgs -WindowStyle Hidden -PassThru
 Write-Log "started named tunnel PID $($p.Id) -> $hostname (tunnel $tunnelId)"
 
