@@ -505,3 +505,4 @@ pilot ตัวแรกของ component track (ตามแผน (ฉ) ข�
 - commit `7025b3cd` เปลี่ยน `docs/UI_MIGRATION.md` ทั้งไฟล์เป็น LF (จาก CRLF) เพราะคำสั่ง sed ที่ใช้ append → diff ออกมาเป็น 476/470 ทั้งที่เนื้อหาเพิ่มจริงแค่ ~9 บรรทัด
 - ปัจจุบันไฟล์เป็น LF ล้วนแล้ว การแก้ไขครั้งถัดไปจึง diff เฉพาะบรรทัดที่เพิ่ม/แก้ (commit นี้พิสูจน์แล้ว)
 - การลบ churn ออกจาก commit ที่ push ขึ้น origin แล้ว ต้อง rewrite history + force-push — ยังไม่ทำเพราะเป็นการเขียนทับประวัติที่แชร์กัน
+- แก้ถาวรแล้ว: เพิ่ม `.gitattributes` (`* text=auto eol=lf`, ยกเว้น `*.bat`/`*.cmd`/`*.ps1` เป็น CRLF) พร้อม commit normalize ที่แก้เฉพาะ line endings — ต่อไปเครื่องมือที่เขียนไฟล์เป็น CRLF จะไม่ทำให้ diff บวมทั้งไฟล์อีก (git แปลงเป็น LF ตอน add ให้เอง)

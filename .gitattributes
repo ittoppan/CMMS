@@ -1,0 +1,25 @@
+# Line endings: store LF in the repo and check out LF in the working tree.
+# Without this, tooling on Windows that rewrites a file with CRLF turns a
+# one-line change into a whole-file diff (see docs/UI_MIGRATION.md).
+* text=auto eol=lf
+
+# Windows entry points keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary types are never converted nor diffed as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.pdf binary
+*.zip binary
+*.xlsx binary
+*.docx binary
+*.pptx binary
