@@ -13,54 +13,7 @@ require_once __DIR__ . '/pii.php';
  * 1.5 PUBLIC BASE URL — URL ภายนอกปัจจุบัน (Cloudflare → ngrok → fallback)
  * ============================================================ */
 function publicBaseUrl() {
-    // 1. ตั้งค่าล็อกด้วยมือในหน้า Settings (มีผลก่อนเสมอ)
-    $override = getSettingValue('public_base_url', '');
-    if (!empty($override)) return rtrim($override, '/');
-
-    // 2. env APP_URL (แนะนำให้ตั้งค่าตรงนี้ใน production)
-    $appUrl = getenv('APP_URL');
-    if (!empty($appUrl)) return rtrim($appUrl, '/');
-
-    // 3. logs/tunnel-url.txt (canonical — เขียนโดย tunnel-ngrok.ps1 / watchdog)
-    $urlFile = dirname(__DIR__, 2) . '/logs/tunnel-url.txt';
-    if (is_file($urlFile)) {
-        $t = (string)@file_get_contents($urlFile);
-        if (preg_match('#https://[^\s]+#', $t, $m)) {
-            $u = rtrim($m[0], '/');
-            if (!preg_match('#localhost|127\.0\.0\.1|^http://#', $u)) return $u;
-        }
-    }
-
-    // 4. ngrok (dev) — อ่านจาก local API เฉพาะเมื่อตั้ง NGROK_ENABLED=1
-    if (getenv('NGROK_ENABLED') === '1') {
-        $ctx = stream_context_create(['http' => ['timeout' => 2]]);
-        $ngrokApi = rtrim((string)(getenv('NGROK_API_URL') ?: 'http://127.0.0.1:4040'), '/');
-        $json = @file_get_contents($ngrokApi . '/api/tunnels', false, $ctx);
-        if ($json !== false) {
-            $j = json_decode($json, true);
-            foreach (($j['tunnels'] ?? []) as $t) {
-                if (!empty($t['public_url'])) return rtrim($t['public_url'], '/');
-            }
-        }
-    }
-
-    // 5. Cloudflare Tunnel (dev) fallback — อ่านจาก log เฉพาะเมื่อตั้ง CLOUDFLARE_LOG_PATH
-    $logPath = getenv('CLOUDFLARE_LOG_PATH');
-    if (!empty($logPath) && file_exists($logPath)) {
-        $log = (string)@file_get_contents($logPath);
-        if (preg_match('#https://[a-z0-9\-]+\.trycloudflare\.com#', $log, $m)) return rtrim($m[0], '/');
-    }
-
-    // 6. env LINE_CALLBACK_URL (ตัด .php ต่อท้าย)
-    $env = getenv('LINE_CALLBACK_URL');
-    if (!empty($env)) return rtrim(preg_replace('#/[^/]*\.php$#', '', rtrim($env, '/')), '/');
-
-    // 7. fallback สุดท้าย: host ปัจจุบัน (ไม่ใช่ URL tunnel ที่ฝังตายตัว)
-    if (!empty($_SERVER['HTTP_HOST'])) {
-        $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-        return $scheme . '://' . $_SERVER['HTTP_HOST'];
-    }
-    return '';
+    return PublicUrlResolver::resolve();
 }
 
 /* ============================================================
@@ -646,19 +599,12 @@ function sendLineTemplatePush($lineUserId, $tplKey, array $vars = [], $targetUrl
     // ปิดเฉพาะเหตุการณ์นี้ในช่องทาง LINE (เมทริกซ์หน้าตั้งค่าการแจ้งเตือน)
     if (!notify_channel_enabled((string)$tplKey, 'line')) return false;
 
-    // normalize: รองรับทั้ง {key} และ key (substituteVars ใช้ key ไม่มีปีกกา)
-    $norm = [];
-    foreach ($vars as $k => $v) $norm[trim((string)$k, '{}')] = (string)$v;
-
-    $title    = substituteVars($tpl['header_title'], $norm);
-    $body     = substituteVars($tpl['body_text'], $norm);
-    $btnLabel = substituteVars($tpl['btn_label'], $norm);
-
-    // โหมด JSON ขั้นสูง: flex_json มีค่า → ใช้เขียนทับ bubble ที่สร้างจากฟอร์มเสมอ
-    $flexContents = lineFlexJsonValidate($tpl['flex_json']);
-    if ($flexContents !== []) {
-        lineFlexVarsApply($flexContents, $norm);
-    }
+    $rendered = NotificationRenderer::renderLine($tplKey, $vars, $tpl);
+    $norm = $rendered['vars'];
+    $title = $rendered['title'];
+    $body = $rendered['body'];
+    $btnLabel = $rendered['btn_label'];
+    $flexContents = $rendered['flex_contents'];
 
     if (empty($photos)) {
         $photos = [];
@@ -1180,19 +1126,9 @@ function substituteVars($text, array $vars) {
 
 /** Send an email using a stored template (module+event). Returns bool. */
 function sendEmailWithTemplate($toEmail, $toName, $module, $event, array $vars = [], $targetUrl = '') {
-    $cfg = getEmailTemplateConfig($module, $event);
-    if ($cfg['enabled'] !== '1') return false;
-
-    $vars['to_name'] = $toName ?: 'ผู้ใช้งาน';
-    if (empty($vars['message'])) $vars['message'] = substituteVars($cfg['body_html'], $vars);
-
-    $subject = substituteVars($cfg['subject'], $vars);
-    $bodyHtml = substituteVars($cfg['body_html'], $vars);
-    $btnLabel = substituteVars($cfg['btn_label'], $vars);
-    $btnUrl = !empty($cfg['btn_url']) ? $cfg['btn_url'] : $targetUrl;
-
-    $html = buildEmailHtml($toName, $subject, $bodyHtml, $cfg['header_color'], $btnLabel, $btnUrl);
-    return sendHtmlEmail($toEmail, $toName, $subject, $html);
+    $r = NotificationRenderer::renderEmail($module, $event, $vars, (string)$toName, (string)$targetUrl);
+    if ($r['enabled'] !== '1') return false;
+    return sendHtmlEmail($toEmail, $toName, $r['subject'], $r['html']);
 }
 
 /** Build full HTML email body with header color + CTA button. */
@@ -1386,4 +1322,113 @@ function sendEmailNotification($toEmail, $toName, $title, $message, $targetUrl =
     $bodyHtml = "<b>" . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . "</b><br>" . nl2br(htmlspecialchars($message, ENT_QUOTES, 'UTF-8'));
     $html = buildEmailHtml($toName, $subject, $bodyHtml, '#1d4ed8', 'เปิดดูในระบบ', $targetUrl);
     return sendHtmlEmail($toEmail, $toName, $subject, $html);
+}
+
+/* ============================================================
+ * 9. SEAMS (deepening) — PublicUrlResolver + NotificationRenderer
+ * ============================================================ */
+
+/**
+ * PublicUrlResolver — ซ่อน 7-step fallback chain ของ publicBaseUrl() ไว้หลัง seam เดียว
+ * ลำดับ: settings → APP_URL → logs/tunnel-url.txt → ngrok → Cloudflare → LINE_CALLBACK_URL → current host
+ */
+class PublicUrlResolver {
+    public static function resolve(): string {
+        // 1. ตั้งค่าล็อกด้วยมือในหน้า Settings (มีผลก่อนเสมอ)
+        $override = getSettingValue('public_base_url', '');
+        if (!empty($override)) return rtrim($override, '/');
+
+        // 2. env APP_URL (แนะนำให้ตั้งค่าตรงนี้ใน production)
+        $appUrl = getenv('APP_URL');
+        if (!empty($appUrl)) return rtrim($appUrl, '/');
+
+        // 3. logs/tunnel-url.txt (canonical — เขียนโดย tunnel-ngrok.ps1 / watchdog)
+        $urlFile = dirname(__DIR__, 2) . '/logs/tunnel-url.txt';
+        if (is_file($urlFile)) {
+            $t = (string)@file_get_contents($urlFile);
+            if (preg_match('#https://[^\s]+#', $t, $m)) {
+                $u = rtrim($m[0], '/');
+                if (!preg_match('#localhost|127\.0\.0\.1|^http://#', $u)) return $u;
+            }
+        }
+
+        // 4. ngrok (dev) — อ่านจาก local API เฉพาะเมื่อตั้ง NGROK_ENABLED=1
+        if (getenv('NGROK_ENABLED') === '1') {
+            $ctx = stream_context_create(['http' => ['timeout' => 2]]);
+            $ngrokApi = rtrim((string)(getenv('NGROK_API_URL') ?: 'http://127.0.0.1:4040'), '/');
+            $json = @file_get_contents($ngrokApi . '/api/tunnels', false, $ctx);
+            if ($json !== false) {
+                $j = json_decode($json, true);
+                foreach (($j['tunnels'] ?? []) as $t) {
+                    if (!empty($t['public_url'])) return rtrim($t['public_url'], '/');
+                }
+            }
+        }
+
+        // 5. Cloudflare Tunnel (dev) fallback — อ่านจาก log เฉพาะเมื่อตั้ง CLOUDFLARE_LOG_PATH
+        $logPath = getenv('CLOUDFLARE_LOG_PATH');
+        if (!empty($logPath) && file_exists($logPath)) {
+            $log = (string)@file_get_contents($logPath);
+            if (preg_match('#https://[a-z0-9\-]+\.trycloudflare\.com#', $log, $m)) return rtrim($m[0], '/');
+        }
+
+        // 6. env LINE_CALLBACK_URL (ตัด .php ต่อท้าย)
+        $env = getenv('LINE_CALLBACK_URL');
+        if (!empty($env)) return rtrim(preg_replace('#/[^/]*\.php$#', '', rtrim($env, '/')), '/');
+
+        // 7. fallback สุดท้าย: host ปัจจุบัน (ไม่ใช่ URL tunnel ที่ฝังตายตัว)
+        if (!empty($_SERVER['HTTP_HOST'])) {
+            $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+            return $scheme . '://' . $_SERVER['HTTP_HOST'];
+        }
+        return '';
+    }
+}
+
+/**
+ * NotificationRenderer — รวม "load template + substitute {vars}" ของแต่ละช่องทางไว้ที่เดียว
+ * ผู้ส่ง (sendEmailWithTemplate / sendLineTemplatePush) ทำหน้าที่แค่ transport
+ */
+class NotificationRenderer {
+    public static function renderEmail(string $module, string $event, array $vars, string $toName = '', string $targetUrl = ''): array {
+        $cfg = getEmailTemplateConfig($module, $event);
+        if ($cfg['enabled'] !== '1') {
+            return ['enabled' => '0', 'subject' => '', 'html' => ''];
+        }
+        $vars['to_name'] = $toName ?: 'ผู้ใช้งาน';
+        if (empty($vars['message'])) $vars['message'] = substituteVars($cfg['body_html'], $vars);
+
+        $subject  = substituteVars($cfg['subject'], $vars);
+        $bodyHtml = substituteVars($cfg['body_html'], $vars);
+        $btnLabel = substituteVars($cfg['btn_label'], $vars);
+        $btnUrl   = !empty($cfg['btn_url']) ? $cfg['btn_url'] : $targetUrl;
+        $html     = buildEmailHtml($toName, $subject, $bodyHtml, $cfg['header_color'], $btnLabel, $btnUrl);
+        return [
+            'enabled'   => '1',
+            'subject'   => $subject,
+            'html'      => $html,
+            'body_html' => $bodyHtml,
+            'btn_label' => $btnLabel,
+            'btn_url'   => $btnUrl,
+        ];
+    }
+
+    public static function renderLine(string $tplKey, array $vars = [], ?array $tpl = null): array {
+        $tpl = $tpl ?? getLineTemplate($tplKey);
+        $norm = [];
+        foreach ($vars as $k => $v) $norm[trim((string)$k, '{}')] = (string)$v;
+
+        $flexContents = lineFlexJsonValidate($tpl['flex_json']);
+        if ($flexContents !== []) {
+            lineFlexVarsApply($flexContents, $norm);
+        }
+        return [
+            'template'      => $tpl,
+            'vars'          => $norm,
+            'title'         => substituteVars($tpl['header_title'], $norm),
+            'body'          => substituteVars($tpl['body_text'], $norm),
+            'btn_label'     => substituteVars($tpl['btn_label'], $norm),
+            'flex_contents' => $flexContents,
+        ];
+    }
 }
