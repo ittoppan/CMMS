@@ -23,6 +23,7 @@ require_once __DIR__ . '/audit.php';
 require_once __DIR__ . '/idempotency.php';
 require_once __DIR__ . '/approval_chain.php';
 require_once __DIR__ . '/next_no.php';
+require_once __DIR__ . '/activity_log.php';
 
 /* ════════════════ 1. CONFIG / สถานะ / helper ════════════════ */
 
@@ -144,14 +145,16 @@ function wp_timestamp_col(string $to): ?string {
 /** บันทึก activity + audit (ทุก safety action) */
 function wp_activity(PDO $pdo, int $permitId, ?int $userId, string $action, ?string $desc = null): void {
     $allowed = ['created','submitted','risk_reviewed','approved','rejected','revision_requested','activated','suspended','resumed','stopped','resume_approved','completed','closed','cancelled','expired','worker_added','loto_locked','loto_removed','gas_test','zero_energy','checklist','ppe_confirmed','note'];
-    if (!in_array($action, $allowed, true)) $action = 'note';
-    try {
-        $pdo->prepare('INSERT INTO work_permit_activity (permit_id, user_id, action, description) VALUES (?,?,?,?)')
-            ->execute([$permitId, $userId ?: 0, $action, $desc]);
-    } catch (Throwable $e) { error_log('wp_activity: ' . $e->getMessage()); }
-    try {
-        audit_log($pdo, 'work_permit_' . $action, 'work_permit', $permitId, $desc ?: $action, null, null, 'info');
-    } catch (Throwable $e) { error_log('wp_activity audit: ' . $e->getMessage()); }
+    $action = ActivityLog::coerce($action, $allowed);
+
+    // permit trail + its audit mirror are one guarded write: a log failure must not undo
+    // the safety action that just succeeded
+    ActivityLog::appendGuarded($pdo, 'work_permit_activity', [
+        'permit_id'   => $permitId,
+        'user_id'     => $userId ?: 0,
+        'action'      => $action,
+        'description' => $desc,
+    ], 'wp_activity', static fn() => audit_log($pdo, 'work_permit_' . $action, 'work_permit', $permitId, $desc ?: $action, null, null, 'info'));
 }
 
 /* ════════════════ 2. RISK MATRIX ════════════════ */

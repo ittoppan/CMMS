@@ -18,6 +18,7 @@
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/audit.php';
 require_once __DIR__ . '/next_no.php';
+require_once __DIR__ . '/activity_log.php';
 
 /* ───────────────────────── 1. CONFIG / สถานะ / helper ───────────────────────── */
 
@@ -66,8 +67,15 @@ function ctr_assignment_statuses(): array {
 }
 
 function ctr_activity(PDO $pdo, ?int $contractorId, ?int $assignmentId, string $action, string $desc = '', ?string $old = null, ?string $new = null, ?int $uid = null): void {
-    $st = $pdo->prepare('INSERT INTO contractor_activity (contractor_id, assignment_id, action, description, old_status, new_status, performed_by) VALUES (?,?,?,?,?,?,?)');
-    $st->execute([$contractorId, $assignmentId, substr($action, 0, 60), substr($desc, 0, 1000), $old, $new, $uid]);
+    ActivityLog::append($pdo, 'contractor_activity', [
+        'contractor_id' => $contractorId,
+        'assignment_id' => $assignmentId,
+        'action'        => $action,
+        'description'   => $desc,
+        'old_status'    => $old,
+        'new_status'    => $new,
+        'performed_by'  => $uid,
+    ]);
 }
 
 function ctr_notify(PDO $pdo, string $event, string $title, string $message, string $url, ?int $targetUid = null): void {

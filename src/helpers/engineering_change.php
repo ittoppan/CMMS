@@ -24,6 +24,7 @@ require_once __DIR__ . '/audit.php';
 require_once __DIR__ . '/document_control.php';
 require_once __DIR__ . '/approval_chain.php';
 require_once __DIR__ . '/next_no.php';
+require_once __DIR__ . '/activity_log.php';
 
 /* ───────────────────────── 1. CONFIG / สถานะ ───────────────────────── */
 
@@ -135,8 +136,14 @@ function ecr_transitions(): array {
 }
 
 function ecr_activity(PDO $pdo, int $ecrId, string $action, string $desc = '', ?string $old = null, ?string $new = null, ?int $uid = null): void {
-    $st = $pdo->prepare('INSERT INTO engineering_change_activity (ecr_id, action, description, old_status, new_status, performed_by) VALUES (?,?,?,?,?,?)');
-    $st->execute([$ecrId, substr($action, 0, 60), substr($desc, 0, 1000), $old, $new, $uid]);
+    ActivityLog::append($pdo, 'engineering_change_activity', [
+        'ecr_id'       => $ecrId,
+        'action'       => $action,
+        'description'  => $desc,
+        'old_status'   => $old,
+        'new_status'   => $new,
+        'performed_by' => $uid,
+    ]);
 }
 
 /** ส่ง notification ผ่าน NotificationCenterService (ช่องทางเดียวกับ document) */

@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/next_no.php';
+require_once __DIR__ . '/activity_log.php';
 require_once __DIR__ . '/approval_chain.php';
 /* ───────────────────────── 1. CONFIG / สถานะ / helper ───────────────────────── */
 
@@ -96,8 +97,15 @@ function doc_entity_labels(): array {
 }
 
 function doc_activity(PDO $pdo, ?int $docId, ?int $revId, string $action, string $desc = '', ?string $old = null, ?string $new = null, ?int $uid = null): void {
-    $st = $pdo->prepare('INSERT INTO document_activity (document_id, revision_id, action, description, old_status, new_status, performed_by) VALUES (?,?,?,?,?,?,?)');
-    $st->execute([$docId, $revId, substr($action, 0, 60), substr($desc, 0, 1000), $old, $new, $uid]);
+    ActivityLog::append($pdo, 'document_activity', [
+        'document_id'  => $docId,
+        'revision_id'  => $revId,
+        'action'       => $action,
+        'description'  => $desc,
+        'old_status'   => $old,
+        'new_status'   => $new,
+        'performed_by' => $uid,
+    ]);
 }
 
 /**
