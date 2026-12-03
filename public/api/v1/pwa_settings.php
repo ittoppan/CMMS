@@ -62,23 +62,23 @@ function iconFileInfo(string $absPath): ?array {
     ];
 }
 
-/** อ่าน cache version ล่าสุดจาก sw.js (cmms-tpt-*-vN) */
+/** อ่าน cache version จาก SW_VERSION (const SW_VERSION = "vN-...") */
 function swVersion(string $swAbsPath): string {
     if (!is_file($swAbsPath)) return '-';
     $src = @file_get_contents($swAbsPath);
     if ($src === false) return '-';
-    if (preg_match_all('/-v(\d+)/', $src, $m)) {
-        return 'v' . max(array_map('intval', $m[1]));
+    if (preg_match('/const\s+SW_VERSION\s*=\s*"v(\d+)/', $src, $m)) {
+        return 'v' . (int)$m[1];
     }
     return 'v1';
 }
 
-/** bump ทุก -vN ใน sw.js ขึ้น 1 (บังคับให้ activate ล้าง cache เก่า) */
+/** bump ตัวเลขใน SW_VERSION ขึ้น 1 (บังคับให้ activate ล้าง cache เก่า) */
 function bumpSwVersion(string $swAbsPath): bool {
     if (!is_file($swAbsPath)) return false;
     $src = @file_get_contents($swAbsPath);
     if ($src === false) return false;
-    $new = preg_replace_callback('/-v(\d+)/', fn($m) => '-v' . ((int)$m[1] + 1), $src);
+    $new = preg_replace_callback('/const\s+SW_VERSION\s*=\s*"v(\d+)/', fn($m) => 'const SW_VERSION = "v' . ((int)$m[1] + 1), $src);
     if ($new === null || $new === $src) return false;
     return file_put_contents($swAbsPath, $new) !== false;
 }
