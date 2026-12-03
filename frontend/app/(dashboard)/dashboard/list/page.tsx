@@ -8,7 +8,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -205,10 +206,10 @@ export default function DashboardListPage() {
       ]} />
       <div className="space-y-6">
       <Card>
-        <CardContent className="space-y-3 p-4">
+        <div className="space-y-3 p-4">
           <RangePicker value={q.range ?? ""} onRange={applyRange} onCustom={applyCustom} />
           <FilterBar options={options} value={q} onChange={update} />
-        </CardContent>
+        </div>
       </Card>
 
       {error && <Alert variant="danger">{error}</Alert>}
@@ -241,7 +242,7 @@ export default function DashboardListPage() {
 
       {!loading && !error && action === "pm" && (
         <Card>
-          <CardContent className="p-0">
+          <div className="p-0">
             <div className="flex flex-wrap items-center justify-between gap-2 p-4 pb-0">
               <p className="text-sm font-semibold">{subtitle}</p>
               {group && <span className="text-xs text-[var(--cmms-text-muted)]">กลุ่ม: {pmGroupLabels[group] || group}</span>}
@@ -252,7 +253,7 @@ export default function DashboardListPage() {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-sm min-w-[640px]">
+                <Table className="w-full text-sm min-w-[640px]">
                   <thead>
                     <tr className="border-b border-[var(--cmms-border)] text-left text-xs  text-[var(--cmms-text-muted)]">
                       <th scope="col" className="px-4 py-3">รายการ PM</th>
@@ -286,7 +287,7 @@ export default function DashboardListPage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </Table>
               </div>
             )}
             {pages > 1 && (
@@ -302,7 +303,7 @@ export default function DashboardListPage() {
                 </Button>
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
       )}
 
@@ -396,7 +397,7 @@ export default function DashboardListPage() {
 
       {!loading && !error && action === "tech" && tech && (
         <Card>
-          <CardContent className="p-0">
+          <div className="p-0">
             <div className="p-4 pb-0">
               <p className="text-sm font-semibold">ภาระงานช่าง</p>
             </div>
@@ -416,7 +417,7 @@ export default function DashboardListPage() {
                 ))}
               </ul>
             )}
-          </CardContent>
+          </div>
         </Card>
       )}
           </div>
@@ -429,10 +430,10 @@ const fmtBaht = (n: number) => (n >= 10000 ? `${Math.round(n / 1000).toLocaleStr
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
     <Card>
-      <CardContent className="p-4">
+      <div className="p-4">
         <p className="text-sm text-[var(--cmms-text-muted)]">{label}</p>
         <p className="mt-1 text-xl font-extrabold tracking-tight tabular-nums text-[var(--cmms-text-primary)]">{value}</p>
-      </CardContent>
+      </div>
     </Card>
   );
 }
@@ -440,7 +441,7 @@ function MiniStat({ label, value }: { label: string; value: string }) {
 function RankLists({ title, rows }: { title: string; rows: { key: string; label: string; value: string }[] }) {
   return (
     <Card>
-      <CardContent className="space-y-3 p-4">
+      <div className="space-y-3 p-4">
         <SectionHeading title={title} />
         {rows.length === 0 ? (
           <EmptyState title="ไม่มีข้อมูล" description="ลองขยายช่วงเวลาหรือล้างตัวกรอง" />
@@ -454,7 +455,7 @@ function RankLists({ title, rows }: { title: string; rows: { key: string; label:
             ))}
           </ul>
         )}
-      </CardContent>
+      </div>
     </Card>
   );
 }
@@ -478,7 +479,7 @@ function WoListTable({
 }) {
   return (
     <Card>
-      <CardContent className="p-0">
+      <div className="p-0">
         <div className="flex flex-wrap items-center justify-between gap-2 p-4 pb-0">
           <p className="text-sm font-semibold">{subtitle ?? `พบ ${total} รายการ`}</p>
         </div>
@@ -489,7 +490,7 @@ function WoListTable({
         ) : (
           <>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm min-w-[820px]">
+              <Table className="w-full text-sm min-w-[820px]">
                 <thead>
                   <tr className="border-b border-[var(--cmms-border)] text-left text-xs  text-[var(--cmms-text-muted)]">
                     <th scope="col" className="px-4 py-3">ใบสั่งงาน</th>
@@ -521,7 +522,7 @@ function WoListTable({
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </Table>
             </div>
             {pages > 1 && (
               <div className="flex items-center justify-between gap-2 p-4">
@@ -538,7 +539,7 @@ function WoListTable({
             )}
           </>
         )}
-      </CardContent>
+      </div>
     </Card>
   );
 }

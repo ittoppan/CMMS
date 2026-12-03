@@ -11,7 +11,8 @@ import { usePageHero, t } from "@/lib/i18n";
 import { useCan } from "@/lib/useCan";
 import { useRouter } from "next/navigation";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -401,7 +402,7 @@ function ItemsCard({
 
   return (
     <Card>
-      <CardContent className="space-y-4 p-5">
+      <div className="space-y-4 p-5">
         {/* Header row */}
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
@@ -656,7 +657,7 @@ function ItemsCard({
           onPageChange={setPage}
           className="border-t-0 px-0 pt-2"
         />
-      </CardContent>
+      </div>
 
       {/* Batch upload dialog */}
       <Dialog
@@ -1299,11 +1300,11 @@ export default function SparePartsPage() {
           <div style={layoutStyle("content")}>
             {loading && parts.length === 0 ? (
               <Card>
-                <CardContent className="space-y-3 p-6">
+                <div className="space-y-3 p-6">
                   {[0, 1, 2].map((i) => (
                     <Skeleton key={i} className="h-14 w-full rounded-[10px]" />
                   ))}
-                </CardContent>
+                </div>
               </Card>
             ) : (
               <ItemsCard
@@ -1371,7 +1372,7 @@ export default function SparePartsPage() {
               <Alert variant="warning" title="ยังไม่มีประวัติการเคลื่อนไหว" description="ไม่พบรายการเคลื่อนไหวที่บันทึกไว้สำหรับอะไหล่รายการนี้ (อาจเป็นเพราะจุดตัดสต็อกบางส่วนยังไม่เขียน ledger)" />
             ) : (
               <div className="max-h-[60vh] overflow-auto rounded-[10px] border border-border">
-                <table className="w-full text-sm">
+                <Table className="w-full text-sm">
                   <thead className="sticky top-0 bg-card">
                     <tr className="border-b border-border text-left text-muted-foreground">
                       <th scope="col" className="px-3 py-2 font-medium">เวลา</th>
@@ -1404,7 +1405,7 @@ export default function SparePartsPage() {
                       );
                     })}
                   </tbody>
-                </table>
+                </Table>
               </div>
             )}
           </div>

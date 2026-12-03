@@ -98,7 +98,7 @@
 | /(dashboard)/contractors/permits | redirect | skipped | redirect/re-export — ข้าม |
 | /(dashboard)/contractors/work | list | done | cmms-page-hero → DetailHeader (2026-11-20) |
 | /(dashboard)/cost | dashboard | done |  |
-| /(dashboard)/dashboard/list | list | done |  |
+| /(dashboard)/dashboard/list | list | done |  Astryx Card + Table (2026-12-03) |
 | /(dashboard)/dashboard/my | dashboard | done | KPI จริง (MTTR/SLA/PM) แทน N/A, กราฟแนวโน้ม 14 วันจาก action=trend แทนข้อมูลตัวอย่าง (2026-12-02) |
 | /(dashboard)/dashboard | dashboard | skipped |  | wallboard — ใช้ tower-* layout ของตัวเอง ไม่มี PageShell/PageHeader มาตรฐาน · 2026-12-02 แถบสรุปใช้ layout แนวนอน (ป้ายซ้าย/ตัวเลขขวา) |
 | /(dashboard)/documents/[id] | detail | done | cmms-page-hero → DetailHeader (2026-11-20) |
@@ -250,11 +250,11 @@
 | /(dashboard)/spare_parts/issue_center | list | done | ย้าย hero → DetailHeader (2026-11-20) |
 | /(dashboard)/spare_parts/optimization | dashboard | done | ย้าย hero → DetailHeader (2026-11-20) |
 | /(dashboard)/spare_parts/overview | list | done | ย้าย PageShell → PageHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
-| /(dashboard)/spare_parts | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
+| /(dashboard)/spare_parts | list | done | ย้าย PageShell → PageHeader (2026-11-20) Astryx Card + Table (2026-12-03) |
 | /(dashboard)/spare_parts/reservations | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
 | /(dashboard)/spare_parts/returns | list | done | ย้าย PageShell → PageHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/spare_parts/sage_po | list | done | ย้าย hero → DetailHeader (2026-11-20) |
-| /(dashboard)/spare_parts/sage_shipments | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
+| /(dashboard)/spare_parts/sage_shipments | list | done | ย้าย PageShell → PageHeader (2026-11-20) Astryx Card + Table (2026-12-03) |
 | /(dashboard)/spare_parts/sage_sync | list | done | ย้าย hero → DetailHeader (2026-11-20) |
 | /(dashboard)/spare_parts/stock_take | form | done | ย้าย hero → DetailHeader (2026-11-20) |
 | /(dashboard)/supervisor | hub | done | ย้าย ui/page-header → PageHeader (2026-11-20); Astryx Card (2026-12-03) |

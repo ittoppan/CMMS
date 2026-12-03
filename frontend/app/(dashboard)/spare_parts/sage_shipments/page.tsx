@@ -6,7 +6,8 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
 import { usePageHero } from "@/lib/i18n";
 import { useToast } from "@/components/ToastProvider";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
@@ -349,8 +350,8 @@ export default function SageShipmentsPage() {
         </Card>
       ) : (
         <Card>
-          <CardContent className="p-0 overflow-x-auto">
-            <table className="w-full text-sm">
+          <div className="p-0 overflow-x-auto">
+            <Table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
                   <th scope="col" className="py-3 px-4 font-semibold w-10"><span className="sr-only">รายละเอียด</span></th>
@@ -470,7 +471,7 @@ export default function SageShipmentsPage() {
                         <td colSpan={8} className="p-0">
                           <div className="p-4 border-t border-border">
                             <div className="overflow-x-auto">
-                              <table className="w-full text-sm">
+                              <Table className="w-full text-sm">
                                 <thead>
                                   <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
                                     <th scope="col" className="py-2 px-3 font-semibold">รหัส / รายการ</th>
@@ -535,7 +536,7 @@ export default function SageShipmentsPage() {
                                     </tr>
                                   ))}
                                 </tbody>
-                              </table>
+                              </Table>
                             </div>
                           </div>
                         </td>
@@ -544,8 +545,8 @@ export default function SageShipmentsPage() {
                   </React.Fragment>
                 ))}
               </tbody>
-            </table>
-          </CardContent>
+            </Table>
+          </div>
         </Card>
       )}
       {modal.type === "request-shipment" && (
