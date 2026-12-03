@@ -690,9 +690,7 @@ function failure_rca_list(PDO $pdo, array $opts, int $page = 1, int $per = 25): 
 /* ═══════════════════════ 5. 5 WHY ═══════════════════════ */
 
 function failure_rca_whys(PDO $pdo, int $rcaId): array {
-    $st = $pdo->prepare('SELECT * FROM rca_why WHERE rca_id = ? ORDER BY level ASC, id ASC');
-    $st->execute([$rcaId]);
-    return $st->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    return RcaTree::children($pdo, $rcaId);
 }
 
 /**
@@ -704,17 +702,12 @@ function failure_rca_why_save(PDO $pdo, int $rcaId, array $rows, int $uid): void
         $level = (int)($r['level'] ?? 0);
         $statement = trim((string)($r['statement'] ?? ''));
         if ($level < 1 || $statement === '') continue;
-        $isRoot = !empty($r['is_root']) ? 1 : 0;
-        $pdo->prepare('INSERT INTO rca_why (rca_id, level, statement, is_root, created_by) VALUES (?, ?, ?, ?, ?)
-                       ON DUPLICATE KEY UPDATE statement = VALUES(statement), is_root = VALUES(is_root)')
-            ->execute([$rcaId, $level, mb_substr($statement, 0, 20000), $isRoot, $uid]);
+        RcaTree::addCause($pdo, $rcaId, $level, $statement, !empty($r['is_root']), $uid);
     }
     // ให้ is_root เป็นจุดเดียว — ยกเลิกชั้นอื่น
-    $st = $pdo->prepare('SELECT id, level FROM rca_why WHERE rca_id = ? AND is_root = 1 ORDER BY level ASC LIMIT 1');
-    $st->execute([$rcaId]);
-    $root = $st->fetch();
+    $root = RcaTree::firstRoot($pdo, $rcaId);
     if ($root) {
-        $pdo->prepare('UPDATE rca_why SET is_root = 0 WHERE rca_id = ? AND id <> ?')->execute([$rcaId, (int)$root['id']]);
+        RcaTree::demoteOtherRoots($pdo, $rcaId, (int)$root['id']);
     }
     audit_log($pdo, 'RCA_WHY_SAVE', 'rca', $rcaId, 'บันทึก 5-Why ' . count($rows) . ' ชั้น');
 }
@@ -1283,5 +1276,38 @@ function failure_wo_options(PDO $pdo, int $limit = 200): array {
         return $st->fetchAll(PDO::FETCH_ASSOC) ?: [];
     } catch (Throwable $e) {
         return [];
+    }
+}
+
+/* ═══════════════════════ RcaTree seam (deepening) ═══════════════════════ */
+
+/**
+ * RcaTree — ซ่อน storage ของ 5-Why (ตาราง rca_why) ไว้หลัง seam เดียว
+ * - children(): ลำดับชั้น (level ASC, id ASC)
+ * - addCause(): upsert ต่อชั้น (unique rca_id+level)
+ * - firstRoot()/demoteOtherRoots(): บังคับให้ is_root มีจุดเดียว
+ */
+class RcaTree {
+    public static function children(PDO $pdo, int $rcaId): array {
+        $st = $pdo->prepare('SELECT * FROM rca_why WHERE rca_id = ? ORDER BY level ASC, id ASC');
+        $st->execute([$rcaId]);
+        return $st->fetchAll(PDO::FETCH_ASSOC) ?: [];
+    }
+
+    public static function addCause(PDO $pdo, int $rcaId, int $level, string $statement, bool $isRoot, int $uid): void {
+        $pdo->prepare('INSERT INTO rca_why (rca_id, level, statement, is_root, created_by) VALUES (?, ?, ?, ?, ?)
+                       ON DUPLICATE KEY UPDATE statement = VALUES(statement), is_root = VALUES(is_root)')
+            ->execute([$rcaId, $level, mb_substr($statement, 0, 20000), $isRoot ? 1 : 0, $uid]);
+    }
+
+    public static function firstRoot(PDO $pdo, int $rcaId): ?array {
+        $st = $pdo->prepare('SELECT id, level FROM rca_why WHERE rca_id = ? AND is_root = 1 ORDER BY level ASC LIMIT 1');
+        $st->execute([$rcaId]);
+        $row = $st->fetch(PDO::FETCH_ASSOC);
+        return $row ?: null;
+    }
+
+    public static function demoteOtherRoots(PDO $pdo, int $rcaId, int $keepId): void {
+        $pdo->prepare('UPDATE rca_why SET is_root = 0 WHERE rca_id = ? AND id <> ?')->execute([$rcaId, $keepId]);
     }
 }
