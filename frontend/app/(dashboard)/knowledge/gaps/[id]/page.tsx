@@ -10,7 +10,8 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
 import { Input } from "@/components/ui/input";
@@ -175,20 +176,20 @@ export default function KnowledgeGapDetailPage() {
         <div className="space-y-4 lg:col-span-2">
           {/* หลักฐาน */}
           <Card>
-            <CardHeader>
-              <CardTitle>หลักฐาน — บรรทัดค้นหาจริง</CardTitle>
-              <CardDescription>
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">หลักฐาน — บรรทัดค้นหาจริง</h2>
+              <p className="text-sm text-[var(--cmms-text-secondary)]">
                 ทุกบรรทัดคือคำค้นที่บันทึกไว้จริง ({detail.evidence_searches.length} รายการ)
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="p-0">
+              </p>
+            </div>
+            <div className="p-0">
               {detail.evidence_searches.length === 0 ? (
                 <p className="p-4 text-sm text-muted-foreground">
                   ไม่มีบรรทัดหลักฐานในช่วงเวลาที่เก็บข้อมูล — ถ้าคาดว่าควรมี ให้ตรวจการตั้งค่า retention
                 </p>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <Table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold  text-muted-foreground">
                         <th scope="col" className="px-4 py-2.5">คำค้น</th>
@@ -215,20 +216,20 @@ export default function KnowledgeGapDetailPage() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </Table>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           {/* ดำเนินการ */}
           {can?.manage_gaps && (
             <Card>
-              <CardHeader>
-                <CardTitle>ดำเนินการ</CardTitle>
-                <CardDescription>ทุกขั้นตอนจะถูกบันทึกในประวัติการตรวจสอบ</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
+              <div className="border-b p-5">
+                <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ดำเนินการ</h2>
+                <p className="text-sm text-[var(--cmms-text-secondary)]">ทุกขั้นตอนจะถูกบันทึกในประวัติการตรวจสอบ</p>
+              </div>
+              <div className="space-y-4 p-5">
                 {open ? (
                   <>
                     <div className="grid gap-3 sm:grid-cols-2">
@@ -364,7 +365,7 @@ export default function KnowledgeGapDetailPage() {
                     }
                   />
                 )}
-              </CardContent>
+              </div>
             </Card>
           )}
         </div>
@@ -372,10 +373,10 @@ export default function KnowledgeGapDetailPage() {
         {/* สรุป */}
         <div className="space-y-4">
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">สรุป</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2.5 text-sm">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สรุป</h2>
+            </div>
+            <div className="space-y-2.5 text-sm p-5">
               <Row label="คำค้น (normalized)" value={<span className="font-mono text-xs">{gap.normalized_term}</span>} />
               <Row label="พบครั้ง" value={<b className="tabular-nums">{gap.occurrences}</b>} />
               <Row label="ครั้งแรก" value={fmtKnDateTime(gap.first_seen_at)} />
@@ -384,14 +385,14 @@ export default function KnowledgeGapDetailPage() {
               <Row label="กำหนดเสร็จ" value={gap.due_date ?? "—"} />
               {gap.triaged_at && <Row label="คัดกรองเมื่อ" value={fmtKnDateTime(gap.triaged_at)} />}
               {gap.resolved_at && <Row label="ปิดเมื่อ" value={fmtKnDateTime(gap.resolved_at)} />}
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="text-base">ทำอะไรต่อ</CardTitle>
-            </CardHeader>
-            <CardContent className="grid gap-2">
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทำอะไรต่อ</h2>
+            </div>
+            <div className="grid gap-2 p-5">
               <Link
                 href={`/knowledge/search?q=${encodeURIComponent(gap.search_term)}`}
                 className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm hover:bg-accent"
@@ -415,7 +416,7 @@ export default function KnowledgeGapDetailPage() {
                   บทความที่ปิดช่องว่างนี้
                 </Link>
               )}
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>

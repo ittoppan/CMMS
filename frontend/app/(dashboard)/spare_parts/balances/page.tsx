@@ -8,7 +8,8 @@ import { Grid, PageHeader } from "@/components/layout";
 import { Search, Boxes, TriangleAlert, CircleDollarSign, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StockPill } from "@/components/spare-parts/StockPill";
 import {
@@ -253,7 +254,7 @@ export default function SpareBalancesPage() {
           </div>
         ) : (
           <div className="w-full max-w-full overflow-x-auto">
-            <table className="w-full text-sm">
+            <Table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
                   <th scope="col" className="py-2 pr-2 font-semibold">รหัส</th>
@@ -341,7 +342,7 @@ export default function SpareBalancesPage() {
                   );
                 })}
               </tbody>
-            </table>
+            </Table>
           </div>
         )}
       </Card>
@@ -366,7 +367,7 @@ export default function SpareBalancesPage() {
                     </p>
                   ) : (
                     <div className="w-full max-w-full overflow-x-auto">
-                      <table className="w-full text-sm">
+                      <Table className="w-full text-sm">
                         <thead>
                           <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
                             <th scope="col" className="py-1 pr-2 font-semibold">ใบแจ้งซ่อม</th>
@@ -410,7 +411,7 @@ export default function SpareBalancesPage() {
                             </tr>
                           ))}
                         </tbody>
-                      </table>
+                      </Table>
                     </div>
                   )}
                 </div>

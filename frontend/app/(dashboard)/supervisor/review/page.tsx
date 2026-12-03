@@ -12,7 +12,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Alert } from "@/components/ui/alert";
 import { PageHeader } from "@/components/layout";
 import { useToast } from "@/components/ToastProvider";
@@ -195,7 +196,7 @@ export default function SupervisorReviewPage() {
 
       <Card>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <Table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b bg-[var(--cmms-bg-muted)] text-xs uppercase text-[var(--cmms-text-muted)]">
                 <th scope="col" className="px-3 py-2.5">เลขที่คำขอ</th>
@@ -250,18 +251,18 @@ export default function SupervisorReviewPage() {
                 ))
               )}
             </tbody>
-          </table>
+          </Table>
         </div>
       </Card>
 
       {/* Detail */}
       {detail && !editOpen && !rejectOpen && (
         <Card>
-          <CardHeader className="flex-row items-center justify-between space-y-0">
-            <CardTitle className="text-base">{detail.request_code} — {detail.title}</CardTitle>
+          <div className="flex flex-row items-center justify-between space-y-0 border-b p-5">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">{detail.request_code} — {detail.title}</h2>
             <Button variant="ghost" size="sm" onClick={() => setDetailId(null)}>ปิด</Button>
-          </CardHeader>
-          <CardContent className="space-y-3 text-sm">
+          </div>
+          <div className="space-y-3 text-sm p-5">
             <div className="grid gap-2 sm:grid-cols-2">
               <div><span className="text-[var(--cmms-text-muted)]">เครื่องจักร </span>{detail.asset_code}{detail.asset_name ? ` — ${detail.asset_name}` : ""}</div>
               <div><span className="text-[var(--cmms-text-muted)]">ผู้แจ้ง </span>{detail.requested_name}</div>
@@ -307,7 +308,7 @@ export default function SupervisorReviewPage() {
                 <Button variant="danger" onClick={() => { setRejectReason(""); setRejectErr(null); setRejectOpen(true); }}>ไม่อนุมัติ</Button>
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
       )}
 
