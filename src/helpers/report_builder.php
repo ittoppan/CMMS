@@ -38,7 +38,6 @@ class ReportBuilder {
             'roleId'      => $roleId,
             'canCost'     => $canCost,
             'range'       => $range,
-            'repairWhere' => $where,
             'where'       => $where,
             'rangeSql'    => $rangeSql,
             'params'      => $params,

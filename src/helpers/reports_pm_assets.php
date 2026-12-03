@@ -100,7 +100,6 @@ function rpt_build_pm(PDO $pdo, array $user, array $opts): array {
 
 function rpt_build_inspections(PDO $pdo, array $user, array $opts): array {
     $ctx = rpt_context($pdo, $user, $opts, ['where' => '', 'params' => []], 's.completed_at');
-    $range = $ctx['range'];
     $doneSql = $ctx['rangeSql'];
     $params = $ctx['params'];
 
@@ -206,9 +205,10 @@ function rpt_build_inspections(PDO $pdo, array $user, array $opts): array {
 function rpt_build_assets(PDO $pdo, array $user, array $opts): array {
     $ctx = rpt_context($pdo, $user, $opts, ['where' => '', 'params' => []]);
     $h = kpi_asset_health($pdo);
-    $range = $ctx['range'];
     $rangeSql = $ctx['rangeSql'];
-    $params = $ctx['params'];
+    // $rangeSql sits in three per-asset subqueries (failures, downtime, cost), so its two
+    // placeholders must be bound three times; one pair raises HY093 as soon as a range is set.
+    $params = array_merge($ctx['params'], $ctx['params'], $ctx['params']);
     $canCost = $ctx['canCost'];
 
     $kpi = [
