@@ -11,7 +11,8 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePageHero } from "@/lib/i18n";
 import { usePageLayout } from "@/lib/pageLayout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
@@ -217,13 +218,13 @@ export default function KnowledgeUsagePage() {
       {/* ตาราง */}
       <div style={layoutStyle("content")} className="space-y-4">
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-1.5">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-1.5 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Activity size={16} aria-hidden="true" /> เหตุการณ์การใช้งาน ({events.length})
-            </CardTitle>
-            <CardDescription>แต่ละแถวคือการกระทำจริงของผู้ใช้ในระบบ</CardDescription>
-          </CardHeader>
-          <CardContent className="p-0">
+            </h2>
+            <p className="text-sm text-[var(--cmms-text-secondary)]">แต่ละแถวคือการกระทำจริงของผู้ใช้ในระบบ</p>
+          </div>
+          <div className="p-0">
             {loading ? (
               <div className="space-y-2 p-4">
                 {Array.from({ length: 4 }).map((_, i) => (
@@ -245,7 +246,7 @@ export default function KnowledgeUsagePage() {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <Table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
                       <th scope="col" className="px-4 py-2.5">บทความ</th>
@@ -295,22 +296,22 @@ export default function KnowledgeUsagePage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </Table>
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
 
         {/* สรุปตามการกระทำ / คะแนน */}
         {events.length > 0 && (
           <div className="grid gap-4 lg:grid-cols-2">
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-1.5">
+              <div className="border-b p-5">
+                <h2 className="flex items-center gap-1.5 text-base font-semibold text-[var(--cmms-text-primary)]">
                   <TrendingUp size={15} aria-hidden="true" /> แยกตามการกระทำ
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
+                </h2>
+              </div>
+              <div className="p-5">
                 <ul className="space-y-1.5">
                   {Object.entries(actionCounts)
                     .sort((a, b) => b[1] - a[1])
@@ -321,19 +322,19 @@ export default function KnowledgeUsagePage() {
                       </li>
                     ))}
                 </ul>
-              </CardContent>
+              </div>
             </Card>
 
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-1.5">
+              <div className="border-b p-5">
+                <h2 className="flex items-center gap-1.5 text-base font-semibold text-[var(--cmms-text-primary)]">
                   <Search size={15} aria-hidden="true" /> ผลตอบรับจากผู้ใช้
-                </CardTitle>
-                <CardDescription>
+                </h2>
+                <p className="text-sm text-[var(--cmms-text-secondary)]">
                   {answers === 0 ? "ยังไม่มีผู้ตอบความช่วยเหลือ — ไม่แสดงอัตราร้อยละจนกว่าจะมีข้อมูลจริง" : `จาก ${answers} คำตอบ`}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
+                </p>
+              </div>
+              <div className="p-5">
                 {answers === 0 ? (
                   <p className="text-sm text-muted-foreground">ยังไม่มีข้อมูล</p>
                 ) : (
@@ -372,7 +373,7 @@ export default function KnowledgeUsagePage() {
                     </p>
                   </>
                 )}
-              </CardContent>
+              </div>
             </Card>
           </div>
         )}

@@ -8,7 +8,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { usePageHero } from "@/lib/i18n";
 import { HStack, VStack, Grid, PageHeader } from "@/components/layout";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
@@ -198,11 +199,11 @@ export default function IotConditionPage() {
       {error && <Alert variant="danger" title="เกิดข้อผิดพลาด" description={error} />}
 
       <Card>
-        <CardHeader>
-          <CardTitle>เลือกเครื่องจักร</CardTitle>
-          <CardDescription>สภาพจะสรุปจากจุดวัด (iot_points) ที่ผูกกับเครื่องนี้ และข้อมูลการวัดแบบ manual ของเครื่องเดียวกัน</CardDescription>
-        </CardHeader>
-        <CardContent>
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เลือกเครื่องจักร</h2>
+          <p className="text-sm text-[var(--cmms-text-secondary)]">สภาพจะสรุปจากจุดวัด (iot_points) ที่ผูกกับเครื่องนี้ และข้อมูลการวัดแบบ manual ของเครื่องเดียวกัน</p>
+        </div>
+        <div className="p-5">
           <div className="max-w-xl space-y-1.5">
             <Label htmlFor="iot-condition-asset">เครื่องจักร</Label>
             <Select value={assetId} onValueChange={setAssetId}>
@@ -218,7 +219,7 @@ export default function IotConditionPage() {
               </SelectContent>
             </Select>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {loading ? (
@@ -236,14 +237,14 @@ export default function IotConditionPage() {
       ) : (
         <VStack gap={6}>
           <Card>
-            <CardHeader>
+            <div className="border-b p-5">
               <HStack hAlign="between" vAlign="start" wrap="wrap" gap={3}>
                 <div>
-                  <CardTitle>
+                  <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">
                     {snap.asset_code ? `${snap.asset_code} — ` : ""}
                     {snap.asset_name || `เครื่องจักร #${snap.asset_id}`}
-                  </CardTitle>
-                  <CardDescription>ประเมินเมื่อ {snap.captured_at ? snap.captured_at.slice(0, 16) : "-"}</CardDescription>
+                  </h2>
+                  <p className="text-sm text-[var(--cmms-text-secondary)]">ประเมินเมื่อ {snap.captured_at ? snap.captured_at.slice(0, 16) : "-"}</p>
                 </div>
                 <HStack gap={2} wrap="wrap">
                   <Badge variant={snap.available ? "success" : "warning"} dot>
@@ -255,8 +256,8 @@ export default function IotConditionPage() {
                   </Badge>
                 </HStack>
               </HStack>
-            </CardHeader>
-            <CardContent className="space-y-5">
+            </div>
+            <div className="space-y-5 p-5">
               <p className="text-sm text-[var(--cmms-text-secondary)]">{snap.summary}</p>
 
               <div className="space-y-2">
@@ -277,15 +278,15 @@ export default function IotConditionPage() {
                   </div>
                 ))}
               </Grid>
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle>จุดวัดและค่าล่าสุด</CardTitle>
-              <CardDescription>แต่ละจุดวัดอธิบายสถานะของตัวเอง (เป็นปัจจุบัน / เก่า / ค่าไม่ผ่าน / ยังไม่มีข้อมูล)</CardDescription>
-            </CardHeader>
-            <CardContent>
+            <div className="border-b p-5">
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">จุดวัดและค่าล่าสุด</h2>
+              <p className="text-sm text-[var(--cmms-text-secondary)]">แต่ละจุดวัดอธิบายสถานะของตัวเอง (เป็นปัจจุบัน / เก่า / ค่าไม่ผ่าน / ยังไม่มีข้อมูล)</p>
+            </div>
+            <div className="p-5">
               {snap.indicators.length === 0 ? (
                 <EmptyState
                   title="ยังไม่มีจุดวัดที่ผูกกับเครื่องนี้"
@@ -294,7 +295,7 @@ export default function IotConditionPage() {
                 />
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <Table className="w-full text-sm">
                     <thead>
                       <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs  text-muted-foreground">
                         <th scope="col" className="px-3 py-2 font-semibold">จุดวัด</th>
@@ -336,25 +337,25 @@ export default function IotConditionPage() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </Table>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           <Card>
-            <CardHeader>
+            <div className="border-b p-5">
               <HStack hAlign="between" vAlign="start" wrap="wrap" gap={2}>
                 <div>
-                  <CardTitle>ข้อมูลการวัดแบบกำหนดเอง (manual)</CardTitle>
-                  <CardDescription>
+                  <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลการวัดแบบกำหนดเอง (manual)</h2>
+                  <p className="text-sm text-[var(--cmms-text-secondary)]">
                     {manual?.label || "ข้อมูลจากการตรวจแบบกำหนดเอง (CMMS) ไม่ใช่ข้อมูลจากเซนเซอร์"}
-                  </CardDescription>
+                  </p>
                 </div>
                 {manual?.available ? <Badge variant="info">{manual.count} รายการ</Badge> : null}
               </HStack>
-            </CardHeader>
-            <CardContent>
+            </div>
+            <div className="p-5">
               {!manual?.available ? (
                 <EmptyState
                   title="ยังไม่มีข้อมูลการวัดแบบกำหนดเอง"
@@ -364,7 +365,7 @@ export default function IotConditionPage() {
               ) : (
                 <div className="space-y-3">
                   <div className="overflow-x-auto">
-                    <table className="w-full text-sm">
+                    <Table className="w-full text-sm">
                       <thead>
                         <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs  text-muted-foreground">
                           <th scope="col" className="px-3 py-2 font-semibold">พารามิเตอร์</th>
@@ -387,12 +388,12 @@ export default function IotConditionPage() {
                           </tr>
                         ))}
                       </tbody>
-                    </table>
+                    </Table>
                   </div>
                   <p className="text-xs text-muted-foreground">{manual.note}</p>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           {snap.no_score_reason && (

@@ -133,19 +133,19 @@
 | /(dashboard)/inspections | hub | done | ย้าย hero → DetailHeader (2026-11-20) |
 | /(dashboard)/inspections/run | form | done | ย้าย hero → DetailHeader (pending/offline ย้ายเป็น alert แยก) (2026-11-20) |
 | /(dashboard)/inspections/templates | list | done | ย้าย hero → DetailHeader (2026-11-20) |
-| /(dashboard)/iot/condition | list | done |  |
+| /(dashboard)/iot/condition | list | done | Astryx Card + Table (2026-12-03) |
 | /(dashboard)/iot/monitor | dashboard | done |  |
 | /(dashboard)/knowledge/articles/[id] | detail | done | cmms-page-hero → DetailHeader (2026-11-20) |
 | /(dashboard)/knowledge/articles/create | form | done | cmms-page-hero → DetailHeader (2026-11-20) |
 | /(dashboard)/knowledge/articles/edit | redirect | skipped | redirect/re-export — ข้าม |
 | /(dashboard)/knowledge/articles | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/knowledge/gaps/[id] | detail | done | cmms-page-hero → DetailHeader (2026-11-20) |
-| /(dashboard)/knowledge/gaps | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20) |
+| /(dashboard)/knowledge/gaps | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/knowledge | hub | done | cmms-page-hero → DetailHeader (layoutStyle คงไว้) (2026-11-20) |
 | /(dashboard)/knowledge/reviews | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20) |
 | /(dashboard)/knowledge/search | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20) |
 | /(dashboard)/knowledge/taxonomy | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20) |
-| /(dashboard)/knowledge/usage | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20) |
+| /(dashboard)/knowledge/usage | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/manuals/create | form | done | PageShell → PageHeader (2026-11-20) |
 | /(dashboard)/manuals/edit | form | done | PageShell → PageHeader (2026-11-20) |
 | /(dashboard)/manuals | list | done | PageShell → PageHeader (2026-11-20) |
