@@ -13,7 +13,8 @@ import { useDialogA11y } from "@/lib/use-dialog-a11y";
 import Link from "next/link";
 import { usePageHero } from "@/lib/i18n";
 import { usePageLayout } from "@/lib/pageLayout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
 import { Textarea } from "@/components/ui/textarea";
@@ -206,11 +207,11 @@ export default function KnowledgeReviewsPage() {
       {/* รายการงานทบทวน */}
       <div style={layoutStyle("content")}>
         <Card>
-          <CardHeader>
-            <CardTitle>รอบทบทวนที่เปิดอยู่ ({reviews.length})</CardTitle>
-            <CardDescription>เปิดการทบทวนก่อนตรวจ เพื่อให้รู้ว่าใครกำลังทำอยู่</CardDescription>
-          </CardHeader>
-          <CardContent className="p-0">
+          <div className="border-b p-5">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">รอบทบทวนที่เปิดอยู่ ({reviews.length})</h2>
+            <p className="text-sm text-[var(--cmms-text-secondary)]">เปิดการทบทวนก่อนตรวจ เพื่อให้รู้ว่าใครกำลังทำอยู่</p>
+          </div>
+          <div className="p-0">
             {loading ? (
               <div className="space-y-2 p-4">
                 {Array.from({ length: 3 }).map((_, i) => (
@@ -282,27 +283,27 @@ export default function KnowledgeReviewsPage() {
                 })}
               </ul>
             )}
-          </CardContent>
+          </div>
         </Card>
       </div>
 
       {/* บทความที่ถึงรอบทบทวนตามเวลา */}
       <div style={layoutStyle("scheduled")}>
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-1.5">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-1.5 text-base font-semibold text-[var(--cmms-text-primary)]">
               <CalendarClock size={16} aria-hidden="true" /> ถึงรอบทบทวนตามเวลา ({scheduled.length})
-            </CardTitle>
-            <CardDescription>ยังไม่ได้เปิดเป็นรอบทบทวน — ถ้าเปิดเหตุการณ์ก่อน ระบบจะรวมงานให้อัตโนมัติ</CardDescription>
-          </CardHeader>
-          <CardContent className="p-0">
+            </h2>
+            <p className="text-sm text-[var(--cmms-text-secondary)]">ยังไม่ได้เปิดเป็นรอบทบทวน — ถ้าเปิดเหตุการณ์ก่อน ระบบจะรวมงานให้อัตโนมัติ</p>
+          </div>
+          <div className="p-0">
             {scheduled.length === 0 ? (
               <p className="p-4 text-sm text-muted-foreground">
                 ไม่มีบทความที่ถึงรอบทบทวน — ทุกฉบับที่เผยแพร่ยังอยู่ในรอบที่กำหนด
               </p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <Table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
                       <th scope="col" className="px-4 py-2.5">บทความ</th>
@@ -353,10 +354,10 @@ export default function KnowledgeReviewsPage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </Table>
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
       </div>
 

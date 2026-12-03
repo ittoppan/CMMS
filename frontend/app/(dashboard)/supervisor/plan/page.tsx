@@ -21,7 +21,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Alert } from "@/components/ui/alert";
 import { PageHeader } from "@/components/layout";
 import { useToast } from "@/components/ToastProvider";
@@ -187,13 +188,13 @@ export default function SupervisorPlanPage() {
 
       {/* Workload */}
       <Card>
-        <CardHeader className="flex-row items-center justify-between space-y-0">
-          <CardTitle className="flex items-center gap-2 text-base"><Users2 className="h-5 w-5" /> ภาระงานช่างวันนี้</CardTitle>
+        <div className="flex flex-row items-center justify-between space-y-0 border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]"><Users2 className="h-5 w-5" /> ภาระงานช่างวันนี้</h2>
           <span className="text-xs text-[var(--cmms-text-muted)]">รวมชั่วโมงวางแผนวันนี้ ≈ {totalPlanned.toFixed(1)} ชม. / {techs.length} คน</span>
-        </CardHeader>
-        <CardContent>
+        </div>
+        <div className="p-5">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <Table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b text-xs uppercase text-[var(--cmms-text-muted)]">
                   <th scope="col" className="px-3 py-2">ช่าง</th>
@@ -231,24 +232,24 @@ export default function SupervisorPlanPage() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </Table>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Schedule */}
       <Card>
-        <CardHeader className="flex-row items-center justify-between space-y-0">
-          <CardTitle className="flex items-center gap-2 text-base"><CalendarDays className="h-5 w-5" /> ตารางวางแผน</CardTitle>
+        <div className="flex flex-row items-center justify-between space-y-0 border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]"><CalendarDays className="h-5 w-5" /> ตารางวางแผน</h2>
           <div className="flex gap-1">
             {VIEWS.map((v) => (
               <Button key={v.key} size="sm" variant={view === v.key ? "primary" : "outline"} onClick={() => setView(v.key)}>{v.label}</Button>
             ))}
           </div>
-        </CardHeader>
-        <CardContent>
+        </div>
+        <div className="p-5">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <Table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b text-xs uppercase text-[var(--cmms-text-muted)]">
                   <th scope="col" className="px-3 py-2">เริ่ม</th>
@@ -282,22 +283,22 @@ export default function SupervisorPlanPage() {
                   ))
                 )}
               </tbody>
-            </table>
+            </Table>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Work orders ที่รอวางแผน/มอบหมาย */}
       <Card>
-        <CardHeader>
-          <CardTitle className="text-base">ใบสั่งงานที่รอวางแผน / มอบหมาย</CardTitle>
-        </CardHeader>
-        <CardContent>
+        <div className="border-b p-5">
+          <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ใบสั่งงานที่รอวางแผน / มอบหมาย</h2>
+        </div>
+        <div className="p-5">
           {wos.length === 0 ? (
             <p className="py-6 text-center text-sm text-[var(--cmms-text-muted)]">ไม่มีงานรอวางแผน</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+              <Table className="w-full text-left text-sm">
                 <thead>
                   <tr className="border-b text-xs uppercase text-[var(--cmms-text-muted)]">
                     <th scope="col" className="px-3 py-2">งาน</th>
@@ -326,10 +327,10 @@ export default function SupervisorPlanPage() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </Table>
             </div>
           )}
-        </CardContent>
+        </div>
       </Card>
 
       {/* Assign dialog */}

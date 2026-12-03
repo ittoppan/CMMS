@@ -6,7 +6,8 @@ import { usePageHero } from "@/lib/i18n";
 import { apiJson, useApiQuery } from "@/lib/api";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { PageHeader } from "@/components/layout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -256,23 +257,23 @@ export default function RunDetailPage() {
       ) : (
         <>
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <FlaskConical className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                 สถานะรอบ
                 <Badge variant={statusVariant[data.status] || "neutral"} className="ml-2">
                   {statusLabel[data.status] || data.status}
                 </Badge>
                 {data.result && <Badge variant={data.result === "pass" ? "success" : "danger"}>{data.result}</Badge>}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground p-5">
               <span>ผู้ดำเนินการ: {data.calibrator_name || data.performed_name || "-"}</span>
               <span>มาตรฐาน: {data.standard_used || "-"}</span>
               <span>วันที่สอบเทียบ: {data.calibration_date || "-"}</span>
               {data.reviewed_at && <span>ตรวจสอบ: {data.reviewed_at}</span>}
               {data.approved_at && <span>อนุมัติ: {data.approved_at}</span>}
-            </CardContent>
+            </div>
           </Card>
 
           {computed && computed.insufficient_data && (
@@ -282,15 +283,15 @@ export default function RunDetailPage() {
           )}
 
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
+            <div className="border-b p-5">
+              <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 จุดวัด / ค่าการสอบเทียบ
                 <Badge variant="neutral">{points.filter((p) => p.measured_value !== "").length}/{points.length}</Badge>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+              </h2>
+            </div>
+            <div className="space-y-4 p-5">
               <div className="overflow-x-auto rounded-md border">
-                <table className="w-full min-w-[720px] text-sm">
+                <Table className="w-full min-w-[720px] text-sm">
                   <thead>
                     <tr className="border-b bg-muted/50 text-left text-xs text-muted-foreground">
                       <th scope="col" className="px-3 py-2">จุดวัด</th>
@@ -303,7 +304,7 @@ export default function RunDetailPage() {
                     </tr>
                   </thead>
                   <tbody>{points.map(renderPointRow)}</tbody>
-                </table>
+                </Table>
               </div>
               {isEditable && (
                 <div className="flex flex-wrap items-center gap-2">
@@ -320,18 +321,18 @@ export default function RunDetailPage() {
                   </Button>
                 </div>
               )}
-            </CardContent>
+            </div>
           </Card>
 
           {isEditable && (
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
+              <div className="border-b p-5">
+                <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                   <CircleStop className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
                   ยืนยันผลการสอบเทียบ
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
+                </h2>
+              </div>
+              <div className="space-y-4 p-5">
                 {contResult && (
                   <p className="text-sm">
                     ผลรวมจากข้อมูลที่กรอก:{" "}
@@ -347,18 +348,18 @@ export default function RunDetailPage() {
                   <CircleStop className="w-4 h-4" />
                   ส่งผลสอบเทียบ (รอผู้ตรวจสอบอนุมัติ)
                 </Button>
-              </CardContent>
+              </div>
             </Card>
           )}
 
           {isPendingReview && (
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base">
+              <div className="border-b p-5">
+                <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                   ตรวจสอบ / อนุมัติผล
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-wrap items-center gap-2">
+                </h2>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 p-5">
                 <Button variant="primary" disabled={runAction.isPending} onClick={() => runAction.mutate({ action: "run_review", calibration_id: runId, decision: "approve" })}>
                   <CheckCircle2 className="w-4 h-4" /> อนุมัติ — บันทึกประวัติและคำนวณรอบถัดไป
                 </Button>
@@ -368,7 +369,7 @@ export default function RunDetailPage() {
                 }}>
                   <XCircle className="w-4 h-4" /> ปฏิเสธ
                 </Button>
-              </CardContent>
+              </div>
             </Card>
           )}
 

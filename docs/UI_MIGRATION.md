@@ -88,7 +88,7 @@
 | /(dashboard)/calibration/po | list | done | PageShell → PageHeader (2026-11-21) |
 | /(dashboard)/calibration/procedures | list | done | PageShell → PageHeader (2026-11-21) |
 | /(dashboard)/calibration/reports | list | done | PageShell → PageHeader (2026-11-21) |
-| /(dashboard)/calibration/run/[id] | form | done | PageShell → PageHeader (2026-11-21) |
+| /(dashboard)/calibration/run/[id] | form | done | PageShell → PageHeader (2026-11-21); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/calibration/schedule | list | done | PageShell → PageHeader (2026-11-21) |
 | /(dashboard)/calibration/standards | list | done | PageShell → PageHeader (2026-11-21) |
 | /(dashboard)/calibration/tracking | list | done | PageShell → PageHeader (2026-11-21) |
@@ -142,7 +142,7 @@
 | /(dashboard)/knowledge/gaps/[id] | detail | done | cmms-page-hero → DetailHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/knowledge/gaps | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/knowledge | hub | done | cmms-page-hero → DetailHeader (layoutStyle คงไว้) (2026-11-20) |
-| /(dashboard)/knowledge/reviews | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20) |
+| /(dashboard)/knowledge/reviews | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/knowledge/search | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20) |
 | /(dashboard)/knowledge/taxonomy | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20) |
 | /(dashboard)/knowledge/usage | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20); Astryx Card + Table (2026-12-03) |
@@ -258,7 +258,7 @@
 | /(dashboard)/spare_parts/sage_sync | list | done | ย้าย hero → DetailHeader (2026-11-20) |
 | /(dashboard)/spare_parts/stock_take | form | done | ย้าย hero → DetailHeader (2026-11-20) |
 | /(dashboard)/supervisor | hub | done | ย้าย ui/page-header → PageHeader (2026-11-20) |
-| /(dashboard)/supervisor/plan | list | done | ย้าย ui/page-header → PageHeader (2026-11-20) |
+| /(dashboard)/supervisor/plan | list | done | ย้าย ui/page-header → PageHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/supervisor/queue | list | done | ย้าย ui/page-header → PageHeader (2026-11-20) |
 | /(dashboard)/supervisor/review | list | done | ย้าย ui/page-header → PageHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/supervisor/verify | list | done | ย้าย ui/page-header → PageHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
