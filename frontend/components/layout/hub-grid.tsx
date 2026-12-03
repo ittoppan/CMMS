@@ -39,7 +39,7 @@ export function HubCard({ icon, title, description, href, onClick, badge, classN
   const interactive = Boolean(href || onClick);
 
   const body = (
-    <Card
+    <Card padding={0}
       className={cn(
         "group/card relative h-full overflow-hidden transition-[border-color,box-shadow,transform] duration-200",
         featured && "lg:col-span-2",

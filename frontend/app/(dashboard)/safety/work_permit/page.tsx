@@ -41,7 +41,7 @@ function StatCard({ icon: Icon, label, value, sub, tone }: {
   icon: React.ElementType; label: string; value: React.ReactNode; sub?: React.ReactNode; tone: string;
 }) {
   return (
-    <Card>
+    <Card padding={0}>
       <div className="flex items-start justify-between gap-3 p-5">
         <div className="min-w-0">
           <p className="text-xs font-semibold text-[var(--cmms-text-secondary)]">{label}</p>
@@ -139,7 +139,7 @@ export default function WorkPermitPage() {
         </div>
       )}
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">รายการใบอนุญาตทำงาน</h2>
           <p className="text-sm text-[var(--cmms-text-secondary)] mt-1">

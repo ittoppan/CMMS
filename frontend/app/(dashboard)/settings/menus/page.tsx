@@ -313,7 +313,7 @@ export default function MenuPermissionsPage() {
       <div className="bn-config-grid">
         {/* ═══════════ คอลัมน์ซ้าย: ตารางสิทธิ์ + ตั้งค่าปุ่มล่าง ═══════════ */}
         <VStack gap={6}>
-          <Card>
+          <Card padding={0}>
             <div className="space-y-5 p-4">
               {/* หัวตารางบทบาท */}
               <div style={{ overflowX: "auto" }}>
@@ -479,7 +479,7 @@ export default function MenuPermissionsPage() {
           </Card>
 
           {/* ═══════════ ตั้งค่าปุ่มล่างมือถือต่อบทบาท ═══════════ */}
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4 p-4">
               <VStack gap={1}>
                 <h3 className="text-base font-semibold">ปุ่มล่างมือถือ (Bottom Nav)</h3>
@@ -621,7 +621,7 @@ export default function MenuPermissionsPage() {
 
         {/* ═══════════ คอลัมน์ขวา: พรีวิวโทรศัพท์ (สดทุกครั้งที่แก้) ═══════════ */}
         <div className="bn-preview-sticky">
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4 p-4">
               <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
                 <VStack gap={0}>
@@ -755,7 +755,7 @@ export default function MenuPermissionsPage() {
         </div>
       </div>
 
-      <Card className="border-dashed" style={{ background: "var(--cmms-bg-muted)" }}>
+      <Card padding={0} className="border-dashed" style={{ background: "var(--cmms-bg-muted)" }}>
         <div className="space-y-1 p-3">
           <p className="text-sm font-bold">หมายเหตุ</p>
           <p className="text-sm text-muted-foreground">

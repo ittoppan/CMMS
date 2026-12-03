@@ -361,7 +361,7 @@ export default function OnboardingPage() {
             const Icon = s.icon;
             const isOpen = openForm === s.id;
             return (
-              <Card key={s.id} className="p-4">
+              <Card padding={0} key={s.id} className="p-4">
                 <div className="flex flex-wrap items-center gap-4">
                   <div className={"flex h-12 w-12 shrink-0 items-center justify-center rounded-lg " + (st === "done" ? "bg-emerald-100 text-emerald-700" : st === "empty" ? "bg-rose-100 text-rose-700" : "bg-amber-100 text-amber-700")}>
                     {st === "done" ? <CheckCircle2 className="w-6 h-6" aria-hidden="true" /> : <Icon className="w-6 h-6" aria-hidden="true" />}
@@ -403,7 +403,7 @@ export default function OnboardingPage() {
           })}
         </div>
 
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Rocket className="w-5 h-5 text-[var(--cmms-primary-hover)]" aria-hidden="true" />

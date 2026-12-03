@@ -137,7 +137,7 @@ export default function CalibrationInstrumentsPage() {
       ]}
       />
       <div className="space-y-6">
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-wrap items-end gap-3 py-4">
           <div className="relative min-w-[240px] flex-1">
             <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
@@ -162,7 +162,7 @@ export default function CalibrationInstrumentsPage() {
         </div>
       </Card>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <Ruler className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

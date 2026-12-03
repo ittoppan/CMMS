@@ -194,7 +194,7 @@ export default function SupervisorReviewPage() {
         <span className="text-xs text-[var(--cmms-text-muted)]">{rows.length} รายการ</span>
       </div>
 
-      <Card>
+      <Card padding={0}>
         <div className="overflow-x-auto">
           <Table className="w-full text-left text-sm">
             <thead>
@@ -257,7 +257,7 @@ export default function SupervisorReviewPage() {
 
       {/* Detail */}
       {detail && !editOpen && !rejectOpen && (
-        <Card>
+        <Card padding={0}>
           <div className="flex flex-row items-center justify-between space-y-0 border-b p-5">
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">{detail.request_code} — {detail.title}</h2>
             <Button variant="ghost" size="sm" onClick={() => setDetailId(null)}>ปิด</Button>

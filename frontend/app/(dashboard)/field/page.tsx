@@ -149,7 +149,7 @@ export default function FieldHomePage() {
             <Spinner /> กำลังโหลด…
           </div>
         ) : myWos.length === 0 ? (
-          <Card>
+          <Card padding={0}>
             <div className="p-4 text-sm text-[var(--cmms-text-secondary)]">
               ยังไม่มีงานที่เปิดอยู่ — สแกน QR เครื่องจักรเพื่อเริ่มงาน
             </div>
@@ -159,7 +159,7 @@ export default function FieldHomePage() {
             const st = STATUS_LABEL[w.status] || { label: w.status, variant: "neutral" as const };
             return (
               <Link key={w.id} href={`/field/work/${w.id}`} className="no-underline">
-                <Card className="cmms-side-accent primary">
+                <Card padding={0} className="cmms-side-accent primary">
                   <div className="flex items-center justify-between gap-3 p-4">
                     <div className="min-w-0">
                       <div className="mb-1 flex flex-wrap items-center gap-2">
@@ -182,7 +182,7 @@ export default function FieldHomePage() {
         <section className="flex flex-col gap-2">
           <h2 className="m-0 text-base font-bold text-[var(--cmms-warning)]">PM เกินกำหนด ({pmDue.length})</h2>
           {pmDue.map((p) => (
-            <Card key={p.id} className="cmms-side-accent warning">
+            <Card padding={0} key={p.id} className="cmms-side-accent warning">
               <div className="flex items-center justify-between gap-3 p-3">
                 <div className="min-w-0">
                   <p className="m-0 truncate text-sm font-semibold">{p.title}</p>
@@ -204,11 +204,11 @@ export default function FieldHomePage() {
           <History className="h-4 w-4" aria-hidden="true" /> สแกนล่าสุด
         </h2>
         {scans.length === 0 ? (
-          <Card>
+          <Card padding={0}>
             <div className="p-4 text-sm text-[var(--cmms-text-secondary)]">ยังไม่มีประวัติการสแกน</div>
           </Card>
         ) : (
-          <Card>
+          <Card padding={0}>
             <div className="divide-y p-0" style={{ borderColor: "var(--cmms-border)" }}>
               {scans.map((s) => (
                 <div key={s.id} className="flex items-center justify-between gap-3 px-4 py-3">

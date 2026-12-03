@@ -113,7 +113,7 @@ export default function ManualCreatePage() {
         description="อัปโหลดคู่มือเครื่องจักร หรือขั้นตอนการปฏิบัติงานมาตรฐาน (SOP)"
       />
       <div className="space-y-6">
-        <Card>
+        <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลเอกสาร</h2>
           <p className="text-[var(--cmms-text-secondary)]">กรอกรายละเอียดคู่มือ/SOP ที่ต้องการเพิ่มเข้าระบบ</p>

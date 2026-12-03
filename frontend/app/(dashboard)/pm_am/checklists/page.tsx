@@ -205,7 +205,7 @@ export default function PMChecklistsPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* ── รายการ Templates ── */}
-        <Card>
+        <Card padding={0}>
           <div className="space-y-3 p-4">
             <h2 className="flex items-center gap-2 font-bold"><ClipboardList size={16} strokeWidth={1.75} aria-hidden="true" />Template ทั้งหมด ({templates.length})</h2>
             {templates.length === 0 && (
@@ -244,7 +244,7 @@ export default function PMChecklistsPage() {
 
         {/* ── รายการตรวจใน Template ที่เลือก ── */}
         <div className="lg:col-span-2">
-          <Card>
+          <Card padding={0}>
             <div className="space-y-3 p-5">
               {!activeTpl ? (
                 <EmptyState icon={<ClipboardList size={28} strokeWidth={1.5} />} title="เลือก Template จากซ้าย" description="คลิก Template เพื่อดูและจัดการรายการตรวจเช็ค" />

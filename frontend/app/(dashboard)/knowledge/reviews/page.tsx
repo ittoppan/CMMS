@@ -206,7 +206,7 @@ export default function KnowledgeReviewsPage() {
 
       {/* รายการงานทบทวน */}
       <div style={layoutStyle("content")}>
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">รอบทบทวนที่เปิดอยู่ ({reviews.length})</h2>
             <p className="text-sm text-[var(--cmms-text-secondary)]">เปิดการทบทวนก่อนตรวจ เพื่อให้รู้ว่าใครกำลังทำอยู่</p>
@@ -289,7 +289,7 @@ export default function KnowledgeReviewsPage() {
 
       {/* บทความที่ถึงรอบทบทวนตามเวลา */}
       <div style={layoutStyle("scheduled")}>
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="flex items-center gap-1.5 text-base font-semibold text-[var(--cmms-text-primary)]">
               <CalendarClock size={16} aria-hidden="true" /> ถึงรอบทบทวนตามเวลา ({scheduled.length})

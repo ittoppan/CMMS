@@ -105,15 +105,15 @@ export default function InspectionHistoryPage() {
 
       {stats && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <Card><div className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">รอบตรวจทั้งหมด</p><p className="text-2xl font-bold tabular-nums">{Number(stats.total || 0)}</p></div></Card>
-          <Card><div className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">ผ่าน</p><p className="text-2xl font-bold tabular-nums" style={{ color: "var(--cmms-success)" }}>{Number(stats.passed || 0)}</p></div></Card>
-          <Card><div className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">ไม่ผ่าน</p><p className="text-2xl font-bold tabular-nums" style={{ color: "var(--cmms-danger)" }}>{Number(stats.failed || 0)}</p></div></Card>
-          <Card><div className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">วิกฤต</p><p className="text-2xl font-bold tabular-nums" style={{ color: "var(--cmms-danger)" }}>{Number(stats.critical_failed || 0)}</p></div></Card>
+          <Card padding={0}><div className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">รอบตรวจทั้งหมด</p><p className="text-2xl font-bold tabular-nums">{Number(stats.total || 0)}</p></div></Card>
+          <Card padding={0}><div className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">ผ่าน</p><p className="text-2xl font-bold tabular-nums" style={{ color: "var(--cmms-success)" }}>{Number(stats.passed || 0)}</p></div></Card>
+          <Card padding={0}><div className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">ไม่ผ่าน</p><p className="text-2xl font-bold tabular-nums" style={{ color: "var(--cmms-danger)" }}>{Number(stats.failed || 0)}</p></div></Card>
+          <Card padding={0}><div className="space-y-1 p-4"><p className="text-sm text-[var(--cmms-text-secondary)]">วิกฤต</p><p className="text-2xl font-bold tabular-nums" style={{ color: "var(--cmms-danger)" }}>{Number(stats.critical_failed || 0)}</p></div></Card>
         </div>
       )}
 
       {/* ตัวกรอง */}
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-wrap items-end gap-4 p-4">
           <div className="w-[200px] space-y-1.5">
             <span className="text-sm font-medium text-[var(--cmms-text-primary)]">ผลตรวจ</span>
@@ -142,7 +142,7 @@ export default function InspectionHistoryPage() {
 
       {/* รายการประวัติ */}
       {rows.length === 0 ? (
-        <Card>
+        <Card padding={0}>
           <div className="flex flex-col items-center gap-2 p-10 text-center">
             <History size={32} strokeWidth={1.5} aria-hidden="true" className="text-[var(--cmms-secondary)]" />
             <p className="font-semibold">ยังไม่มีประวัติการตรวจตรงตามเงื่อนไข</p>

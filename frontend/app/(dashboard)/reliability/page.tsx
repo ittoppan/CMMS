@@ -199,7 +199,7 @@ function OverviewInner() {
             }
           >
             {dash.failure_modes && dash.failure_modes.length > 0 ? (
-              <Card>
+              <Card padding={0}>
                 <div className="pt-4">
                   <SimpleDataTable
                     columns={modeColumns}
@@ -227,7 +227,7 @@ function OverviewInner() {
             <RelMetaPanel meta={dash.meta} />
           </div>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 pb-2">
               <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">สภาพเครื่องจักร &amp; เวลาประมวลผล</h2>
               <p className="text-xs text-[var(--cmms-text-secondary)]">

@@ -336,7 +336,7 @@ export default function MyRepairs() {
       )}
 
       {!loading && error && (
-        <Card className="cmms-card-flat mx-4 my-4 p-5">
+        <Card padding={0} className="cmms-card-flat mx-4 my-4 p-5">
           <div className="flex items-start gap-2" style={{ fontSize: 13, color: "#9A3412" }}>
             <AlertCircle size={16} className="mt-0.5 flex-none" />
             <span>{error}</span>
@@ -348,7 +348,7 @@ export default function MyRepairs() {
       )}
 
       {!loading && !error && data?.registered === false && (
-        <Card className="cmms-card-flat mx-4 my-4 p-5">
+        <Card padding={0} className="cmms-card-flat mx-4 my-4 p-5">
           <h2 className="m-0 mb-2 text-base font-bold">{UNBOUND_TITLE}</h2>
           <p className="m-0 text-sm text-[var(--cmms-text-secondary)]">{UNBOUND_BODY}</p>
           <p className="mt-2 mb-0 text-sm text-[var(--cmms-text-secondary)]">
@@ -410,7 +410,7 @@ export default function MyRepairs() {
                 const step = statusStep(item.status);
                 const ts = item.closed_at || item.completed_at || item.actual_start_at || item.acknowledged_at || item.created_at;
                 return (
-                  <Card key={item.id} className="cmms-card-flat p-4">
+                  <Card padding={0} key={item.id} className="cmms-card-flat p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="m-0" style={{ fontSize: 11, color: "var(--cmms-text-secondary)", letterSpacing: ".04em" }}>

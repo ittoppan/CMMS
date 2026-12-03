@@ -99,7 +99,7 @@ export default function PermissionDiffPage() {
           </div>
 
           {shown.map((r) => (
-            <Card key={r.id} className="p-4">
+            <Card padding={0} key={r.id} className="p-4">
               <div className="flex items-center justify-between mb-3">
                 <span className="font-semibold">{r.name} (role {r.id})</span>
                 <span className="text-sm font-normal text-muted-foreground">

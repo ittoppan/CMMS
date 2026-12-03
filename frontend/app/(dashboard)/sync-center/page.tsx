@@ -144,7 +144,7 @@ export default function SyncCenterPage() {
       <div className="space-y-6">
       <div className="grid gap-4 lg:grid-cols-3">
         {/* สถานะเครือข่าย */}
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 pb-2">
             <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{t("sync.menu")}</h2>
           </div>
@@ -209,7 +209,7 @@ export default function SyncCenterPage() {
         </Card>
 
         {/* พื้นที่จัดเก็บ */}
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 pb-2">
             <h2 className="text-sm flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
               <HardDrive size={16} aria-hidden="true" />
@@ -233,7 +233,7 @@ export default function SyncCenterPage() {
         </Card>
 
         {/* คิวซิงก์ */}
-        <Card className="lg:col-span-1">
+        <Card padding={0} className="lg:col-span-1">
           <div className="border-b p-5 pb-2">
             <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">
               {t("sync.queue.title").replace("{n}", String(items.length))}

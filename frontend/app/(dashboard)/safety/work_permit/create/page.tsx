@@ -124,7 +124,7 @@ export default function WorkPermitCreatePage() {
 
       <div className="grid gap-5 lg:grid-cols-3">
         <div className="space-y-5 lg:col-span-2">
-          <Card>
+          <Card padding={0}>
             <div className="space-y-5 p-5">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
@@ -209,7 +209,7 @@ export default function WorkPermitCreatePage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4 p-5">
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-semibold text-foreground">ผู้เกี่ยวข้อง</h2>
@@ -284,7 +284,7 @@ export default function WorkPermitCreatePage() {
         </div>
 
         {selectedType && (
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4 p-5">
               <div>
                 <h2 className="text-sm font-semibold text-foreground">ข้อกำหนดของงานนี้</h2>

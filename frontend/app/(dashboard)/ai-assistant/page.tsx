@@ -303,7 +303,7 @@ export default function AiAssistantPage() {
       {error && <Alert variant="danger" title="ข้อผิดพลาด" description={error} />}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[260px_1fr]">
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติแชท</h2>
           </div>
@@ -363,7 +363,7 @@ export default function AiAssistantPage() {
           </div>
         </Card>
 
-        <Card className="flex min-h-[520px] flex-col">
+        <Card padding={0} className="flex min-h-[520px] flex-col">
           <div className="border-b p-5">
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">แชท</h2>
           </div>

@@ -175,7 +175,7 @@ export default function KnowledgeGapDetailPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           {/* หลักฐาน */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">หลักฐาน — บรรทัดค้นหาจริง</h2>
               <p className="text-sm text-[var(--cmms-text-secondary)]">
@@ -224,7 +224,7 @@ export default function KnowledgeGapDetailPage() {
 
           {/* ดำเนินการ */}
           {can?.manage_gaps && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ดำเนินการ</h2>
                 <p className="text-sm text-[var(--cmms-text-secondary)]">ทุกขั้นตอนจะถูกบันทึกในประวัติการตรวจสอบ</p>
@@ -372,7 +372,7 @@ export default function KnowledgeGapDetailPage() {
 
         {/* สรุป */}
         <div className="space-y-4">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สรุป</h2>
             </div>
@@ -388,7 +388,7 @@ export default function KnowledgeGapDetailPage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทำอะไรต่อ</h2>
             </div>

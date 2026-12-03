@@ -104,7 +104,7 @@ export default function ConfigPage() {
 
       {!isLoading && data && (
         <Grid columns={{ minWidth: 320, max: 2 }} gap={4}>
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Settings2 className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -129,7 +129,7 @@ export default function ConfigPage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <CheckCircle2 className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

@@ -242,7 +242,7 @@ export default function AuditLogPage() {
       {error && <Alert variant="danger" title="Error" description={error} />}
 
       {/* filter bar */}
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-wrap items-end gap-3 py-4">
           <div className="relative min-w-[200px] flex-1 sm:max-w-[320px]">
             <Search
@@ -326,7 +326,7 @@ export default function AuditLogPage() {
       </Card>
 
       {/* table */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <History className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

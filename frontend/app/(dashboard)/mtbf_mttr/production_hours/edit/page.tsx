@@ -131,7 +131,7 @@ function EditProductionHoursContent() {
         description="ปรับแก้ชั่วโมงการทำงานจริงของเครื่องจักรในรอบวันที่นี้"
       />
       <div className="space-y-6">
-        <Card>
+        <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลบันทึก</h2>
           <p className="text-[var(--cmms-text-secondary)]">ปรับแก้ตัวเลขการใช้งานของวันนี้</p>

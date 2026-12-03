@@ -180,7 +180,7 @@ export default function CostPage() {
         ]}
       />
       {/* ── Filter bar ── */}
-      <Card>
+      <Card padding={0}>
         <div className="pt-5">
           <div className="flex flex-wrap items-end gap-3">
             {(
@@ -222,7 +222,7 @@ export default function CostPage() {
       </Card>
 
       {loading && !summary && (
-        <Card><div className="space-y-3 p-4"><Skeleton className="h-8 w-1/3" /><Skeleton className="h-24 w-full" /></div></Card>
+        <Card padding={0}><div className="space-y-3 p-4"><Skeleton className="h-8 w-1/3" /><Skeleton className="h-24 w-full" /></div></Card>
       )}
 
       {summary && (
@@ -240,7 +240,7 @@ export default function CostPage() {
                   { label: "ใบสั่งซ่อม", value: String(summary.wo_count), detail: `เสร็จ ${summary.wo_completed} · มีต้นทุน ${summary.wo_with_cost}`, icon: <Gauge size={18} aria-hidden="true" />, tone: "green" },
                 ]
               ).map((k) => (
-                <Card key={k.label}>
+                <Card padding={0} key={k.label}>
                   <div className="p-4">
                     <p className="mb-1 flex items-center gap-1.5 text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>
                       <span className="text-[var(--cmms-primary)]">{k.icon}</span>{k.label}
@@ -283,7 +283,7 @@ export default function CostPage() {
             {activeTab === "summary" && (
               <div className="space-y-4">
                 <div className="grid gap-4 lg:grid-cols-2">
-                  <Card>
+                  <Card padding={0}>
                     <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สัดส่วนค่าใช้จ่าย</h2><p className="text-[var(--cmms-text-secondary)]">ค่าแรง : อะไหล่ : จ้างภายนอก</p></div>
                     <div>
                       {byType.length === 0 ? <EmptyState icon={<PieChartChartIcon />} title="ไม่มีข้อมูล" description="ยังไม่มีใบสั่งซ่อมในช่วงที่เลือก" /> : (
@@ -302,7 +302,7 @@ export default function CostPage() {
                       )}
                     </div>
                   </Card>
-                  <Card>
+                  <Card padding={0}>
                     <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ภาพรวมแนวโน้มรายเดือน</h2><p className="text-[var(--cmms-text-secondary)]">รวมทุกคอมโพเนนต์</p></div>
                     <div className="h-[300px]">
                       <ResponsiveContainer width="100%" height="100%">
@@ -322,7 +322,7 @@ export default function CostPage() {
                 </div>
 
                 {byType.length > 0 && (
-                  <Card>
+                  <Card padding={0}>
                     <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประเภทงานบำรุงรักษา (ค่าใช้จ่าย)</h2><p className="text-[var(--cmms-text-secondary)]">Preventive = แผนงาน · Corrective = ซ่อมเมื่อเสีย</p></div>
                     <div>
                       <div className="space-y-2">
@@ -343,7 +343,7 @@ export default function CostPage() {
 
                 <div className="grid gap-4 lg:grid-cols-2">
                   {depts.length > 0 && (
-                    <Card>
+                    <Card padding={0}>
                       <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ต้นทุนรายแผนก</h2></div>
                       <div className="h-[280px]">
                         <ResponsiveContainer width="100%" height="100%">
@@ -359,7 +359,7 @@ export default function CostPage() {
                     </Card>
                   )}
                   {assets.length > 0 && (
-                    <Card>
+                    <Card padding={0}>
                       <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ต้นทุนรายเครื่องจักร</h2></div>
                       <div className="h-[280px]">
                         <ResponsiveContainer width="100%" height="100%">
@@ -382,7 +382,7 @@ export default function CostPage() {
             <TabsContent value="trend" className="mt-0">
             {/* แนวโน้ม */}
             {activeTab === "trend" && (
-              <Card>
+              <Card padding={0}>
                 <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">แนวโน้มค่าใช้จ่ายรายเดือน</h2><p className="text-[var(--cmms-text-secondary)]">เฉพาะเดือนที่มีใบสั่งซ่อม (ข้อมูลจริง ไม่รวมเดือนว่าง)</p></div>
                 <div className="h-[380px]">
                   {trend.length === 0 ? <EmptyState icon={<RefreshCw size={22} aria-hidden="true" />} title="ยังไม่มีข้อมูลแนวโน้ม" description="เดือนที่เลือกยังไม่มีใบสั่งซ่อม — ลองขยายช่วงเวลา" /> : (
@@ -409,21 +409,21 @@ export default function CostPage() {
             {/* PM */}
             {activeTab === "pm" && (
               <div className="grid gap-4 lg:grid-cols-3">
-                <Card>
+                <Card padding={0}>
                   <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">PM / เชิงป้องกัน</h2><p className="text-[var(--cmms-text-secondary)]">งานตามแผน + Inspection</p></div>
                   <div>
                     <p className="text-3xl font-bold tabular-nums">{fmtMoney(pm?.preventive_total ?? 0, symbol)}</p>
                     <p className="mt-1 text-xs" style={{ color: "var(--cmms-text-muted)" }}>สัดส่วน PM ทั้งหมด: {pmRatio(pm) !== null ? `${pmRatio(pm)}%` : "—"}</p>
                   </div>
                 </Card>
-                <Card>
+                <Card padding={0}>
                   <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Corrective (ซ่อมเมื่อเสีย)</h2></div>
                   <div>
                     <p className="text-3xl font-bold tabular-nums">{fmtMoney(pm?.corrective_total ?? 0, symbol)}</p>
                     <p className="mt-1 text-xs" style={{ color: "var(--cmms-text-muted)" }}>สัดส่วน Corrective: {pmRatio(pm) !== null ? `${(100 - (pmRatio(pm) ?? 0)).toFixed(1)}%` : "—"}</p>
                   </div>
                 </Card>
-                <Card>
+                <Card padding={0}>
                   <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สัดส่วนค่าใช้จ่าย</h2><p className="text-[var(--cmms-text-secondary)]">เป้าหมายที่ดี: PM สูงกว่า Corrective</p></div>
                   <div className="flex flex-col items-center justify-center gap-2 py-4">
                     <div className="h-[140px] w-[140px]">
@@ -458,12 +458,12 @@ export default function CostPage() {
             {activeTab === "breakdown" && (
               <div className="space-y-4">
                 <div className="grid gap-4 lg:grid-cols-4">
-                  <Card><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>งานเสียทั้งหมด</p><p className="text-2xl font-bold tabular-nums">{breakdown?.wo_count ?? 0} ครั้ง</p></div></Card>
-                  <Card><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>ค่าเสียจ่าย</p><p className="text-2xl font-bold tabular-nums">{fmtMoney(breakdown?.total ?? 0, symbol)}</p></div></Card>
-                  <Card><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>Downtime</p><p className="text-2xl font-bold tabular-nums">{(breakdown?.downtime_minutes ?? 0) / 60 < 1 ? `${breakdown?.downtime_minutes ?? 0} นาที` : `${(((breakdown?.downtime_minutes ?? 0) / 60).toFixed(1))} ชม.`}</p></div></Card>
-                  <Card><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>งานฉุกเฉิน (critical+high)</p><p className="text-2xl font-bold tabular-nums">{fmtMoney(emergency?.total ?? 0, symbol)}</p><p className="text-xs" style={{ color: "var(--cmms-text-muted)" }}>{emergency?.wo_count ?? 0} ใบ</p></div></Card>
+                  <Card padding={0}><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>งานเสียทั้งหมด</p><p className="text-2xl font-bold tabular-nums">{breakdown?.wo_count ?? 0} ครั้ง</p></div></Card>
+                  <Card padding={0}><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>ค่าเสียจ่าย</p><p className="text-2xl font-bold tabular-nums">{fmtMoney(breakdown?.total ?? 0, symbol)}</p></div></Card>
+                  <Card padding={0}><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>Downtime</p><p className="text-2xl font-bold tabular-nums">{(breakdown?.downtime_minutes ?? 0) / 60 < 1 ? `${breakdown?.downtime_minutes ?? 0} นาที` : `${(((breakdown?.downtime_minutes ?? 0) / 60).toFixed(1))} ชม.`}</p></div></Card>
+                  <Card padding={0}><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>งานฉุกเฉิน (critical+high)</p><p className="text-2xl font-bold tabular-nums">{fmtMoney(emergency?.total ?? 0, symbol)}</p><p className="text-xs" style={{ color: "var(--cmms-text-muted)" }}>{emergency?.wo_count ?? 0} ใบ</p></div></Card>
                 </div>
-                <Card>
+                <Card padding={0}>
                   <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เครื่องจักรที่เกิดงานเสียบ่อย / ต้นทุนสูง</h2></div>
                   <div>
                     <Output>
@@ -493,7 +493,7 @@ export default function CostPage() {
             {/* อะไหล่ */}
             {activeTab === "parts" && (
               <div className="grid gap-4 lg:grid-cols-2">
-                <Card>
+                <Card padding={0}>
                   <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">อะไหล่ที่มีค่าใช้จ่ายสูงสุด</h2><p className="text-[var(--cmms-text-secondary)]">จากเบิกอะไหล่ในใบซ่อม (snapshot ราคา)</p></div>
                   <div>
                     {parts.length === 0 ? <EmptyState icon={<Package size={22} aria-hidden="true" />} title="ยังไม่มีข้อมูลอะไหล่" description="ยังไม่มีการเบิกอะไหล่ผูกกับใบซ่อมในช่วงนี้" /> : (
@@ -515,7 +515,7 @@ export default function CostPage() {
                     )}
                   </div>
                 </Card>
-                <Card>
+                <Card padding={0}>
                   <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">อะไหล่ที่ใช้ซ้ำข้ามใบงาน (≥ 2)</h2><p className="text-[var(--cmms-text-secondary)]">สัญญาณเสียซ้ำจากชิ้นส่วนเดิม</p></div>
                   <div>
                     {repeatParts.length === 0 ? <EmptyState icon={<Package size={22} aria-hidden="true" />} title="ไม่พบอะไหล่ที่ใช้ซ้ำ" description="ยังไม่มีชิ้นส่วนที่ถูกเบิกซ้ำตั้งแต่ 2 ครั้งขึ้นไปในช่วงนี้" /> : (
@@ -543,7 +543,7 @@ export default function CostPage() {
             <TabsContent value="high" className="mt-0">
             {/* เครื่องต้นทุนสูง */}
             {activeTab === "high" && (
-              <Card>
+              <Card padding={0}>
                 <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เครื่องจักรต้นทุนสูง</h2><p className="text-[var(--cmms-text-secondary)]">เกณฑ์ตั้งแต่ {fmtMoney(highAssets?.threshold ?? 0, symbol)} ขึ้นไป</p></div>
                 <div>
                   {(highAssets?.items ?? []).length === 0 ? <EmptyState icon={<AlertTriangle size={22} aria-hidden="true" />} title="ไม่มีเครื่องที่เกินเกณฑ์" description={`ยังไม่มีเครื่องจักรมีต้นทุนถึง ${fmtMoney(highAssets?.threshold ?? 0, symbol)} ในช่วงนี้`} /> : (
@@ -572,10 +572,10 @@ export default function CostPage() {
             {activeTab === "forecast" && forecast && (
               <div className="space-y-4">
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                  <Card><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>ใช้จริงสะสม YTD {forecast.year}</p><p className="text-2xl font-bold tabular-nums">{fmtMoney(forecast.ytd_total, symbol)}</p></div></Card>
-                  <Card><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>เฉลี่ย / เดือน</p><p className="text-2xl font-bold tabular-nums">{fmtMoney(forecast.monthly_avg, symbol)}</p></div></Card>
-                  <Card><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>คาดการณ์สิ้นปี</p><p className="text-2xl font-bold tabular-nums">{fmtMoney(forecast.full_year_projection, symbol)}</p></div></Card>
-                  <Card><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>คาดการณ์ที่เหลือ ({forecast.months_remaining} เดือน)</p><p className="text-2xl font-bold tabular-nums">{fmtMoney(forecast.projection_remaining, symbol)}</p></div></Card>
+                  <Card padding={0}><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>ใช้จริงสะสม YTD {forecast.year}</p><p className="text-2xl font-bold tabular-nums">{fmtMoney(forecast.ytd_total, symbol)}</p></div></Card>
+                  <Card padding={0}><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>เฉลี่ย / เดือน</p><p className="text-2xl font-bold tabular-nums">{fmtMoney(forecast.monthly_avg, symbol)}</p></div></Card>
+                  <Card padding={0}><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>คาดการณ์สิ้นปี</p><p className="text-2xl font-bold tabular-nums">{fmtMoney(forecast.full_year_projection, symbol)}</p></div></Card>
+                  <Card padding={0}><div className="p-4"><p className="text-xs font-medium" style={{ color: "var(--cmms-text-secondary)" }}>คาดการณ์ที่เหลือ ({forecast.months_remaining} เดือน)</p><p className="text-2xl font-bold tabular-nums">{fmtMoney(forecast.projection_remaining, symbol)}</p></div></Card>
                 </div>
                 <Alert variant="info" title="วิธีคำนวณ" description="พยากรณ์อิงข้อมูลจริงรายเดือนเฉลี่ยเท่านั้น (ไม่ใช่เส้นแนวโน้ม) — ตัวเลขเหมาะต่อการเตรียมงบประมาณ ไม่ใช่การคาดเดาแม่นยำ" />
               </div>
@@ -585,7 +585,7 @@ export default function CostPage() {
             <TabsContent value="wo" className="mt-0">
             {/* ตรวจสอบใบสั่งซ่อม */}
             {activeTab === "wo" && (
-              <Card>
+              <Card padding={0}>
                 <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ตรวจสอบต้นทุนใบสั่งซ่อม</h2><p className="text-[var(--cmms-text-secondary)]">ระบุ ID ใบสั่งซ่อมเพื่อดูแยกคอมโพเนนต์ + flag Not Available</p></div>
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-end gap-2">

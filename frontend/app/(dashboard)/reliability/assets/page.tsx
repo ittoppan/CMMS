@@ -283,7 +283,7 @@ function AssetsInner() {
               </div>
             }
           >
-            <Card>
+            <Card padding={0}>
               <div className="pt-4">
                 {shown.length === 0 ? (
                   <RelEmpty
@@ -333,7 +333,7 @@ function AssetsInner() {
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <RelMetaPanel meta={matrix.meta} />
-            <Card>
+            <Card padding={0}>
               <div className="space-y-2 pt-6 text-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">สถานะข้อมูลของตาราง</span>

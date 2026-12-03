@@ -372,7 +372,7 @@ export default function AssetsPage() {
       <div className="space-y-6">
       {/* KPI */}
       <Grid columns={{ minWidth: 220, max: 4 }} gap={4}>
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div className={kpiIconChip} style={{ background: "var(--cmms-primary-light)", color: "var(--cmms-primary)" }}>
               <Building2 size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -383,7 +383,7 @@ export default function AssetsPage() {
             </div>
           </div>
         </Card>
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div className={kpiIconChip} style={{ background: "var(--cmms-success-light)", color: "var(--cmms-success)" }}>
               <CheckCircle2 size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -394,7 +394,7 @@ export default function AssetsPage() {
             </div>
           </div>
         </Card>
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div className={kpiIconChip} style={{ background: "var(--cmms-danger-light)", color: "var(--cmms-danger)" }}>
               <Wrench size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -405,7 +405,7 @@ export default function AssetsPage() {
             </div>
           </div>
         </Card>
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div className={kpiIconChip} style={{ background: "var(--cmms-warning-light)", color: "var(--cmms-warning)" }}>
               <Clock size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -419,7 +419,7 @@ export default function AssetsPage() {
       </Grid>
 
       {/* Filter + table */}
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4 p-5">
           <div className="flex flex-wrap items-end gap-2">
             <div className="relative min-w-[280px] flex-1">

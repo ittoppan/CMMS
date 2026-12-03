@@ -191,7 +191,7 @@ export default function ProductionHoursPage() {
       />
       {/* KPI */}
       <Grid columns={{ minWidth: 220, max: 3 }} gap={4}>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-primary-light)] text-[var(--cmms-primary-hover)]">
               <Hourglass className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
@@ -206,7 +206,7 @@ export default function ProductionHoursPage() {
           </div>
         </Card>
 
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-success-light)] text-[var(--cmms-success-dark)]">
               <Boxes className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
@@ -221,7 +221,7 @@ export default function ProductionHoursPage() {
           </div>
         </Card>
 
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-warning-light)] text-[var(--cmms-warning-dark)]">
               <Clock className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
@@ -238,7 +238,7 @@ export default function ProductionHoursPage() {
       </Grid>
 
       {/* Filter card */}
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-wrap items-center gap-2 py-4">
           <div className="relative min-w-[220px] flex-1 sm:max-w-[350px]">
             <Search
@@ -260,7 +260,7 @@ export default function ProductionHoursPage() {
       </Card>
 
       {/* Table card */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <Hourglass className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

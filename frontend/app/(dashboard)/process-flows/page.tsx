@@ -318,7 +318,7 @@ function FlowCard({ flow }: { flow: PfFlow }) {
   const last = flow.steps.length - 1;
 
   return (
-    <Card id={`pf-${flow.id}`} className="scroll-mt-24">
+    <Card padding={0} id={`pf-${flow.id}`} className="scroll-mt-24">
       <div className="space-y-4 p-5">
         <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-muted-foreground">

@@ -94,7 +94,7 @@ export default function ReportCenterPage() {
             const Icon = r.icon;
             return (
               <Link key={r.href} href={r.href} className="group block transition-transform hover:-translate-y-0.5">
-                <Card className="h-full">
+                <Card padding={0} className="h-full">
                   <div className="flex h-full flex-col gap-3">
                     <div className="flex items-start justify-between">
                       <div className={`cmms-icon-tile h-11 w-11 rounded-xl ${r.tone}`}>

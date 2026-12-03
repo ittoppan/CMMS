@@ -123,7 +123,7 @@ function TrendInner() {
 
       {trend && (
         <>
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 pb-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">
@@ -164,7 +164,7 @@ function TrendInner() {
             {buckets.length === 0 ? (
               <RelEmpty title="ไม่มีข้อมูลรายช่วงเวลา" />
             ) : (
-              <Card>
+              <Card padding={0}>
                 <div className="pt-4">
                   <SimpleDataTable columns={columns} data={buckets} idKey="bucket" pageSize={12} />
                 </div>

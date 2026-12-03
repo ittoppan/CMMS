@@ -150,7 +150,7 @@ export default function PwaSettingsPage() {
 
       <Grid columns={{ minWidth: 280 }} gap={6} style={{ alignItems: "start" }}>
         {/* ซ้าย: ไอคอนปัจจุบัน + แบบฟอร์มอัปโหลด */}
-        <Card style={{ gridColumn: "span 2" }}>
+        <Card padding={0} style={{ gridColumn: "span 2" }}>
           <div className="space-y-5 p-5">
             <VStack gap={1}>
               <HStack gap={3} vAlign="center">
@@ -296,7 +296,7 @@ export default function PwaSettingsPage() {
         </Card>
 
         {/* ขวา: คำแนะนำ (BISECT: div instead of Text) */}
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4 p-5">
             <HStack gap={3} vAlign="center">
               <DevicePhoneMobileIcon className="h-5 w-5 text-[var(--cmms-primary)]" strokeWidth={1.75} aria-hidden="true" />

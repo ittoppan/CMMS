@@ -408,7 +408,7 @@ export default function ImportExcelPage() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4">
               <h3 className="font-bold">1. เลือกชุดข้อมูลและโหมดการนำเข้า</h3>
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -462,7 +462,7 @@ export default function ImportExcelPage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="font-bold">2. ดาวน์โหลดแม่แบบ และอัปโหลดไฟล์ Excel (.xlsx)</h3>
@@ -498,7 +498,7 @@ export default function ImportExcelPage() {
           </Card>
         </div>
 
-        <Card style={{ background: "var(--cmms-bg-muted)" }}>
+        <Card padding={0} style={{ background: "var(--cmms-bg-muted)" }}>
           <div className="space-y-4">
             <h3 className="font-bold">ขั้นตอนการนำเข้า</h3>
             <div className="space-y-3">
@@ -515,7 +515,7 @@ export default function ImportExcelPage() {
       </div>
 
       {val && (
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -580,7 +580,7 @@ export default function ImportExcelPage() {
       )}
 
       {result && (
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4">
             <div className="flex items-center gap-3"><div className="cmms-icon-tile green h-12 w-12"><CheckCircle2 size={24} strokeWidth={1.75} aria-hidden="true" /></div><div><h3 className="font-bold">ผลการนำเข้า</h3><p className="text-sm text-[var(--cmms-text-secondary)]">เพิ่มใหม่ {result.inserted} · อัปเดต {result.updated ?? 0} · ข้าม {result.skipped ?? 0} · ล้มเหลว {result.failed} (จาก {result.total} รายการ)</p></div></div>
             {(result.inserted > 0 || (result.updated ?? 0) > 0 || (result.skipped ?? 0) > 0) && <Alert variant="success" title={`ดำเนินการสำเร็จ: เพิ่ม ${result.inserted} · อัปเดต ${result.updated ?? 0} · ข้าม ${result.skipped ?? 0}`} />}
@@ -600,7 +600,7 @@ export default function ImportExcelPage() {
       )}
 
       {history === null ? (<p className="text-sm text-[var(--cmms-text-muted)]">กำลังโหลดประวัติการนำเข้า…</p>) : history.length === 0 ? (<p className="text-sm text-[var(--cmms-text-muted)]">ยังไม่มีประวัติการนำเข้าล่าสุด</p>) : (
-        <Card>
+        <Card padding={0}>
           <div className="space-y-3">
             <div className="flex items-center gap-2"><div className="cmms-icon-tile h-9 w-9"><History size={16} strokeWidth={1.75} aria-hidden="true" /></div><h3 className="font-bold">ประวัติการนำเข้าล่าสุด</h3></div>
             <div className="overflow-x-auto rounded-xl border border-[var(--cmms-border)]">

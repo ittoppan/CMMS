@@ -111,7 +111,7 @@ export default function SpareReturnsPage() {
         ]}
       />
       <Grid columns={{ minWidth: 200, max: 3 }} gap={4}>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-warning-light)] text-[var(--cmms-warning-dark)]">
               <Undo2 className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -125,7 +125,7 @@ export default function SpareReturnsPage() {
             </div>
           </div>
         </Card>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-success-light)] text-[var(--cmms-success-dark)]">
               <History className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -139,7 +139,7 @@ export default function SpareReturnsPage() {
             </div>
           </div>
         </Card>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-primary-light)] text-[var(--cmms-primary-hover)]">
               <Clock3 className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -168,13 +168,13 @@ export default function SpareReturnsPage() {
               <Skeleton className="h-28 w-full" />
             </div>
           ) : pending.length === 0 ? (
-            <Card className="p-8 text-center text-sm text-muted-foreground">
+            <Card padding={0} className="p-8 text-center text-sm text-muted-foreground">
               ไม่มีอะไหล่ที่เบิกแล้วรอคืนซาก
             </Card>
           ) : (
             <div className="space-y-3">
               {!canReturn && (
-                <Card className="p-4 text-sm text-muted-foreground">
+                <Card padding={0} className="p-4 text-sm text-muted-foreground">
                   คุณมีสิทธิ์ดูรายการคืนซากเท่านั้น — การบันทึกคืนซากเป็นหน้าที่ของหัวหน้าชุด/ผู้ดูแลสต็อก
                 </Card>
               )}
@@ -196,11 +196,11 @@ export default function SpareReturnsPage() {
               <Skeleton className="h-10 w-full" />
             </div>
           ) : returned.length === 0 ? (
-            <Card className="p-8 text-center text-sm text-muted-foreground">
+            <Card padding={0} className="p-8 text-center text-sm text-muted-foreground">
               ยังไม่มีประวัติคืนซาก
             </Card>
           ) : (
-            <Card className="p-4">
+            <Card padding={0} className="p-4">
               <div className="overflow-x-auto">
                 <Table className="w-full text-sm">
                   <thead>
@@ -290,7 +290,7 @@ function ReturnEntryCard({
   };
 
   return (
-    <Card className="p-4">
+    <Card padding={0} className="p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-sm font-semibold">

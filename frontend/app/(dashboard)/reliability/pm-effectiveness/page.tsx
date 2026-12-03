@@ -202,7 +202,7 @@ function PmInner() {
       />
       <RelFilterBar value={filters} onChange={setFilters} options={scopeOptions ?? null} showBasis={false} />
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 pb-2">
           <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">หน้าต่างการเปรียบเทียบ</h2>
           <p className="text-xs text-[var(--cmms-text-secondary)]">
@@ -254,7 +254,7 @@ function PmInner() {
 
       {pm && (
         <>
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 pb-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ผลเปรียบเทียบ {pm.count} เครื่อง</h2>
@@ -278,7 +278,7 @@ function PmInner() {
           </Card>
 
           {pm.windows && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 pb-2">
                 <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">หน้าต่างที่ใช้จริง</h2>
               </div>
@@ -297,7 +297,7 @@ function PmInner() {
           )}
 
           {pm.definition && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 pb-2">
                 <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">นิยามที่ใช้ในการเปรียบเทียบ</h2>
                 <p className="text-xs text-[var(--cmms-text-secondary)]">

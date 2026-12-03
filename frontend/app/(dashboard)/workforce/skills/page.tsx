@@ -260,7 +260,7 @@ export default function WorkforceSkillsPage() {
         </div>
 
         {view === "catalog" ? (
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <GraduationCap className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -317,7 +317,7 @@ export default function WorkforceSkillsPage() {
               </Alert>
             )}
 
-            <Card>
+            <Card padding={0}>
               <div className="pt-6">
                 {matrixLoading ? (
                   <p className="py-8 text-center text-sm text-muted-foreground">กำลังโหลดตาราง…</p>

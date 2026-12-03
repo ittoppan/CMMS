@@ -633,7 +633,7 @@ export default function PlanningCenterPage() {
       </Alert>
 
       {/* เส้นทางวางแผนทั้งวงจร — หน้าอื่นที่ต้องใช้คู่กัน */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 space-y-1">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]"><Layers className="h-5 w-5" /> เส้นทางวางแผนซ่อมบำรุง</h2>
           <p className="text-xs text-[var(--cmms-text-muted)]">
@@ -663,7 +663,7 @@ export default function PlanningCenterPage() {
       </Card>
 
       {/* Workload strip */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 flex-row items-center justify-between space-y-0">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]"><Users2 className="h-5 w-5" /> ภาระงานของช่าง</h2>
           <span className="text-xs text-[var(--cmms-text-muted)]">{techs.length} คน</span>
@@ -716,7 +716,7 @@ export default function PlanningCenterPage() {
       </Card>
 
       {/* Queue */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 space-y-3">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]"><ListChecks className="h-5 w-5" /> คิวงานวางแผน</h2>
           <div className="flex flex-wrap items-center gap-2">

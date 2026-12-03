@@ -71,7 +71,7 @@ export default function CalibrationCertificatesPage() {
       description="ทะเบียนใบรับรองผลสอบเทียบ — เก็บแบบ version ต่อเนื่อง แทนที่จะลบใบเดิม"
       />
       <div className="space-y-6">
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <FileCheck2 className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

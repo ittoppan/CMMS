@@ -115,7 +115,7 @@ export default function RcaEventsPage() {
         ]}
       />
 
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-wrap items-end gap-3 p-4">
           <div className="relative min-w-[220px] flex-1">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--cmms-text-muted)]" aria-hidden="true" />
@@ -168,13 +168,13 @@ export default function RcaEventsPage() {
           {Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-24 rounded-2xl" />)}
         </div>
       ) : list.length === 0 ? (
-        <Card>
+        <Card padding={0}>
           <div className="p-5">
             <EmptyState icon={<Activity size={40} />} title="ไม่พบเหตุการณ์" description="ลองเปลี่ยนตัวกรอง หรือบันทึกเหตุการณ์ความเสียหายใหม่" />
           </div>
         </Card>
       ) : (
-        <Card>
+        <Card padding={0}>
           <div className="p-0">
             <div className="overflow-x-auto">
               <Table className="w-full min-w-[900px] text-left text-sm">

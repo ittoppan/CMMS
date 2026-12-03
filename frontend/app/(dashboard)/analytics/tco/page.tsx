@@ -104,21 +104,21 @@ export default function TcoPage() {
       {error ? <Alert variant="danger">{error}</Alert> : null}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5"><h2 className="text-sm uppercase text-muted-foreground font-semibold">ต้นทุนซ่อมรวมทุกเครื่อง</h2></div>
           <div className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-primary">฿{fmt(totalCost)}</div></div>
         </Card>
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5"><h2 className="text-sm uppercase text-muted-foreground font-semibold">งานซ่อมทั้งหมด</h2></div>
           <div className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-primary">{totalRepairs}</div></div>
         </Card>
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5"><h2 className="text-sm uppercase text-muted-foreground font-semibold">เครื่องที่มีต้นทุนต่อปีสูงกว่า ฿60,000</h2></div>
           <div className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-orange-600">{rows.filter((r) => r.annualCost > 60000).length}</div></div>
         </Card>
       </div>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ตาราง TCO รายเครื่อง</h2>
         </div>

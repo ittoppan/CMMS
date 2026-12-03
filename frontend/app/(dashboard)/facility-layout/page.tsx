@@ -654,12 +654,12 @@ export default function FacilityLayoutPage() {
       {savedMsg && <Alert variant="success">{savedMsg}</Alert>}
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-        <Card><div className="p-4"><div className="text-xs text-muted-foreground">อาคาร/ตำแหน่ง</div><div className="text-2xl font-bold">{locations.length}</div></div></Card>
-        <Card><div className="p-4"><div className="text-xs text-muted-foreground">เครื่องจักร</div><div className="text-2xl font-bold">{assets.length}</div></div></Card>
-        <Card><div className="p-4"><div className="text-xs text-muted-foreground">ตู้ไฟ/ตู้ควบคุม</div><div className="text-2xl font-bold">{portSummary.cabinets || 0}</div></div></Card>
-        <Card><div className="p-4"><div className="text-xs text-muted-foreground">พอร์ต/จุดทั้งหมด</div><div className="text-2xl font-bold">{portSummary.total}</div></div></Card>
-        <Card className={portSummary.faulty > 0 ? "border-red-300 bg-red-50" : ""}><div className="p-4"><div className="text-xs text-muted-foreground flex items-center gap-1"><AlertTriangle className="w-3.5 h-3.5 text-red-600"/>ชำรุด (ต้องตรวจสอบ)</div><div className="text-2xl font-bold text-red-700">{portSummary.faulty}</div></div></Card>
-        <Card className={portSummary.spare > 0 ? "border-emerald-300 bg-emerald-50" : ""}><div className="p-4"><div className="text-xs text-muted-foreground flex items-center gap-1"><CircleDashed className="w-3.5 h-3.5 text-emerald-700"/>ว่าง/สำรอง</div><div className="text-2xl font-bold text-emerald-700">{portSummary.spare}</div></div></Card>
+        <Card padding={0}><div className="p-4"><div className="text-xs text-muted-foreground">อาคาร/ตำแหน่ง</div><div className="text-2xl font-bold">{locations.length}</div></div></Card>
+        <Card padding={0}><div className="p-4"><div className="text-xs text-muted-foreground">เครื่องจักร</div><div className="text-2xl font-bold">{assets.length}</div></div></Card>
+        <Card padding={0}><div className="p-4"><div className="text-xs text-muted-foreground">ตู้ไฟ/ตู้ควบคุม</div><div className="text-2xl font-bold">{portSummary.cabinets || 0}</div></div></Card>
+        <Card padding={0}><div className="p-4"><div className="text-xs text-muted-foreground">พอร์ต/จุดทั้งหมด</div><div className="text-2xl font-bold">{portSummary.total}</div></div></Card>
+        <Card padding={0} className={portSummary.faulty > 0 ? "border-red-300 bg-red-50" : ""}><div className="p-4"><div className="text-xs text-muted-foreground flex items-center gap-1"><AlertTriangle className="w-3.5 h-3.5 text-red-600"/>ชำรุด (ต้องตรวจสอบ)</div><div className="text-2xl font-bold text-red-700">{portSummary.faulty}</div></div></Card>
+        <Card padding={0} className={portSummary.spare > 0 ? "border-emerald-300 bg-emerald-50" : ""}><div className="p-4"><div className="text-xs text-muted-foreground flex items-center gap-1"><CircleDashed className="w-3.5 h-3.5 text-emerald-700"/>ว่าง/สำรอง</div><div className="text-2xl font-bold text-emerald-700">{portSummary.spare}</div></div></Card>
       </div>
       <div className="flex flex-wrap gap-2 text-sm items-center">
         <AndonBadge tone="ok">ใช้งาน {portSummary.active}</AndonBadge>
@@ -672,7 +672,7 @@ export default function FacilityLayoutPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <Card className="lg:col-span-1">
+        <Card padding={0} className="lg:col-span-1">
           <div className="border-b p-5"><h2 className="text-base flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Building2 className="w-4 h-4"/>โครงสร้างอาคาร</h2></div>
           <div className="space-y-3">
             <p className="text-xs text-muted-foreground">ใช้ข้อมูลจาก Master Data: Locations (รองรับ parent_id/type เป็น อาคาร→ชั้น→ห้อง). จัดการโครงสร้างได้ที่ Settings &gt; ข้อมูลหลัก (locations)</p>
@@ -716,7 +716,7 @@ export default function FacilityLayoutPage() {
           </div>
         </Card>
 
-        <Card id="room-ports-card" className={`lg:col-span-2 ${focusPort && effectiveRoomId && focusPort.roomId===effectiveRoomId && focusPort.source==="room" ? "ring-2 ring-primary border-primary" : ""}`}>
+        <Card padding={0} id="room-ports-card" className={`lg:col-span-2 ${focusPort && effectiveRoomId && focusPort.roomId===effectiveRoomId && focusPort.source==="room" ? "ring-2 ring-primary border-primary" : ""}`}>
           <div className="border-b p-5 flex flex-row items-center justify-between"><h2 className="text-base flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Cable className="w-4 h-4"/>ทะเบียนพอร์ต/จุดเชื่อมต่อของห้อง (ทุกรูปแบบ)</h2>
             {canManage && effectiveRoomId && <Button size="sm" variant="outline" onClick={()=> updateRoomPorts(effectiveRoomId, [...(roomCfg.ports||[]), newPort()])}><Plus className="w-4 h-4"/>เพิ่มพอร์ต</Button>}
           </div>
@@ -798,7 +798,7 @@ export default function FacilityLayoutPage() {
         </Card>
       </div>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 flex flex-row items-center justify-between"><h2 className="text-base flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Box className="w-4 h-4"/>ตู้ไฟ / ตู้ควบคุม / แผงวงจรในห้อง</h2>
           {canManage && effectiveRoomId && <Button size="sm" variant="outline" onClick={()=> updateRoomCabinets(effectiveRoomId, [...(roomCfg.cabinets||[]), newCabinet()])}><Plus className="w-4 h-4"/>เพิ่มตู้/แผง</Button>}
         </div>
@@ -846,7 +846,7 @@ export default function FacilityLayoutPage() {
         </div>
       </Card>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5"><h2 className="text-base flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Map className="w-4 h-4"/>แปลนจริงของห้อง/ชั้น และหมุดตำแหน่ง</h2></div>
         <div className="space-y-3">
           {!effectiveRoomId ? <p className="text-sm text-muted-foreground">เลือกห้องเพื่อแนบแปลนจริงและวางตำแหน่งตู้/เครื่อง</p> : (
@@ -1075,7 +1075,7 @@ export default function FacilityLayoutPage() {
         </div>
       </Card>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5"><h2 className="text-base flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Cpu className="w-4 h-4"/>เครื่องจักรในห้องที่เลือก</h2></div>
         <div>
           {!effectiveRoomId ? <p className="text-sm text-muted-foreground">เลือกห้องเพื่อดูเครื่องจักรที่ผูกกับตำแหน่งนี้</p> : (() => {
@@ -1117,7 +1117,7 @@ export default function FacilityLayoutPage() {
         </div>
       </Card>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Search className="w-4 h-4"/>ค้นหา/กรองทะเบียนพอร์ต</h2>
         </div>
@@ -1215,7 +1215,7 @@ export default function FacilityLayoutPage() {
         </div>
       </Card>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><AlertTriangle className="w-4 h-4"/>สรุปสถานะสุขภาพบนผัง (ห้อง/ตู้/เครื่อง)</h2>
         </div>
@@ -1307,7 +1307,7 @@ export default function FacilityLayoutPage() {
         </div>
       </Card>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Network className="w-4 h-4"/>ความเชื่อมโยงต้นทาง-ปลายทาง และผลกระทบ</h2>
         </div>
@@ -1377,7 +1377,7 @@ export default function FacilityLayoutPage() {
       </Card>
 
       {selectedFloor && (
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5"><h2 className="text-base flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Map className="w-4 h-4"/>แปลนจริงระดับชั้น/โซน และหมุดตำแหน่ง</h2></div>
         <div className="space-y-3">
           <p className="text-xs text-muted-foreground">แนบ URL รูปแปลนจริงของชั้น/โซนนี้ แล้ววางหมุดตู้/แผงหรือเครื่องจักร (ที่อยู่ในห้องภายใต้ชั้นนี้) บนรูป — เก็บพิกัดใน <code>facility_layout_config.floors</code> คลิกหมุดเพื่อดูรายละเอียดและไปยังห้อง/รายการที่เกี่ยวข้อง</p>
@@ -1635,7 +1635,7 @@ export default function FacilityLayoutPage() {
       </Card>
       )}
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 flex flex-row items-center justify-between">
           <h2 className="text-base flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Map className="w-4 h-4"/>มุมมองผัง (2D / 3D)</h2>
           <div className="flex gap-2">

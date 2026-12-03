@@ -122,7 +122,7 @@ function WeibullInner() {
           ) : (
             <>
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-                <Card>
+                <Card padding={0}>
                   <div className="border-b p-5 pb-2">
                     <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">พารามิเตอร์</h2>
                     <p className="text-xs text-[var(--cmms-text-secondary)]">
@@ -142,7 +142,7 @@ function WeibullInner() {
                   </div>
                 </Card>
 
-                <Card>
+                <Card padding={0}>
                   <div className="border-b p-5 pb-2">
                     <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">การตีความ β</h2>
                   </div>
@@ -163,7 +163,7 @@ function WeibullInner() {
                   </div>
                 </Card>
 
-                <Card>
+                <Card padding={0}>
                   <div className="border-b p-5 pb-2">
                     <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ข้อจำกัดของแบบจำลอง</h2>
                   </div>
@@ -187,7 +187,7 @@ function WeibullInner() {
                 description="ค่าที่เอนจินส่งมาเท่านั้น — ไม่มีการประมาณเส้นโค้งเพิ่มในเบราว์เซอร์"
               >
                 {model.curve && model.curve.length > 0 ? (
-                  <Card>
+                  <Card padding={0}>
                     <div className="pt-4">
                       <SimpleDataTable
                         columns={curveColumns}
@@ -208,7 +208,7 @@ function WeibullInner() {
           )}
 
           {fit.observations && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 pb-2">
                 <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ขอบเขตของชุดข้อมูลที่ใช้</h2>
               </div>
@@ -238,7 +238,7 @@ function WeibullInner() {
                 description="เมื่อมีการประเมิน Weibull สำเร็จ ผลจะถูกเก็บไว้เพื่อเปรียบเทียบในอนาคต"
               />
             ) : (
-              <Card>
+              <Card padding={0}>
                 <div className="pt-4">
                   <SimpleDataTable columns={historyColumns} data={history} idKey="fit_uid" pageSize={10} />
                 </div>

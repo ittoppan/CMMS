@@ -361,7 +361,7 @@ export default function MasterDataPage() {
       ]} />
       <div className="space-y-6">
       {error ? <Alert variant="danger">{error}</Alert> : null}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">{`รายการ${def.label} (${rows.length})`}</h2>
         </div>

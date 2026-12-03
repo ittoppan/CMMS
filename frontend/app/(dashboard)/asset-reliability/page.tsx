@@ -121,7 +121,7 @@ export default function AssetReliabilityPage() {
         <>
           <Grid columns={{ minWidth: 240, max: 4 }} gap={4}>
             {kpiCards.map((k, i) => (
-              <Card key={i}>
+              <Card padding={0} key={i}>
                 <div className="flex items-center gap-3 p-4">
                   <div className={`${kpiIconChip} ${k.iconClass}`}>{k.icon}</div>
                   <div className="space-y-1">
@@ -134,7 +134,7 @@ export default function AssetReliabilityPage() {
           </Grid>
 
           <Grid columns={{ minWidth: 300, max: 2 }} gap={4}>
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">การแจกแจงตามความสำคัญ (A-D)</h2>
                 <p className="text-[var(--cmms-text-secondary)]">จาก asset_registry.criticality — เกณฑ์ทบทวนผ่านหน้าตั้งค่า</p>
@@ -161,7 +161,7 @@ export default function AssetReliabilityPage() {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สถานะวงจรชีวิต (Lifecycle)</h2>
                 <p className="text-[var(--cmms-text-secondary)]">สถานะปัจจุบันของ asset ทั้งหมด</p>
@@ -186,7 +186,7 @@ export default function AssetReliabilityPage() {
           </Grid>
 
           <Grid columns={{ minWidth: 300, max: 3 }} gap={4}>
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 flex-row items-center justify-between">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Fleet Reliability</h2>
               </div>
@@ -204,7 +204,7 @@ export default function AssetReliabilityPage() {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ภาพรวมสุขภาพเครื่องจักร</h2>
               </div>
@@ -222,7 +222,7 @@ export default function AssetReliabilityPage() {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ค่าใช้จ่ายซ่อมบำรุง</h2>
               </div>
@@ -241,7 +241,7 @@ export default function AssetReliabilityPage() {
             </Card>
           </Grid>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เครื่องที่ควรทบทวน (Criticality Review / Aging)</h2>

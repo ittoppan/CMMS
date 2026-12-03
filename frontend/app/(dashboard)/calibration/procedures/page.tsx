@@ -113,7 +113,7 @@ export default function CalibrationProceduresPage() {
       {msg.type === "err" && <Alert variant="danger">{msg.text}</Alert>}
 
       {showForm && (
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <FileText className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -141,7 +141,7 @@ export default function CalibrationProceduresPage() {
         </Card>
       )}
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <FileText className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

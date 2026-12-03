@@ -149,25 +149,25 @@ export default function FieldMyPlanPage() {
 
       {s && (
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Card>
+          <Card padding={0}>
             <div className="p-4">
               <p className="text-xs font-medium text-[var(--cmms-text-muted)]">งานวันนี้</p>
               <p className={cn("mt-1 text-2xl font-bold", s.today > 0 ? "text-[var(--cmms-primary-hover)]" : "text-[var(--cmms-text-muted)]")}>{s.today}</p>
             </div>
           </Card>
-          <Card>
+          <Card padding={0}>
             <div className="p-4">
               <p className="text-xs font-medium text-[var(--cmms-text-muted)]">งานสัปดาห์นี้</p>
               <p className="mt-1 text-2xl font-bold">{s.week}</p>
             </div>
           </Card>
-          <Card>
+          <Card padding={0}>
             <div className="p-4">
               <p className="text-xs font-medium text-[var(--cmms-text-muted)]">รอรอบเวลา</p>
               <p className={cn("mt-1 text-2xl font-bold", s.unscheduled > 0 ? "text-[var(--cmms-warning-dark)]" : "text-[var(--cmms-text-muted)]")}>{s.unscheduled}</p>
             </div>
           </Card>
-          <Card>
+          <Card padding={0}>
             <div className="p-4">
               <p className="text-xs font-medium text-[var(--cmms-text-muted)]">งานที่ยังไม่พร้อม</p>
               <p className={cn("mt-1 text-2xl font-bold", s.need_skill > 0 ? "text-[var(--cmms-danger)]" : "text-[var(--cmms-text-muted)]")}>{s.need_skill}</p>
@@ -176,7 +176,7 @@ export default function FieldMyPlanPage() {
         </div>
       )}
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 flex-row items-center justify-between space-y-0">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <CalendarDays className="h-5 w-5" /> งานวันนี้ ของฉัน ({s?.today ?? 0})
@@ -199,7 +199,7 @@ export default function FieldMyPlanPage() {
       </Card>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 flex-row items-center justify-between space-y-0">
             <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <CalendarClock className="h-5 w-5" /> สัปดาห์นี้
@@ -221,7 +221,7 @@ export default function FieldMyPlanPage() {
           </div>
         </Card>
 
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 flex-row items-center justify-between space-y-0">
             <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <ClipboardList className="h-5 w-5" /> รอรอบเวลา (ยังไม่ได้จัดตาราง)

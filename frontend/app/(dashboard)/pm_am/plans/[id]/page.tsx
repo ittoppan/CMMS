@@ -205,7 +205,7 @@ export default function PMPlanViewPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-4">
-          <Card>
+          <Card padding={0}>
             <div className="space-y-3 p-5">
               <h2 className="flex items-center gap-2 font-bold"><ClipboardList size={16} strokeWidth={1.75} aria-hidden="true" />ข้อมูลแผน</h2>
               <div className="grid grid-cols-2 gap-3 text-sm">
@@ -243,7 +243,7 @@ export default function PMPlanViewPage() {
           </Card>
 
           {plan.instructions && (
-            <Card>
+            <Card padding={0}>
               <div className="space-y-2 p-5">
                 <h2 className="font-bold">ขั้นตอน / คำแนะนำ</h2>
                 <p className="whitespace-pre-line text-sm" style={{ color: "var(--cmms-text-secondary)" }}>{plan.instructions}</p>
@@ -251,7 +251,7 @@ export default function PMPlanViewPage() {
             </Card>
           )}
 
-          <Card>
+          <Card padding={0}>
             <div className="space-y-2 p-5">
               <h2 className="font-bold">เครื่องจักร ({plan.assets?.length || 0})</h2>
               {Array.isArray(plan.assets) && plan.assets.length ? (
@@ -270,7 +270,7 @@ export default function PMPlanViewPage() {
           </Card>
 
           {plan.frequency_type === "meter_based" && (
-            <Card>
+            <Card padding={0}>
               <div className="space-y-3 p-5">
                 <h2 className="flex items-center gap-2 font-bold"><Gauge size={16} strokeWidth={1.75} aria-hidden="true" />ความคืบหน้าตามมิเตอร์</h2>
                 <p className="text-xs" style={{ color: "var(--cmms-text-secondary)" }}>
@@ -319,7 +319,7 @@ export default function PMPlanViewPage() {
             </Card>
           )}
 
-          <Card>
+          <Card padding={0}>
             <div className="space-y-2 p-5">
               <h2 className="font-bold">Checklist Templates ({plan.templates?.length || 0})</h2>
               {Array.isArray(plan.templates) && plan.templates.length ? (
@@ -340,25 +340,25 @@ export default function PMPlanViewPage() {
 
         <div className="space-y-4 lg:col-span-2">
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-            <Card className="cmms-kpi-card green">
+            <Card padding={0} className="cmms-kpi-card green">
               <div className="p-4 text-center">
                 <p className="text-sm text-[var(--cmms-text-secondary)]">เสร็จสิ้น</p>
                 <p className="cmms-kpi-value">{cycleStats.completed}</p>
               </div>
             </Card>
-            <Card className="cmms-kpi-card blue">
+            <Card padding={0} className="cmms-kpi-card blue">
               <div className="p-4 text-center">
                 <p className="text-sm text-[var(--cmms-text-secondary)]">รอ/กำลังดำเนินการ</p>
                 <p className="cmms-kpi-value">{cycleStats.pending + cycleStats.in_progress}</p>
               </div>
             </Card>
-            <Card className="cmms-kpi-card red">
+            <Card padding={0} className="cmms-kpi-card red">
               <div className="p-4 text-center">
                 <p className="text-sm text-[var(--cmms-text-secondary)]">เกินกำหนด (ค้าง)</p>
                 <p className="cmms-kpi-value">{cycleStats.overdue}</p>
               </div>
             </Card>
-            <Card className="cmms-kpi-card cyan">
+            <Card padding={0} className="cmms-kpi-card cyan">
               <div className="p-4 text-center">
                 <p className="text-sm text-[var(--cmms-text-secondary)]">รอบทั้งหมด</p>
                 <p className="cmms-kpi-value">{cycleStats.total}</p>
@@ -369,7 +369,7 @@ export default function PMPlanViewPage() {
             </Card>
           </div>
 
-          <Card>
+          <Card padding={0}>
             <div className="p-5">
               <div className="mb-3 flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--cmms-border)" }}>
                 <h2 className="flex items-center gap-2 font-bold"><CalendarDays size={16} strokeWidth={1.75} aria-hidden="true" />ประวัติรอบ PM</h2>

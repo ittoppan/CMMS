@@ -158,7 +158,7 @@ function EditBorrowingContent() {
         description="แก้ไขรายละเอียดการยืม-คืน — วันที่ สภาพอุปกรณ์ และสถานะ"
       />
       <div className="space-y-6">
-      <Card className="mx-auto w-full max-w-[640px]">
+      <Card padding={0} className="mx-auto w-full max-w-[640px]">
         <div className="space-y-5">
           {loadingData ? (
             <div className="space-y-4">

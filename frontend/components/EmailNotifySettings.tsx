@@ -241,7 +241,7 @@ export default function EmailNotifySettings() {
       </HStack>
 
       {/* Env status strip */}
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-wrap items-center gap-5 p-4">
           <HStack gap={2} vAlign="center">
             <ShieldCheck size={16} strokeWidth={1.75} aria-hidden="true" style={{ color: envInfo?.smtp_configured ? "var(--cmms-success)" : "var(--cmms-danger)" }} />
@@ -266,7 +266,7 @@ export default function EmailNotifySettings() {
         {/* Left: SMTP settings + template editor */}
         <VStack gap={6}>
           {/* SMTP connection settings */}
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4 p-5">
               <HStack gap={2} vAlign="center">
                 <Server size={18} strokeWidth={1.75} aria-hidden="true" className="text-[var(--cmms-primary)]" />
@@ -313,7 +313,7 @@ export default function EmailNotifySettings() {
           </Card>
 
           {/* Template editor */}
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4 p-5">
               <HStack gap={2} vAlign="center">
                 <Paintbrush size={18} strokeWidth={1.75} aria-hidden="true" className="text-[var(--cmms-primary)]" />
@@ -439,7 +439,7 @@ export default function EmailNotifySettings() {
               </HStack>
 
               {testResult && (
-                <Card style={{
+                <Card padding={0} style={{
                   background: testResult.ok ? "var(--cmms-success-bg)" : "var(--cmms-error-bg, #fef2f2)",
                   border: `1px solid ${testResult.ok ? "var(--cmms-success)" : "var(--cmms-danger)"}`,
                 }}>
@@ -455,7 +455,7 @@ export default function EmailNotifySettings() {
         </VStack>
 
         {/* Right: email preview */}
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4 p-5">
             <HStack gap={2} vAlign="center">
               <Eye size={18} strokeWidth={1.75} aria-hidden="true" className="text-[var(--cmms-primary)]" />

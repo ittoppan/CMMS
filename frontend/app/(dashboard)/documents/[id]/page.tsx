@@ -336,7 +336,7 @@ export default function DocumentDetailPage() {
       )}
 
       {/* Master data */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 flex-row items-center justify-between">
           <div>
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลหลักของเอกสาร</h2>
@@ -364,7 +364,7 @@ export default function DocumentDetailPage() {
 
       {/* QR + ack progress */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><QrCode size={16} aria-hidden="true" /> จุดระบุ QR (CMMS-D)</h2>
             <p className="text-[var(--cmms-text-secondary)]">ติดฉลากนี้ที่ต้นฉบับกระดาษ ผู้ใช้สแกนแล้วจะเห็นฉบับที่มีผลบังคับใช้เสมอ</p>
@@ -376,7 +376,7 @@ export default function DocumentDetailPage() {
             </p>
           </div>
         </Card>
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 flex-row items-center justify-between">
             <div>
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความคืบหน้าการรับทราบ</h2>
@@ -492,7 +492,7 @@ export default function DocumentDetailPage() {
                 const approvals = (d.approvals ?? []).filter((a) => a.revision_id === rev.id);
                 const myStep = approvals.find((a) => a.decision === "pending");
                 return (
-                  <Card key={rev.id} className={cn(rev.id === d.current_effective_revision_id && "border-[var(--cmms-success)]")}>
+                  <Card padding={0} key={rev.id} className={cn(rev.id === d.current_effective_revision_id && "border-[var(--cmms-success)]")}>
                     <div className="space-y-3 pt-6">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
@@ -593,7 +593,7 @@ export default function DocumentDetailPage() {
                 const rev = d.revisions.find((r) => r.id === i.revision_id);
                 const days = daysUntilDoc(i.due_date);
                 return (
-                  <Card key={i.id}>
+                  <Card padding={0} key={i.id}>
                     <div className="space-y-2 pt-6">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
@@ -628,7 +628,7 @@ export default function DocumentDetailPage() {
         )}
 
         {tab === "acks" && (
-          <Card role="tabpanel" id="doc-panel-acks" aria-labelledby="doc-tab-acks">
+          <Card padding={0} role="tabpanel" id="doc-panel-acks" aria-labelledby="doc-tab-acks">
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผู้รับทราบ</h2>
               <p className="text-[var(--cmms-text-secondary)]">การรับทราบผูกกับ revision ที่อ่านจริง — ป้องกันการรับทราบผิดฉบับจาก offline replay</p>
@@ -678,7 +678,7 @@ export default function DocumentDetailPage() {
         )}
 
         {tab === "links" && (
-          <Card role="tabpanel" id="doc-panel-links" aria-labelledby="doc-tab-links">
+          <Card padding={0} role="tabpanel" id="doc-panel-links" aria-labelledby="doc-tab-links">
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความเชื่อมโยง</h2>
               <p className="text-[var(--cmms-text-secondary)]">เชื่อมโยงเพื่อการสืบค้นย้อนกลับ (traceability) เท่านั้น — ไม่แก้ข้อมูลเจ้าของระบบอัตโนมัติ</p>
@@ -715,7 +715,7 @@ export default function DocumentDetailPage() {
         )}
 
         {tab === "training" && (
-          <Card role="tabpanel" id="doc-panel-training" aria-labelledby="doc-tab-training">
+          <Card padding={0} role="tabpanel" id="doc-panel-training" aria-labelledby="doc-tab-training">
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">หลักสูตรที่ผูกกับเอกสารนี้</h2>
               <p className="text-[var(--cmms-text-secondary)]">
@@ -760,7 +760,7 @@ export default function DocumentDetailPage() {
         )}
 
         {tab === "activity" && (
-          <Card role="tabpanel" id="doc-panel-activity" aria-labelledby="doc-tab-activity">
+          <Card padding={0} role="tabpanel" id="doc-panel-activity" aria-labelledby="doc-tab-activity">
             <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติการใช้งาน (audit trail)</h2></div>
             <div className="space-y-2">
               {(d.activity ?? []).length === 0 ? (
@@ -993,7 +993,7 @@ export default function DocumentDetailPage() {
 
       {/* เปลี่ยนสถานะเอกสาร (archive/obsolete) */}
       {can?.revise && !["archived", "obsolete"].includes(d.status) && (
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สถานะระดับเอกสาร</h2>
             <p className="text-[var(--cmms-text-secondary)]">การเลิกใช้งานเอกสารต้องไม่มี revision ที่ยังใช้งานอยู่</p>

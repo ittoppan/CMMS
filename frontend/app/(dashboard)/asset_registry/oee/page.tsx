@@ -63,7 +63,7 @@ export default function OeePage() {
         <p className="text-sm text-muted-foreground">กำลังคำนวณ…</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-sm font-semibold text-muted-foreground uppercase">Availability (30 วัน)</h2>
             </div>
@@ -84,7 +84,7 @@ export default function OeePage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-sm font-semibold text-muted-foreground uppercase">Performance / Quality</h2>
             </div>
@@ -94,7 +94,7 @@ export default function OeePage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-sm font-semibold text-muted-foreground uppercase">OEE รวม</h2>
             </div>
@@ -107,7 +107,7 @@ export default function OeePage() {
         </div>
       )}
 
-      <Card>
+      <Card padding={0}>
         <div className="pt-4">
           <div className="flex gap-3">
             <Lightbulb className="mt-1 h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />

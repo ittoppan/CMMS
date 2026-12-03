@@ -207,7 +207,7 @@ function FailureModesInner() {
 
       {pareto && grouped && (
         <>
-          <Card>
+          <Card padding={0}>
             <div className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-4">
               {summary.map((s) => (
                 <div key={s.label} className="rounded-lg border border-border/60 px-3 py-2">
@@ -233,7 +233,7 @@ function FailureModesInner() {
               </Select>
             }
           >
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 pb-2">
                 <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--cmms-text-primary)]">
                   Pareto · {metric === "count" ? "จำนวนเหตุ" : "เวลาหยุดเครื่อง"}
@@ -277,7 +277,7 @@ function FailureModesInner() {
                 description={grouped.note}
               />
             ) : (
-              <Card>
+              <Card padding={0}>
                 <div className="pt-4">
                   <SimpleDataTable columns={modeColumns} data={grouped.modes} idKey="key" pageSize={15} />
                 </div>
@@ -294,7 +294,7 @@ function FailureModesInner() {
       )}
 
       {pareto && grouped && (
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 pb-2">
             <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">แหล่งที่มาของเหตุการณ์ความเสีย</h2>
           </div>

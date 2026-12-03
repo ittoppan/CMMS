@@ -40,7 +40,7 @@ export function ReportChart({ chart }: { chart: ReportChart }) {
   const data = chart.data ?? [];
   if (data.length === 0) {
     return (
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 pb-2">
           <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{chart.title}</h2>
           {chart.desc && <p className="text-xs text-[var(--cmms-text-secondary)]">{chart.desc}</p>}
@@ -82,7 +82,7 @@ export function ReportChart({ chart }: { chart: ReportChart }) {
   /* ── line ── */
   if (chart.kind === "line") {
     return (
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 pb-2">
           <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{chart.title}</h2>
           {chart.desc && <p className="text-xs text-[var(--cmms-text-secondary)]">{chart.desc}</p>}
@@ -116,7 +116,7 @@ export function ReportChart({ chart }: { chart: ReportChart }) {
   /* ── composed (แกนซ้าย/ขวา) ── */
   if (chart.kind === "composed") {
     return (
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 pb-2">
           <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{chart.title}</h2>
           {chart.desc && <p className="text-xs text-[var(--cmms-text-secondary)]">{chart.desc}</p>}
@@ -165,7 +165,7 @@ export function ReportChart({ chart }: { chart: ReportChart }) {
   const isStacked = chart.kind === "stacked";
   const single = chart.keys.length <= 1;
   return (
-    <Card>
+    <Card padding={0}>
       <div className="border-b p-5 pb-2">
         <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{chart.title}</h2>
         {chart.desc && <p className="text-xs text-[var(--cmms-text-secondary)]">{chart.desc}</p>}

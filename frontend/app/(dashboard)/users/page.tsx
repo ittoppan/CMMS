@@ -511,7 +511,7 @@ export default function UsersPage() {
       {/* Stat badges -> KPI Grid */}
       <div style={layoutStyle("stats")}>
         <Grid columns={{ minWidth: 200, repeat: "fit" }} gap={4}>
-          <Card className="p-4">
+          <Card padding={0} className="p-4">
             <div className="space-y-1">
               <p className="text-sm text-muted-foreground">ผู้ใช้ทั้งหมด (Total Users)</p>
               <div className="cmms-kpi-value tabular-nums">
@@ -520,7 +520,7 @@ export default function UsersPage() {
             </div>
           </Card>
 
-          <Card className="p-4">
+          <Card padding={0} className="p-4">
             <div className="space-y-1">
               <p className="text-sm text-[var(--cmms-success-dark)]">กำลังใช้งาน</p>
               <div className="cmms-kpi-value tabular-nums text-[var(--cmms-success-dark)]">
@@ -529,7 +529,7 @@ export default function UsersPage() {
             </div>
           </Card>
 
-          <Card className="p-4">
+          <Card padding={0} className="p-4">
             <div className="space-y-1">
               <p className="text-sm text-muted-foreground">ระงับการใช้งาน (Inactive)</p>
               <div className="cmms-kpi-value tabular-nums text-muted-foreground">
@@ -542,7 +542,7 @@ export default function UsersPage() {
 
       <div style={layoutStyle("content")} className="space-y-4">
         {/* Filter Toolbar */}
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ตัวกรอง</h2>
@@ -616,7 +616,7 @@ export default function UsersPage() {
         </Card>
 
         {/* Table */}
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Users className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

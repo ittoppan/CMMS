@@ -193,7 +193,7 @@ function DqInner() {
 
       {dq && (
         <>
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 pb-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">พบ {dq.count} รายการ</h2>
@@ -224,7 +224,7 @@ function DqInner() {
             {Object.keys(byCheck).length === 0 ? (
               <RelEmpty title="ไม่มีสรุปรายการตรวจ" />
             ) : (
-              <Card>
+              <Card padding={0}>
                 <div className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-3 lg:grid-cols-4">
                   {Object.entries(byCheck).map(([code, count]) => (
                     <button

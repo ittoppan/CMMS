@@ -165,7 +165,7 @@ function EditSparePartContent() {
         }
       />
 
-      <Card>
+      <Card padding={0}>
         <div className="space-y-5 p-6">
           {loading ? (
             <div className="space-y-4" aria-busy="true">

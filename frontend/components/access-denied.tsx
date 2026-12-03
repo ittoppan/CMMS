@@ -36,7 +36,7 @@ export function AccessDenied({ onRetry }: { onRetry?: () => void }) {
         </>
       }
     >
-      <Card className="p-10">
+      <Card padding={0} className="p-10">
         <div className="flex flex-col items-center gap-4 text-center">
           <div
             className="flex h-16 w-16 items-center justify-center rounded-full"

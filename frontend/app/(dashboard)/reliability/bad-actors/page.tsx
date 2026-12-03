@@ -290,7 +290,7 @@ function BadActorsInner() {
 
       {scores && (
         <>
-          <Card>
+          <Card padding={0}>
             <div className="grid grid-cols-2 gap-3 pt-6 sm:grid-cols-4">
               <Stat label="เครื่องที่ประเมินแล้ว" value={String(scores.summary?.assets_scored ?? 0)} />
               <Stat label="เครื่องที่ถูกทำเครื่องหมาย" value={String(scores.summary?.assets_flagged ?? 0)} />
@@ -300,7 +300,7 @@ function BadActorsInner() {
           </Card>
 
           {scores.summary?.criteria_enabled === 0 && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 pb-2">
                 <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ยังไม่มีเกณฑ์ที่เปิดใช้งาน</h2>
                 <p className="text-xs text-[var(--cmms-text-secondary)]">
@@ -317,7 +317,7 @@ function BadActorsInner() {
                 description={scores.note}
               />
             ) : (
-              <Card>
+              <Card padding={0}>
                 <div className="pt-4">
                   <SimpleDataTable columns={scoreColumns} data={rows} idKey="asset_id" pageSize={15} />
                 </div>
@@ -343,7 +343,7 @@ function BadActorsInner() {
                 }
               />
             ) : (
-              <Card>
+              <Card padding={0}>
                 <div className="pt-4">
                   <SimpleDataTable
                     columns={criterionColumns}

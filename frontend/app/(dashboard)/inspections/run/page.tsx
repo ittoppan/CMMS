@@ -461,7 +461,7 @@ export default function InspectionRunPage() {
           { href: "/inspections/templates", label: "จัดการ Template" },
         ]}
       />
-      <Card>
+      <Card padding={0}>
         <div className="p-4">
           <div className="max-w-[640px] space-y-1.5">
             <span className="text-sm font-medium text-[var(--cmms-text-primary)]">เลือกรอบตรวจ *</span>
@@ -481,13 +481,13 @@ export default function InspectionRunPage() {
       </Card>
 
       {selectedId && !items.length && !loading && (
-        <Card><div className="p-5"><p className="text-[var(--cmms-text-secondary)]">กำลังโหลดรายการตรวจ — เลือกอีกรอบถ้าหน้ายังว่าง</p></div></Card>
+        <Card padding={0}><div className="p-5"><p className="text-[var(--cmms-text-secondary)]">กำลังโหลดรายการตรวจ — เลือกอีกรอบถ้าหน้ายังว่าง</p></div></Card>
       )}
 
       {schedule && items.length > 0 && (
         <div className="max-w-[860px]">
           {/* หัวรอบ + progress */}
-          <Card className="overflow-hidden">
+          <Card padding={0} className="overflow-hidden">
             <div className="border-b px-6 py-4" style={{ backgroundColor: "var(--cmms-bg-muted)", borderColor: "var(--cmms-border)" }}>
               <div className="flex flex-wrap items-start justify-between gap-6">
                 <div className="space-y-1">
@@ -727,7 +727,7 @@ export default function InspectionRunPage() {
 
       {schedule && items.length === 0 && !loading && (
         <div className="max-w-[860px]">
-          <Card>
+          <Card padding={0}>
             <div className="flex flex-col items-center gap-2 p-10 text-center">
               <ListChecks size={32} strokeWidth={1.5} aria-hidden="true" className="text-[var(--cmms-secondary)]" />
               <p className="font-semibold">{schedule.template_title}</p>

@@ -262,7 +262,7 @@ export default function RepairHistoryPage() {
 
       {/* Stat cards */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-5">
-        <Card className="cmms-kpi-card green">
+        <Card padding={0} className="cmms-kpi-card green">
           <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status="ok" size="sm" decorative />
@@ -274,7 +274,7 @@ export default function RepairHistoryPage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card blue">
+        <Card padding={0} className="cmms-kpi-card blue">
           <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status={stats.partsAvailable ? "ok" : "warn"} size="sm" decorative />
@@ -287,7 +287,7 @@ export default function RepairHistoryPage() {
             <div className="text-xs text-[var(--cmms-text-secondary)]">{costAvailabilityLabel(stats.partsAvailable)}</div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card cyan">
+        <Card padding={0} className="cmms-kpi-card cyan">
           <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status={stats.laborAvailable ? "ok" : "warn"} size="sm" decorative />
@@ -300,7 +300,7 @@ export default function RepairHistoryPage() {
             <div className="text-xs text-[var(--cmms-text-secondary)]">{costAvailabilityLabel(stats.laborAvailable)}</div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card amber">
+        <Card padding={0} className="cmms-kpi-card amber">
           <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status={stats.externalAvailable ? "ok" : "warn"} size="sm" decorative />
@@ -314,7 +314,7 @@ export default function RepairHistoryPage() {
           </div>
         </Card>
         {stats.downtime > 0 && (
-          <Card className="cmms-kpi-card red">
+          <Card padding={0} className="cmms-kpi-card red">
             <div className="space-y-2 p-5">
               <div className="flex items-center gap-2">
                 <AndonLamp status="down" size="sm" decorative />
@@ -330,7 +330,7 @@ export default function RepairHistoryPage() {
       </div>
 
       {/* Filter Toolbar */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg cmms-icon-tile">

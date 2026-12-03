@@ -261,7 +261,7 @@ export default function NotificationCenterPage() {
         {/* KPI */}
         <Grid columns={{ minWidth: 220, max: 4 }} gap={4}>
           {kpiTiles.map((k) => (
-            <Card key={k.label}>
+            <Card padding={0} key={k.label}>
               <div className="flex items-center gap-3 p-4">
                 <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${k.tile}`}>
                   <k.Icon size={18} strokeWidth={1.75} aria-hidden="true" />
@@ -278,7 +278,7 @@ export default function NotificationCenterPage() {
         </Grid>
 
         {/* Status filter + search filters */}
-        <Card>
+        <Card padding={0}>
           <div className="space-y-3 p-4">
             <div
               className="inline-flex items-center gap-1 rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-wash)] p-1"
@@ -343,7 +343,7 @@ export default function NotificationCenterPage() {
         ) : (
           <div className="space-y-3">
             {items.length === 0 ? (
-              <Card>
+              <Card padding={0}>
                 <div className="py-10 text-center text-sm text-muted-foreground">
                   ไม่พบรายการแจ้งเตือน
                 </div>
@@ -354,7 +354,7 @@ export default function NotificationCenterPage() {
                 const isRead = Boolean(item.read_at);
                 const p = (item.priority || "info") as string;
                 return (
-                  <Card
+                  <Card padding={0}
                     key={item.id}
                     className={`transition-colors ${!isRead ? "bg-[var(--cmms-primary-light)]" : ""}`}
                     style={{
@@ -432,7 +432,7 @@ export default function NotificationCenterPage() {
 
           <Grid columns={{ minWidth: 220, max: 4 }} gap={4}>
             {deliveryKpis.map((k) => (
-              <Card key={k.label}>
+              <Card padding={0} key={k.label}>
                 <div className="flex items-center gap-3 p-4">
                   <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${k.tile}`}>
                     <k.Icon size={18} strokeWidth={1.75} aria-hidden="true" />

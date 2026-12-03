@@ -418,7 +418,7 @@ export default function PMCalendarPage() {
           </div>
         </Alert>
       )}
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4 p-4">
           <div className="flex flex-wrap items-center gap-3">
             <h2 className="flex items-center gap-2 font-bold"><Search size={16} strokeWidth={1.75} aria-hidden="true" />กรอง (Filter)</h2>
@@ -498,7 +498,7 @@ export default function PMCalendarPage() {
       </Card>
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <Card className="cmms-kpi-card red">
+        <Card padding={0} className="cmms-kpi-card red">
           <div className="flex items-center gap-3 p-4">
             <AndonLamp status="down" size="sm" decorative />
             <div>
@@ -507,7 +507,7 @@ export default function PMCalendarPage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card amber">
+        <Card padding={0} className="cmms-kpi-card amber">
           <div className="flex items-center gap-3 p-4">
             <AndonLamp status="warn" size="sm" decorative />
             <div>
@@ -516,7 +516,7 @@ export default function PMCalendarPage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card green">
+        <Card padding={0} className="cmms-kpi-card green">
           <div className="flex items-center gap-3 p-4">
             <AndonLamp status="ok" size="sm" decorative />
             <div>
@@ -525,7 +525,7 @@ export default function PMCalendarPage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card cyan">
+        <Card padding={0} className="cmms-kpi-card cyan">
           <div className="flex items-center gap-3 p-4">
             <AndonLamp status="idle" size="sm" decorative />
             <div>
@@ -540,12 +540,12 @@ export default function PMCalendarPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-4">
-          <Card>
+          <Card padding={0}>
             <div className="p-4">
               <MiniCalendar value={selectedDate} onChange={(d) => setSelectedDate(d)} />
             </div>
           </Card>
-          <Card>
+          <Card padding={0}>
             <div className="space-y-3 p-4">
               <h2 className="font-bold">สัญลักษณ์ (Legend)</h2>
               <div className="flex items-center gap-2"><AndonLamp status="down" size="sm" decorative /><span className="text-sm">เกินกำหนด (Overdue)</span></div>
@@ -555,7 +555,7 @@ export default function PMCalendarPage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="space-y-3 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-bold">วางแผนล่วงหน้า (ภาระงาน)</h2>
@@ -598,7 +598,7 @@ export default function PMCalendarPage() {
         </div>
 
         <div className="lg:col-span-2">
-          <Card className="h-full">
+          <Card padding={0} className="h-full">
             <div className="space-y-4 p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: "var(--cmms-border)" }}>
                 <div className="flex items-center gap-2">

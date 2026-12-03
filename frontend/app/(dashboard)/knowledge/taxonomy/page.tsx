@@ -224,7 +224,7 @@ export default function KnowledgeTaxonomyPage() {
 
           {/* หมวดหมู่ */}
           <TabsContent value="categories" className="mt-4 grid min-w-0 gap-4 lg:grid-cols-3">
-            <Card className="min-w-0 lg:col-span-2">
+            <Card padding={0} className="min-w-0 lg:col-span-2">
               <div className="border-b p-5 min-w-0">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">หมวดหมู่ทั้งหมด</h2>
                 <p className="text-[var(--cmms-text-secondary)]">
@@ -293,7 +293,7 @@ export default function KnowledgeTaxonomyPage() {
               </div>
             </Card>
 
-            <Card className="min-w-0">
+            <Card padding={0} className="min-w-0">
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">{catId ? "แก้ไขหมวดหมู่" : "เพิ่มหมวดหมู่"}</h2>
               </div>
@@ -390,7 +390,7 @@ export default function KnowledgeTaxonomyPage() {
 
           {/* แท็ก */}
           <TabsContent value="tags" className="mt-4 grid min-w-0 gap-4 lg:grid-cols-3">
-            <Card className="min-w-0 lg:col-span-2">
+            <Card padding={0} className="min-w-0 lg:col-span-2">
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">แท็กทั้งหมด</h2>
                 <p className="text-[var(--cmms-text-secondary)]">แท็กถูกใช้ค้นหาแบบ “ตรงกับแท็กใดแท็กหนึ่ง” เพื่อให้คำค้นภาษาช่างเจอผล</p>
@@ -437,7 +437,7 @@ export default function KnowledgeTaxonomyPage() {
               </div>
             </Card>
 
-            <Card className="min-w-0">
+            <Card padding={0} className="min-w-0">
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">{tagId ? "แก้ไขแท็ก" : "เพิ่มแท็ก"}</h2>
               </div>

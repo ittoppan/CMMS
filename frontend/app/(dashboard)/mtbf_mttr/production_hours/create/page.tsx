@@ -106,7 +106,7 @@ export default function ProductionHoursCreatePage() {
         description="บันทึกเวลาทำงานจริงของเครื่องจักร — ใช้เป็นฐานคำนวณ MTBF / MTTR / OEE / Availability"
       />
       <div className="space-y-6">
-        <Card>
+        <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">บันทึกข้อมูล</h2>
           <p className="text-[var(--cmms-text-secondary)]">เลือกเครื่องจักรและวันที่ แล้วกรอกชั่วโมงการทำงานจริง</p>

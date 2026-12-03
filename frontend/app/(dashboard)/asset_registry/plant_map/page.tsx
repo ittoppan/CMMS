@@ -98,7 +98,7 @@ export default function PlantMapPage() {
           {groups.map(([zone, items]) => {
             const openCount = items.reduce((s, r) => s + Number(r.active_repairs || 0), 0);
             return (
-              <Card key={zone}>
+              <Card padding={0} key={zone}>
                 <div className="border-b p-5">
                   <h2 className="flex items-center justify-between text-base font-semibold text-[var(--cmms-text-primary)]">
                     <span className="flex items-center gap-2"><Factory className="w-4 h-4" aria-hidden="true" />โซน {zone}</span>

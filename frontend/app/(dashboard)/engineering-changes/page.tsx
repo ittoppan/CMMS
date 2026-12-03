@@ -40,7 +40,7 @@ import { cn } from "@/lib/cn";
 
 function Kpi({ label, value, sub, lamp }: { label: string; value: number; sub?: string; lamp?: "ok" | "warn" | "down" | "idle" }) {
   return (
-    <Card className="p-4">
+    <Card padding={0} className="p-4">
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
           <span className="text-sm text-muted-foreground">{label}</span>
@@ -220,7 +220,7 @@ export default function EngineeringChangesPage() {
 
       {/* ECR list */}
       <div style={layoutStyle("content")}>
-        <Card>
+        <Card padding={0}>
           <div className="flex flex-row items-center justify-between border-b p-5">
             <div>
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">รายการ Engineering Change Request</h2>

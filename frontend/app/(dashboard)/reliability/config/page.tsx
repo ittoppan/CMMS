@@ -91,7 +91,7 @@ function ConfigInner() {
 
       {cfg && (
         <>
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 pb-2">
               <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">สิทธิ์ของคุณในพื้นที่นี้</h2>
               <p className="text-xs text-[var(--cmms-text-secondary)]">
@@ -108,7 +108,7 @@ function ConfigInner() {
             title="เกณฑ์การคำนวณ"
             description="ค่าขั้นต่ำเหล่านี้คือเหตุผลที่ตัวเลขบางตัวเป็น NULL แทนที่จะเป็น 0"
           >
-            <Card>
+            <Card padding={0}>
               <div className="pt-4">
                 <SettingRow label="ฐานการคำนวณที่ใช้" value={`${cfg.operating_basis}${cfg.allow_calendar_basis ? " (อนุญาตปฏิทิน)" : ""}`} />
                 <SettingRow label="ฐานเวลาซ่อมที่ใช้" value={cfg.repair_time_basis} />
@@ -127,7 +127,7 @@ function ConfigInner() {
           </RelSection>
 
           <RelSection title="Weibull" description="เกณฑ์ที่ทำให้ผลวิเคราะห์ไม่สามารถคำนวณและแสดงเป็น NOT_ENOUGH_DATA">
-            <Card>
+            <Card padding={0}>
               <div className="pt-4">
                 <SettingRow label="จำนวนเหตุขั้นต่ำ" value={cfg.weibull_min_failures} />
                 <SettingRow label="จำนวนเหตุสูงสุด" value={cfg.weibull_max_failures} />
@@ -140,7 +140,7 @@ function ConfigInner() {
           </RelSection>
 
           <RelSection title="ต้นทุน คำเตือน และการจัดเก็บ">
-            <Card>
+            <Card padding={0}>
               <div className="pt-4">
                 <SettingRow label="การแสดงรายการต้นทุนที่ไม่มีราคา" value={cfg.cost_missing_display} />
                 <SettingRow label="เปิดเกณฑ์เครื่องที่มีปัญหาอัตโนมัติ" value={boolText(cfg.bad_actor_auto_enable)} />
@@ -169,7 +169,7 @@ function ConfigInner() {
         ) : defsQ.error ? (
           <RelError message={defsQ.error.message} />
         ) : defs.length === 0 ? (
-          <Card>
+          <Card padding={0}>
             <div className="pt-6 text-sm text-muted-foreground">
               ยังไม่มีนิยาม KPI ในฐานข้อมูล — ต้องรันการติดตั้ง Phase 37 ก่อน
             </div>
@@ -177,7 +177,7 @@ function ConfigInner() {
         ) : (
           <div className="space-y-3">
             {defs.map((d) => (
-              <Card key={d.kpi_code}>
+              <Card padding={0} key={d.kpi_code}>
                 <div className="border-b p-5 pb-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="min-w-0 break-words text-sm font-semibold text-[var(--cmms-text-primary)]">

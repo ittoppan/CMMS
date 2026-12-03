@@ -261,7 +261,7 @@ function StudiesInner() {
       {studiesQ.isLoading && <RelLoading />}
 
       {studiesQ.data && (
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 pb-2">
             <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{studies.length} งานวิเคราะห์</h2>
           </div>

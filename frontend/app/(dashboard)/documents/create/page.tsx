@@ -148,7 +148,7 @@ export default function CreateDocumentPage() {
       <Alert variant="info" title="ระบบสร้าง revision 1.0 ให้อัตโนมัติ"
         description="เอกสารทุกฉบับต้องมี revision — หลังสร้างแล้วให้ไปหน้าเอกสารเพื่อแนบไฟล์และส่งตรวจทาน" />
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 flex-row items-center justify-between">
           <div>
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลเอกสาร</h2>

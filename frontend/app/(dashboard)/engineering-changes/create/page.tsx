@@ -151,7 +151,7 @@ export default function CreateEngineeringChangePage() {
           description="ต้องประเมินผลกระทบที่มี owner และ action ที่ต้องทำ และต้องผ่านขั้นตอน engineering_approval ก่อนดำเนินงาน" />
       )}
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 flex-row items-center justify-between">
           <div>
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">รายละเอียด ECR</h2>

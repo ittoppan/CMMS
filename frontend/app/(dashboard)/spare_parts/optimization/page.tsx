@@ -297,7 +297,7 @@ export default function InventoryOptimizationPage() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-4">
-        <Card className="cmms-kpi-card blue">
+        <Card padding={0} className="cmms-kpi-card blue">
           <div className="flex items-center gap-3 p-4">
             <div className="cmms-icon-tile h-11 w-11">
               <Scale size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -309,7 +309,7 @@ export default function InventoryOptimizationPage() {
           </div>
         </Card>
 
-        <Card className="cmms-kpi-card red">
+        <Card padding={0} className="cmms-kpi-card red">
           <div className="flex items-center gap-3 p-4">
             <div className="cmms-icon-tile red h-11 w-11">
               <TriangleAlert size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -321,7 +321,7 @@ export default function InventoryOptimizationPage() {
           </div>
         </Card>
 
-        <Card className="cmms-kpi-card amber">
+        <Card padding={0} className="cmms-kpi-card amber">
           <div className="flex items-center gap-3 p-4">
             <div className="cmms-icon-tile amber h-11 w-11">
               <TriangleAlert size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -333,7 +333,7 @@ export default function InventoryOptimizationPage() {
           </div>
         </Card>
 
-        <Card className="cmms-kpi-card green">
+        <Card padding={0} className="cmms-kpi-card green">
           <div className="flex items-center gap-3 p-4">
             <div className="cmms-icon-tile green h-11 w-11">
               <Sparkles size={20} strokeWidth={1.75} aria-hidden="true" />

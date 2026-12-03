@@ -167,7 +167,7 @@ export default function SparePartsOverviewPage() {
 
           {/* KPI */}
           <Grid columns={{ minWidth: 200, max: 4 }} gap={4} className="mb-5">
-            <Card className="p-4">
+            <Card padding={0} className="p-4">
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-primary-light)] text-[var(--cmms-primary-hover)]">
                   <Wrench className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -180,7 +180,7 @@ export default function SparePartsOverviewPage() {
                 </div>
               </div>
             </Card>
-            <Card className="p-4">
+            <Card padding={0} className="p-4">
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-info-light)] text-[var(--cmms-info)]">
                   <ShoppingCart className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -193,7 +193,7 @@ export default function SparePartsOverviewPage() {
                 </div>
               </div>
             </Card>
-            <Card className="p-4">
+            <Card padding={0} className="p-4">
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-warning-light)] text-[var(--cmms-warning-dark)]">
                   <History className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -207,7 +207,7 @@ export default function SparePartsOverviewPage() {
                 </div>
               </div>
             </Card>
-            <Card className="p-4">
+            <Card padding={0} className="p-4">
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-danger-light)] text-[var(--cmms-danger-dark)]">
                   <AlertTriangle className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -224,7 +224,7 @@ export default function SparePartsOverviewPage() {
           </Grid>
 
           {/* 6 เดือนล่าสุด */}
-          <Card className="mb-5 p-4">
+          <Card padding={0} className="mb-5 p-4">
             <h2 className="mb-3 flex items-center gap-2 text-base font-semibold">
               <Boxes className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
               การเบิกใช้ 6 เดือนล่าสุด (หน่วย + มูลค่า)
@@ -250,7 +250,7 @@ export default function SparePartsOverviewPage() {
 
           <Grid columns={{ minWidth: 420, max: 2 }} gap={4}>
             {/* อะไหล่ที่ใช้บ่อย */}
-            <Card className="p-4">
+            <Card padding={0} className="p-4">
               <h2 className="mb-1 flex items-center gap-2 text-base font-semibold">
                 <CircleDollarSign className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
                 อะไหล่ที่ใช้บ่อย (Top 8)
@@ -290,7 +290,7 @@ export default function SparePartsOverviewPage() {
             </Card>
 
             {/* อะไหล่ต่ำ / หมดสต็อก */}
-            <Card className="p-4">
+            <Card padding={0} className="p-4">
               <h2 className="mb-1 flex items-center gap-2 text-base font-semibold">
                 <AlertTriangle className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
                 อะไหล่ต่ำขั้นต่ำ / หมดสต็อก

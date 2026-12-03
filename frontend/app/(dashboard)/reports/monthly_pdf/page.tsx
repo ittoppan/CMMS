@@ -260,7 +260,7 @@ export default function MonthlyPdfReportPage() {
       {/* A4 Printable Document Sheet */}
       <div style={{ maxWidth: 900, margin: "0 auto", width: "100%" }}>
         <div ref={reportRef}>
-          <Card style={{ backgroundColor: "white", color: "var(--tp-navy-dark)" }}>
+          <Card padding={0} style={{ backgroundColor: "white", color: "var(--tp-navy-dark)" }}>
             <div className="space-y-6 p-8">
               {/* Header เอกสาร */}
               <div className="flex flex-col gap-4 border-b-2 pb-4 sm:flex-row sm:items-center sm:justify-between" style={{ borderColor: "var(--tp-navy-dark)" }}>

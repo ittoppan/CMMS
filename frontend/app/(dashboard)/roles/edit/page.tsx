@@ -113,7 +113,7 @@ function EditRoleContent() {
         ]}
       />
       <div className="space-y-6">
-      <Card className="mx-auto w-full max-w-[640px]">
+      <Card padding={0} className="mx-auto w-full max-w-[640px]">
         {loadingData ? (
           <div>
             <p className="text-sm text-muted-foreground">{t("common.loading_data")}</p>

@@ -227,7 +227,7 @@ function EditPMContent() {
         status={<span className="rounded-full bg-[var(--cmms-bg-muted)] px-3 py-1 text-sm text-[var(--cmms-text-secondary)]">{pmNumber || "PM Plan"}</span>}
       />
 
-      <Card>
+      <Card padding={0}>
         <div className="p-6">
           {loadingData ? (
             <div className="max-w-[760px] space-y-3" aria-busy="true">

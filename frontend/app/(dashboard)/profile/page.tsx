@@ -237,7 +237,7 @@ export default function ProfilePage() {
 
       <Grid columns={{ minWidth: 300 }} gap={6} style={{ alignItems: "start" }}>
         {/* ═══ การ์ดซ้าย: รูป + ข้อมูลหลัก + LINE ═══ */}
-        <Card className="p-5">
+        <Card padding={0} className="p-5">
           <VStack gap={4} hAlign="center" className="text-center">
             <div className="relative h-24 w-24">
               <Avatar className="h-24 w-24 text-3xl">
@@ -318,7 +318,7 @@ export default function ProfilePage() {
 
         {/* ═══ การ์ดขวา: ข้อมูล + รหัสผ่าน ═══ */}
         <VStack gap={6} style={{ gridColumn: "span 2" }}>
-          <Card className="p-5">
+          <Card padding={0} className="p-5">
             <VStack gap={4}>
               <HStack gap={2} vAlign="center">
                 <User className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -378,7 +378,7 @@ export default function ProfilePage() {
             </VStack>
           </Card>
 
-          <Card className="p-5">
+          <Card padding={0} className="p-5">
             <VStack gap={4}>
               <HStack gap={2} vAlign="center" wrap="wrap">
                 <Languages className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -417,7 +417,7 @@ export default function ProfilePage() {
             </VStack>
           </Card>
 
-          <Card className="p-5">
+          <Card padding={0} className="p-5">
             <VStack gap={4}>
               <HStack gap={2} vAlign="center">
                 <Key className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -447,7 +447,7 @@ export default function ProfilePage() {
             </VStack>
           </Card>
 
-          <Card className="p-4">
+          <Card padding={0} className="p-4">
             <HStack gap={2} vAlign="center" wrap="wrap">
               <MessageSquare className="h-4 w-4 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               <span className="text-sm text-muted-foreground">
@@ -465,7 +465,7 @@ export default function ProfilePage() {
             </HStack>
           </Card>
 
-          <Card className="p-4">
+          <Card padding={0} className="p-4">
             <HStack gap={2} vAlign="center" wrap="wrap">
               <MessageSquare className="h-4 w-4 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               <span className="text-sm text-muted-foreground">

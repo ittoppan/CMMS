@@ -386,7 +386,7 @@ function StudyInner({ studyId }: { studyId: number }) {
         <RelRestricted message="บทบาทของคุณอ่านได้อย่างเดียว — การแก้ไข เปลี่ยนสถานะ และตั้งงานถูกปิดใช้งาน" />
       )}
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 pb-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">รายละเอียดงานวิเคราะห์</h2>
@@ -437,7 +437,7 @@ function StudyInner({ studyId }: { studyId: number }) {
             }
           />
         ) : (
-          <Card>
+          <Card padding={0}>
             <div className="pt-4">
               <SimpleDataTable
                 columns={linkColumns()}
@@ -461,7 +461,7 @@ function StudyInner({ studyId }: { studyId: number }) {
             }
           />
         ) : (
-          <Card>
+          <Card padding={0}>
             <div className="pt-4">
               <SimpleDataTable columns={actionColumns} data={study.actions} idKey="id" pageSize={10} />
             </div>
@@ -471,7 +471,7 @@ function StudyInner({ studyId }: { studyId: number }) {
 
       {study.status_log.length > 0 && (
         <RelSection title="ประวัติการเปลี่ยนสถานะ">
-          <Card>
+          <Card padding={0}>
             <div className="pt-4">
               <ol className="space-y-2">
                 {study.status_log.map((s) => (

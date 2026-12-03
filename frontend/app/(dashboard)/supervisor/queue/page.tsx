@@ -402,7 +402,7 @@ export default function SupervisorQueuePage() {
       )}
 
       {/* Desktop table */}
-      <Card
+      <Card padding={0}
         className="hidden overflow-hidden lg:block"
       >
         <div className="overflow-x-auto">
@@ -493,9 +493,9 @@ export default function SupervisorQueuePage() {
         className="space-y-2 lg:hidden"
       >
         {loading ? (
-          <Card className="overflow-hidden"><QueueSkeleton /></Card>
+          <Card padding={0} className="overflow-hidden"><QueueSkeleton /></Card>
         ) : items.length === 0 ? (
-          <Card>
+          <Card padding={0}>
             <EmptyState
               icon={<Inbox className="h-7 w-7" />}
               title={hasFilter ? "ไม่พบงานตามตัวกรองนี้" : "ไม่มีงานในคิวนี้"}
@@ -505,7 +505,7 @@ export default function SupervisorQueuePage() {
           </Card>
         ) : (
           items.map((it) => (
-            <Card key={`card-${it.kind}-${it.ref_id}`} className="p-3">
+            <Card padding={0} key={`card-${it.kind}-${it.ref_id}`} className="p-3">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">

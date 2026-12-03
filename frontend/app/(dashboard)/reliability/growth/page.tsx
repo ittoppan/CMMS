@@ -252,7 +252,7 @@ function GrowthInner() {
 
       {growth && (
         <>
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 pb-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{growth.count} รายการเชื่อมโยง</h2>

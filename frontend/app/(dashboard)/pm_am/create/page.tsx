@@ -165,7 +165,7 @@ export default function PMCreatePage() {
           { href: "/asset_registry", label: "ทะเบียนเครื่องจักร" },
         ]}
       />
-      <Card>
+      <Card padding={0}>
         <div className="max-w-[760px] space-y-5 p-6">
           {error && <Alert variant="danger" description={error} />}
 

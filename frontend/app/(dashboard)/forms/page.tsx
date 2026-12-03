@@ -234,7 +234,7 @@ export default function FormsPage() {
       />
       <div className="space-y-6">
       {/* ═══ แบบฟอร์มดิจิทัล (formBuilder) ═══ */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 flex-row items-start justify-between gap-3 space-y-0">
           <div className="space-y-1">
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">แบบฟอร์มดิจิทัล (ออกแบบ + กรอก + PDF)</h2>
@@ -261,7 +261,7 @@ export default function FormsPage() {
           ) : (
             <Grid columns={{ minWidth: 300, repeat: "fit" }} gap={4}>
               {digitals.map((d) => (
-                <Card key={d.id} className="flex flex-col gap-3 p-4 shadow-none">
+                <Card padding={0} key={d.id} className="flex flex-col gap-3 p-4 shadow-none">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <Badge variant="primary">{d.code}</Badge>
                     <Badge variant="neutral">{d.submission_count} ครั้ง</Badge>
@@ -303,7 +303,7 @@ export default function FormsPage() {
       {error && <Alert variant="danger" title="เกิดข้อผิดพลาด" description={error} />}
 
       {/* Filter card */}
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-wrap items-center gap-2 py-4">
           <div className="relative min-w-[220px] flex-1 sm:max-w-[420px]">
             <Search
@@ -338,13 +338,13 @@ export default function FormsPage() {
 
       {/* ═══ แบบฟอร์มมาตรฐาน (ไฟล์) ═══ */}
       {loading ? (
-        <Card>
+        <Card padding={0}>
           <div className="flex justify-center py-12">
             <Spinner />
           </div>
         </Card>
       ) : filtered.length === 0 ? (
-        <Card>
+        <Card padding={0}>
           <div className="p-6">
             <EmptyState
               icon={<FileText className="w-8 h-8" strokeWidth={1.75} aria-hidden="true" />}
@@ -356,7 +356,7 @@ export default function FormsPage() {
       ) : (
         <Grid columns={{ minWidth: 300, repeat: "fit" }} gap={4}>
           {filtered.map((f) => (
-            <Card key={f.filename} className="flex flex-col gap-3 p-4 shadow-none">
+            <Card padding={0} key={f.filename} className="flex flex-col gap-3 p-4 shadow-none">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <Badge variant="primary">{f.code || "เอกสาร"}</Badge>
                 {f.rev && <Badge variant="neutral">{f.rev}</Badge>}

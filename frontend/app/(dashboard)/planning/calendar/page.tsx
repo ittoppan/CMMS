@@ -275,7 +275,7 @@ export default function PlanningCalendarPage() {
       {error && <Alert variant="danger">{error}</Alert>}
 
       {/* Controls */}
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-wrap items-center gap-2 p-3">
           <div className="flex gap-1">
             {(["day", "week", "month"] as ViewMode[]).map((v) => (
@@ -312,7 +312,7 @@ export default function PlanningCalendarPage() {
       </Card>
 
       {/* Calendar */}
-      <Card>
+      <Card padding={0}>
         <div className="p-0">
           {view === "day" ? (
             <>
@@ -403,7 +403,7 @@ export default function PlanningCalendarPage() {
 
       <div className="grid gap-5 lg:grid-cols-3">
         {/* Workload */}
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 flex-row items-center justify-between space-y-0">
             <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]"><Users2 className="h-5 w-5" /> ภาระงานช่วงนี้</h2>
             <span className="text-xs text-[var(--cmms-text-muted)]">{techs.length} คน</span>
@@ -443,7 +443,7 @@ export default function PlanningCalendarPage() {
         </Card>
 
         {/* Conflicts */}
-        <Card className="lg:col-span-2">
+        <Card padding={0} className="lg:col-span-2">
           <div className="border-b p-5 flex-row items-center justify-between space-y-0">
             <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]"><AlertTriangle className="h-5 w-5" /> จุดขัดแย้งรอบเวลา ({conflicts.length})</h2>
           </div>

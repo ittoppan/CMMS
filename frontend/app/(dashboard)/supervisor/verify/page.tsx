@@ -113,7 +113,7 @@ export default function SupervisorVerifyPage() {
       />
       {error && <Alert variant="danger">{error}</Alert>}
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b px-4 py-3 text-base font-bold">รอตรวจรับ ({pending.length})</div>
         <div className="overflow-x-auto">
           <Table className="w-full text-left text-sm">
@@ -140,7 +140,7 @@ export default function SupervisorVerifyPage() {
         </div>
       </Card>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b px-4 py-3 text-base font-bold">ตรวจรับแล้ว / ปิดใบงาน ({done.length})</div>
         <div className="overflow-x-auto">
           <Table className="w-full text-left text-sm">

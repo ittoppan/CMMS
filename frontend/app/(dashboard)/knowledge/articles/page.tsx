@@ -217,7 +217,7 @@ function ArticlesInner() {
 
       {/* ตาราง */}
       <div style={layoutStyle("content")}>
-        <Card>
+        <Card padding={0}>
           <div className="flex flex-row items-center justify-between border-b p-5">
             <div>
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทะเบียนบทความความรู้</h2>

@@ -66,7 +66,7 @@ export default function AlertCenterPage() {
       {loading ? <p>Loading…</p> : alerts.length === 0 ? <p>No active alerts.</p> : (
         <div className="grid gap-3">
           {alerts.map((a, i) => (
-            <Card key={i} className="p-4 flex items-center justify-between">
+            <Card padding={0} key={i} className="p-4 flex items-center justify-between">
               <div>
                 <div className="text-xs text-muted-foreground">{a.source}</div>
                 <div className="font-semibold">{a.title}</div>

@@ -187,7 +187,7 @@ export default function SupervisorPlanPage() {
       {error && <Alert variant="danger">{error}</Alert>}
 
       {/* Workload */}
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-row items-center justify-between space-y-0 border-b p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]"><Users2 className="h-5 w-5" /> ภาระงานช่างวันนี้</h2>
           <span className="text-xs text-[var(--cmms-text-muted)]">รวมชั่วโมงวางแผนวันนี้ ≈ {totalPlanned.toFixed(1)} ชม. / {techs.length} คน</span>
@@ -238,7 +238,7 @@ export default function SupervisorPlanPage() {
       </Card>
 
       {/* Schedule */}
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-row items-center justify-between space-y-0 border-b p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]"><CalendarDays className="h-5 w-5" /> ตารางวางแผน</h2>
           <div className="flex gap-1">
@@ -289,7 +289,7 @@ export default function SupervisorPlanPage() {
       </Card>
 
       {/* Work orders ที่รอวางแผน/มอบหมาย */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ใบสั่งงานที่รอวางแผน / มอบหมาย</h2>
         </div>

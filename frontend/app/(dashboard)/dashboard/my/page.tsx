@@ -309,7 +309,7 @@ export default function MyDashboardPage() {
       <div className="space-y-6">
         {error && <Alert variant="danger" description={error} />}
 
-        <Card className="overflow-hidden">
+        <Card padding={0} className="overflow-hidden">
           <div className="relative flex flex-col gap-4 p-0 sm:flex-row sm:items-center bg-blue-900">
             <div className="relative flex flex-1 items-center gap-4 p-5 bg-blue-900">
               <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-white/80 bg-white shadow-md">
@@ -350,7 +350,7 @@ export default function MyDashboardPage() {
             { key: "overdue", label: tr("mydash.overdue"), value: overdue, icon: <AlertTriangle className="h-5 w-5 text-red-600" />, sub: tr("mydash.overdue_hint"), bg: "bg-red-100", arrow: "bg-red-100 text-red-600", href: "/repair/tracking" },
             { key: "pm", label: "งาน PM ที่รอ", value: pmPending, icon: <CalendarDays className="h-5 w-5 text-violet-600" />, sub: "งาน PM ที่ยังไม่เสร็จ", bg: "bg-violet-100", arrow: "bg-violet-100 text-violet-600", href: "/pm_am" },
           ].map((c) => (
-            <Card key={c.key}>
+            <Card padding={0} key={c.key}>
               <div className="flex items-center gap-4 p-4">
                 <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${c.bg}`}>
                   {c.icon}
@@ -368,7 +368,7 @@ export default function MyDashboardPage() {
           ))}
         </div>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <Card className="lg:col-span-1">
+          <Card padding={0} className="lg:col-span-1">
             <div className="border-b p-5 flex flex-row items-center justify-between gap-2 pb-2">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <ClipboardList className="h-4 w-4" aria-hidden="true" /> {tr("mydash.work_orders")}
@@ -427,7 +427,7 @@ export default function MyDashboardPage() {
               </div>
             </div>
           </Card>
-          <Card className="lg:col-span-1">
+          <Card padding={0} className="lg:col-span-1">
             <div className="border-b p-5 flex flex-row items-center justify-between gap-2 pb-2">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <BarChart3 className="h-4 w-4" aria-hidden="true" /> {tr("mydash.workload")}
@@ -475,7 +475,7 @@ export default function MyDashboardPage() {
               )}
             </div>
           </Card>
-          <Card className="lg:col-span-1">
+          <Card padding={0} className="lg:col-span-1">
             <div className="border-b p-5 pb-2">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Trophy className="h-4 w-4" aria-hidden="true" /> {tr("mydash.performance")}
@@ -519,7 +519,7 @@ export default function MyDashboardPage() {
           </Card>
         </div>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <Card className="lg:col-span-1">
+          <Card padding={0} className="lg:col-span-1">
             <div className="border-b p-5 flex flex-row items-center justify-between gap-2 pb-2">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Clock className="h-4 w-4" aria-hidden="true" /> {tr("mydash.timeline")}
@@ -570,11 +570,11 @@ export default function MyDashboardPage() {
             </div>
           </Card>
 
-          <Card className="lg:col-span-1 overflow-hidden">
+          <Card padding={0} className="lg:col-span-1 overflow-hidden">
             <img src={techImage} alt="" className="h-full min-h-[200px] w-full object-cover" aria-hidden="true" />
           </Card>
 
-          <Card className="lg:col-span-1">
+          <Card padding={0} className="lg:col-span-1">
             <div className="border-b p-5 pb-2">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <ZapIcon /> {tr("mydash.quick_actions")}

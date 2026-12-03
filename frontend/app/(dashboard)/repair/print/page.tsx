@@ -94,7 +94,7 @@ export default function RepairPrintPage() {
         </Button>
       </div>
 
-      <Card className="bg-white">
+      <Card padding={0} className="bg-white">
         <div className="border-b p-5 border-b-2 border-black pb-4">
           <h2 className="flex items-center justify-between gap-4 print:justify-between font-semibold text-[var(--cmms-text-primary)]">
             <span className="text-lg font-black">TOPPAN</span>

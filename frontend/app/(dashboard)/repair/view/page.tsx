@@ -898,7 +898,7 @@ export default function RepairViewDetailsPage() {
       {/* Interactive detail (Hidden on Print) */}
       <div className="no-print">
         {/* ── สถานะใบงาน + ข้อเท็จจริงของใบงาน (definition rows) ── */}
-        <Card className="mb-6">
+        <Card padding={0} className="mb-6">
           <div className="border-b p-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-4 flex-wrap">
               <AndonLamp status={andonOf(wo.status)} size="lg" decorative />
@@ -975,7 +975,7 @@ export default function RepairViewDetailsPage() {
         </Card>
 
         {/* ── คำแนะนำเบื้องต้นจาก description ของใบงาน ── */}
-        <Card className="mb-6">
+        <Card padding={0} className="mb-6">
           <div className="border-b p-5">
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">คำแนะนำเบื้องต้นสำหรับการแจ้งซ่อม</h2>
             <p className="text-xs text-muted-foreground">
@@ -993,7 +993,7 @@ export default function RepairViewDetailsPage() {
         </Card>
 
         {/* ── ทีมซ่อม (ผู้รับผิดชอบหลายคน) ── */}
-        <Card className="mb-6">
+        <Card padding={0} className="mb-6">
           <div className="border-b p-5 flex flex-row items-center justify-between">
             <div>
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทีมซ่อม</h2>
@@ -1061,7 +1061,7 @@ export default function RepairViewDetailsPage() {
         </Card>
 
         {/* ── ไทม์ไลน์การซ่อม (จาก repair_activity_log) ── */}
-        <Card className="mb-6">
+        <Card padding={0} className="mb-6">
           <div className="border-b p-5 flex flex-row items-center justify-between">
             <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
@@ -1110,7 +1110,7 @@ export default function RepairViewDetailsPage() {
 
         {/* ── อะไหล่ที่ผู้แจ้งร้องขอ (requested_parts จากฟอร์มแจ้งซ่อม) ── */}
         {(wo.requestedParts || []).length > 0 && (
-          <Card className="mb-6">
+          <Card padding={0} className="mb-6">
             <div className="border-b p-5">
               <div>
                 <span className="text-xs font-semibold text-muted-foreground">
@@ -1195,7 +1195,7 @@ export default function RepairViewDetailsPage() {
         )}
 
         {/* ── เบิกอะไหล่ที่ใช้ซ่อม (Phase 12: Pending Issue — สต็อกอ้างอิง Sage 300) ── */}
-        <Card className="mb-6">
+        <Card padding={0} className="mb-6">
           <div className="border-b p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span className="text-xs font-semibold text-muted-foreground">
@@ -1473,7 +1473,7 @@ export default function RepairViewDetailsPage() {
         </Card>
 
         {/* ══ หลักฐานภาพถ่าย — ทำงานได้แม้ออฟไลน์ (Phase 19) ══ */}
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span className="text-xs font-semibold text-muted-foreground">
@@ -1561,7 +1561,7 @@ export default function RepairViewDetailsPage() {
         </Card>
 
         {/* ══ Failure / RCA linkage (ปิดวงจร CAPA) ══ */}
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-3">
               <div className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600">
@@ -1637,7 +1637,7 @@ export default function RepairViewDetailsPage() {
 
         {/* ── ผลตอบรับจากผู้แจ้ง (repair_ratings แถวล่าสุด) ── */}
         {ratingScore > 0 && (
-          <Card className="mb-6">
+          <Card padding={0} className="mb-6">
             <div className="border-b p-5 flex flex-row items-start justify-between gap-3">
               <div>
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผลตอบรับจากผู้แจ้ง</h2>

@@ -383,3 +383,46 @@
 - ย้าย `@/components/ui/card` (Card/CardHeader/CardTitle/CardDescription/CardContent/CardFooter) ทั้งหมดไป `@astryxdesign/core/Card` แล้ว ในทุกหน้าและ component (raw `<table>` → `<Table>` ด้วย)
 - ไม่มีไฟล์ source ใดที่ยัง import `@/components/ui/card` เหลือ (ยกเว้น .next build artifacts)
 - tsc 0 errors, design-audit 0 FAIL/0 WARN
+
+## (ฉ) รีวิว bulk Card migration + แก้ padding regression (2026-12-03)
+
+รีวิว commit `87a6f1eb` (202 ไฟล์) เทียบกับ component จริงใน `@astryxdesign/core` แล้วพบจุดที่ทำให้หน้าตาเพี้ยนจริง 1 จุด (แก้แล้ว) และจุดที่ต้องตัดสินใจอีก 4 เรื่อง (ยังไม่แก้)
+
+### 1. แก้แล้ว — Card ได้ padding เพิ่ม 16px ทั้งระบบ
+
+- `Astryx Card` มี `padding` default = spacing step 4 (16px) และ `variant="default"` วาด border ให้เอง ส่วน `@/components/ui/card` เดิม **padding 0** (padding มาจาก `CardHeader`/`CardContent` ที่ `p-5`) → หลัง migrate การ์ดทุกใบมี padding ซ้อนอีก 16px รอบแรก: หัวการ์ด/เส้นคั่น `border-b` ไม่ชิดขอบการ์ด เนื้อหาถูกดันเข้า และช่องไฟแนวตั้งเพี้ยนทั้งหน้า
+- แก้ด้วย `padding={0}` ทุกแท็ก `<Card>` — **929 แท็ก ใน 231 ไฟล์** คง `className` เดิมทั้งหมด ไม่แตะ logic/state/API/permission
+- 111 ใบที่ใส่ `p-4`/`p-5`/`p-6` ไว้ใน `className` ไม่กระทบทั้งก่อนและหลังแก้ เพราะ `astryx.css` ถูกห่อด้วย `@layer astryx-base` → utility ของ Tailwind (unlayered) ชนะ StyleX ของ Astryx เสมอ ไม่ว่าไฟล์ CSS จะ import มาก่อนหรือหลัง
+- ตรวจแล้ว: tsc 0 error, design-audit 0 FAIL/0 WARN (264 หน้า), `scripts/next-build-check.sh` ผ่าน (BUILD_ID ออก, standalone/server.js ครบ)
+
+### 2. ยังไม่แก้ — card chrome ไม่ตาม `--cmms-*` อีกแล้ว
+
+- `themes/toppan.ts` extends `neutralTheme` แล้ว override แค่ accent เป็น TOPPAN blue — ไม่ได้ bridge token ของการ์ด
+- ผล: พื้น/ขอบ/radius ของการ์ดมาจาก neutral theme (`--color-background-card: light-dark(#ffffff, #1b1b1b)`, radius ตาม Astryx scale) ไม่ใช่ `--cmms-bg-card` / `--cmms-radius-lg` (16px, บาง theme 14px)
+- อาการที่เห็นได้: หน้า `settings/design` ให้ผู้ใช้เลือก theme preset ซึ่งเขียนทับ `--cmms-*` — พื้นหน้าเปลี่ยนแต่การ์ดยังขาว/radius เดิม
+- ทางเลือก (ต้องเลือกก่อนลงมือ): (ก) bridge ใน `themes/toppan.ts` ให้ `--color-background-card`/`--color-border`/`--radius-*` ชี้ค่าจาก `--cmms-*` — ได้ทั้งระบบพร้อมกัน แต่ผูก Astryx กับ CMMS token ถาวร; (ข) override เฉพาะ scope `[data-astryx-theme="toppan"]` ใน `globals.css` — จำกัดวงกว่า; (ค) ยอมรับ chrome ของ Astryx แล้วเลิกใช้ preset ที่เปลี่ยนสีการ์ด (ต้องแจ้งผู้ใช้)
+
+### 3. ยังไม่แก้ — ตารางยังไม่ได้ style ของ Astryx จริง + scroll container ซ้อน
+
+- `<Table>` ใน children mode ส่ง children ดิบลง `<table>` (`BaseTable` บรรทัด `children: children ? children : …`) → `<thead>/<tr>/<td>` เดิม **ไม่ได้รับ** density/dividers/hover เพราะของพวกนั้นผูกกับ `TableRow`/`TableCell` ที่อ่าน `TableContext`
+- `Table` ห่อ scroll wrapper ให้เองแล้ว (`div` + `overflow` + `tabIndex=0` + `containerBleed` margin ติดลบ) แต่ยังเหลือ `<div className="overflow-x-auto">` ครอบอีกชั้น **65 จุด** → scroll container ซ้อน (แถบเลื่อนอยู่ผิดชั้น, sticky header เพี้ยนได้)
+- ทางเลือก: (ก) ถอด `overflow-x-auto` ชั้นนอกออกทั้ง 65 จุด (Table จัดการเอง) — งานเบาและตรงกับ API; (ข) แปลงตารางเป็น data-driven mode (`data` + `columns`) ทีละหน้า เพื่อได้ density/dividers/hover — งานหนักและแตะโครงสร้าง JSX มาก ควรทำเป็น track แยกหลังจบ component track
+
+### 4. ยังไม่แก้ — line endings ของ commit migration
+
+- `87a6f1eb` เขียน 201 ไฟล์เป็น CRLF (blob ก่อนหน้าเป็น LF) → git เห็นเป็น "ลบทั้งไฟล์/เพิ่มทั้งไฟล์" (87,962+/88,016-) ทำให้ review และ `git blame` ย้อนหลังใช้ไม่ได้
+- ควรทำเป็น commit แยก `chore: normalize line endings` + เพิ่ม `.gitattributes` (`*.tsx text eol=lf`) — ไม่ปนกับงาน UI
+
+### 5. Component ถัดไป — แผนที่แนะนำ
+
+เกณฑ์: ทำทีละ component, pilot 1 โมดูล, ผ่าน tsc + design-audit + `next-build-check.sh` แล้วจึง rollout; **ห้าม mechanical rename** เพราะ API ไม่ตรงกัน การ map ต้องเขียนจริงต่อ component
+
+| ลำดับ | Component | เหตุผลที่เริ่มตรงนี้ | API ที่ต้อง map |
+|---|---|---|---|
+| 1 | Spinner / Skeleton | ใช้ทั่ว dashboard และเสี่ยงต่ำ (ไม่มี interaction) | `Skeleton` Astryx รับ `width`/`height` (number\|string) + `radius` enum ไม่ใช่ `className` → ต้องแปลงขนาดเป็น prop, ที่เป็น animation wave ต้องเทียบ |
+| 2 | Badge | ใช้ในตาราง/สถานะจำนวนมาก นิยามไม่ซับซ้อน | `variant` ของ Astryx (success/error/warning/info) ≠ ชุดสี CMMS → ต้องทำ map กลางที่เดียว ไม่กระจายตามหน้า |
+| 3 | Button | กระทบทุกหน้าและกฎ 40px | Astryx มี `loading`/`hitArea`/`size` — ต้องทำให้ปุ่มเดิมสูง ≥40px ครบ, ปุ่มไอคอนต้องได้ `aria-label` ต่อ |
+| 4 | Dialog / Switch / Tabs | มี a11y ของโปรเจกต์อยู่แล้ว | ต้องเทียบ `useDialogA11y` (Escape/trap/คืนโฟกัส) ก่อนสลับ ไม่งั้น accessibility ถอยหลัง |
+| 5 | Select / Input / Textarea / Label | ฟอร์มทั้งระบบ ผูก validation | ต้องคง `aria-describedby`/`aria-invalid` และข้อความ error เดิมทุกจุด |
+
+เริ่มที่ Spinner/Skeleton โมดูล `dashboard` (ไฟล์เดียว: `components/dashboard/kit.tsx`) แล้ววัดผลก่อนขยาย

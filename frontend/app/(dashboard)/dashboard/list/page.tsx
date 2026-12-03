@@ -205,7 +205,7 @@ export default function DashboardListPage() {
         </Button>
       ]} />
       <div className="space-y-6">
-      <Card>
+      <Card padding={0}>
         <div className="space-y-3 p-4">
           <RangePicker value={q.range ?? ""} onRange={applyRange} onCustom={applyCustom} />
           <FilterBar options={options} value={q} onChange={update} />
@@ -218,7 +218,7 @@ export default function DashboardListPage() {
         <div className="space-y-3">
           <SectionHeading title={hero.title} sub="กำลังโหลด" />
           {action === "wo" || action === "pm" ? (
-            <Card className="p-4">
+            <Card padding={0} className="p-4">
               <Skeleton className="h-10 w-full" />
               <div className="mt-4 space-y-3">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -241,7 +241,7 @@ export default function DashboardListPage() {
       )}
 
       {!loading && !error && action === "pm" && (
-        <Card>
+        <Card padding={0}>
           <div className="p-0">
             <div className="flex flex-wrap items-center justify-between gap-2 p-4 pb-0">
               <p className="text-sm font-semibold">{subtitle}</p>
@@ -396,7 +396,7 @@ export default function DashboardListPage() {
       )}
 
       {!loading && !error && action === "tech" && tech && (
-        <Card>
+        <Card padding={0}>
           <div className="p-0">
             <div className="p-4 pb-0">
               <p className="text-sm font-semibold">ภาระงานช่าง</p>
@@ -429,7 +429,7 @@ const fmtBaht = (n: number) => (n >= 10000 ? `${Math.round(n / 1000).toLocaleStr
 
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
-    <Card>
+    <Card padding={0}>
       <div className="p-4">
         <p className="text-sm text-[var(--cmms-text-muted)]">{label}</p>
         <p className="mt-1 text-xl font-extrabold tracking-tight tabular-nums text-[var(--cmms-text-primary)]">{value}</p>
@@ -440,7 +440,7 @@ function MiniStat({ label, value }: { label: string; value: string }) {
 
 function RankLists({ title, rows }: { title: string; rows: { key: string; label: string; value: string }[] }) {
   return (
-    <Card>
+    <Card padding={0}>
       <div className="space-y-3 p-4">
         <SectionHeading title={title} />
         {rows.length === 0 ? (
@@ -478,7 +478,7 @@ function WoListTable({
   subtitle?: string;
 }) {
   return (
-    <Card>
+    <Card padding={0}>
       <div className="p-0">
         <div className="flex flex-wrap items-center justify-between gap-2 p-4 pb-0">
           <p className="text-sm font-semibold">{subtitle ?? `พบ ${total} รายการ`}</p>

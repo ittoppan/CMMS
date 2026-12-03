@@ -255,7 +255,7 @@ export default function InspectionTemplatesPage() {
           description="การสร้าง/แก้ไข/ลบ Template สงวนไว้สำหรับหัวหน้างานหรือผู้วางแผน (บทบาท 1, 2, 6, 7) — ติดต่อผู้ดูแลระบบหากต้องแก้ไขข้อตรวจ"
         />
       ) : (
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4 p-5">
           <div className="flex items-center justify-between">
             <h4 className="font-bold">{editingId ? "แก้ไข Template" : "สร้าง Template ใหม่"}</h4>
@@ -435,14 +435,14 @@ export default function InspectionTemplatesPage() {
       <div className="space-y-3">
         <h4 className="font-bold">Template ทั้งหมด ({templates.length})</h4>
         {templates.length === 0 && (
-          <Card>
+          <Card padding={0}>
             <div className="p-5">
               <p className="text-[var(--cmms-text-secondary)]">ยังไม่มี Template — สร้างชุดแรกเพื่อเริ่มใช้งาน เช่น &quot;ใบตรวจเช็ค CCTV ประจำวัน&quot; (F-EN-49)</p>
             </div>
           </Card>
         )}
         {templates.map((tpl) => (
-          <Card key={tpl.id}>
+          <Card padding={0} key={tpl.id}>
             <div className="flex flex-wrap items-center justify-between gap-3 p-4">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px]" style={{ backgroundColor: "var(--cmms-bg-wash)", color: "var(--cmms-primary)" }}>

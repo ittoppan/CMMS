@@ -328,7 +328,7 @@ export default function AssetRegistryPage() {
 
       {/* KPI */}
       <Grid columns={{ minWidth: 220, max: 4 }} gap={4}>
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div className={kpiIconChip} style={{ background: "var(--cmms-primary-light)", color: "var(--cmms-primary)" }}>
               <Building2 size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -340,7 +340,7 @@ export default function AssetRegistryPage() {
           </div>
         </Card>
 
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div style={{ background: "var(--cmms-success-light)", color: "var(--cmms-success)" }} className={kpiIconChip}>
               <CheckCircle2 size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -352,7 +352,7 @@ export default function AssetRegistryPage() {
           </div>
         </Card>
 
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div style={{ background: "var(--cmms-danger-light)", color: "var(--cmms-danger)" }} className={kpiIconChip}>
               <TriangleAlert size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -364,7 +364,7 @@ export default function AssetRegistryPage() {
           </div>
         </Card>
 
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div style={{ background: "var(--cmms-warning-light)", color: "var(--cmms-warning)" }} className={kpiIconChip}>
               <Boxes size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -378,7 +378,7 @@ export default function AssetRegistryPage() {
       </Grid>
 
       {/* Filter toolbar */}
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative min-w-[240px] flex-1">
             <Search size={16} strokeWidth={1.75} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--cmms-text-muted)]" />
@@ -418,7 +418,7 @@ export default function AssetRegistryPage() {
       </Card>
 
       {/* Table */}
-      <Card>
+      <Card padding={0}>
         <SimpleDataTable<AssetRecord>
           key={tableKey}
           columns={columns}

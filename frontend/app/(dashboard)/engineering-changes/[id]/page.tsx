@@ -242,7 +242,7 @@ export default function EngineeringChangeDetailPage() {
       )}
 
       {/* Master data */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 flex-row items-center justify-between">
           <div>
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูล ECR</h2>
@@ -278,7 +278,7 @@ export default function EngineeringChangeDetailPage() {
       </Card>
 
       {/* Action bar ตาม state machine */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">การดำเนินการ</h2>
           <p className="text-[var(--cmms-text-secondary)]">
@@ -391,7 +391,7 @@ export default function EngineeringChangeDetailPage() {
 
         {tab === "workflow" && (
           <div className="space-y-3" role="tabpanel" id="ecr-panel-workflow" aria-labelledby="ecr-tab-workflow">
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ไทม์ไลน์สถานะ</h2>
                 <p className="text-[var(--cmms-text-secondary)]">เปลี่ยนทางได้ทางเดียว — ไม่มีการย้อนกลับนอกจากการปฏิเสธที่เปิดกลับเป็นร่าง</p>
@@ -439,7 +439,7 @@ export default function EngineeringChangeDetailPage() {
               <EmptyState title="ยังไม่มีผลกระทบ" description="ประเมินผลกระทบก่อนขออนุมัติ — งานระดับ critical ต้องมีผู้รับผิดชอบและ action ที่ต้องทำ" icon={<TriangleAlert size={40} />} />
             ) : (
               (d.impacts ?? []).map((i) => (
-                <Card key={i.id}>
+                <Card padding={0} key={i.id}>
                   <div className="space-y-2 pt-6">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
@@ -485,7 +485,7 @@ export default function EngineeringChangeDetailPage() {
                 icon={<Link2 size={40} />} />
             ) : (
               d.links.map((l) => (
-                <Card key={l.id}>
+                <Card padding={0} key={l.id}>
                   <div className="flex flex-wrap items-center justify-between gap-3 py-4">
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
@@ -527,7 +527,7 @@ export default function EngineeringChangeDetailPage() {
         )}
 
         {tab === "approvals" && (
-          <Card role="tabpanel" id="ecr-panel-approvals" aria-labelledby="ecr-tab-approvals">
+          <Card padding={0} role="tabpanel" id="ecr-panel-approvals" aria-labelledby="ecr-tab-approvals">
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ขั้นตอนการอนุมัติ</h2>
               <p className="text-[var(--cmms-text-secondary)]">ECR ระดับ critical จะมีขั้น engineering_approval เพิ่มเสมอ — ผู้ขอห้ามอนุมัติ ECR ของตัวเอง</p>
@@ -573,7 +573,7 @@ export default function EngineeringChangeDetailPage() {
         )}
 
         {tab === "verifications" && (
-          <Card role="tabpanel" id="ecr-panel-verifications" aria-labelledby="ecr-tab-verifications">
+          <Card padding={0} role="tabpanel" id="ecr-panel-verifications" aria-labelledby="ecr-tab-verifications">
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผลการตรวจสอบ</h2>
               <p className="text-[var(--cmms-text-secondary)]">บันทึกซ้ำได้หลายรอบ — ผลไม่ผ่านจะพากลับไปดำเนินงานจนกว่าจะผ่าน</p>
@@ -621,7 +621,7 @@ export default function EngineeringChangeDetailPage() {
         )}
 
         {tab === "activity" && (
-          <Card role="tabpanel" id="ecr-panel-activity" aria-labelledby="ecr-tab-activity">
+          <Card padding={0} role="tabpanel" id="ecr-panel-activity" aria-labelledby="ecr-tab-activity">
             <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติการใช้งาน (audit trail)</h2></div>
             <div className="space-y-2">
               {(d.activity ?? []).length === 0 ? (

@@ -141,7 +141,7 @@ export default function RolesPage() {
         related={[{"href":"/users","label":"ผู้ใช้งาน"},{"href":"/settings/menus","label":"จัดการเมนู"}]}
       />
       {/* KPI */}
-      <Card className="p-4">
+      <Card padding={0} className="p-4">
         <div className="flex items-center gap-3">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-primary-light)] text-[var(--cmms-primary-hover)]">
             <Users className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
@@ -156,7 +156,7 @@ export default function RolesPage() {
       </Card>
 
       {/* Filter card */}
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-wrap items-center gap-2 py-4">
           <div className="relative min-w-[220px] flex-1 sm:max-w-[300px]">
             <Search
@@ -178,7 +178,7 @@ export default function RolesPage() {
       </Card>
 
       {/* Table card */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <span>รายการบทบาท</span>

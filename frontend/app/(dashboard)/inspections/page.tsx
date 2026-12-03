@@ -268,7 +268,7 @@ export default function InspectionsPage() {
       {/* KPI */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {kpiCards.map((k) => (
-          <Card key={k.label} className={k.cls ? `cmms-kpi-card ${k.cls}` : "cmms-kpi-card"}>
+          <Card padding={0} key={k.label} className={k.cls ? `cmms-kpi-card ${k.cls}` : "cmms-kpi-card"}>
             <div className="flex items-center gap-3 p-4">
               <div className="cmms-icon-tile h-11 w-11">
                 <k.icon size={22} strokeWidth={1.75} aria-hidden="true" />
@@ -283,7 +283,7 @@ export default function InspectionsPage() {
       </div>
 
       {/* ตัวกรอง */}
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-wrap items-end gap-3 p-4">
           <div className="space-y-1.5">
             <span className="text-sm font-medium text-[var(--cmms-text-primary)]">สถานะ</span>
@@ -328,7 +328,7 @@ export default function InspectionsPage() {
 
       {/* สร้างรอบ */}
       {showCreate && (
-        <Card className="cmms-animate-fadeInUp">
+        <Card padding={0} className="cmms-animate-fadeInUp">
           <div className="space-y-4 p-5">
             <h4 className="font-bold">สร้างรอบตรวจใหม่</h4>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -405,7 +405,7 @@ export default function InspectionsPage() {
       )}
 
       {/* รายการ */}
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4 p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h4 className="font-bold">รอบตรวจ ({schedules.length})</h4>

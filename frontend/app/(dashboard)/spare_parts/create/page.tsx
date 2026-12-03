@@ -134,7 +134,7 @@ export default function CreateSparePartPage() {
         }
       />
 
-      <Card>
+      <Card padding={0}>
         <div className="space-y-5 p-6">
           <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
           {errorMessage && (

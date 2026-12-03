@@ -401,7 +401,7 @@ function ItemsCard({
   const pageCount = Math.max(1, Math.ceil(countForPagination / PAGE_SIZE));
 
   return (
-    <Card>
+    <Card padding={0}>
       <div className="space-y-4 p-5">
         {/* Header row */}
         <div className="flex flex-wrap items-center gap-2">
@@ -1245,7 +1245,7 @@ export default function SparePartsPage() {
           {/* KPI row */}
           <div style={layoutStyle("kpi")}>
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-              <Card className="p-4">
+              <Card padding={0} className="p-4">
                 <div className="flex items-center gap-3">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-primary-light)] text-[var(--cmms-primary-hover)]">
                     <Box size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -1256,7 +1256,7 @@ export default function SparePartsPage() {
                   </div>
                 </div>
               </Card>
-              <Card className="p-4">
+              <Card padding={0} className="p-4">
                 <div className="flex items-center gap-3">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-warning-light)] text-[var(--cmms-warning-dark)]">
                     <TriangleAlert size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -1267,7 +1267,7 @@ export default function SparePartsPage() {
                   </div>
                 </div>
               </Card>
-              <Card className="p-4">
+              <Card padding={0} className="p-4">
                 <div className="flex items-center gap-3">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-danger-light)] text-[var(--cmms-danger-dark)]">
                     <TriangleAlert size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -1278,7 +1278,7 @@ export default function SparePartsPage() {
                   </div>
                 </div>
               </Card>
-              <Card className="col-span-2 p-4 sm:col-span-1">
+              <Card padding={0} className="col-span-2 p-4 sm:col-span-1">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-success-light)] text-[var(--cmms-success-dark)] sm:h-12 sm:w-12">
                     <Banknote size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -1299,7 +1299,7 @@ export default function SparePartsPage() {
 
           <div style={layoutStyle("content")}>
             {loading && parts.length === 0 ? (
-              <Card>
+              <Card padding={0}>
                 <div className="space-y-3 p-6">
                   {[0, 1, 2].map((i) => (
                     <Skeleton key={i} className="h-14 w-full rounded-[10px]" />

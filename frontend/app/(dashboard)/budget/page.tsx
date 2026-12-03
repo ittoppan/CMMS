@@ -153,7 +153,7 @@ export default function BudgetPage() {
         ]}
       />
       {/* ── Filter ── */}
-      <Card>
+      <Card padding={0}>
         <div className="pt-5">
           <div className="flex flex-wrap items-end gap-3">
             <div className="min-w-[130px]">
@@ -200,12 +200,12 @@ export default function BudgetPage() {
       )}
 
       {loading && (
-        <Card><div className="space-y-3 p-4"><Skeleton className="h-8 w-1/3" /><Skeleton className="h-56 w-full" /></div></Card>
+        <Card padding={0}><div className="space-y-3 p-4"><Skeleton className="h-8 w-1/3" /><Skeleton className="h-56 w-full" /></div></Card>
       )}
 
       {/* ── Budget vs Actual chart ── */}
       {!loading && data && (
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">งบประมาณ vs ใช้จริง ({data.currency === "THB" ? "บาท" : data.currency})</h2><p className="text-[var(--cmms-text-secondary)]">งบ = งบที่ตั้ง + ปรับแล้ว (effective) · เส้น = % ใช้จริงเทียบงบต่อเดือน</p></div>
           <div className="h-[340px]">
             {series.length === 0 ? <EmptyState icon={<CircleDollarSign size={22} aria-hidden="true" />} title="ยังไม่มีงบประมาณ" description="กด “สร้างงบประมาณ” เพื่อเริ่มตั้งงบรายเดือน" /> : (
@@ -229,7 +229,7 @@ export default function BudgetPage() {
 
       {/* ── Budget table ── */}
       {!loading && data && (
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">รายการงบประมาณ</h2>
             <p className="text-[var(--cmms-text-secondary)]">ทั้งหมด {(data.items ?? []).length} รายการ · ประจำปี {year || "ทั้งหมด"}{deptId ? " · เฉพาะแผนกที่เลือก" : ""}</p>
@@ -326,7 +326,7 @@ export default function BudgetPage() {
 
       {/* ── Rule note ── */}
       {!loading && data && (
-        <Card>
+        <Card padding={0}>
           <div className="flex flex-wrap items-center gap-2 p-4 text-xs" style={{ color: "var(--cmms-text-secondary)" }}>
             <AlertTriangle size={14} aria-hidden="true" />
             <span>สถานะ: ½ ร่าง → ยื่นขออนุมัติ → ใช้งานจริง (หลังอนุมัติค่อยเทียบใช้จริง) · ปรับงบได้เฉพาะงบที่ใช้งานจริง · เกณฑ์แจ้งเตือน {data.config.warning_pct}% / เกิน {data.config.exceed_pct}%</span>

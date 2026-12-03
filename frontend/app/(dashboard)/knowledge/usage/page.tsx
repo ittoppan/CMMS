@@ -217,7 +217,7 @@ export default function KnowledgeUsagePage() {
 
       {/* ตาราง */}
       <div style={layoutStyle("content")} className="space-y-4">
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="flex items-center gap-1.5 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Activity size={16} aria-hidden="true" /> เหตุการณ์การใช้งาน ({events.length})
@@ -305,7 +305,7 @@ export default function KnowledgeUsagePage() {
         {/* สรุปตามการกระทำ / คะแนน */}
         {events.length > 0 && (
           <div className="grid gap-4 lg:grid-cols-2">
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="flex items-center gap-1.5 text-base font-semibold text-[var(--cmms-text-primary)]">
                   <TrendingUp size={15} aria-hidden="true" /> แยกตามการกระทำ
@@ -325,7 +325,7 @@ export default function KnowledgeUsagePage() {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="flex items-center gap-1.5 text-base font-semibold text-[var(--cmms-text-primary)]">
                   <Search size={15} aria-hidden="true" /> ผลตอบรับจากผู้ใช้
@@ -384,7 +384,7 @@ export default function KnowledgeUsagePage() {
 
 function Stat({ label, value, sub }: { label: string; value: number; sub?: string }) {
   return (
-    <Card className="p-4">
+    <Card padding={0} className="p-4">
       <p className="text-sm text-muted-foreground">{label}</p>
       <p className="cmms-kpi-value mt-1">{value.toLocaleString("th-TH")}</p>
       {sub && <p className="text-xs text-muted-foreground">{sub}</p>}

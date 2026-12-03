@@ -240,7 +240,7 @@ export default function KnowledgeGapsPage() {
 
       {/* ตาราง */}
       <div style={layoutStyle("content")} className="space-y-4">
-        <Card>
+        <Card padding={0}>
           <div className="flex flex-row items-center justify-between border-b p-5">
             <div>
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">รายการช่องว่างความรู้</h2>
@@ -346,7 +346,7 @@ export default function KnowledgeGapsPage() {
 
         {/* คำค้นที่ไม่มีคำตอบบ่อยที่สุดในช่วงเวลา */}
         {stats && stats.top_unanswered_terms.length > 0 && (
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">คำค้นที่ยังไม่มีคำตอบ บ่อยที่สุดใน {stats.window_days} วัน</h2>
             </div>
@@ -392,7 +392,7 @@ function KpiCard({
   lamp: "ok" | "warn" | "down" | "idle";
 }) {
   return (
-    <Card className="p-4">
+    <Card padding={0} className="p-4">
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
           <span className="text-sm text-muted-foreground">{label}</span>

@@ -160,7 +160,7 @@ export function ReportTableCard({
   );
 
   return (
-    <Card>
+    <Card padding={0}>
       {/* ไม่ใส่ชื่อซ้ำ: ผู้เรียกส่วนใหญ่มี SectionHeading "รายละเอียดข้อมูล" อยู่แล้ว */}
       {title && (
         <div className="border-b p-5 pb-2">

@@ -187,7 +187,7 @@ export function RelKpiCard({
   const example = rlKpiInputExample(card);
 
   return (
-    <Card className={cn("flex flex-col", className)}>
+    <Card padding={0} className={cn("flex flex-col", className)}>
       <div className="border-b p-5 pb-2">
         <div className="flex items-start justify-between gap-2">
           <h2 className="text-sm font-medium text-muted-foreground">
@@ -251,7 +251,7 @@ export function RelKpiGrid({ cards }: { cards: DashboardCard[] }) {
 export function RelBlockedPanel({ blocked }: { blocked: BlockedKpi[] }) {
   if (!blocked || blocked.length === 0) return null;
   return (
-    <Card>
+    <Card padding={0}>
       <div className="border-b p-5 pb-2">
         <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--cmms-text-primary)]">
           <ShieldAlert size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -297,7 +297,7 @@ export function RelDqPanel({
   note?: string;
 }) {
   return (
-    <Card>
+    <Card padding={0}>
       <div className="border-b p-5 pb-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--cmms-text-primary)]">
@@ -399,7 +399,7 @@ export function RelMetaPanel({ meta }: { meta: RelMeta | undefined }) {
   ];
 
   return (
-    <Card>
+    <Card padding={0}>
       <div className="border-b p-5 pb-2">
         <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--cmms-text-primary)]">
           <Info size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -634,7 +634,7 @@ export function RelFilterBar({
 
 export function RelLoading({ label = "กำลังโหลดข้อมูล…" }: { label?: string }) {
   return (
-    <Card>
+    <Card padding={0}>
       <div className="space-y-3 pt-6" aria-busy="true" aria-live="polite">
         <p className="text-sm text-muted-foreground">{label}</p>
         <Skeleton className="h-6 w-40" />

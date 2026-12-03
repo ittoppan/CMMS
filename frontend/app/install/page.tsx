@@ -154,7 +154,7 @@ export default function InstallPage() {
           </VStack>
 
           {/* ส่วนปุ่ม/ขั้นตอนตามสภาพเครื่อง */}
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4 p-5">
               {mode === null || !env ? (
                 <HStack gap={3} vAlign="center" style={{ justifyContent: "center", padding: "16px 0" }}>
@@ -309,7 +309,7 @@ export default function InstallPage() {
 
           {/* QR สำหรับจอใหญ่ → มือถือ */}
           {qr && mode !== "installed" && (
-            <Card>
+            <Card padding={0}>
               <div className="space-y-3 p-5">
                 <HStack gap={3} vAlign="center">
                   <QrCodeIcon className="h-5 w-5 text-[var(--cmms-primary)]" strokeWidth={1.75} aria-hidden="true" />
@@ -332,7 +332,7 @@ export default function InstallPage() {
           )}
 
           {/* ทำไมควรติดตั้ง */}
-          <Card>
+          <Card padding={0}>
             <div className="space-y-3 p-5">
               <HStack gap={3} vAlign="center">
                 <Smartphone className="h-5 w-5 text-[var(--cmms-primary)]" strokeWidth={1.75} aria-hidden="true" />

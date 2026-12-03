@@ -293,7 +293,7 @@ function RepairOptionsSection() {
       {error && <Alert variant="danger" title="เกิดข้อผิดพลาด" description={error} />}
       {saveMessage && <Alert variant="success" title="สำเร็จ" description={saveMessage} />}
       <Grid columns={{ minWidth: 280 }} gap={6} style={{ alignItems: "start" }}>
-        <Card>
+        <Card padding={0}>
           <div className="space-y-1 p-2">
             {Object.entries(OPTION_TYPES).map(([typeId, meta]) => {
               const count = typeCounts[typeId] || 0;
@@ -328,7 +328,7 @@ function RepairOptionsSection() {
           </div>
         </Card>
 
-        <Card style={{ gridColumn: "span 2" }}>
+        <Card padding={0} style={{ gridColumn: "span 2" }}>
           <div className="space-y-5 p-5">
             <HStack hAlign="between" vAlign="center" wrap="wrap" gap={3}>
               <VStack gap={0}>
@@ -597,7 +597,7 @@ function MasterEntitySection({ entityKey }: { entityKey: "departments" | "locati
   return (
     <VStack gap={4}>
       {error ? <Alert variant="danger">{error}</Alert> : null}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -695,7 +695,7 @@ export default function RepairOptionsPage() {
 
 
       <VStack gap={6}>
-        <Card>
+        <Card padding={0}>
           <div className="p-2">
             <div className="flex flex-wrap gap-2">
               {TABS.map((t) => {

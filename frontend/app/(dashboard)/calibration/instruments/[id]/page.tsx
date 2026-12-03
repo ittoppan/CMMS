@@ -232,18 +232,18 @@ export default function InstrumentDetailPage() {
       ) : (
         <>
           <Grid columns={{ minWidth: 200, max: 4 }} gap={4}>
-            <Card className="p-4">
+            <Card padding={0} className="p-4">
               <p className="text-sm text-muted-foreground">สถานะสอบเทียบ</p>
               <span className="mt-1 inline-flex items-center gap-1.5">
                 <AndonLamp status={status === "GREEN" ? "ok" : status === "AMBER" ? "warn" : "down"} size="sm" decorative />
                 <span className="text-sm">{status === "GREEN" ? "GREEN — พร้อมใช้" : status === "AMBER" ? "AMBER — ใกล้กำหนด" : "RED — เกินกำหนด/ไม่มีรอบ"}</span>
               </span>
             </Card>
-            <Card className="p-4">
+            <Card padding={0} className="p-4">
               <p className="text-sm text-muted-foreground">รอบบังคับ</p>
               <p className="mt-1 font-medium">{instrument.calibration_interval_months ? `${instrument.calibration_interval_months} เดือน` : `ค่าเริ่มต้น ${(instrument.plan as any)?.interval_months || "-"} เดือน`}</p>
             </Card>
-            <Card className="p-4">
+            <Card padding={0} className="p-4">
               <p className="text-sm text-muted-foreground">ย่านการวัด</p>
               <p className="mt-1 font-medium">
                 {instrument.range_min !== null && instrument.range_min !== undefined
@@ -251,7 +251,7 @@ export default function InstrumentDetailPage() {
                   : instrument.accuracy || "-"}
               </p>
             </Card>
-            <Card className="p-4">
+            <Card padding={0} className="p-4">
               <p className="text-sm text-muted-foreground">สภาพปัจจุบัน</p>
               <p className="mt-1 font-medium">
                 {instrument.condition === "good" ? "ดี" : instrument.condition === "fair" ? "พอใช้" : instrument.condition === "poor" ? "ทรุดโทรม" : "ใช้ไม่ได้"}
@@ -260,7 +260,7 @@ export default function InstrumentDetailPage() {
             </Card>
           </Grid>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <CalendarPlus className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -289,7 +289,7 @@ export default function InstrumentDetailPage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <FlaskConical className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -312,7 +312,7 @@ export default function InstrumentDetailPage() {
           </Card>
 
           {instrument.plan && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                   <TriangleAlert className="h-5 w-5 text-[var(--cmms-warning-dark)]" strokeWidth={1.75} aria-hidden="true" />

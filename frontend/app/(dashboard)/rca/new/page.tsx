@@ -156,7 +156,7 @@ export default function RcaNewPage() {
       />
 
       {existing && (
-        <Card>
+        <Card padding={0}>
           <div className="flex flex-wrap items-center gap-3 p-4">
             <Activity size={18} className="text-[var(--cmms-primary)]" aria-hidden="true" />
             <div className="min-w-0 flex-1">
@@ -169,7 +169,7 @@ export default function RcaNewPage() {
         </Card>
       )}
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลเหตุการณ์</h2>
           <p className="text-[var(--cmms-text-secondary)]">กรอกรายละเอียดเท่าที่รู้จริง — ช่องว่างบังคับไว้ที่เครื่องหมาย *</p>
@@ -284,7 +284,7 @@ export default function RcaNewPage() {
         </div>
       </Card>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 flex-row items-center justify-between space-y-0">
           <div>
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เปิด RCA เสร็จพร้อมกัน</h2>

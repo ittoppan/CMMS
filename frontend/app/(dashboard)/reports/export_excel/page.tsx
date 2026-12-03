@@ -145,7 +145,7 @@ export default function ExportExcelReportPage() {
 
       {/* Export Options Form */}
       <div className="grid gap-6 md:grid-cols-2">
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4">
             <h3 className="font-bold">1. เลือกชุดข้อมูลและเงื่อนไขการส่งออก</h3>
 
@@ -214,7 +214,7 @@ export default function ExportExcelReportPage() {
         </Card>
 
         {/* Right Info Card */}
-        <Card style={{ background: "var(--cmms-bg-muted)" }}>
+        <Card padding={0} style={{ background: "var(--cmms-bg-muted)" }}>
           <div className="space-y-4">
             <h3 className="font-bold">รูปแบบไฟล์และการนำไปใช้งาน</h3>
             <div className="space-y-3">

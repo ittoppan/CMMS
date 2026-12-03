@@ -140,7 +140,7 @@ export default function RcaTaxonomyPage() {
           const list = tax ? (tax[k] ?? []) : [];
           const active = list.filter((x) => x.is_active);
           return (
-            <Card key={k}>
+            <Card padding={0} key={k}>
               <div className="border-b p-5 flex-row items-start justify-between space-y-0">
                 <div className="space-y-1">
                   <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">

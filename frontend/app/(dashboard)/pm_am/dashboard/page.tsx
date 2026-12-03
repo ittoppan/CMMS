@@ -123,7 +123,7 @@ export default function PMDashboardPage() {
       />
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <Card className="cmms-kpi-card red">
+        <Card padding={0} className="cmms-kpi-card red">
           <div className="flex items-center gap-3 p-4">
             <AndonLamp status="down" size="sm" decorative />
             <div>
@@ -133,7 +133,7 @@ export default function PMDashboardPage() {
           </div>
         </Card>
 
-        <Card className="cmms-kpi-card amber">
+        <Card padding={0} className="cmms-kpi-card amber">
           <div className="flex items-center gap-3 p-4">
             <AndonLamp status="warn" size="sm" decorative />
             <div>
@@ -143,7 +143,7 @@ export default function PMDashboardPage() {
           </div>
         </Card>
 
-        <Card className="cmms-kpi-card green">
+        <Card padding={0} className="cmms-kpi-card green">
           <div className="flex items-center gap-3 p-4">
             <AndonLamp status="ok" size="sm" decorative />
             <div>
@@ -153,7 +153,7 @@ export default function PMDashboardPage() {
           </div>
         </Card>
 
-        <Card className="cmms-kpi-card cyan">
+        <Card padding={0} className="cmms-kpi-card cyan">
           <div className="flex items-center gap-3 p-4">
             <AndonLamp status="idle" size="sm" decorative />
             <div>
@@ -165,25 +165,25 @@ export default function PMDashboardPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <Card className="rounded-[var(--cmms-radius)] border" style={{ borderColor: "var(--cmms-border)" }}>
+        <Card padding={0} className="rounded-[var(--cmms-radius)] border" style={{ borderColor: "var(--cmms-border)" }}>
           <div className="p-4 text-center">
             <p className="text-sm text-[var(--cmms-text-secondary)]">Completion Rate</p>
             <p className="text-2xl font-bold" style={{ color: "var(--cmms-success)" }}>{stats.completionRate}%</p>
           </div>
         </Card>
-        <Card className="rounded-[var(--cmms-radius)] border" style={{ borderColor: "var(--cmms-border)" }}>
+        <Card padding={0} className="rounded-[var(--cmms-radius)] border" style={{ borderColor: "var(--cmms-border)" }}>
           <div className="p-4 text-center">
             <p className="text-sm text-[var(--cmms-text-secondary)]">PM Compliance</p>
             <p className="text-2xl font-bold" style={{ color: "var(--cmms-primary)" }}>{stats.complianceRate}%</p>
           </div>
         </Card>
-        <Card className="rounded-[var(--cmms-radius)] border" style={{ borderColor: "var(--cmms-border)" }}>
+        <Card padding={0} className="rounded-[var(--cmms-radius)] border" style={{ borderColor: "var(--cmms-border)" }}>
           <div className="p-4 text-center">
             <p className="text-sm text-[var(--cmms-text-secondary)]">Failed PM</p>
             <p className="text-2xl font-bold" style={{ color: "var(--cmms-danger)" }}>{stats.failedPM}</p>
           </div>
         </Card>
-        <Card className="rounded-[var(--cmms-radius)] border" style={{ borderColor: "var(--cmms-border)" }}>
+        <Card padding={0} className="rounded-[var(--cmms-radius)] border" style={{ borderColor: "var(--cmms-border)" }}>
           <div className="p-4 text-center">
             <p className="text-sm text-[var(--cmms-text-secondary)]">Open PM Work Orders</p>
             <p className="text-2xl font-bold" style={{ color: "var(--cmms-warning)" }}>{stats.openPMWOs}</p>
@@ -191,7 +191,7 @@ export default function PMDashboardPage() {
         </Card>
       </div>
 
-      <Card>
+      <Card padding={0}>
         <div className="p-5">
           <div className="mb-4 flex items-center justify-between border-b pb-3" style={{ borderColor: "var(--cmms-border)" }}>
             <h2 className="font-bold">งาน PM ที่ต้องดำเนินการ</h2>

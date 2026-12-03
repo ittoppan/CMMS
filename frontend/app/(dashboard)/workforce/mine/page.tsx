@@ -168,7 +168,7 @@ export default function MyWorkforcePage() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-2">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความพร้อมวันนี้</h2>
             </div>
@@ -227,7 +227,7 @@ export default function MyWorkforcePage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">กะที่มีผล</h2>
             </div>
@@ -258,7 +258,7 @@ export default function MyWorkforcePage() {
           </Card>
         </div>
 
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทักษะของฉัน</h2>
           </div>
@@ -294,7 +294,7 @@ export default function MyWorkforcePage() {
         </Card>
 
         <div className="grid gap-4 lg:grid-cols-2">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ใบรับรองของฉัน</h2>
             </div>
@@ -319,7 +319,7 @@ export default function MyWorkforcePage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติการอบรมของฉัน</h2>
             </div>

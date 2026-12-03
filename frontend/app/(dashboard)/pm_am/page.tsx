@@ -596,7 +596,7 @@ export default function PMSchedulePage() {
           ]}
         />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
-        <Card className="cmms-kpi-card">
+        <Card padding={0} className="cmms-kpi-card">
           <div className="flex items-center gap-3 p-4">
             <div className="cmms-icon-tile"><AlertTriangle size={20} strokeWidth={1.75} aria-hidden="true" /></div>
             <div className="space-y-1">
@@ -605,7 +605,7 @@ export default function PMSchedulePage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card">
+        <Card padding={0} className="cmms-kpi-card">
           <div className="flex items-center gap-3 p-4">
             <div className="cmms-icon-tile h-12 w-12"><Clock3 size={20} strokeWidth={1.75} aria-hidden="true" /></div>
             <div className="space-y-1">
@@ -614,7 +614,7 @@ export default function PMSchedulePage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card">
+        <Card padding={0} className="cmms-kpi-card">
           <div className="flex items-center gap-3 p-4">
             <div className="cmms-icon-tile h-12 w-12"><ClipboardCheck size={20} strokeWidth={1.75} aria-hidden="true" /></div>
             <div className="space-y-1">
@@ -623,7 +623,7 @@ export default function PMSchedulePage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card">
+        <Card padding={0} className="cmms-kpi-card">
           <div className="flex items-center gap-3 p-4">
             <div className="cmms-icon-tile green h-12 w-12"><FileCheck2 size={20} strokeWidth={1.75} aria-hidden="true" /></div>
             <div className="space-y-1">
@@ -636,7 +636,7 @@ export default function PMSchedulePage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card">
+        <Card padding={0} className="cmms-kpi-card">
           <div className="flex items-center gap-3 p-4">
             <div className="cmms-icon-tile h-12 w-12"><CheckCircle2 size={20} strokeWidth={1.75} aria-hidden="true" /></div>
             <div className="space-y-1">
@@ -648,7 +648,7 @@ export default function PMSchedulePage() {
         </Card>
       </div>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">รายการแผน PM ทั้งหมด</h2>
         </div>
@@ -890,7 +890,7 @@ export default function PMSchedulePage() {
                         : `data:image/png;base64,${blk.sig}`
                       : "";
                     return (
-                      <Card key={blk.label} className="min-w-0 flex-1" style={{ minWidth: 220 }}>
+                      <Card padding={0} key={blk.label} className="min-w-0 flex-1" style={{ minWidth: 220 }}>
                         <div className="flex min-h-[130px] flex-col items-center justify-center gap-2 p-3">
                           {src ? (
                             <img loading="lazy" decoding="async" src={src} alt={`ลายเซ็น ${blk.label}`} width={249} height={80} style={{ maxHeight: 80, maxWidth: "100%", objectFit: "contain", background: "var(--cmms-bg-card, #fff)" }} />

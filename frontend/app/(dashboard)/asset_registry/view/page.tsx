@@ -682,7 +682,7 @@ export default function AssetRegistryViewPage() {
           description="กำลังโหลดข้อมูล…"
         />
         <div className="space-y-6">
-          <Card>
+          <Card padding={0}>
             <div className="flex items-center justify-center p-10">
               <Spinner label="กำลังโหลดข้อมูลเครื่องจักร…" />
             </div>
@@ -823,7 +823,7 @@ export default function AssetRegistryViewPage() {
       />
       <div className="space-y-6">
       {/* Quick actions (stack บนมือถือ) */}
-      <Card>
+      <Card padding={0}>
         <div className="p-4">{quickActions}</div>
 
       {canShow("asset_registry") && (() => {
@@ -834,7 +834,7 @@ export default function AssetRegistryViewPage() {
         ];
         const filled = fields.filter((v) => v != null && String(v).trim() !== "" && String(v) !== "ยังไม่ได้กรอก").length;
         return (
-          <Card>
+          <Card padding={0}>
             <div className="p-4">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">ข้อมูลเครื่องครบ {filled}/10 ช่อง</span>
@@ -851,7 +851,7 @@ export default function AssetRegistryViewPage() {
 
       {/* KPI strip */}
       <Grid columns={{ minWidth: 200, max: 4 }} gap={4}>
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg" style={{ background: "var(--cmms-info-light)", color: "var(--cmms-info)" }}>
               <History size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -862,7 +862,7 @@ export default function AssetRegistryViewPage() {
             </div>
           </div>
         </Card>
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg" style={{ background: "var(--cmms-warning-light)", color: "var(--cmms-warning-dark)" }}>
               <Wrench size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -873,7 +873,7 @@ export default function AssetRegistryViewPage() {
             </div>
           </div>
         </Card>
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg" style={{ background: "var(--cmms-primary-light)", color: "var(--cmms-primary)" }}>
               <PackageOpen size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -884,7 +884,7 @@ export default function AssetRegistryViewPage() {
             </div>
           </div>
         </Card>
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg" style={{ background: "var(--cmms-danger-light)", color: "var(--cmms-danger)" }}>
               <Scale size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -912,7 +912,7 @@ export default function AssetRegistryViewPage() {
         <TabsContent value="overview" className="space-y-5">
           <Grid columns={isNarrow ? 1 : { minWidth: 240, max: 4 }} gap={4}>
             {/* รูป + QR + ข้อมูลหลัก */}
-            <Card className={isNarrow ? "" : "md:col-span-1"}>
+            <Card padding={0} className={isNarrow ? "" : "md:col-span-1"}>
               <div className="flex flex-col items-center gap-3 p-4">
                 {image ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -935,7 +935,7 @@ export default function AssetRegistryViewPage() {
             </Card>
 
             {/* ข้อมูลหลัก 13 ฟิลด์ */}
-            <Card className={isNarrow ? "" : "md:col-span-3"}>
+            <Card padding={0} className={isNarrow ? "" : "md:col-span-3"}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลทรัพย์สิน</h2>
               </div>
@@ -956,7 +956,7 @@ export default function AssetRegistryViewPage() {
           </Grid>
 
           {/* ข้อมูลเพิ่มเติม */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลเพิ่มเติม</h2>
             </div>
@@ -973,7 +973,7 @@ export default function AssetRegistryViewPage() {
           </Card>
 
           {/* ผังอาคาร / ห้อง / พอร์ต */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center justify-between text-base font-semibold text-[var(--cmms-text-primary)]">
                 <span className="flex items-center gap-2"><Network size={16} strokeWidth={1.75} aria-hidden="true" />ผังอาคาร / ห้อง / พอร์ต (Facility Layout)</span>
@@ -1029,7 +1029,7 @@ export default function AssetRegistryViewPage() {
           </Card>
 
           {/* บันทึกและประวัติค่ามิเตอร์ (น้ำ/ไฟ/ชั่วโมง) */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Gauge size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -1146,7 +1146,7 @@ export default function AssetRegistryViewPage() {
 
           {/* สถานะ PM ตามมิเตอร์ (CBM) */}
           {cbm && cbm.items.length > 0 && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                   <Gauge size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -1206,7 +1206,7 @@ export default function AssetRegistryViewPage() {
             </Card>
           )}
           {relatedKnowledge.length > 0 && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">บทความความรู้ที่เกี่ยวข้อง</h2>
               </div>
@@ -1228,7 +1228,7 @@ export default function AssetRegistryViewPage() {
 
         {/* ═══ ประวัติ ═══ */}
         <TabsContent value="history">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติเครื่องจักร</h2>
@@ -1276,7 +1276,7 @@ export default function AssetRegistryViewPage() {
                         >
                           <Icon size={11} strokeWidth={2} className="text-[var(--cmms-text-muted)]" />
                         </span>
-                        <Card className="overflow-hidden">
+                        <Card padding={0} className="overflow-hidden">
                           <div className="flex flex-col gap-1 p-3 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                             <div className="min-w-0 space-y-0.5">
                               <div className="flex flex-wrap items-center gap-2">
@@ -1318,7 +1318,7 @@ export default function AssetRegistryViewPage() {
         <TabsContent value="spare" className="space-y-5">
           <Grid columns={isNarrow ? 1 : { minWidth: 260, max: 2 }} gap={4}>
             {/* BOM */}
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                   <PackageOpen size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -1352,7 +1352,7 @@ export default function AssetRegistryViewPage() {
             </Card>
 
             {/* ผู้รับผิดชอบ + โซน */}
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                   <User size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -1378,7 +1378,7 @@ export default function AssetRegistryViewPage() {
 
           {/* อะไหล่สต็อกใน BOM */}
           {bom.length > 0 && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">อะไหล่ที่เกี่ยวข้อง (สต็อก)</h2>
               </div>
@@ -1400,7 +1400,7 @@ export default function AssetRegistryViewPage() {
         </TabsContent>
 
         <TabsContent value="pm" className="space-y-5">
-          <Card>
+          <Card padding={0}>
             <div className="p-4">
               <EmptyState title="ยังไม่มีแผน PM สำหรับเครื่องนี้" description="สร้างแผน PM/AM ที่หน้า PM & AM แล้วผูกกับเครื่องนี้" />
               {canShow("pm_am/checksheet") && (
@@ -1413,7 +1413,7 @@ export default function AssetRegistryViewPage() {
         </TabsContent>
 
         <TabsContent value="docs" className="space-y-5">
-          <Card>
+          <Card padding={0}>
             <div className="p-4">
               <EmptyState title="ยังไม่มีเอกสารสำหรับเครื่องนี้" description="อัปโหลดคู่มือ/SOP/LOTO ที่หน้าเอกสาร" />
             </div>
@@ -1421,7 +1421,7 @@ export default function AssetRegistryViewPage() {
         </TabsContent>
 
         <TabsContent value="reliability" className="space-y-5">
-          <Card>
+          <Card padding={0}>
             <div className="p-4">
               <EmptyState title="ยังไม่มีข้อมูลความน่าเชื่อถือ" description="บันทึกประวัติวงจรชีวิต/MTBF/MTTR เมื่อมีข้อมูลซ่อมที่ปิดแล้ว" />
             </div>
@@ -1429,7 +1429,7 @@ export default function AssetRegistryViewPage() {
         </TabsContent>
 
         <TabsContent value="technical" className="space-y-5">
-          <Card>
+          <Card padding={0}>
             <div className="p-4">
               <p className="text-sm text-muted-foreground">บันทึกค่ามิเตอร์/CBM และจุดหล่อลื่นอยู่ในแท็บภาพรวม (ส่วนบันทึกค่ามิเตอร์)</p>
             </div>

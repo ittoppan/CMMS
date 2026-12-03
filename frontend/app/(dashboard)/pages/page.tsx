@@ -127,7 +127,7 @@ export default function CustomPagesListPage() {
             <Skeleton className="h-28 w-full" />
           </div>
         ) : pages.length === 0 ? (
-          <Card>
+          <Card padding={0}>
             <div>
               <EmptyState
                 icon={<FileText size={28} strokeWidth={1.75} aria-hidden="true" />}
@@ -147,7 +147,7 @@ export default function CustomPagesListPage() {
         ) : (
           <Grid columns={{ minWidth: 260, repeat: "fit" }} gap={4}>
             {pages.map((p) => (
-              <Card key={p.id} className="transition-shadow hover:shadow-md">
+              <Card padding={0} key={p.id} className="transition-shadow hover:shadow-md">
                 <div className="flex h-full flex-col gap-2 p-4">
                   <div className="flex items-center gap-2">
                     <span

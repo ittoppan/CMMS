@@ -74,7 +74,7 @@ export default function CalibrationDataQualityPage() {
       {!isLoading && checks.length === 0 && <Alert variant="info">ไม่มีข้อมูลให้ตรวจ (ยังไม่มีรอบสอบเทียบ)</Alert>}
 
       {checks.map(([key, c]) => (
-        <Card key={key} className="mb-4">
+        <Card padding={0} key={key} className="mb-4">
           <div className="border-b p-5">
             <h2 className="text-sm flex items-center justify-between gap-2 font-semibold text-[var(--cmms-text-primary)]">
               <span className="text-base">{c.name}</span>

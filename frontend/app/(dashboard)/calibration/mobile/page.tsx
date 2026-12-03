@@ -148,7 +148,7 @@ export default function CalibrationMobilePage() {
 
         {status === "done" && instr && (
           <div className="mt-5 flex flex-col gap-4">
-            <Card>
+            <Card padding={0}>
               <div className="p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -173,7 +173,7 @@ export default function CalibrationMobilePage() {
             </Card>
 
             {activeRun ? (
-              <Card>
+              <Card padding={0}>
                 <div className="border-b p-5">
                   <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">มีรอบกำลังดำเนินการ</h2>
                 </div>
@@ -190,7 +190,7 @@ export default function CalibrationMobilePage() {
             ) : (
               <>
                 {lastRun && (
-                  <Card>
+                  <Card padding={0}>
                     <div className="border-b p-5">
                       <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ผลสอบเทียบล่าสุด</h2>
                     </div>

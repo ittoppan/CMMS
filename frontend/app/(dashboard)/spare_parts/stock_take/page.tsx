@@ -254,7 +254,7 @@ export default function StockTakePage() {
       {activeId && round ? (
         /* ═══════ รายละเอียดรอบที่กำลังนับ ═══════ */
         <div className="space-y-4">
-          <Card>
+          <Card padding={0}>
             <div className="flex flex-wrap items-center justify-between gap-3 p-4">
               <div className="flex items-center gap-3">
                 <ClipboardCheck size={24} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />
@@ -294,7 +294,7 @@ export default function StockTakePage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="flex flex-wrap items-center gap-2 p-4">
               <Search size={16} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-[var(--cmms-text-secondary)]" />
               <div className="min-w-[220px] flex-1">
@@ -319,7 +319,7 @@ export default function StockTakePage() {
                 const counted = it.counted_qty !== null && it.counted_qty !== "";
                 const diff = it.diff;
                 return (
-                  <Card key={it.id}>
+                  <Card padding={0} key={it.id}>
                     <div className="flex flex-wrap items-center justify-between gap-3 p-4">
                       <div className="min-w-[180px] flex-1 space-y-0">
                         <div className="flex flex-wrap items-center gap-2">
@@ -389,7 +389,7 @@ export default function StockTakePage() {
         /* ═══════ รายการรอบ ═══════ */
         <div className="space-y-2">
           {rounds.length === 0 ? (
-            <Card>
+            <Card padding={0}>
               <div className="space-y-2 p-6 text-center">
                 <ClipboardCheck size={40} strokeWidth={1.5} aria-hidden="true" className="mx-auto text-[var(--cmms-text-muted)]" />
                 <h3 className="text-lg font-bold tracking-tight">ยังไม่มีรอบนับสต็อก</h3>
@@ -398,7 +398,7 @@ export default function StockTakePage() {
             </Card>
           ) : (
             rounds.map((r) => (
-              <Card key={r.id} role="button" tabIndex={0} className="cursor-pointer transition-shadow hover:shadow-[var(--cmms-shadow-md)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]" onClick={() => openRound(r.id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openRound(r.id); } }}>
+              <Card padding={0} key={r.id} role="button" tabIndex={0} className="cursor-pointer transition-shadow hover:shadow-[var(--cmms-shadow-md)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cmms-border-focus)]" onClick={() => openRound(r.id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openRound(r.id); } }}>
                 <div className="flex flex-wrap items-center justify-between gap-3 p-4">
                   <div className="flex items-center gap-3">
                     <span className="cmms-andon-chip" style={STATUS_META[r.status]?.style ?? { background: "var(--cmms-bg-muted)", color: "var(--cmms-text-secondary)" }}>

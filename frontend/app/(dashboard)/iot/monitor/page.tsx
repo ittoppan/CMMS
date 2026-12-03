@@ -109,7 +109,7 @@ export default function IotMonitorPage() {
           <Spinner />
         </div>
       ) : sensors.length === 0 ? (
-        <Card>
+        <Card padding={0}>
           <EmptyState
             title="ยังไม่มีอุปกรณ์ IoT ในระบบ"
             description="เมื่อมีการลงทะเบียนเซนเซอร์และบันทึกข้อมูลจริง อุปกรณ์จะแสดงที่นี่"
@@ -119,7 +119,7 @@ export default function IotMonitorPage() {
       ) : (
         <Grid columns={{ minWidth: 340, max: 2 }} gap={6}>
           {sensors.map((sensor) => (
-            <Card key={sensor.id} className="p-5">
+            <Card padding={0} key={sensor.id} className="p-5">
               <VStack gap={4}>
                 <HStack hAlign="between" vAlign="start" wrap="wrap">
                   <VStack gap={1}>

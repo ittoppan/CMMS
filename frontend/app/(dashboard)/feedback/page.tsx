@@ -153,7 +153,7 @@ export default function FeedbackPage() {
         {error && <Alert variant="danger" title="เกิดข้อผิดพลาด">{error}</Alert>}
         {notice && <Alert variant="info" title="ผลลัพธ์">{notice}</Alert>}
 
-        <Card>
+        <Card padding={0}>
           <div className="p-5">
             <VStack gap={4}>
               <h3 className="m-0 text-base font-semibold">ส่งฟีดแบ็กใหม่</h3>
@@ -223,7 +223,7 @@ export default function FeedbackPage() {
           </div>
         </Card>
 
-        <Card>
+        <Card padding={0}>
           <div className="p-5">
             <HStack hAlign="between" vAlign="center" gap={3}>
               <h3 className="m-0 text-base font-semibold">รายการฟีดแบ็ก ({scope === "all" ? "ทั้งหมด" : "ของฉัน"})</h3>

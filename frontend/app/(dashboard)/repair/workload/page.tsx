@@ -490,7 +490,7 @@ export default function WorkloadPage() {
 
       {/* KPI cards */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-6">
-        <Card className="cmms-kpi-card blue">
+        <Card padding={0} className="cmms-kpi-card blue">
           <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status="idle" size="sm" decorative />
@@ -502,7 +502,7 @@ export default function WorkloadPage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card amber">
+        <Card padding={0} className="cmms-kpi-card amber">
           <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status="warn" size="sm" decorative />
@@ -514,7 +514,7 @@ export default function WorkloadPage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card cyan">
+        <Card padding={0} className="cmms-kpi-card cyan">
           <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status="idle" size="sm" decorative />
@@ -526,7 +526,7 @@ export default function WorkloadPage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card red">
+        <Card padding={0} className="cmms-kpi-card red">
           <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status="down" size="sm" decorative />
@@ -538,7 +538,7 @@ export default function WorkloadPage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card red">
+        <Card padding={0} className="cmms-kpi-card red">
           <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status="warn" size="sm" decorative />
@@ -550,7 +550,7 @@ export default function WorkloadPage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card green">
+        <Card padding={0} className="cmms-kpi-card green">
           <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status="ok" size="sm" decorative />
@@ -565,7 +565,7 @@ export default function WorkloadPage() {
       </div>
 
       {!loading && techCards.length > 0 && summary.total_open > 0 && (
-        <Card className="border-[var(--cmms-border)]">
+        <Card padding={0} className="border-[var(--cmms-border)]">
           <div className="space-y-3 py-4 p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
@@ -649,11 +649,11 @@ export default function WorkloadPage() {
       </div>
 
       {loading ? (
-        <Card>
+        <Card padding={0}>
           <div className="py-10 text-center text-[var(--cmms-text-muted)]">กำลังโหลดข้อมูล…</div>
         </Card>
       ) : techCards.length === 0 ? (
-        <Card>
+        <Card padding={0}>
           <div className="py-10 text-center text-[var(--cmms-text-muted)]">
             ยังไม่มีข้อมูลภาระงาน — เมื่อมีงานซ่อมที่มอบหมายให้ช่าง จะแสดงที่นี่
           </div>
@@ -661,7 +661,7 @@ export default function WorkloadPage() {
       ) : (
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-2 2xl:grid-cols-3">
           {techCards.map((tech) => (
-            <Card key={tech.userId} className="overflow-hidden border-[var(--cmms-border)]">
+            <Card padding={0} key={tech.userId} className="overflow-hidden border-[var(--cmms-border)]">
               <div className="border-b border-[var(--cmms-border)]/60 bg-[var(--cmms-bg-subtle)]/40 pb-3 p-5">
                 <div className="flex items-start gap-3">
                   <Avatar name={tech.name} src={tech.avatar} size={60} />

@@ -178,7 +178,7 @@ export default function ContractorDetailPage() {
       />
 
       {/* status change */}
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-wrap items-end gap-3 p-4">
           <span className="block">
             <span className="mb-1 block text-xs font-medium text-muted-foreground">เปลี่ยนสถานะผู้รับเหมา</span>
@@ -257,7 +257,7 @@ export default function ContractorDetailPage() {
       {/* ── OVERVIEW ── */}
       {tab === "overview" && (
         <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" className="grid gap-4 lg:grid-cols-3">
-          <Card className="lg:col-span-2">
+          <Card padding={0} className="lg:col-span-2">
             <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลทะเบียน</h2></div>
             <div className="grid gap-3 sm:grid-cols-2">
               {[
@@ -294,7 +294,7 @@ export default function ContractorDetailPage() {
             </div>
           </Card>
           <div className="space-y-4">
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ค่าใช้จ่ายรวม</h2></div>
               <div className="space-y-2 text-sm">
                 <div className="flex items-center justify-between"><span className="text-muted-foreground">อนุมัติแล้ว (บิล)</span><b>{fmtMoney(d.cost?.approved_amount_total, "THB")}</b></div>
@@ -302,7 +302,7 @@ export default function ContractorDetailPage() {
                 <div className="border-t pt-2 flex items-center justify-between"><span className="font-medium">รวมค่าใช้จ่ายภายนอก</span><b>{fmtMoney(d.cost?.total_external_cost, "THB")}</b></div>
               </div>
             </Card>
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผู้ติดต่อ ({d.contacts?.length ?? 0})</h2></div>
               <div className="space-y-2">
                 {(d.contacts ?? []).length === 0 && <p className="text-sm text-muted-foreground">ยังไม่มีผู้ติดต่อ</p>}
@@ -328,7 +328,7 @@ export default function ContractorDetailPage() {
       {/* ── QUALIFICATION ── */}
       {tab === "qualification" && (
         <div role="tabpanel" id="panel-qualification" aria-labelledby="tab-qualification" className="grid gap-4 lg:grid-cols-3">
-          <Card className="lg:col-span-2">
+          <Card padding={0} className="lg:col-span-2">
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">คุณสมบัติรอบที่ {q?.round ?? "—"}</h2>
               <p className="text-[var(--cmms-text-secondary)]">สถานะ: {q ? QUAL_STATUS_LABELS[q.status] || q.status : "ยังไม่มีการประเมิน"}</p>
@@ -377,7 +377,7 @@ export default function ContractorDetailPage() {
               )}
             </div>
           </Card>
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประเมินรอบปัจจุบัน</h2></div>
             <div className="space-y-3">
               <Select value={decision} onValueChange={setDecision}>
@@ -398,7 +398,7 @@ export default function ContractorDetailPage() {
             </div>
           </Card>
           {(d.qualifications_history ?? []).length > 0 && (
-            <Card className="lg:col-span-3">
+            <Card padding={0} className="lg:col-span-3">
               <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติการประเมิน</h2></div>
               <div className="space-y-2">
                 {(d.qualifications_history ?? []).map((h: Qualification) => (
@@ -417,7 +417,7 @@ export default function ContractorDetailPage() {
 
       {/* ── DOCUMENTS ── */}
       {tab === "documents" && (
-        <Card role="tabpanel" id="panel-documents" aria-labelledby="tab-documents">
+        <Card padding={0} role="tabpanel" id="panel-documents" aria-labelledby="tab-documents">
           <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เอกสารผู้รับเหมา ({d.documents?.length ?? 0})</h2></div>
           <div className="p-0">
             {(d.documents ?? []).length === 0 ? (
@@ -471,7 +471,7 @@ export default function ContractorDetailPage() {
           {(d.workers ?? []).filter((w: Worker) => w.is_active).map((w: Worker) => {
             const autz = w.authorization;
             return (
-              <Card key={w.id}>
+              <Card padding={0} key={w.id}>
                 <div className="space-y-2 p-4">
                   <div className="flex items-center justify-between">
                     <span className="font-medium">{w.full_name}</span>
@@ -506,7 +506,7 @@ export default function ContractorDetailPage() {
 
       {/* ── CONTRACTS ── */}
       {tab === "contracts" && (
-        <Card role="tabpanel" id="panel-contracts" aria-labelledby="tab-contracts">
+        <Card padding={0} role="tabpanel" id="panel-contracts" aria-labelledby="tab-contracts">
           <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สัญญาจ้าง ({d.contracts?.length ?? 0})</h2></div>
           <div className="p-0">
             {(d.contracts ?? []).length === 0 ? (
@@ -554,7 +554,7 @@ export default function ContractorDetailPage() {
 
       {/* ── ASSIGNMENTS ── */}
       {tab === "assignments" && (
-        <Card role="tabpanel" id="panel-assignments" aria-labelledby="tab-assignments">
+        <Card padding={0} role="tabpanel" id="panel-assignments" aria-labelledby="tab-assignments">
           <div className="border-b p-5 flex-row items-center justify-between">
             <div><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติงานภายนอก ({d.assignments?.length ?? 0})</h2><p className="text-[var(--cmms-text-secondary)]">สถานะและราคาจากงานจริง</p></div>
             <a href="/contractors/work" className={buttonVariants({ variant: "secondary" })}><HardHat size={15} aria-hidden="true" /> ไปที่ Work Board</a>
@@ -597,14 +597,14 @@ export default function ContractorDetailPage() {
       {/* ── SAFETY ── */}
       {tab === "safety" && (
         <div role="tabpanel" id="panel-safety" aria-labelledby="tab-safety" className="grid gap-4 lg:grid-cols-3">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สรุปความปลอดภัย</h2></div>
             <div className="space-y-2 text-sm">
               <div className="flex items-center justify-between"><span className="text-muted-foreground">ใบอนุญาตทำงานคงค้าง</span><b>{d.safety?.active_permits ?? 0}</b></div>
               <div className="flex items-center justify-between"><span className="text-muted-foreground">คำสั่งหยุดงาน (Stop Work)</span><b className={d.safety?.open_stop_works ? "text-[var(--cmms-danger)]" : ""}>{d.safety?.open_stop_works ?? 0}</b></div>
             </div>
           </Card>
-          <Card className="lg:col-span-2">
+          <Card padding={0} className="lg:col-span-2">
             <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ใบอนุญาตทำงาน (PTW)</h2></div>
             <div className="p-0">
               {(d.permits ?? []).length === 0 ? (
@@ -653,7 +653,7 @@ export default function ContractorDetailPage() {
             {metricCard("งบประมาณ", p?.metrics.cost_variance_pct, p?.counts.with_cost)}
             {metricCard("ความน่าเชื่อถือ", p?.metrics.reliability_pct, p?.counts.reliability_sample)}
           </div>
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">องค์ประกอบผลงาน</h2></div>
             <div className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
               <div className="rounded-lg bg-[var(--cmms-bg-muted)]/40 px-3 py-2"><p className="text-xs text-muted-foreground">งานทั้งหมด</p><p className="text-lg font-semibold">{p?.counts.total ?? 0}</p></div>
@@ -667,7 +667,7 @@ export default function ContractorDetailPage() {
 
       {/* ── ACTIVITY ── */}
       {tab === "activity" && (
-        <Card role="tabpanel" id="panel-activity" aria-labelledby="tab-activity">
+        <Card padding={0} role="tabpanel" id="panel-activity" aria-labelledby="tab-activity">
           <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">กิจกรรมย้อนหลัง ({d.activity?.length ?? 0})</h2></div>
           <div className="space-y-0">
             {(d.activity ?? []).length === 0 && <p className="text-sm text-muted-foreground">ยังไม่มีกิจกรรม</p>}

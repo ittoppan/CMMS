@@ -274,10 +274,10 @@ export default function RcaDetailPage() {
 
       {/* info strip */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Card><div className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">เครื่องจักร</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.asset_name ?? "—"}</p><p className="text-xs text-[var(--cmms-text-secondary)]">{rca.asset_code}{rca.criticality ? ` · ${rca.criticality}` : ""}</p></div></Card>
-        <Card><div className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">เหตุการณ์</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.event_code ?? "—"}</p>{rca.work_order_no && <p className="text-xs text-[var(--cmms-text-secondary)]">WO {rca.work_order_no}</p>}</div></Card>
-        <Card><div className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">ผู้รับผิดชอบ</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.assignee_name ?? "—"}</p><p className="text-xs text-[var(--cmms-text-secondary)]">โดย {rca.assigned_by_name ?? "—"}</p></div></Card>
-        <Card><div className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">กำหนดเสร็จ</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.due_date ? fmtDate(rca.due_date) : "—"}</p><p className="text-xs text-[var(--cmms-text-secondary)]">{rca.trigger_reason || "ไม่มี trigger ระบุ"}</p></div></Card>
+        <Card padding={0}><div className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">เครื่องจักร</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.asset_name ?? "—"}</p><p className="text-xs text-[var(--cmms-text-secondary)]">{rca.asset_code}{rca.criticality ? ` · ${rca.criticality}` : ""}</p></div></Card>
+        <Card padding={0}><div className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">เหตุการณ์</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.event_code ?? "—"}</p>{rca.work_order_no && <p className="text-xs text-[var(--cmms-text-secondary)]">WO {rca.work_order_no}</p>}</div></Card>
+        <Card padding={0}><div className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">ผู้รับผิดชอบ</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.assignee_name ?? "—"}</p><p className="text-xs text-[var(--cmms-text-secondary)]">โดย {rca.assigned_by_name ?? "—"}</p></div></Card>
+        <Card padding={0}><div className="p-4"><p className="text-xs uppercase text-[var(--cmms-text-secondary)]">กำหนดเสร็จ</p><p className="mt-1 text-sm font-semibold text-[var(--cmms-text-primary)]">{rca.due_date ? fmtDate(rca.due_date) : "—"}</p><p className="text-xs text-[var(--cmms-text-secondary)]">{rca.trigger_reason || "ไม่มี trigger ระบุ"}</p></div></Card>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
@@ -292,7 +292,7 @@ export default function RcaDetailPage() {
 
         {/* ─────────── 5-WHY ─────────── */}
         <TabsContent value="why" className="space-y-4">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Sparkles size={17} aria-hidden="true" /> 5-Why Analysis</h2>
               <p className="text-[var(--cmms-text-secondary)]">ไล่ถาม "ทำไม" ต่อเนื่องเพื่อหาสาเหตุราก — ระบุชั้นไหนเป็น root cause (จุดเดียว)</p>
@@ -324,7 +324,7 @@ export default function RcaDetailPage() {
           </Card>
 
           {(rca.root_cause_category_name || rca.root_cause_detail) && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สาเหตุรากที่สรุปแล้ว</h2></div>
               <div className="space-y-3">
                 {rca.root_cause_category_name && <p><span className="font-semibold text-[var(--cmms-text-primary)]">หมวด: </span>{rca.root_cause_category_name}</p>}
@@ -337,7 +337,7 @@ export default function RcaDetailPage() {
 
         {/* ─────────── EVIDENCE ─────────── */}
         <TabsContent value="evidence" className="space-y-4">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between space-y-0">
               <div>
                 <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Paperclip size={17} aria-hidden="true" /> หลักฐาน (append-only)</h2>
@@ -369,7 +369,7 @@ export default function RcaDetailPage() {
 
         {/* ─────────── MEASUREMENTS ─────────── */}
         <TabsContent value="measurements" className="space-y-4">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between space-y-0">
               <div>
                 <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Ruler size={17} aria-hidden="true" /> การวัด / ข้อมูล</h2>
@@ -404,7 +404,7 @@ export default function RcaDetailPage() {
 
         {/* ─────────── ACTIONS ─────────── */}
         <TabsContent value="actions" className="space-y-4">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between space-y-0">
               <div>
                 <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><ListChecks size={17} aria-hidden="true" /> Corrective / Preventive Actions</h2>
@@ -473,7 +473,7 @@ export default function RcaDetailPage() {
 
         {/* ─────────── LINKS ─────────── */}
         <TabsContent value="links" className="space-y-4">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between space-y-0">
               <div>
                 <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><GitBranch size={17} aria-hidden="true" /> การเปลี่ยนแปลงจากผล RCA</h2>
@@ -526,7 +526,7 @@ export default function RcaDetailPage() {
 
         {/* ─────────── EFFECTIVENESS ─────────── */}
         <TabsContent value="effectiveness" className="space-y-4">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between space-y-0">
               <div>
                 <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><LinkIcon size={17} aria-hidden="true" /> ทบทวนผลหลังปิด</h2>

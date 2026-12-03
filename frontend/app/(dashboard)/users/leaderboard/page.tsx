@@ -135,7 +135,7 @@ export default function LeaderboardPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {top3.map((r, i) => (
-          <Card key={r.id} className={`${podiums[i].bg} ring-2 ${podiums[i].ring} text-center shadow-sm`}>
+          <Card padding={0} key={r.id} className={`${podiums[i].bg} ring-2 ${podiums[i].ring} text-center shadow-sm`}>
             <div className="flex flex-col items-center gap-2 pt-6 pb-6">
               <span className="text-3xl">{podiums[i].icon}</span>
               <Badge className="uppercase font-bold">อันดับ {podiums[i].label}</Badge>
@@ -164,7 +164,7 @@ export default function LeaderboardPage() {
         ))}
       </div>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
           <Trophy className="w-4 h-4 text-amber-500" aria-hidden="true" />

@@ -148,7 +148,7 @@ function EditMtbfMttrContent() {
         description="แก้ไขข้อมูลชั่วโมงการทำงาน จำนวนครั้งที่เสีย และเวลาหยุดซ่อม"
       />
       <div className="space-y-6">
-        <Card>
+        <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลบันทึก</h2>
           <p className="text-[var(--cmms-text-secondary)]">ปรับแก้ตัวเลขการใช้งานของรอบเวลานี้</p>

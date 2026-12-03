@@ -193,7 +193,7 @@ export default function AssetCriticalityPage() {
       )}
 
       {loading ? (
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center justify-center gap-3 py-16">
             <Spinner size={20} label="" />
             <span className="text-sm text-muted-foreground">กำลังโหลดข้อมูลเครื่องจักร…</span>
@@ -203,7 +203,7 @@ export default function AssetCriticalityPage() {
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
           {/* คอลัมน์ซ้าย: ฟอร์มประเมิน */}
           <div className="min-w-0 xl:col-span-2">
-            <Card className="h-full">
+            <Card padding={0} className="h-full">
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">1. เลือกเครื่องจักรและระบุปัจจัยความเสี่ยง</h2>
               </div>
@@ -253,7 +253,7 @@ export default function AssetCriticalityPage() {
 
           {/* คอลัมน์ขวา: ผลการประเมิน */}
           <div className="min-w-0 space-y-4">
-            <Card
+            <Card padding={0}
               className="text-center"
               style={{
                 backgroundColor:
@@ -297,7 +297,7 @@ export default function AssetCriticalityPage() {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="space-y-3 p-5">
                 <h4 className="text-base font-semibold">มาตรการดูแลตามเกรด {rank}</h4>
                 {rank === "A" && (

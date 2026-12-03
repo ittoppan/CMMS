@@ -130,7 +130,7 @@ export default function BorrowingCreatePage() {
         description="กรอกรายละเอียดการยืม — อุปกรณ์ ผู้ยืม วันที่ และวัตถุประสงค์"
       />
       <div className="space-y-6">
-      <Card className="mx-auto w-full max-w-[640px]">
+      <Card padding={0} className="mx-auto w-full max-w-[640px]">
         <div className="space-y-5">
           <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
           {error && <Alert variant="danger" aria-live="assertive">{error}</Alert>}

@@ -120,7 +120,7 @@ export default function CalibrationCalendar() {
       />
       <div className="space-y-6">
       <Grid columns={{ minWidth: 220, max: 3 }} gap={4}>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-primary-light)] text-[var(--cmms-primary-hover)]">
               <CalendarDays className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
@@ -134,7 +134,7 @@ export default function CalibrationCalendar() {
             </div>
           </div>
         </Card>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-success-light)] text-[var(--cmms-success-dark)]">
               <BadgeCheck className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
@@ -148,7 +148,7 @@ export default function CalibrationCalendar() {
             </div>
           </div>
         </Card>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-danger-light)] text-[var(--cmms-danger-dark)]">
               <Clock className="w-6 h-6" strokeWidth={1.75} aria-hidden="true" />
@@ -164,7 +164,7 @@ export default function CalibrationCalendar() {
         </Card>
       </Grid>
 
-      <Card className="p-4">
+      <Card padding={0} className="p-4">
         <div className="mb-4 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1">
             <Button variant="secondary" size="sm" aria-label="เดือนก่อนหน้า" onClick={() => move(-1)}>
@@ -256,7 +256,7 @@ export default function CalibrationCalendar() {
         )}
       </Card>
 
-      <Card className="p-4">
+      <Card padding={0} className="p-4">
         <h3 className="mb-3 text-base font-semibold">
           {selected ? `งานสอบเทียบวันที่ ${selected}` : "เลือกวันที่บนปฏิทินเพื่อดูงาน"}
         </h3>

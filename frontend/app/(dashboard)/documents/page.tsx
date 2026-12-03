@@ -82,7 +82,7 @@ function buildDocParams(state: { search: string; status: string; docType: string
 
 function Kpi({ label, value, sub, lamp }: { label: string; value: number; sub?: string; lamp?: "ok" | "warn" | "down" | "idle" }) {
   return (
-    <Card className="p-4">
+    <Card padding={0} className="p-4">
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
           <span className="text-sm text-muted-foreground">{label}</span>
@@ -441,7 +441,7 @@ export default function DocumentsPage() {
         {/* งานรับทราบของฉัน */}
         <MyAcks />
 
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 flex-row items-center justify-between">
             <div>
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทะเบียนเอกสารควบคุม</h2>
@@ -543,7 +543,7 @@ export default function DocumentsPage() {
 
         {/* ฉลาก QR ของเอกสาร — พิมพ์ผ่าน scan.php (CMMS-D) */}
         {can?.publish && (
-          <Card className="mt-4">
+          <Card padding={0} className="mt-4">
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                 <QrCode size={17} aria-hidden="true" /> ฉลาก QR สำหรับเอกสาร (CMMS-D)
@@ -611,7 +611,7 @@ function MyAcks() {
   if (items.length === 0) return null;
 
   return (
-    <Card className="mb-4">
+    <Card padding={0} className="mb-4">
       <div className="border-b p-5 flex-row items-center justify-between">
         <div>
           <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">

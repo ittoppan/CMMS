@@ -547,7 +547,7 @@ function OverviewTab({
 
   return (
     <VStack gap={5}>
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4 p-5">
           <div>
             <h3 className="text-base font-semibold">ช่องทางที่เปิดใช้งาน</h3>
@@ -583,7 +583,7 @@ function OverviewTab({
         </div>
       </Card>
 
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4 p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -651,7 +651,7 @@ function OverviewTab({
         </div>
       </Card>
 
-      <Card>
+      <Card padding={0}>
         <div className="p-4">
           <p className="text-sm text-muted-foreground">
             อย่าลืมกด <strong>บันทึกการตั้งค่า</strong> ด้านบนหลังเปลี่ยนสวิตช์ — สวิตช์จะยังไม่ถูกใช้จนกว่าจะบันทึก
@@ -709,7 +709,7 @@ function LineTab({
   return (
     <Grid columns={{ minWidth: 340 }} gap={5} style={{ alignItems: "start" }}>
       <VStack gap={5}>
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4 p-5">
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -779,7 +779,7 @@ function LineTab({
       </VStack>
 
       <VStack gap={5}>
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4 p-5">
             <div>
               <h3 className="text-base font-semibold">รูปแบบข้อความ (Flex Template)</h3>
@@ -859,7 +859,7 @@ function LineTab({
           </div>
         </Card>
 
-        <Card>
+        <Card padding={0}>
           <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <Eye size={16} strokeWidth={1.75} aria-hidden="true" className="text-[var(--cmms-text-secondary)]" />
@@ -931,7 +931,7 @@ function ChannelTab({
 
   return (
     <VStack gap={5}>
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4 p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -1009,7 +1009,7 @@ function NtfyTab({
 
   return (
     <VStack gap={5}>
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4 p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>

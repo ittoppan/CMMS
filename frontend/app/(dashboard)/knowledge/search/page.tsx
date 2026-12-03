@@ -136,7 +136,7 @@ function HitCard({
   };
 
   return (
-    <Card className="transition-colors hover:border-[var(--cmms-primary)]/40">
+    <Card padding={0} className="transition-colors hover:border-[var(--cmms-primary)]/40">
       <div className="border-b p-5 pb-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
@@ -260,7 +260,7 @@ function FeedbackBar({ articleId, title }: { articleId: number; title: string })
   }
 
   return (
-    <Card>
+    <Card padding={0}>
       <div className="border-b p-5">
         <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">บทความนี้ช่วยได้ไหม?</h2>
         <p className="text-[var(--cmms-text-secondary)]">
@@ -439,7 +439,7 @@ function SearchInner() {
             )}
 
             {res.documents.length > 0 && (
-              <Card>
+              <Card padding={0}>
                 <div className="border-b p-5">
                   <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เอกสารควบคุมที่เกี่ยวข้อง</h2>
                   <p className="text-[var(--cmms-text-secondary)]">เอกสารในระบบควบคุมเอกสารของ CMMS-TOPPAN เป็นเจ้าของเนื้อหาหลักตามกฎของ Phase 38</p>
@@ -470,7 +470,7 @@ function SearchInner() {
             )}
 
             {!res.answered && (
-              <Card>
+              <Card padding={0}>
                 <div className="border-b p-5">
                   <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ช่องว่างความรู้ที่เกี่ยวข้อง</h2>
                   <p className="text-[var(--cmms-text-secondary)]">ดูว่าคำค้นใกล้เคียงกันเคยถูกบันทึกไว้แล้วหรือยัง</p>

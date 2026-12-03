@@ -598,7 +598,7 @@ export default function PMChecksheetPage() {
           { href: "/inspections/run", label: "ตรวจเช็ค (รอบตรวจ)" },
         ]}
       />
-      <Card>
+      <Card padding={0}>
         <div className="p-4">
           <label htmlFor="pm-plan" className="text-sm font-medium text-[var(--cmms-text-primary)]">เลือกแผน PM ที่ต้องการทำเช็คชีท *</label>
           <div className="mt-1.5 w-full max-w-[560px]">
@@ -626,7 +626,7 @@ export default function PMChecksheetPage() {
 
       {selectedPlan && (
         <div className="max-w-[860px]">
-          <Card className="overflow-hidden p-0">
+          <Card padding={0} className="overflow-hidden p-0">
             {/* หัวแผน */}
             <div className="px-6 py-4" style={{ backgroundColor: "var(--cmms-bg-muted)", borderBottom: "1px solid var(--cmms-border)" }}>
               <div className="flex flex-wrap items-start justify-between gap-6">

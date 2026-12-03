@@ -152,7 +152,7 @@ export default function CustomPageView() {
       <div className="pb-24 lg:pb-8">
         {/* เนื้อหาหน้าที่สร้างจาก GrapesJS */}
         {page ? (
-          <Card className="bg-background p-6">
+          <Card padding={0} className="bg-background p-6">
             <style dangerouslySetInnerHTML={{ __html: page.css }} />
             <div ref={contentRef} dangerouslySetInnerHTML={{ __html: page.html }} />
           </Card>

@@ -59,7 +59,7 @@ export default function CreateAssetPage() {
         ]}
       />
       <div className="space-y-6">
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">{t("form.assets_create_title")}</h2>
           <p className="text-[var(--cmms-text-secondary)]">{t("form.registration_form")} · ช่องที่มี * จำเป็นต้องกรอก</p>

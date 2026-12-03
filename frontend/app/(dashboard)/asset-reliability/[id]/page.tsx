@@ -356,7 +356,7 @@ export default function AssetReliabilityProfilePage() {
 
       {/* ── Summary ── */}
       <Grid columns={{ minWidth: 240, max: 4 }} gap={4}>
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-danger-light)] text-[var(--cmms-danger)]">
               <Gauge size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -370,7 +370,7 @@ export default function AssetReliabilityProfilePage() {
             </div>
           </div>
         </Card>
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-primary-light)] text-[var(--cmms-primary)]">
               <CalendarClock size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -381,7 +381,7 @@ export default function AssetReliabilityProfilePage() {
             </div>
           </div>
         </Card>
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-success-light)] text-[var(--cmms-success)]">
               <Activity size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -392,7 +392,7 @@ export default function AssetReliabilityProfilePage() {
             </div>
           </div>
         </Card>
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center gap-3 p-4">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-warning-light)] text-[var(--cmms-warning)]">
               <Box size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -421,7 +421,7 @@ export default function AssetReliabilityProfilePage() {
         {/* ═══════ OVERVIEW ═══════ */}
         <TabsContent value="overview">
           <Grid columns={{ minWidth: 300, max: 2 }} gap={4}>
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Building2 size={16} strokeWidth={1.75} aria-hidden="true" /> ข้อมูลเครื่องจักร</h2>
               </div>
@@ -441,7 +441,7 @@ export default function AssetReliabilityProfilePage() {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><HeartPulse size={16} strokeWidth={1.75} aria-hidden="true" /> สรุปด่วน (จากข้อมูลจริง)</h2>
               </div>
@@ -460,7 +460,7 @@ export default function AssetReliabilityProfilePage() {
             </Card>
           </Grid>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">แนวโน้มรายเดือน (งานซ่อม / Downtime / ค่าใช้จ่าย)</h2>
@@ -494,21 +494,21 @@ export default function AssetReliabilityProfilePage() {
         <TabsContent value="reliability">
           {insufficient && <InsufficientBanner note={rel.note} />}
           <Grid columns={{ minWidth: 260, max: 3 }} gap={4}>
-            <Card>
+            <Card padding={0}>
               <div className="space-y-1 p-5">
                 <p className="text-sm text-muted-foreground">MTBF (Mean Time Between Failures)</p>
                 <p className="text-2xl font-bold tabular-nums">{rel.mtbf_hours ?? "—"} <span className="text-sm font-normal">ชม.</span></p>
                 <p className="text-xs text-muted-foreground">ชั่วโมงปฏิบัติการ ÷ จำนวนความเสียหาย</p>
               </div>
             </Card>
-            <Card>
+            <Card padding={0}>
               <div className="space-y-1 p-5">
                 <p className="text-sm text-muted-foreground">MTTR (Mean Time To Repair)</p>
                 <p className="text-2xl font-bold tabular-nums">{rel.mttr_minutes ?? "—"} <span className="text-sm font-normal">นาที</span></p>
                 <p className="text-xs text-muted-foreground">Downtime ÷ จำนวนความเสียหาย</p>
               </div>
             </Card>
-            <Card>
+            <Card padding={0}>
               <div className="space-y-1 p-5">
                 <p className="text-sm text-muted-foreground">Availability (ความพร้อม)</p>
                 <p className="text-2xl font-bold tabular-nums">{rel.availability_pct != null ? `${rel.availability_pct}%` : "—"}</p>
@@ -516,7 +516,7 @@ export default function AssetReliabilityProfilePage() {
               </div>
             </Card>
           </Grid>
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลที่ใช้คำนวณ</h2></div>
             <div>
               <VStack gap={1}>
@@ -532,7 +532,7 @@ export default function AssetReliabilityProfilePage() {
 
         {/* ═══════ HEALTH ═══════ */}
         <TabsContent value="health">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สุขภาพเครื่องจักร (Asset Health)</h2>
               <p className="text-[var(--cmms-text-secondary)]">จาก ana_asset_health — คำนวณด้วยข้อมูลจริงของเครื่องนี้</p>
@@ -567,7 +567,7 @@ export default function AssetReliabilityProfilePage() {
         {/* ═══════ FAILURES & COST ═══════ */}
         <TabsContent value="failures">
           <Grid columns={{ minWidth: 300, max: 2 }} gap={4}>
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5"><h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><CircleDollarSign size={16} strokeWidth={1.75} aria-hidden="true" /> ค่าใช้จ่ายซ่อมบำรุง</h2></div>
               <div>
                 <VStack gap={1}>
@@ -581,7 +581,7 @@ export default function AssetReliabilityProfilePage() {
                 </VStack>
               </div>
             </Card>
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><ClipboardCheck size={16} strokeWidth={1.75} aria-hidden="true" /> ภาระงานบำรุงรักษา</h2>
               </div>
@@ -598,7 +598,7 @@ export default function AssetReliabilityProfilePage() {
             </Card>
           </Grid>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Failure Events ล่าสุด</h2>
               <p className="text-[var(--cmms-text-secondary)]">จากตาราง failure_events — ดูต่อในหน้าระบบ RCA</p>
@@ -627,7 +627,7 @@ export default function AssetReliabilityProfilePage() {
         {/* ═══════ LIFECYCLE ═══════ */}
         <TabsContent value="lifecycle">
           <Grid columns={{ minWidth: 300, max: 2 }} gap={4}>
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
                   <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สถานะวงจรชีวิตปัจจุบัน</h2>
@@ -656,7 +656,7 @@ export default function AssetReliabilityProfilePage() {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติการเปลี่ยนสถานะ</h2></div>
               <div>
                 {data.lifecycle?.history && data.lifecycle.history.length > 0 ? (
@@ -681,7 +681,7 @@ export default function AssetReliabilityProfilePage() {
 
         {/* ═══════ COMPONENTS & REPLACEMENT ═══════ */}
         <TabsContent value="components">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <div><h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Box size={16} strokeWidth={1.75} aria-hidden="true" /> ส่วนประกอบ (Components)</h2><p className="text-[var(--cmms-text-secondary)]">รายการชิ้นส่วนหลักของเครื่อง</p></div>
               <Button size="sm" onClick={() => { setCompDialog(true); setCompForm({}); setCompError(""); }}>
@@ -697,7 +697,7 @@ export default function AssetReliabilityProfilePage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><RefreshCw size={16} strokeWidth={1.75} aria-hidden="true" /> ประวัติการเปลี่ยนชิ้นส่วน</h2>
               <p className="text-[var(--cmms-text-secondary)]">บันทึกการเปลี่ยนชิ้นส่วนพร้อมเหตุผล — มี audit ทุกครั้ง</p>
@@ -714,7 +714,7 @@ export default function AssetReliabilityProfilePage() {
 
         {/* ═══════ OVERHAUL & CONDITION ═══════ */}
         <TabsContent value="overhaul">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <div><h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><Wrench size={16} strokeWidth={1.75} aria-hidden="true" /> งานยกเครื่อง (Overhaul)</h2><p className="text-[var(--cmms-text-secondary)]">รอบยกเครื่อง / บำรุงใหญ่ของเครื่อง</p></div>
               <Button size="sm" onClick={() => { setOhDialog(true); setOhForm({ status: "planned" }); setOhError(""); }}>
@@ -744,7 +744,7 @@ export default function AssetReliabilityProfilePage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <div><h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><ClipboardCheck size={16} strokeWidth={1.75} aria-hidden="true" /> ค่าวัดสภาพเครื่อง (Condition)</h2><p className="text-[var(--cmms-text-secondary)]">วัด manual — อุณหภูมิ แรงสั่นสะเทือน เสียง ฯลฯ</p></div>
               <Button size="sm" onClick={() => { setMeasDialog(true); setMeasForm({}); setMeasError(""); }}>
@@ -775,7 +775,7 @@ export default function AssetReliabilityProfilePage() {
 
         {/* ═══════ DATA QUALITY ═══════ */}
         <TabsContent value="quality">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">คุณภาพข้อมูลของเครื่องนี้</h2>
               <p className="text-[var(--cmms-text-secondary)]">ตรวจความครบถ้วนของข้อมูลที่จำเป็นสำหรับการประเมิน reliability</p>
@@ -811,7 +811,7 @@ export default function AssetReliabilityProfilePage() {
 
         {/* ═══════ DECISION SUPPORT ═══════ */}
         <TabsContent value="decision">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><ShieldAlert size={16} strokeWidth={1.75} aria-hidden="true" /> Decision Support (ข้อมูลประกอบการตัดสินใจ)</h2>
               <p className="text-[var(--cmms-text-secondary)]">จากข้อมูลจริงในระบบ — ไม่ใช่คำแนะนำอัตโนมัติให้เปลี่ยนหรือปลดระวางเครื่อง</p>

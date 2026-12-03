@@ -245,7 +245,7 @@ export default function LineDeliveryHistoryPage() {
           {kpiCards.map((k) => {
             const IconComp = k.icon;
             return (
-              <Card key={k.label}>
+              <Card padding={0} key={k.label}>
                 <div className="flex items-center gap-3 p-4">
                   <div
                     className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
@@ -267,7 +267,7 @@ export default function LineDeliveryHistoryPage() {
         </Grid>
 
         {/* Filters */}
-        <Card>
+        <Card padding={0}>
           <div className="flex flex-wrap items-end gap-2 p-4">
             {/* Radix Select ไม่รับ value="" — map ค่าว่างเป็น sentinel "__all__" ที่ boundary */}
             <div className="w-full sm:w-[160px]">

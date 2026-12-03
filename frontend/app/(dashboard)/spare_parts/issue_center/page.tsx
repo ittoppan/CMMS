@@ -404,7 +404,7 @@ export default function SageIssueCenterPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* คอลัมน์ซ้าย: ฟอร์ม */}
         <div className="space-y-4">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">1. ข้อมูลการเบิกจ่าย</h2>
             </div>
@@ -446,7 +446,7 @@ export default function SageIssueCenterPage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">2. เลือกอะไหล่ (เพิ่มเข้าใบเบิก)</h2>
             </div>
@@ -525,7 +525,7 @@ export default function SageIssueCenterPage() {
 
         {/* คอลัมน์ขวา: ตะกร้า */}
         <div className="space-y-4">
-          <Card className="overflow-hidden">
+          <Card padding={0} className="overflow-hidden">
             <div className="flex items-center justify-between border-b px-6 py-4" style={{ background: "var(--cmms-bg-muted)", borderColor: "var(--cmms-border)" }}>
               <div className="flex items-center gap-2">
                 <ShoppingBag size={20} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />

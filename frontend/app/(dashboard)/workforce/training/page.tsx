@@ -340,7 +340,7 @@ export default function WorkforceTrainingPage() {
           <Stat label="ไม่ผ่าน" value={stats.failed} tone={stats.failed > 0 ? "danger" : undefined} />
         </div>
 
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผลการอบรม</h2>
           </div>
@@ -376,7 +376,7 @@ export default function WorkforceTrainingPage() {
           </div>
         </Card>
 
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <BookOpenCheck className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

@@ -121,7 +121,7 @@ export default function CriticalAssetsPage() {
         <>
           <Grid columns={{ minWidth: 160, max: 4 }} gap={4}>
             {(["A", "B", "C", "D"] as const).map((l) => (
-              <Card key={l}>
+              <Card padding={0} key={l}>
                 <div className="flex items-center gap-3 p-4">
                   <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
                     l === "A" ? "bg-[var(--cmms-danger-light)] text-[var(--cmms-danger)]"
@@ -140,7 +140,7 @@ export default function CriticalAssetsPage() {
             ))}
           </Grid>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Gauge className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

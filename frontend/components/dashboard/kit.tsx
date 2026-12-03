@@ -129,7 +129,7 @@ export function KpiCard({
       </button>
     );
   }
-  return <Card className={cls}>{body}</Card>;
+  return <Card padding={0} className={cls}>{body}</Card>;
 }
 
 /* ─────────────── ช่วงเวลา (RangePicker) ─────────────── */
@@ -382,7 +382,7 @@ export function LoadingGrid({ cards = 4 }: { cards?: number }) {
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       {Array.from({ length: cards }).map((_, i) => (
-        <Card key={i} className="space-y-3 p-4">
+        <Card padding={0} key={i} className="space-y-3 p-4">
           <Skeleton className="h-4 w-1/2" />
           <Skeleton className="h-8 w-3/4" />
         </Card>

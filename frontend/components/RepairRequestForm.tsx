@@ -1066,7 +1066,7 @@ const flushQueue = async (notifyOnAuthFail = false) => {
         </div>
       </div>
 
-        <Card className="cmms-card-flat mx-4 my-4 p-5">
+        <Card padding={0} className="cmms-card-flat mx-4 my-4 p-5">
           {bindGate === "checking" && (
             <div className="flex flex-col gap-4 py-2 items-center text-center">
               <div className="cmms-header-emoji mb-1"><Loader2 size={24} strokeWidth={1.75} className="animate-spin" /></div>
@@ -1360,7 +1360,7 @@ const flushQueue = async (notifyOnAuthFail = false) => {
 
       {/* ============ STEP 1 : เครื่องจักร ============ */}
       {step === 0 && (
-        <Card className="cmms-card-flat p-5">
+        <Card padding={0} className="cmms-card-flat p-5">
           <div className="flex flex-col gap-5">
             <SectionHead
               index="01"
@@ -1469,7 +1469,7 @@ const flushQueue = async (notifyOnAuthFail = false) => {
 
       {/* ============ STEP 2 : งาน ============ */}
       {step === 1 && (
-        <Card className="cmms-card-flat p-5">
+        <Card padding={0} className="cmms-card-flat p-5">
           <div className="flex flex-col gap-5">
             <div>
               <SectionHead index="01" title="ประเภทงาน (Job Type)" hint="งานซ่อมหรือปรับปรุงที่ต้องการแจ้ง" required />
@@ -1539,7 +1539,7 @@ const flushQueue = async (notifyOnAuthFail = false) => {
 
       {/* ============ STEP 3 : ผู้แจ้ง & รูป ============ */}
       {step === 2 && (
-        <Card className="cmms-card-flat p-5">
+        <Card padding={0} className="cmms-card-flat p-5">
           <div className="flex flex-col gap-5">
             <SectionHead
               index="01"
@@ -1807,7 +1807,7 @@ const flushQueue = async (notifyOnAuthFail = false) => {
 
       {/* ============ STEP 4 : ยืนยัน ============ */}
       {step === 3 && (
-        <Card className="cmms-card-flat p-5">
+        <Card padding={0} className="cmms-card-flat p-5">
           <div className="flex flex-col gap-4">
             <SectionHead index="✓" title="ตรวจสอบก่อนส่ง" hint="ตรวจข้อมูลอีกครั้งก่อนส่งให้แผนกซ่อมบำรุง" />
 

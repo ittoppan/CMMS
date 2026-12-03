@@ -789,7 +789,7 @@ export default function SettingsPage() {
                 {pages.map((p) => {
                   const PageIcon = p.icon;
                   return (
-                    <Card
+                    <Card padding={0}
                       key={p.href}
                       role="button"
                       tabIndex={0}
@@ -825,7 +825,7 @@ export default function SettingsPage() {
       {/* ═══ คีย์ที่แก้ไขล่าสุด ═══ */}
       <div style={layoutStyle("recent")}>
       {recentRows.length > 0 && (
-        <Card>
+        <Card padding={0}>
           <div className="flex flex-wrap items-center justify-between gap-3 p-4">
             <HStack gap={2} vAlign="center">
               <ClockIcon className="h-4 w-4 text-[var(--cmms-primary)]" strokeWidth={1.75} aria-hidden="true" />
@@ -912,7 +912,7 @@ export default function SettingsPage() {
                         };
 
                         return (
-                          <Card
+                          <Card padding={0}
                             key={topicId}
                             role="button"
                             tabIndex={0}
@@ -976,7 +976,7 @@ export default function SettingsPage() {
           // ═══════════════════════════════════════════════════════════════════════════
           <Grid columns={{ minWidth: 240, repeat: "fit" }} gap={6} style={{ alignItems: "start" }}>
             {/* Sidebar: กลุ่มย่อยใน topic */}
-            <Card className="lg:sticky lg:top-4">
+            <Card padding={0} className="lg:sticky lg:top-4">
               <div className="space-y-2 p-2">
                 {/* ปุ่มกลับ */}
                 <button
@@ -1050,7 +1050,7 @@ export default function SettingsPage() {
             </Card>
 
             {/* Form panel */}
-            <Card>
+            <Card padding={0}>
               <div className="space-y-5 p-5">
                 <VStack gap={1}>
                   <h2 className="text-base font-semibold">
@@ -1375,7 +1375,7 @@ export default function SettingsPage() {
                 const meta = KEY_META[row.setting_key] ?? { label: row.setting_key };
                 const changed = oldVal !== newVal;
                 return (
-                  <Card key={row.id}>
+                  <Card padding={0} key={row.id}>
                     <div className="space-y-1.5 p-3">
                       <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
                         <HStack gap={2} vAlign="center">
@@ -1445,7 +1445,7 @@ export default function SettingsPage() {
                 const meta = KEY_META[a.setting_key] ?? { label: a.setting_key };
                 const fakeRow = { id: 0, setting_key: a.setting_key } as SettingRow;
                 return (
-                  <Card key={a.id}>
+                  <Card padding={0} key={a.id}>
                     <div className="space-y-1.5 p-3">
                       <HStack hAlign="between" vAlign="center" wrap="wrap" gap={2}>
                         <HStack gap={2} vAlign="center">

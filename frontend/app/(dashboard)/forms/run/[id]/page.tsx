@@ -487,7 +487,7 @@ export default function FormRunPage() {
 
       <div className="grid gap-5 md:grid-cols-12">
         <div className="md:col-span-8">
-          <Card>
+          <Card padding={0}>
             <div className="p-5">
               <div ref={printRef} className="cmms-print-area rounded-xl bg-white p-6">
                 <div className="space-y-4">
@@ -525,7 +525,7 @@ export default function FormRunPage() {
         </div>
 
         <div className="md:col-span-4">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผลการกรอกล่าสุด</h2>
             </div>

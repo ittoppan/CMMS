@@ -110,21 +110,21 @@ export default function ReservationsPage() {
       {error ? <Alert variant="danger">{error}</Alert> : null}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5"><h2 className="text-sm uppercase text-muted-foreground font-semibold">รายการอะไหล่ทั้งหมด</h2></div>
           <div className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-primary">{rows.length}</div></div>
         </Card>
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5"><h2 className="text-sm uppercase text-muted-foreground font-semibold">สินค้าที่มีการจอง</h2></div>
           <div className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-amber-600">{withReserved.length}</div></div>
         </Card>
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5"><h2 className="text-sm uppercase text-muted-foreground font-semibold">ปริมาณจองรวม</h2></div>
           <div className="pt-0 pb-4 text-center"><div className="text-3xl font-black text-amber-600">{fmtQty(totalReserved)}</div></div>
         </Card>
       </div>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ตารางการจองอะไหล่ (เรียงตามจำนวนจอง)</h2></div>
         <div>
           {loading ? <p className="text-sm text-muted-foreground">กำลังโหลด…</p> : (

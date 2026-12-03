@@ -298,7 +298,7 @@ export default function SageShipmentsPage() {
           { href: "/spare_parts/issue_center", label: "ศูนย์จ่ายอะไหล่" },
         ]}
       />
-      <Card className="p-4">
+      <Card padding={0} className="p-4">
         <div className="flex flex-wrap items-center gap-4">
           <div className="relative min-w-[280px] flex-1">
             <Search size={16} strokeWidth={1.75} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
@@ -343,13 +343,13 @@ export default function SageShipmentsPage() {
           <Spinner size={22} label="กำลังโหลดข้อมูล…" />
         </div>
       ) : filteredRequests.length === 0 ? (
-        <Card className="p-10 text-center">
+        <Card padding={0} className="p-10 text-center">
           <ClipboardList className="w-12 h-12 mx-auto text-muted-foreground" strokeWidth={1.75} />
           <p className="text-sm text-muted-foreground mt-2">ไม่พบรายการที่ต้องตัดใน Sage 300</p>
           <p className="text-xs text-muted-foreground mt-1">จะแสดงเฉพาะใบเบิกที่ได้รับอนุมัติแล้ว</p>
         </Card>
       ) : (
-        <Card>
+        <Card padding={0}>
           <div className="p-0 overflow-x-auto">
             <Table className="w-full text-sm">
               <thead>

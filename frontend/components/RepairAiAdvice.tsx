@@ -66,7 +66,7 @@ export default function RepairAiAdvice({
 
       <div id={panelId} role="status" aria-live="polite" aria-atomic="true">
         {advice && (
-          <Card className={`mt-3 ${toneClasses(advice.urgency)}`}>
+          <Card padding={0} className={`mt-3 ${toneClasses(advice.urgency)}`}>
             <div className="space-y-3 p-4">
               <div className="flex items-start gap-2">
                 <MessageSquare

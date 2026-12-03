@@ -217,7 +217,7 @@ function EditUserContent() {
         ]}
       />
       <div className="space-y-6">
-      <Card className="mx-auto w-full max-w-[880px]">
+      <Card padding={0} className="mx-auto w-full max-w-[880px]">
         {loading ? (
           <div>
             <p className="text-sm text-muted-foreground">{t("common.loading_users")}</p>

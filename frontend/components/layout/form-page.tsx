@@ -62,7 +62,7 @@ export function FormSection({
 }: FormSectionProps) {
   const gridClass = columns === 2 ? "grid grid-cols-1 gap-4 md:grid-cols-2" : "space-y-4";
   return (
-    <Card className={className}>
+    <Card padding={0} className={className}>
       {(title || description) && (
         <div className="border-b p-5">
           {title && <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">{title}</h2>}

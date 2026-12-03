@@ -278,7 +278,7 @@ export default function PushDevicePage() {
         {flash && <Alert variant={flash.ok ? "success" : "danger"} title={flash.ok ? "สำเร็จ" : "ยังไม่สำเร็จ"} description={flash.text} />}
 
         <Grid columns={{ minWidth: 280 }} gap={6} style={{ alignItems: "start" }}>
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4 p-5">
               <HStack gap={3} vAlign="center">
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg" style={{ background: "var(--cmms-primary-light)" }} aria-hidden="true">
@@ -293,7 +293,7 @@ export default function PushDevicePage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4 p-5">
               <HStack gap={3} vAlign="center">
                 <Info className="h-5 w-5 text-[var(--cmms-primary)]" strokeWidth={1.75} aria-hidden="true" />
@@ -318,7 +318,7 @@ export default function PushDevicePage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4 p-5">
               <HStack gap={3} vAlign="center">
                 <Smartphone className="h-5 w-5 text-[var(--cmms-primary)]" strokeWidth={1.75} aria-hidden="true" />

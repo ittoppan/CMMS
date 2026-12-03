@@ -173,7 +173,7 @@ export default function ShutdownDetailPage() {
       <>
         <PageHeader title="กำลังโหลด…" />
         <div className="space-y-6">
-        <Card>
+        <Card padding={0}>
           <div className="space-y-3">
             <div className="h-5 w-1/3 animate-pulse rounded bg-secondary" />
             <div className="h-4 w-2/3 animate-pulse rounded bg-secondary" />
@@ -301,7 +301,7 @@ export default function ShutdownDetailPage() {
         {/* ───────────── overview ───────────── */}
         <TabsContent value="overview">
           <div className="grid gap-4 lg:grid-cols-3">
-            <Card className="lg:col-span-2">
+            <Card padding={0} className="lg:col-span-2">
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลงาน</h2>
               </div>
@@ -317,7 +317,7 @@ export default function ShutdownDetailPage() {
                 {d.notes && <Info label="บันทึก" value={d.notes} full />}
               </div>
             </Card>
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เทียบ Baseline</h2>
               </div>
@@ -353,7 +353,7 @@ export default function ShutdownDetailPage() {
 
         {/* ───────────── scopes ───────────── */}
         <TabsContent value="scopes">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ขอบเขตงาน ({d.scopes?.length ?? 0})</h2>
               {can?.plan && (
@@ -380,7 +380,7 @@ export default function ShutdownDetailPage() {
         {/* ───────────── dependencies + critical path ───────────── */}
         <TabsContent value="deps">
           <div className="space-y-4">
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 flex-row items-center justify-between">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความสัมพันธ์ก่อน-หลัง ({(d.dependencies ?? []).length})</h2>
                 {can?.plan && (
@@ -403,7 +403,7 @@ export default function ShutdownDetailPage() {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                   <GitBranch className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -445,7 +445,7 @@ export default function ShutdownDetailPage() {
 
         {/* ───────────── assets ───────────── */}
         <TabsContent value="assets">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เครื่องจักรในงาน ({(d.assets ?? []).length})</h2>
               {can?.plan && (
@@ -471,7 +471,7 @@ export default function ShutdownDetailPage() {
 
         {/* ───────────── readiness ───────────── */}
         <TabsContent value="readiness">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                 <ClipboardCheck className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -504,7 +504,7 @@ export default function ShutdownDetailPage() {
 
         {/* ───────────── startup ───────────── */}
         <TabsContent value="startup">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                 <Power className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -579,7 +579,7 @@ columns={[
 
         {/* ───────────── material ───────────── */}
         <TabsContent value="material">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                 <Package className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -612,7 +612,7 @@ columns={[
 
         {/* ───────────── cost ───────────── */}
         <TabsContent value="cost">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                 <DollarSign className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -660,7 +660,7 @@ columns={[
 
         {/* ───────────── activity ───────────── */}
         <TabsContent value="activity">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]">
                 <History className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

@@ -198,7 +198,7 @@ export default function IotConditionPage() {
       <div className="space-y-6">
       {error && <Alert variant="danger" title="เกิดข้อผิดพลาด" description={error} />}
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เลือกเครื่องจักร</h2>
           <p className="text-sm text-[var(--cmms-text-secondary)]">สภาพจะสรุปจากจุดวัด (iot_points) ที่ผูกกับเครื่องนี้ และข้อมูลการวัดแบบ manual ของเครื่องเดียวกัน</p>
@@ -227,7 +227,7 @@ export default function IotConditionPage() {
           <Spinner />
         </div>
       ) : !snap ? (
-        <Card>
+        <Card padding={0}>
           <EmptyState
             title="ยังไม่มีข้อมูลสภาพเครื่องจักร"
             description="เลือกเครื่องจักรด้านบน หรือตรวจสอบว่ามีจุดวัด IoT ที่ผูกกับเครื่องนี้แล้ว"
@@ -236,7 +236,7 @@ export default function IotConditionPage() {
         </Card>
       ) : (
         <VStack gap={6}>
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <HStack hAlign="between" vAlign="start" wrap="wrap" gap={3}>
                 <div>
@@ -281,7 +281,7 @@ export default function IotConditionPage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">จุดวัดและค่าล่าสุด</h2>
               <p className="text-sm text-[var(--cmms-text-secondary)]">แต่ละจุดวัดอธิบายสถานะของตัวเอง (เป็นปัจจุบัน / เก่า / ค่าไม่ผ่าน / ยังไม่มีข้อมูล)</p>
@@ -343,7 +343,7 @@ export default function IotConditionPage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <HStack hAlign="between" vAlign="start" wrap="wrap" gap={2}>
                 <div>

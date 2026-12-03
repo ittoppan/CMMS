@@ -261,7 +261,7 @@ export default function WorkforceConflictsPage() {
       <div className="space-y-6">
         {banner && <Alert variant={banner.tone}>{banner.text}</Alert>}
 
-        <Card>
+        <Card padding={0}>
           <div className="pt-6">
             <div className="flex flex-wrap items-end gap-3">
               <div>
@@ -302,7 +302,7 @@ export default function WorkforceConflictsPage() {
         )}
 
         {ready && readiness && (
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความพร้อมของงาน #{readiness.work_order_id}</h2>
               <AndonLamp status={STATE_ANDON[readiness.state] ?? "idle"} size="sm" showLabel label={readiness.state === "READY" ? "พร้อม" : readiness.state === "PARTIAL" ? "บางส่วน" : "ถูกบล็อก"} />
@@ -346,7 +346,7 @@ export default function WorkforceConflictsPage() {
         )}
 
         {ready && gap && (gap.unmapped.length > 0 || gap.required.length > 0) && (
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อกำหนดทักษะของงาน</h2>
             </div>
@@ -396,7 +396,7 @@ export default function WorkforceConflictsPage() {
         )}
 
         {ready && (
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">
                 ผู้สมัครที่จัดอันดับแล้ว ({eligibleCount} ผ่าน / {blockedCount} ไม่ผ่าน)

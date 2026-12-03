@@ -182,7 +182,7 @@ export default function BatchSchedulePage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* คอลัมน์ซ้าย: ข้อมูลแผน */}
         <div className="space-y-4">
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4 p-5">
               <h2 className="font-bold">1. กำหนดแผน PM</h2>
               <div className="space-y-4">
@@ -233,7 +233,7 @@ export default function BatchSchedulePage() {
             </div>
           </Card>
 
-          <Card className="cmms-kpi-card blue">
+          <Card padding={0} className="cmms-kpi-card blue">
             <div className="flex items-start gap-3 p-5">
               <div className="cmms-icon-tile h-10 w-10 rounded-xl">
                 <Layers size={20} strokeWidth={1.75} aria-hidden="true" />
@@ -251,7 +251,7 @@ export default function BatchSchedulePage() {
 
         {/* คอลัมน์ขวา: เลือกเครื่องจักร */}
         <div className="space-y-4">
-          <Card className="flex max-h-[560px] flex-col">
+          <Card padding={0} className="flex max-h-[560px] flex-col">
             <div className="flex min-h-0 flex-1 flex-col p-5">
               <h2 className="mb-4 font-bold">2. เลือกเครื่องจักร (Select Assets)</h2>
 

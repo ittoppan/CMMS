@@ -537,7 +537,7 @@ export default function PageDesignerPage() {
                 onChange={(v) => setField("design_sidebar_indicator", v)}
               />
             </VStack>
-            <Card style={{ flex: "1 1 220px", maxWidth: 260 }}>
+            <Card padding={0} style={{ flex: "1 1 220px", maxWidth: 260 }}>
               <div className="p-4">
                 <p className="cmms-eyebrow text-sm text-muted-foreground">
                   LIVE PREVIEW
@@ -731,7 +731,7 @@ export default function PageDesignerPage() {
                 </Select>
               </VStack>
             </VStack>
-            <Card style={{ flex: "1 1 320px" }}>
+            <Card padding={0} style={{ flex: "1 1 320px" }}>
               <div className="p-6">
                 <p className="cmms-eyebrow text-sm text-muted-foreground">
                   LIVE PREVIEW
@@ -764,7 +764,7 @@ export default function PageDesignerPage() {
             title="สตูดิโอปรับแต่งรายหน้า"
             desc="ครบทุกหน้าในระบบ — เปิดสตูดิโอเพื่อปรับสี สไตล์ ข้อความ และจัดวาง Layout (ลาก-วาง) เฉพาะหน้านั้น"
           />
-          <Card>
+          <Card padding={0}>
             <div className="space-y-3 p-4">
               {Array.from(new Set(ALL_PAGES.map((p) => p.category))).map((cat) => (
                 <div key={cat} className="space-y-1">
@@ -826,7 +826,7 @@ export default function PageDesignerPage() {
         note="การเปลี่ยนธีมอาจกระทบความคมชัด/ความอ่านได้ — ควรตรวจสอบกับผู้ใช้ปลายทาง"
         related={[{"href":"/settings","label":"ตั้งค่าระบบ"}]}
       />
-        <Card>
+        <Card padding={0}>
           <div className="space-y-3 p-2">
             <HStack hAlign="between" vAlign="center" style={{ padding: "8px 12px 0" }}>
               <VStack gap={0}>
@@ -882,7 +882,7 @@ export default function PageDesignerPage() {
       )}
 
       {loading ? (
-        <Card>
+        <Card padding={0}>
           <div className="p-6">
             <p className="text-sm text-muted-foreground">
               กำลังโหลดค่าปัจจุบันจากฐานข้อมูล…
@@ -892,7 +892,7 @@ export default function PageDesignerPage() {
       ) : (
         <div className="grid items-start gap-6 lg:grid-cols-[300px_1fr]">
           {!isNarrow && (
-            <Card className="lg:sticky lg:top-4 self-start">
+            <Card padding={0} className="lg:sticky lg:top-4 self-start">
               {navList}
             </Card>
           )}

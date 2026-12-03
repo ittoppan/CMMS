@@ -279,7 +279,7 @@ function RegisterContent() {
           </div>
         </section>
 
-        <Card>
+        <Card padding={0}>
           <div className="p-5">
           <ModuleGuide
             name="ลงทะเบียนผูกบัญชี LINE (Register)"

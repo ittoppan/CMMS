@@ -221,7 +221,7 @@ export default function ApprovalCenterPage() {
       )}
 
       <Grid columns={{ minWidth: 220, max: 3 }} gap={4}>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-warning-light)] text-[var(--cmms-warning-dark)]">
               <Clock className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
@@ -235,7 +235,7 @@ export default function ApprovalCenterPage() {
           </div>
         </Card>
 
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-success-light)] text-[var(--cmms-success-dark)]">
               <CheckCircle2 className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
@@ -249,7 +249,7 @@ export default function ApprovalCenterPage() {
           </div>
         </Card>
 
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-danger-light)] text-[var(--cmms-danger-dark)]">
               <XCircle className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
@@ -264,7 +264,7 @@ export default function ApprovalCenterPage() {
         </Card>
       </Grid>
 
-      <Card className="overflow-hidden">
+      <Card padding={0} className="overflow-hidden">
         {loading ? (
           <div className="flex justify-center p-12">
             <Spinner />

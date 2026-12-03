@@ -88,7 +88,7 @@ function Stat({ label, value, suffix, tone }: { label: string; value: string | n
 
 function ChartCard({ title, desc, children }: { title: string; desc?: string; children: React.ReactNode }) {
   return (
-    <Card>
+    <Card padding={0}>
       <div className="border-b p-5 pb-2">
         <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{title}</h2>
         {desc && <p className="text-xs text-[var(--cmms-text-secondary)]">{desc}</p>}
@@ -266,7 +266,7 @@ function DowntimeTab({ d }: { d: AdvData["downtime"] | undefined }) {
       </ChartCard>
 
       <div className="grid gap-6 xl:grid-cols-2">
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 pb-2">
             <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">เครื่องจักรที่หยุดมากที่สุด</h2>
             <p className="text-xs text-[var(--cmms-text-secondary)]">10 ลำดับแรกจากเวลาหยุดรวม</p>
@@ -295,7 +295,7 @@ function DowntimeTab({ d }: { d: AdvData["downtime"] | undefined }) {
           </div>
         </Card>
 
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 pb-2">
             <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ความพร้อมใช้งานรายเครื่อง</h2>
             <p className="text-xs text-[var(--cmms-text-secondary)]">จาก operating hours จริงในตาราง MTBF/MTTR</p>
@@ -352,7 +352,7 @@ function CostTab({ d }: { d: AdvData["cost"] | undefined }) {
       </ChartCard>
 
       <div className="grid gap-6 xl:grid-cols-2">
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 pb-2">
             <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ค่าใช้จ่ายรายเครื่อง</h2>
             <p className="text-xs text-[var(--cmms-text-secondary)]">10 อันดับสูงสุด (บาท)</p>
@@ -374,7 +374,7 @@ function CostTab({ d }: { d: AdvData["cost"] | undefined }) {
           </div>
         </Card>
 
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 pb-2">
             <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ค่าใช้จ่ายรายแผนก</h2>
           </div>
@@ -425,7 +425,7 @@ function SlaTab({ d }: { d: AdvData["sla"] | undefined }) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         {bars.map((b) => (
-          <Card key={b.label}>
+          <Card padding={0} key={b.label}>
             <div className="space-y-3 p-5">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-medium">{b.label}</p>
@@ -437,7 +437,7 @@ function SlaTab({ d }: { d: AdvData["sla"] | undefined }) {
         ))}
       </div>
 
-      <Card>
+      <Card padding={0}>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 p-5 text-sm">
           <div>
             <p className="text-xs" style={{ color: "var(--cmms-text-secondary)" }}>เวลาตอบสนองเฉลี่ย</p>
@@ -476,7 +476,7 @@ function PmBreakdownTab({ d }: { d: AdvData["pm_breakdown"] | undefined }) {
         <Stat label="Breakdown% กลุ่มไม่มี PM" value={c.without_pm_breakdown_pct} suffix="%" />
       </div>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 pb-2">
           <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">สรุป PM คุ้มหรือไม่</h2>
         </div>
@@ -496,7 +496,7 @@ function PmBreakdownTab({ d }: { d: AdvData["pm_breakdown"] | undefined }) {
         </div>
       </Card>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 pb-2">
           <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ตาราง PM vs Breakdown รายเครื่อง</h2>
           <p className="text-xs text-[var(--cmms-text-secondary)]">จำนวน PM ที่เสร็จ (pm_am) เทียบกับงาน Breakdown (repair)</p>
@@ -550,7 +550,7 @@ function StockTab({ d }: { d: AdvData["stock"] | undefined }) {
       </div>
 
       <div className="grid gap-6 xl:grid-cols-2">
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 pb-2">
             <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">มูลค่าสต็อกตามซัพพลายเออร์</h2>
           </div>
@@ -579,7 +579,7 @@ function StockTab({ d }: { d: AdvData["stock"] | undefined }) {
           </div>
         </Card>
 
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 pb-2">
             <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">มูลค่าสต็อกตามหมวด</h2>
           </div>
@@ -601,7 +601,7 @@ function StockTab({ d }: { d: AdvData["stock"] | undefined }) {
         </Card>
       </div>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 pb-2">
           <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">รายการที่มีมูลค่ามากที่สุด</h2>
         </div>
@@ -658,7 +658,7 @@ function TechTab({ d }: { d: AdvData["tech"] | undefined }) {
         <Stat label="ค่าใช้จ่ายรวม" value={d.reduce((s, r) => s + r.cost, 0)} />
       </div>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 pb-2">
           <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ภาระงานรายช่าง</h2>
           <p className="text-xs text-[var(--cmms-text-secondary)]">อิงใบสั่งงานที่ assign (assigned_to) ในปีที่เลือก</p>
@@ -741,7 +741,7 @@ function CalibrationTab({ d }: { d: AdvData["calibration"] | undefined }) {
       </div>
 
       {d.overdue_list.length > 0 && (
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 pb-2">
             <h2 className="text-sm flex items-center gap-2 font-semibold text-[var(--cmms-text-primary)]"><TriangleAlert size={14} className="text-red-500" /> รายการเกินกำหนด</h2>
           </div>
@@ -758,7 +758,7 @@ function CalibrationTab({ d }: { d: AdvData["calibration"] | undefined }) {
       )}
 
       {d.recent.length > 0 && (
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5 pb-2">
             <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">กำหนดสอบเทียบล่าสุด</h2>
           </div>

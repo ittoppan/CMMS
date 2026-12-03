@@ -291,7 +291,7 @@ export default function FormDesignerPage() {
       )}
 
       {/* ═══ Meta ของแบบฟอร์ม ═══ */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลแบบฟอร์ม</h2>
           <p className="text-[var(--cmms-text-secondary)]">โหลดแบบฟอร์มเดิมเพื่อแก้ไข หรือตั้งชื่อแบบฟอร์มใหม่</p>
@@ -358,7 +358,7 @@ export default function FormDesignerPage() {
       </Card>
 
       {/* ═══ พื้นที่ออกแบบ (formBuilder) ═══ */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 flex-row items-center justify-between gap-2 space-y-0">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">พื้นที่ออกแบบ (ลากฟิลด์จากซ้าย)</h2>
           <div className="flex items-center gap-2">

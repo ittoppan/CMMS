@@ -205,7 +205,7 @@ export default function SystemServicesPage() {
           {services.map((s) => {
             const isBusy = busyKey === s.key;
             return (
-              <Card key={s.key}>
+              <Card padding={0} key={s.key}>
                 <div className="flex flex-wrap items-center justify-between gap-4 p-5">
                   <HStack gap={4} vAlign="center">
                     <span className="text-[28px] leading-none">{s.icon}</span>
@@ -249,7 +249,7 @@ export default function SystemServicesPage() {
             );
           })}
 
-          <Card>
+          <Card padding={0}>
             <div className="space-y-3 p-5">
               <VStack gap={1}>
                 <h3 className="text-base font-semibold">External Access — URL สำหรับ LINE</h3>
@@ -293,7 +293,7 @@ export default function SystemServicesPage() {
             </div>
           </Card>
 
-          <Card style={{ background: "var(--cmms-bg-subtle, #f8fafc)" }}>
+          <Card padding={0} style={{ background: "var(--cmms-bg-subtle, #f8fafc)" }}>
             <div className="space-y-2 p-4">
               <p className="text-sm font-medium">คำแนะนำการใช้งาน</p>
               <p className="text-sm text-muted-foreground">

@@ -150,7 +150,7 @@ export default function WorkforcePage() {
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทักษะที่กำหนดเป็นเงื่อนไข</h2>
               </div>
@@ -174,7 +174,7 @@ export default function WorkforcePage() {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">กำลังผลิตที่ใกล้หมดอายุ</h2>
               </div>
@@ -205,7 +205,7 @@ export default function WorkforcePage() {
           </div>
 
           {dash?.readiness && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความพร้อมของงานที่เข้าคิวไว้</h2>
               </div>
@@ -227,7 +227,7 @@ export default function WorkforcePage() {
           )}
 
           {dash?.conflicts && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความขัดแย้งปัจจุบัน</h2>
               </div>
@@ -249,7 +249,7 @@ export default function WorkforcePage() {
           )}
 
           {dash?.honesty && dash.honesty.length > 0 && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ขอบเขตของข้อมูลที่แสดง</h2>
               </div>
@@ -265,7 +265,7 @@ export default function WorkforcePage() {
           )}
 
           {cfg && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">กฎการบังคับใช้ที่มีผลต่อคุณ</h2>
               </div>

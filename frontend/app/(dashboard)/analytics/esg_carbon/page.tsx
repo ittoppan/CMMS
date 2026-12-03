@@ -58,7 +58,7 @@ export default function EsgCarbonPage() {
         <p className="text-sm text-muted-foreground">กำลังคำนวณ…</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-sm uppercase text-muted-foreground flex items-center gap-2 font-semibold">
                 <Zap className="w-4 h-4" aria-hidden="true" /> Downtime รวม (ชม.)
@@ -69,7 +69,7 @@ export default function EsgCarbonPage() {
               <p className="mt-1 text-xs text-muted-foreground">จากงานซ่อมทั้งหมด</p>
             </div>
           </Card>
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-sm uppercase text-muted-foreground flex items-center gap-2 font-semibold">
                 <Zap className="w-4 h-4" aria-hidden="true" /> พลังงานสูญเสีย (kWh)
@@ -80,7 +80,7 @@ export default function EsgCarbonPage() {
               <p className="mt-1 text-xs text-muted-foreground">กำลังไฟเฉลี่ยเป้าหมายเครื่อง {KW_RATING} kW</p>
             </div>
           </Card>
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-sm uppercase text-muted-foreground flex items-center gap-2 font-semibold">
                 <Leaf className="w-4 h-4" aria-hidden="true" /> CO2 (kg CO2e)
@@ -91,7 +91,7 @@ export default function EsgCarbonPage() {
               <p className="mt-1 text-xs text-muted-foreground">Factor {CO2_FACTOR} kg/kWh</p>
             </div>
           </Card>
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-sm uppercase text-muted-foreground flex items-center gap-2 font-semibold">
                 <CloudCog className="w-4 h-4" aria-hidden="true" /> CO2 (ตัน)
@@ -105,7 +105,7 @@ export default function EsgCarbonPage() {
         </div>
       )}
 
-      <Card>
+      <Card padding={0}>
         <div className="pt-4 text-sm leading-relaxed text-muted-foreground">
           การประเมินนี้ใช้สมมติฐานแบบมาตรฐาน (ตัวเลขที่ไม่มีการอ่านจากมิเตอร์จริง): ตราสารแสดงค่าพลังงานประหลัดจาก
           Downtime Hours × อัตราเฉลี่ย 45 kW แล้วแปลงเป็น CO2e ด้วยค่า emissions factor ของสายการไฟฟ้า

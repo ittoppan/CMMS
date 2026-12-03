@@ -159,7 +159,7 @@ export default function PushTemplateEditor() {
   }, [tpls]);
 
   if (loading) {
-    return <Card><div className="flex items-center gap-3 p-6"><Spinner size={18} /> <span className="text-sm text-muted-foreground">โหลดรูปแบบข้อความ…</span></div></Card>;
+    return <Card padding={0}><div className="flex items-center gap-3 p-6"><Spinner size={18} /> <span className="text-sm text-muted-foreground">โหลดรูปแบบข้อความ…</span></div></Card>;
   }
   if (err) {
     return <Alert variant="danger" title="เกิดข้อผิดพลาด" description={err} />;
@@ -167,7 +167,7 @@ export default function PushTemplateEditor() {
 
   return (
     <VStack gap={5}>
-      <Card>
+      <Card padding={0}>
         <div className="space-y-3 p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <HStack gap={3} vAlign="center">
@@ -204,7 +204,7 @@ export default function PushTemplateEditor() {
       {Object.entries(byModule).map(([mod, list]) => {
         const open = openModule === mod || dirty.some((d) => list.some((t) => t.id === d.id));
         return (
-          <Card key={mod}>
+          <Card padding={0} key={mod}>
             <div className="divide-y divide-border p-0">
               <button
                 type="button"

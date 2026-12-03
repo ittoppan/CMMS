@@ -90,7 +90,7 @@ export default function CalibrationOotPage() {
       description="ผลการวัดที่เกินเกณฑ์ — ประเมินผลกระทบโดยผู้เชี่ยวชาญและเชื่อมโยง RCA ได้จากที่นี่"
       />
       <div className="space-y-6">
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <Activity className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

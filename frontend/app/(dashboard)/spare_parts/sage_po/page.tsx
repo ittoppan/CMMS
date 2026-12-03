@@ -261,7 +261,7 @@ export default function SagePOReceiptPage() {
         ]}
       />
 
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4 p-5">
           <h4 className="text-base font-bold tracking-tight">ข้อมูลใบสั่งซื้อ (PO)</h4>
           <Input
@@ -313,7 +313,7 @@ export default function SagePOReceiptPage() {
         </div>
       </Card>
 
-      <Card className="overflow-hidden">
+      <Card padding={0} className="overflow-hidden">
         <div className="flex items-center justify-between border-b px-6 py-4" style={{ background: "var(--cmms-bg-muted)", borderColor: "var(--cmms-border)" }}>
           <div className="flex items-center gap-2">
             <FileCheck2 size={20} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />

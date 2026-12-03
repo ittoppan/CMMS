@@ -165,7 +165,7 @@ export default function QrSheetPage() {
       />
 
       {error && (
-        <Card className="w-full qr-sheet-note" style={{ background: "var(--cmms-danger-light)", borderLeftColor: "var(--cmms-danger)", marginBottom: 16 }}>
+        <Card padding={0} className="w-full qr-sheet-note" style={{ background: "var(--cmms-danger-light)", borderLeftColor: "var(--cmms-danger)", marginBottom: 16 }}>
           <div className="p-4">
             <p className="text-red-700">{error}</p>
           </div>
@@ -173,7 +173,7 @@ export default function QrSheetPage() {
       )}
 
       {liffId === "" && machines.length > 0 && (
-        <Card className="w-full qr-sheet-note" style={{ background: "var(--cmms-warning-light)", borderLeftColor: "var(--cmms-warning)", marginBottom: 16 }}>
+        <Card padding={0} className="w-full qr-sheet-note" style={{ background: "var(--cmms-warning-light)", borderLeftColor: "var(--cmms-warning)", marginBottom: 16 }}>
           <div className="p-4">
             <p className="text-sm">
               <b>ยังไม่ได้ตั้ง LIFF ID</b> — QR จะถูกพิมพ์เป็นเพย์โหลดภายใน (CMMS-A-…) ซึ่งกล้องมือถือเปิดไม่ได้
@@ -183,7 +183,7 @@ export default function QrSheetPage() {
         </Card>
       )}
 
-      <Card className="w-full qr-sheet-note" style={{ background: "var(--cmms-bg-muted)", marginBottom: 16 }}>
+      <Card padding={0} className="w-full qr-sheet-note" style={{ background: "var(--cmms-bg-muted)", marginBottom: 16 }}>
         <div className="p-4">
           <p className="text-sm text-[var(--cmms-text-secondary)]">
             <b>วิธีติดตั้ง:</b> ปริ้นหน้านี้เป็นกระดาษ A4 แล้วตัดเป็นสติกเกอร์แปะที่ตัวเครื่อง (หรือข้างกล่องสายไฟ)
@@ -226,7 +226,7 @@ export default function QrSheetPage() {
           </p>
         )}
         {filtered.map((m) => (
-          <Card key={m.code} className="qr-sheet-card">
+          <Card padding={0} key={m.code} className="qr-sheet-card">
             <div className="flex flex-col items-center gap-2 p-3">
               {qrMap[m.code] ? (
                 <img src={qrMap[m.code]} alt={`QR ${m.code}`} width={170} height={170} />

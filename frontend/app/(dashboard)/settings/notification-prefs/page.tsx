@@ -153,7 +153,7 @@ export default function NotificationPrefsPage() {
       <div className="space-y-6">
       <div className="space-y-4 pb-24 lg:pb-8">
         {/* Quiet Hours */}
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4 p-4">
             <div className="flex items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-info-light)] text-[var(--cmms-info)]">
@@ -212,7 +212,7 @@ export default function NotificationPrefsPage() {
           />
         )}
 
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4 p-4">
             <div className="flex items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-info-light)] text-[var(--cmms-info)]">

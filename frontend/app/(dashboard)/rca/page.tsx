@@ -38,7 +38,7 @@ function StatCard({ icon: Icon, label, value, sub, tone }: {
   icon: React.ElementType; label: string; value: React.ReactNode; sub?: React.ReactNode; tone?: "primary" | "success" | "warning" | "danger" | "info" | "neutral";
 }) {
   return (
-    <Card>
+    <Card padding={0}>
       <div className="flex items-start justify-between gap-3 p-5">
         <div className="min-w-0">
           <p className="text-xs font-semibold text-[var(--cmms-text-secondary)]">{label}</p>
@@ -171,7 +171,7 @@ export default function RcaDashboardPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สถานะ RCA</h2>
                 <p className="text-[var(--cmms-text-secondary)]">จำนวนตามขั้นตอนของกระบวนการสืบหาสาเหตุ</p>
@@ -191,7 +191,7 @@ export default function RcaDashboardPage() {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">แนวโน้มรายเดือน</h2>
                 <p className="text-[var(--cmms-text-secondary)]">จำนวนเหตุการณ์ / RCA / นาที downtime</p>
@@ -210,7 +210,7 @@ export default function RcaDashboardPage() {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
                   <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Top Failure Modes (Pareto)</h2>
@@ -237,7 +237,7 @@ export default function RcaDashboardPage() {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
                   <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Top เครื่องจักร</h2>
@@ -267,7 +267,7 @@ export default function RcaDashboardPage() {
             </Card>
           </div>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สัญญาณ "เสียซ้ำ" (Repeat Failure Suspected)</h2>
@@ -311,7 +311,7 @@ export default function RcaDashboardPage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">RCA ที่ต้องติดตาม (CAPA/Actions)</h2>

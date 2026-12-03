@@ -353,7 +353,7 @@ export default function NotificationRulesPage() {
         )}
 
         {meta && (
-          <Card className="border-dashed" style={{ background: "var(--cmms-bg-muted)" }}>
+          <Card padding={0} className="border-dashed" style={{ background: "var(--cmms-bg-muted)" }}>
             <div className="flex flex-wrap items-start gap-3 p-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-primary-light)] text-[var(--cmms-primary)]">
                 <ShieldCheck size={17} strokeWidth={1.75} aria-hidden="true" />

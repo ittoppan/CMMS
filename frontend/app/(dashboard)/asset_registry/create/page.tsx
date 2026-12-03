@@ -119,7 +119,7 @@ export default function CreateAssetPage() {
         ]}
       />
       <div className="space-y-6">
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลเครื่องจักร</h2>
           <p className="text-[var(--cmms-text-secondary)]">ฟอร์มมาตรฐาน F-EN-01 · ช่องที่มี * จำเป็นต้องกรอก</p>

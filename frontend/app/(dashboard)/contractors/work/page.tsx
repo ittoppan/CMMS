@@ -36,7 +36,7 @@ const ACTIVE_STATUSES = ["requested", "contractor_selected", "assigned", "safety
 
 function KpiCard({ label, value, lamp }: { label: string; value: number; lamp?: "ok" | "warn" | "down" | "idle" }) {
   return (
-    <Card className="p-4">
+    <Card padding={0} className="p-4">
       <div className="flex items-center justify-between gap-2">
         <span className="text-sm text-muted-foreground">{label}</span>
         {lamp && <AndonLamp status={lamp} size="sm" />}
@@ -274,7 +274,7 @@ export default function ContractorWorkPage() {
 
       {/* Assign form */}
       {showAssign && (
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">มอบหมายงานภายนอกใหม่</h2><p className="text-[var(--cmms-text-secondary)]">งานใหม่เริ่มต้นที่สถานะ requested — บังคับผู้รับเหมาต้องไม่ถูกบล็อก</p></div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <span className="block">
@@ -411,7 +411,7 @@ export default function ContractorWorkPage() {
         {loading ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-56 rounded-2xl" />)}</div>
         ) : items.length === 0 ? (
-          <Card><div className="p-6"><EmptyState title="ไม่พบงานภายนอก" description={search || status ? "ลองปรับเงื่อนไขการกรอง" : "สร้างงานภายนอกแรกเพื่อเริ่มต้น"} icon={<HardHat size={40} />} action={<Button variant="primary" onClick={() => setShowAssign(true)}><Plus size={15} aria-hidden="true" /> มอบหมายงาน</Button>} /></div></Card>
+          <Card padding={0}><div className="p-6"><EmptyState title="ไม่พบงานภายนอก" description={search || status ? "ลองปรับเงื่อนไขการกรอง" : "สร้างงานภายนอกแรกเพื่อเริ่มต้น"} icon={<HardHat size={40} />} action={<Button variant="primary" onClick={() => setShowAssign(true)}><Plus size={15} aria-hidden="true" /> มอบหมายงาน</Button>} /></div></Card>
         ) : (
           <div className="space-y-6">
             {ACTIVE_STATUSES.map((st) => {
@@ -429,7 +429,7 @@ export default function ContractorWorkPage() {
                       const trans = nextOptions(a.status);
                       const aLabel = a.assignment_no || `AST${a.id}`;
                       return (
-                        <Card key={a.id} className={cn("flex flex-col", a.status === "rework" && "ring-1 ring-[var(--cmms-danger)]")}>
+                        <Card padding={0} key={a.id} className={cn("flex flex-col", a.status === "rework" && "ring-1 ring-[var(--cmms-danger)]")}>
                           <div className="flex flex-1 flex-col gap-3 p-4">
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0">
@@ -501,7 +501,7 @@ export default function ContractorWorkPage() {
               );
             })}
             {ACTIVE_STATUSES.every((st) => !(grouped[st] || []).length) && (
-              <Card><div className="p-6"><EmptyState title="ไม่มีงานในสถานะดำเนินการ" description="งานที่ปิด/ยกเลิกจะไม่แสดงในบอร์ดนี้" icon={<TriangleAlert size={40} />} /></div></Card>
+              <Card padding={0}><div className="p-6"><EmptyState title="ไม่มีงานในสถานะดำเนินการ" description="งานที่ปิด/ยกเลิกจะไม่แสดงในบอร์ดนี้" icon={<TriangleAlert size={40} />} /></div></Card>
             )}
           </div>
         )}

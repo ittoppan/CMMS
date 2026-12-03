@@ -132,7 +132,7 @@ function EditManualContent() {
         description="แก้ไขรายละเอียดเอกสารคู่มือ — ชื่อ รายละเอียด เวอร์ชัน และลิงก์ไฟล์"
       />
       <div className="space-y-6">
-        <Card>
+        <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลเอกสาร</h2>
           <p className="text-[var(--cmms-text-secondary)]">ปรับแก้รายละเอียดของเอกสารที่มีอยู่</p>

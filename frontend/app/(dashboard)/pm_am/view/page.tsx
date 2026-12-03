@@ -175,7 +175,7 @@ export default function PMDetailPage() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {/* ── ข้อมูลรอบ PM ── */}
             <div className="space-y-4">
-              <Card>
+              <Card padding={0}>
                 <div className="space-y-3 p-5">
                   <h2 className="flex items-center gap-2 font-bold"><ClipboardList size={16} strokeWidth={1.75} aria-hidden="true" />ข้อมูลรอบ PM</h2>
                   <div className="grid grid-cols-2 gap-3 text-sm">
@@ -228,7 +228,7 @@ export default function PMDetailPage() {
                 </div>
               </Card>
 
-              <Card>
+              <Card padding={0}>
                 <div className="space-y-2 p-5">
                   <h2 className="font-bold">สถานะ</h2>
                   <div className="flex items-center gap-3">
@@ -246,7 +246,7 @@ export default function PMDetailPage() {
               </Card>
 
               {pm.plan_id && (
-                <Card>
+                <Card padding={0}>
                   <div className="p-5">
                     <button onClick={() => router.push(`/pm_am/plans/${pm.plan_id}`)} className="flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm hover:bg-[var(--cmms-bg-muted)]" style={{ borderColor: "var(--cmms-border)" }}>
                       <CalendarDays size={14} aria-hidden="true" />
@@ -259,7 +259,7 @@ export default function PMDetailPage() {
 
             {/* ── เช็คชี้ต + ผลการตรวจ ── */}
             <div className="space-y-4 lg:col-span-2">
-              <Card>
+              <Card padding={0}>
                 <div className="space-y-3 p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: "var(--cmms-border)" }}>
                     <h2 className="flex items-center gap-2 font-bold"><ClipboardList size={16} strokeWidth={1.75} aria-hidden="true" />ผลการตรวจเช็ค ({checklist.length} รายการ)</h2>
@@ -299,7 +299,7 @@ export default function PMDetailPage() {
               </Card>
 
               {pm.notes && (
-                <Card>
+                <Card padding={0}>
                   <div className="p-5">
                     <h2 className="mb-2 flex items-center gap-2 font-bold"><FileText size={16} strokeWidth={1.75} aria-hidden="true" />หมายเหตุ</h2>
                     <p className="whitespace-pre-line text-sm" style={{ color: "var(--cmms-text-secondary)" }}>{pm.notes}</p>
@@ -308,7 +308,7 @@ export default function PMDetailPage() {
               )}
 
               {(pm.operator_signature || pm.reviewer_signature) && (
-                <Card>
+                <Card padding={0}>
                   <div className="grid grid-cols-2 gap-4 p-5">
                     {pm.operator_signature && (
                       <div>

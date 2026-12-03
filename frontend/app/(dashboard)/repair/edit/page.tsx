@@ -365,7 +365,7 @@ function EditWorkOrderContent() {
           )}
 
           {/* ── ส่วนที่ 1: สรุปข้อมูลจากผู้แจ้ง (อ่านอย่างเดียว) ── */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <FileText className="w-5 h-5 text-sky-600" />
@@ -422,7 +422,7 @@ function EditWorkOrderContent() {
           </Card>
 
           {/* ── ส่วนที่ 2: ข้อมูลช่างกรอก ── */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Wrench className="w-5 h-5 text-sky-600" />
@@ -547,7 +547,7 @@ function EditWorkOrderContent() {
           </Card>
 
           {/* ── ส่วนที่ 3: เวลาหยุดเครื่อง ── */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Clock className="w-5 h-5 text-sky-600" />
@@ -584,7 +584,7 @@ function EditWorkOrderContent() {
           </Card>
 
           {/* ── ส่วนที่ 4: รูปหลังซ่อม ── */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Camera className="w-5 h-5 text-sky-600" />
@@ -635,7 +635,7 @@ function EditWorkOrderContent() {
           </Card>
 
           {/* ── อะไหล่ที่เบิกใช้ซ่อม (Spare Parts) ── */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Wrench className="w-5 h-5 text-sky-600" />
@@ -683,7 +683,7 @@ function EditWorkOrderContent() {
           </Card>
 
           {/* ── สรุปค่าใช้จ่าย (อ่านอย่างเดียว) ── */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Clock className="w-5 h-5 text-sky-600" />
@@ -722,7 +722,7 @@ function EditWorkOrderContent() {
           </Card>
 
           {/* ── ลายเซ็นรับงานจากผู้แจ้ง (บังคับเมื่อปิดงาน) ── */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
                 <Check className="w-5 h-5 text-sky-600" />

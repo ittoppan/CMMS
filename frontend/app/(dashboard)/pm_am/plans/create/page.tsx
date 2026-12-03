@@ -351,7 +351,7 @@ export default function PMPlanFormPage() {
         description="กำหนดแผน Preventive Maintenance แบบแม่แบบ — สร้างรอบอัตโนมัติตามความถี่"
       />
 
-      <Card>
+      <Card padding={0}>
         <div className="mx-auto max-w-[720px] space-y-5 p-6">
           {loadErr && <Alert variant="danger" description={loadErr} />}
           {error && <Alert variant="danger" description={error} />}

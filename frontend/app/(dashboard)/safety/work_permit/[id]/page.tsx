@@ -180,7 +180,7 @@ export default function PermitDetailPage() {
           )}
 
           {/* Actions หลักตามสถานะ */}
-          <Card>
+          <Card padding={0}>
             <div className="flex flex-wrap items-center gap-2 p-4">
               {p.status === "draft" && canEdit && (
                 <Button onClick={submitAction}><Send size={15} strokeWidth={1.75} aria-hidden="true" /> ส่งขอพิจารณา</Button>
@@ -222,7 +222,7 @@ export default function PermitDetailPage() {
           </Card>
 
           {/* Stepper */}
-          <Card>
+          <Card padding={0}>
             <div className="p-4">
               <StatusStepper steps={STATUS_FLOW} currentKey={p.status} />
             </div>
@@ -230,7 +230,7 @@ export default function PermitDetailPage() {
 
           <div className="grid gap-5 lg:grid-cols-3">
             {/* ── ข้อมูลทั่วไป ── */}
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลใบอนุญาต</h2></div>
               <div className="space-y-2.5 text-sm">
                 <InfoRow label="ประเภทงาน" value={typeName(p.permit_type_code, opts?.permit_types)} />
@@ -251,7 +251,7 @@ export default function PermitDetailPage() {
             </Card>
 
             {/* ── สายอนุมัติ ── */}
-            <Card className="lg:col-span-2">
+            <Card padding={0} className="lg:col-span-2">
               <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
                   <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สายอนุมัติ</h2>
@@ -289,7 +289,7 @@ export default function PermitDetailPage() {
           </div>
 
           {/* ── ความเสี่ยง ── */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">การประเมินความเสี่ยง (Risk Assessment)</h2>
@@ -348,7 +348,7 @@ export default function PermitDetailPage() {
 
           <div className="grid gap-5 lg:grid-cols-2">
             {/* ── LOTO ── */}
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
                   <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">จุดตัดพลังงาน (LOTO)</h2>
@@ -402,7 +402,7 @@ export default function PermitDetailPage() {
             </Card>
 
             {/* ── แก๊ส ── */}
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
                   <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">การตรวจแก๊ส (Gas Test)</h2>
@@ -431,7 +431,7 @@ export default function PermitDetailPage() {
 
           {/* ── คนทำงาน / PPE ── */}
           <div className="grid gap-5 lg:grid-cols-2">
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
                   <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผู้ปฏิบัติงาน</h2>
@@ -466,7 +466,7 @@ export default function PermitDetailPage() {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 flex-row items-center justify-between">
                 <div>
                   <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">การยืนยัน PPE</h2>
@@ -490,7 +490,7 @@ export default function PermitDetailPage() {
           </div>
 
           {/* ── Checklist ── */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Checklist งาน</h2>
@@ -528,7 +528,7 @@ export default function PermitDetailPage() {
 
           {/* ── Stop Work / Suspensions ── */}
           {p.stops.length > 0 && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Stop Work (หยุดงานฉุกเฉิน)</h2></div>
               <div className="space-y-2.5">
                 {p.stops.map((s) => (
@@ -557,7 +557,7 @@ export default function PermitDetailPage() {
           )}
 
           {p.suspensions.length > 0 && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติการระงับงาน</h2></div>
               <div className="space-y-2">
                 {p.suspensions.map((s) => (
@@ -576,7 +576,7 @@ export default function PermitDetailPage() {
           )}
 
           {/* ── Safety actions ── */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5 flex-row items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Safety Actions</h2>
@@ -620,7 +620,7 @@ export default function PermitDetailPage() {
           </Card>
 
           {/* ── Timeline ── */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติการดำเนินการ (Audit Trail)</h2></div>
             <div>
               {!p.activity.length ? (

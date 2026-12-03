@@ -71,7 +71,7 @@ function KV({ label, value, tone }: { label: string; value: React.ReactNode; ton
 
 function SectionCard({ title, ok, ms, children }: { title: string; ok?: boolean; ms?: number; children: React.ReactNode }) {
   return (
-    <Card>
+    <Card padding={0}>
       <div className="p-5">
         <HStack hAlign="between" vAlign="center" gap={3}>
           <h3 className="m-0 text-base font-semibold">{title}</h3>
@@ -188,7 +188,7 @@ export default function SystemHealthPage() {
               {d.timing_ms != null ? d.timing_ms + "ms" : "-"}
             </p>
 
-            <Card>
+            <Card padding={0}>
               <div className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 lg:grid-cols-5">
                 <KV
                   label="Database ping"

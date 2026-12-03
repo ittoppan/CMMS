@@ -110,20 +110,20 @@ export default function CalibrationReportsPage() {
 
       {summary && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 mb-4">
-          <Card><div className="pt-5"><p className="text-xs text-muted-foreground">รอบทั้งหมด</p>
+          <Card padding={0}><div className="pt-5"><p className="text-xs text-muted-foreground">รอบทั้งหมด</p>
             <p className="text-2xl font-bold">{summary.total ?? 0}</p></div></Card>
-          <Card><div className="pt-5"><p className="text-xs text-muted-foreground">ผ่าน</p>
+          <Card padding={0}><div className="pt-5"><p className="text-xs text-muted-foreground">ผ่าน</p>
             <p className="text-2xl font-bold text-[var(--color-success-500)]">{summary.passed ?? 0}</p></div></Card>
-          <Card><div className="pt-5"><p className="text-xs text-muted-foreground">ไม่ผ่าน</p>
+          <Card padding={0}><div className="pt-5"><p className="text-xs text-muted-foreground">ไม่ผ่าน</p>
             <p className="text-2xl font-bold text-[var(--color-danger-500)]">{summary.failed ?? 0}</p></div></Card>
-          <Card><div className="pt-5"><p className="text-xs text-muted-foreground">ผ่านมีเงื่อนไข</p>
+          <Card padding={0}><div className="pt-5"><p className="text-xs text-muted-foreground">ผ่านมีเงื่อนไข</p>
             <p className="text-2xl font-bold text-[var(--color-warning-500)]">{summary.conditional ?? 0}</p></div></Card>
-          <Card><div className="pt-5"><p className="text-xs text-muted-foreground">Compliance %</p>
+          <Card padding={0}><div className="pt-5"><p className="text-xs text-muted-foreground">Compliance %</p>
             <p className="text-2xl font-bold">{summary.compliance_label ?? "N/A"}</p></div></Card>
         </div>
       )}
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <FileText className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

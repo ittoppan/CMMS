@@ -156,7 +156,7 @@ export default function CalibrationPoPage() {
       />
       <div className="space-y-6">
       <Grid columns={{ minWidth: 200, max: 4 }} gap={4}>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-primary-light)] text-[var(--cmms-primary-hover)]">
               <FilePlus2 className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -169,7 +169,7 @@ export default function CalibrationPoPage() {
             </div>
           </div>
         </Card>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-warning-light)] text-[var(--cmms-warning-dark)]">
               <Send className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -182,7 +182,7 @@ export default function CalibrationPoPage() {
             </div>
           </div>
         </Card>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-warning-light)] text-[var(--cmms-warning-dark)]">
               <RotateCw className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -195,7 +195,7 @@ export default function CalibrationPoPage() {
             </div>
           </div>
         </Card>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[var(--cmms-danger-light)] text-[var(--cmms-danger-dark)]">
               <TriangleAlert className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
@@ -231,7 +231,7 @@ export default function CalibrationPoPage() {
           <Skeleton className="h-40 w-full" />
         </div>
       ) : filtered.length === 0 ? (
-        <Card className="p-8 text-center text-sm text-muted-foreground">
+        <Card padding={0} className="p-8 text-center text-sm text-muted-foreground">
           ไม่มีงานสอบเทียบที่รอจัดการในหมวดนี้
         </Card>
       ) : (
@@ -323,7 +323,7 @@ function PoRowCard({
   };
 
   return (
-    <Card className="p-4">
+    <Card padding={0} className="p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
         <div>
           <p className="text-sm font-semibold">

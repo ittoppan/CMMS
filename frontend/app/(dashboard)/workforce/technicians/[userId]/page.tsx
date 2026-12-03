@@ -358,7 +358,7 @@ export default function TechnicianDetailPage({
         {banner && <Alert variant={banner.tone}>{banner.text}</Alert>}
 
         <div className="grid gap-4 lg:grid-cols-3">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">กะที่มีผล</h2>
             </div>
@@ -391,7 +391,7 @@ export default function TechnicianDetailPage({
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สรุปหลักฐาน</h2>
             </div>
@@ -414,7 +414,7 @@ export default function TechnicianDetailPage({
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สังกัดทีมงาน</h2>
             </div>
@@ -440,7 +440,7 @@ export default function TechnicianDetailPage({
           </Card>
         </div>
 
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทักษะ</h2>
           </div>
@@ -459,7 +459,7 @@ export default function TechnicianDetailPage({
           </div>
         </Card>
 
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ใบรับรอง</h2>
           </div>
@@ -479,7 +479,7 @@ export default function TechnicianDetailPage({
         </Card>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สิทธิ์ (Authorization)</h2>
             </div>
@@ -498,7 +498,7 @@ export default function TechnicianDetailPage({
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติการอบรม</h2>
             </div>

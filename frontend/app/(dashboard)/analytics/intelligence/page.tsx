@@ -104,7 +104,7 @@ function StatCard({ label, value, sub, tone }: { label: string; value: string; s
 
 function ChartCard({ title, desc, children }: { title: string; desc?: string; children: React.ReactNode }) {
   return (
-    <Card>
+    <Card padding={0}>
       <div className="border-b p-5 pb-2">
         <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">{title}</h2>
         {desc && <p className="text-xs text-[var(--cmms-text-secondary)]">{desc}</p>}
@@ -334,7 +334,7 @@ export default function IntelligencePage() {
       />
 
       {/* Filter bar */}
-      <Card>
+      <Card padding={0}>
         <div className="pt-5">
           <div className="flex flex-wrap items-end gap-3">
             {FILTER_LAYOUT.map((f) => (
@@ -527,7 +527,7 @@ export default function IntelligencePage() {
                 ) : <EmptyBlock />}
               </ChartCard>
 
-              <Card>
+              <Card padding={0}>
                 <div className="border-b p-5 pb-2"><h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ตารางรายเดือน</h2></div>
                 <div>
                   <Tbl headers={["เดือน", "ครั้งที่เสีย", "Operating (ชม.)", "Downtime (นาที)", "MTBF (ชม.)", "MTTR (นาที)", "Availability", "เครื่องที่ครอบคลุม"]}>
@@ -636,7 +636,7 @@ export default function IntelligencePage() {
               </Tbl>
 
               {repeat.detail && repeat.detail.length > 0 && (
-                <Card>
+                <Card padding={0}>
                   <div className="border-b p-5 pb-2">
                     <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ใบงานทั้งหมดของเครื่องที่เลือก (เจาะถึงรายการจริง)</h2>
                     <p className="text-xs text-[var(--cmms-text-secondary)]">จุดเริ่มต้นของ drill-down: Intelligence → เสียซ้ำ → ใบงานจริง</p>
@@ -717,7 +717,7 @@ export default function IntelligencePage() {
                 <StatCard label="เสร็จช้ากว่ากำหนด" value={fmtNum(pm.summary.late, 0)} tone="var(--cmms-warning)" />
                 <StatCard label="Compliance" value={pm.summary.compliance_pct == null ? "—" : `${fmtNum(pm.summary.compliance_pct)}%`} sub={`เปิดค้าง ${fmtNum(pm.summary.overdue_active, 0)} รายการ`} tone={pm.summary.compliance_pct != null && pm.summary.compliance_pct >= 80 ? "var(--cmms-success)" : "var(--cmms-warning)"} />
               </div>
-              <Card>
+              <Card padding={0}>
                 <div className="border-b p-5 pb-2"><h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">รายการ PM ที่เสร็จ (ช่วงที่เลือก)</h2></div>
                 <div>
                   <Tbl headers={["เครื่อง", "งาน PM", "แผน", "กำหนด", "เสร็จ", "ทันกำหนด"]}>
@@ -786,7 +786,7 @@ export default function IntelligencePage() {
               </div>
 
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <Card>
+                <Card padding={0}>
                   <div className="border-b p-5 pb-2"><h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">อะไหล่ต่ำกว่าขั้นต่ำ (20 อันดับ)</h2></div>
                   <div>
                     <Tbl headers={["โค้ด", "รายการ", "สต็อก", "ขั้นต่ำ", "มูลค่า"]}>
@@ -804,7 +804,7 @@ export default function IntelligencePage() {
                   </div>
                 </Card>
 
-                <Card>
+                <Card padding={0}>
                   <div className="border-b p-5 pb-2"><h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ประวัติการใช้จาก CMMS (ต่อใบงาน)</h2></div>
                   <div>
                     <div className="space-y-2 text-sm" style={{ color: "var(--cmms-text-secondary)" }}>
@@ -861,7 +861,7 @@ export default function IntelligencePage() {
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <Card>
+                <Card padding={0}>
                   <div className="border-b p-5 pb-2"><h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">คิวตามความเร่งด่วน</h2></div>
                   <div className="space-y-2">
                     {(["critical", "high", "medium", "low"] as const).map((p) => {
@@ -879,7 +879,7 @@ export default function IntelligencePage() {
                   </div>
                 </Card>
 
-                <Card>
+                <Card padding={0}>
                   <div className="border-b p-5 pb-2"><h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">อายุงานค้าง (Aging)</h2></div>
                   <div className="space-y-2">
                     {([["0_7", "0–7 วัน"], ["7_14", "7–14 วัน"], ["14_30", "14–30 วัน"], ["30_plus", "มากกว่า 30 วัน"]] as const).map(([k, label]) => (
@@ -892,7 +892,7 @@ export default function IntelligencePage() {
                 </Card>
               </div>
 
-              <Card>
+              <Card padding={0}>
                 <div className="border-b p-5 pb-2">
                   <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">คิวปัจจุบัน (เรียงตามความเร่งด่วน, ไม่รวมงานที่จบแล้ว)</h2>
                   <p className="text-xs text-[var(--cmms-text-secondary)]">กดที่หัวข้อเพื่อเปิดใบงานจริง — เจาะลงจาก KPI ถึงรายการ</p>

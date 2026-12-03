@@ -137,7 +137,7 @@ export default function ScanLandingPage() {
           padding: 20,
         }}
       >
-        <Card style={{ width: "100%", maxWidth: 480, boxShadow: "0 24px 60px rgba(0,0,0,0.4)" }}>
+        <Card padding={0} style={{ width: "100%", maxWidth: 480, boxShadow: "0 24px 60px rgba(0,0,0,0.4)" }}>
           <div className="p-6">
             <p className="cmms-eyebrow mb-3 text-center">FIELD SCAN · CMMS-TOPPAN</p>
             <h1 className="mb-3 text-center text-xl font-bold" style={{ color: "var(--cmms-text-primary)" }}>
@@ -251,7 +251,7 @@ export default function ScanLandingPage() {
                     <p className="font-bold" style={{ color: "var(--cmms-warning)" }}>งานที่เปิดอยู่ ({activeWos.length})</p>
                     {activeWos.map((w) => (
                       <Link key={w.id} href={`/field/work/${w.id}`} className="no-underline">
-                        <Card className="w-full" style={{ border: "1px solid var(--cmms-border)" }}>
+                        <Card padding={0} className="w-full" style={{ border: "1px solid var(--cmms-border)" }}>
                           <div className="flex items-center justify-between gap-3 p-3">
                             <div className="min-w-0">
                               <p className="m-0 truncate font-semibold text-sm">{w.work_order_no}</p>
@@ -287,7 +287,7 @@ export default function ScanLandingPage() {
                   <div className="flex flex-col gap-2">
                     <p className="font-bold text-[var(--cmms-warning)]">PM ที่ถึงกำหนด ({pmDue.length})</p>
                     {pmDue.map((p) => (
-                      <Card key={p.id} className="w-full" style={{ border: "1px solid var(--cmms-warning)" }}>
+                      <Card padding={0} key={p.id} className="w-full" style={{ border: "1px solid var(--cmms-warning)" }}>
                         <div className="flex items-center justify-between gap-3 p-3">
                           <div className="min-w-0">
                             <p className="m-0 truncate text-sm font-semibold">{p.title || `PM #${p.id}`}</p>
@@ -350,7 +350,7 @@ export default function ScanLandingPage() {
                 <Boxes className="h-9 w-9 text-[var(--cmms-primary)]" aria-hidden="true" />
                 <h2 className="m-0 text-center">{spare.name}</h2>
                 <p className="m-0 text-[var(--cmms-text-secondary)]">{spare.code} · {spare.unit || "-"}</p>
-                <Card className="w-full" style={{ background: "var(--cmms-bg-muted)" }}>
+                <Card padding={0} className="w-full" style={{ background: "var(--cmms-bg-muted)" }}>
                   <div className="p-3 text-center">
                     <p className="m-0 text-sm text-[var(--cmms-text-secondary)]">สต็อกที่ระบบรู้ล่าสุด (CMMS cache)</p>
                     <p className="m-0 text-2xl font-bold">{spare.last_known_stock ?? "-"}</p>

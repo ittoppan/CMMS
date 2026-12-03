@@ -925,7 +925,7 @@ export default function WorkOrdersPage() {
       {/* minWidth 150: ให้ KPI 5 ใบเรียงครบแถวเดียวบนเดสก์ท็อป และ 2 คอลัมน์บนมือถือ
           (เดิม 200 ทำให้ใบที่ 5 ตกไปอยู่คนเดียวแถวสอง) */}
       <Grid columns={{ minWidth: 140, repeat: "fit" }} gap={4}>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm text-muted-foreground">งานซ่อมทั้งหมด</span>
@@ -937,7 +937,7 @@ export default function WorkOrdersPage() {
             </div>
           </div>
         </Card>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm text-muted-foreground">รอดำเนินการ (Open)</span>
@@ -949,7 +949,7 @@ export default function WorkOrdersPage() {
             </div>
           </div>
         </Card>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm text-muted-foreground">กำลังซ่อม (In Progress)</span>
@@ -962,7 +962,7 @@ export default function WorkOrdersPage() {
           </div>
         </Card>
         {stats.overdue > 0 && (
-          <Card className="p-4">
+          <Card padding={0} className="p-4">
             <button
               type="button"
               aria-pressed={statusFilter === "overdue"}
@@ -983,7 +983,7 @@ export default function WorkOrdersPage() {
             </button>
           </Card>
         )}
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm text-muted-foreground">เสร็จสิ้น (Completed)</span>
@@ -995,7 +995,7 @@ export default function WorkOrdersPage() {
             </div>
           </div>
         </Card>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <button
             type="button"
             aria-pressed={afterPhotoFilter === "missing"}
@@ -1020,7 +1020,7 @@ export default function WorkOrdersPage() {
             </div>
           </button>
         </Card>
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <button
             type="button"
             aria-pressed={outsourceFilter === "out"}
@@ -1048,7 +1048,7 @@ export default function WorkOrdersPage() {
 
       <div style={layoutStyle("content")} className="space-y-6">
       {/* Filter Toolbar */}
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-wrap items-center gap-3 p-5">
           <div className="flex items-center gap-2">
             <label className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap text-[13px] text-[var(--cmms-text-secondary)]">
@@ -1235,7 +1235,7 @@ export default function WorkOrdersPage() {
       </Dialog>
 
       {/* Table */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">

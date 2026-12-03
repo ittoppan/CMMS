@@ -172,7 +172,7 @@ export default function KnowledgeArticleCreatePage() {
       <div className="grid gap-4 lg:grid-cols-3">
         {/* เนื้อหาหลัก */}
         <div className="space-y-4 lg:col-span-2">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สิ่งที่ต้องรู้</h2>
               <p className="text-[var(--cmms-text-secondary)]">
@@ -265,7 +265,7 @@ export default function KnowledgeArticleCreatePage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">แท็กความรู้</h2>
               <p className="text-[var(--cmms-text-secondary)]">ใช้ค้นหาและจัดกลุ่ม — เลือกได้หลายรายการ</p>
@@ -301,7 +301,7 @@ export default function KnowledgeArticleCreatePage() {
 
         {/* ตัวเลือกข้าง */}
         <div className="space-y-4">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">การจัดหมวด</h2>
             </div>
@@ -345,7 +345,7 @@ export default function KnowledgeArticleCreatePage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ระยะเวลา & ความปลอดภัย</h2>
             </div>
@@ -394,7 +394,7 @@ export default function KnowledgeArticleCreatePage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ขั้นตอนถัดไป</h2>
             </div>

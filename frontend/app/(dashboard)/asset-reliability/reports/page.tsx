@@ -128,7 +128,7 @@ export default function ReportsPage() {
       />
       <Grid columns={{ minWidth: 240, max: 4 }} gap={3}>
         {REPORTS.map((r) => (
-          <Card key={r.key} className={report === r.key ? "border-[var(--cmms-border-focus)] ring-1 ring-[var(--cmms-border-focus)]" : ""}>
+          <Card padding={0} key={r.key} className={report === r.key ? "border-[var(--cmms-border-focus)] ring-1 ring-[var(--cmms-border-focus)]" : ""}>
             <div className="border-b p-5 p-4">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--cmms-text-primary)]">
                 <BarChart3 className="h-4 w-4 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
@@ -145,7 +145,7 @@ export default function ReportsPage() {
         ))}
       </Grid>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 flex-row items-center justify-between">
           <div>
             <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">

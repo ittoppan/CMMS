@@ -226,7 +226,7 @@ export default function PMPlansPage() {
       />
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-5">
-        <Card className="cmms-kpi-card blue">
+        <Card padding={0} className="cmms-kpi-card blue">
           <div className="flex items-center gap-3 p-4">
             <AndonLamp status="idle" size="sm" decorative />
             <div>
@@ -235,7 +235,7 @@ export default function PMPlansPage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card green">
+        <Card padding={0} className="cmms-kpi-card green">
           <div className="flex items-center gap-3 p-4">
             <AndonLamp status="ok" size="sm" decorative />
             <div>
@@ -244,7 +244,7 @@ export default function PMPlansPage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card amber">
+        <Card padding={0} className="cmms-kpi-card amber">
           <div className="flex items-center gap-3 p-4">
             <AndonLamp status="warn" size="sm" decorative />
             <div>
@@ -253,7 +253,7 @@ export default function PMPlansPage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card red">
+        <Card padding={0} className="cmms-kpi-card red">
           <div className="flex items-center gap-3 p-4">
             <AndonLamp status={overduePlanCount > 0 ? "down" : "idle"} size="sm" decorative />
             <div>
@@ -262,7 +262,7 @@ export default function PMPlansPage() {
             </div>
           </div>
         </Card>
-        <Card className="cmms-kpi-card cyan">
+        <Card padding={0} className="cmms-kpi-card cyan">
           <div className="flex items-center gap-3 p-4">
             <AndonLamp status="warn" size="sm" decorative />
             <div>
@@ -280,7 +280,7 @@ export default function PMPlansPage() {
       )}
 
       {cbm && cbm.summary.pairs > 0 && (
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -358,7 +358,7 @@ export default function PMPlansPage() {
         </Card>
       )}
 
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">

@@ -234,7 +234,7 @@ export default function KpiDashboardPage() {
       {/* ═══ การ์ด KPI หลัก ═══ */}
       <div style={layoutStyle("kpi")}>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <Card className="cmms-kpi-card blue">
+          <Card padding={0} className="cmms-kpi-card blue">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[var(--cmms-text-secondary)]">งานซ่อมทั้งหมด</span>
@@ -252,7 +252,7 @@ export default function KpiDashboardPage() {
             </div>
           </Card>
 
-          <Card className="cmms-kpi-card green">
+          <Card padding={0} className="cmms-kpi-card green">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[var(--cmms-text-secondary)]">ปิดงานใน SLA (≤120 นาที)</span>
@@ -270,7 +270,7 @@ export default function KpiDashboardPage() {
             </div>
           </Card>
 
-          <Card className="cmms-kpi-card amber">
+          <Card padding={0} className="cmms-kpi-card amber">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[var(--cmms-text-secondary)]">ค่าใช้จ่ายซ่อมเดือนล่าสุด</span>
@@ -285,7 +285,7 @@ export default function KpiDashboardPage() {
             </div>
           </Card>
 
-          <Card className="cmms-kpi-card cyan">
+          <Card padding={0} className="cmms-kpi-card cyan">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-[var(--cmms-text-secondary)]">PM ทันกำหนด</span>
@@ -315,7 +315,7 @@ export default function KpiDashboardPage() {
       {/* ═══ MTBF / MTTR ═══ */}
       <div style={layoutStyle("charts")}>
         <div className="grid items-start gap-6 xl:grid-cols-2">
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <Zap size={20} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />
@@ -353,7 +353,7 @@ export default function KpiDashboardPage() {
           </Card>
 
           {/* ═══ สถานะงาน ═══ */}
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <ChartBar size={20} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />
@@ -389,7 +389,7 @@ export default function KpiDashboardPage() {
 
       {/* ═══ ค่าใช้จ่ายรายเดือน ═══ */}
       <div style={layoutStyle("cost")}>
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <Banknote size={20} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />
@@ -418,7 +418,7 @@ export default function KpiDashboardPage() {
       {/* ═══ SLA + PM รายละเอียด ═══ */}
       <div style={layoutStyle("sla_pm")}>
         <div className="grid items-start gap-6 xl:grid-cols-2">
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Clock size={20} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />
@@ -439,7 +439,7 @@ export default function KpiDashboardPage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="space-y-4">
               <div className="flex items-center gap-2">
                 <CalendarDays size={20} strokeWidth={1.75} aria-hidden="true" style={{ color: "var(--cmms-primary)" }} />

@@ -191,7 +191,7 @@ function AssetDetailInner({ assetId }: { assetId: number }) {
           <RelSection title="KPI ของเครื่องนี้" description="คำนวณจากข้อมูลของเครื่องเดียวในช่วง 6 เดือนล่าสุด">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {(dash.cards as DashboardCard[]).map((c) => (
-                <Card key={c.kpi_code} className="flex flex-col">
+                <Card padding={0} key={c.kpi_code} className="flex flex-col">
                   <div className="border-b p-5 pb-2">
                     <div className="flex items-start justify-between gap-2">
                       <h2 className="text-sm font-medium text-muted-foreground">
@@ -219,7 +219,7 @@ function AssetDetailInner({ assetId }: { assetId: number }) {
           </RelSection>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 pb-2">
                 <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">ข้อมูลพื้นฐาน & ต้นทุน</h2>
               </div>
@@ -234,7 +234,7 @@ function AssetDetailInner({ assetId }: { assetId: number }) {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 pb-2">
                 <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">Weibull</h2>
                 <p className="text-xs text-[var(--cmms-text-secondary)]">
@@ -265,7 +265,7 @@ function AssetDetailInner({ assetId }: { assetId: number }) {
               </div>
             </Card>
 
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5 pb-2">
                 <h2 className="text-sm font-semibold text-[var(--cmms-text-primary)]">การประเมิน Bad Actor</h2>
               </div>
@@ -299,7 +299,7 @@ function AssetDetailInner({ assetId }: { assetId: number }) {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <RelSection title="รูปแบบการเสียของเครื่องนี้">
               {modes?.modes && modes.modes.length > 0 ? (
-                <Card>
+                <Card padding={0}>
                   <div className="pt-4">
                     <SimpleDataTable columns={modeColumns} data={modes.modes} idKey="key" pageSize={5} />
                   </div>
@@ -316,7 +316,7 @@ function AssetDetailInner({ assetId }: { assetId: number }) {
 
             <RelSection title="หลักฐานตามเกณฑ์ Bad Actor">
               {badRow?.evidence && badRow.evidence.length > 0 ? (
-                <Card>
+                <Card padding={0}>
                   <div className="pt-4">
                     <SimpleDataTable columns={evidenceColumns} data={badRow.evidence} idKey="metric" pageSize={6} />
                   </div>

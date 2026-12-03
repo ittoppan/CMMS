@@ -240,7 +240,7 @@ export default function RepairKanbanPage() {
       />
 
       {/* Toolbar Filter */}
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg cmms-icon-tile">

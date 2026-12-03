@@ -32,7 +32,7 @@ function KpiCard({ label, value, sub, lamp, tone }: {
   label: string; value: number; sub?: string; lamp?: "ok" | "warn" | "down" | "idle"; tone?: "danger" | "warning" | "success" | "info" | "neutral";
 }) {
   return (
-    <Card className="p-4">
+    <Card padding={0} className="p-4">
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
           <span className="text-sm text-muted-foreground">{label}</span>
@@ -198,7 +198,7 @@ export default function ContractorsPage() {
 
       {/* Registry table */}
       <div style={layoutStyle("content")}>
-        <Card>
+        <Card padding={0}>
           <div className="flex flex-row items-center justify-between border-b p-5">
             <div>
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทะเบียนผู้รับเหมา</h2>

@@ -321,7 +321,7 @@ export default function SageSyncConfigPage() {
 
       {/* Connection Info Cards */}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
-        <Card className="cmms-kpi-card blue">
+        <Card padding={0} className="cmms-kpi-card blue">
           <div className="space-y-1 p-4">
             <p className="text-xs text-[var(--cmms-text-secondary)]">ฐานข้อมูล Sage 300 ERP Server</p>
             <h3 className="cmms-kpi-value">{erpDatabase}</h3>
@@ -331,7 +331,7 @@ export default function SageSyncConfigPage() {
           </div>
         </Card>
 
-        <Card className="cmms-kpi-card green">
+        <Card padding={0} className="cmms-kpi-card green">
           <div className="space-y-1 p-4">
             <p className="text-xs text-[var(--cmms-text-secondary)]">โมดูลที่เชื่อมต่อ</p>
             <h3 className="cmms-kpi-value">Sage 300 I/C v6.8A</h3>
@@ -339,7 +339,7 @@ export default function SageSyncConfigPage() {
           </div>
         </Card>
 
-        <Card className="cmms-kpi-card amber">
+        <Card padding={0} className="cmms-kpi-card amber">
           <div className="space-y-1 p-4">
             <p className="text-xs text-[var(--cmms-text-secondary)]">รายการสต็อกที่ซิงค์</p>
             <h3 className="cmms-kpi-value">
@@ -354,7 +354,7 @@ export default function SageSyncConfigPage() {
 
       {/* Sync Mode Configuration */}
       {syncConfig && (
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4 p-5">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
@@ -473,7 +473,7 @@ export default function SageSyncConfigPage() {
       )}
 
       {/* Stock Category Selection Matrix */}
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4 p-5">
           <div className="space-y-1">
             <h4 className="text-base font-bold tracking-tight">กำหนดประเภทสต็อกที่ต้องการดึงมาจาก Sage 300 ERP</h4>
@@ -487,7 +487,7 @@ export default function SageSyncConfigPage() {
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {categories.map((cat) => (
-                <Card
+                <Card padding={0}
                   key={cat.id}
                   className="p-4"
                   style={{
@@ -545,7 +545,7 @@ export default function SageSyncConfigPage() {
       </Card>
 
       {/* Sync Log History Table */}
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4 p-5">
           <div className="flex items-center justify-between">
             <h4 className="text-base font-bold tracking-tight">ประวัติการซิงค์ข้อมูลกับ Sage 300 ERP</h4>

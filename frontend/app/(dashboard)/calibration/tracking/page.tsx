@@ -253,7 +253,7 @@ export default function CalibrationTrackingPage() {
           { key: "done", label: "เสร็จสิ้น", value: stageCounts.done ?? 0, cls: "text-[var(--cmms-success-dark)]" },
           { key: "overdue", label: "เกินกำหนด", value: stats.overdue, cls: "text-[var(--cmms-danger-dark)]" },
         ].map((c) => (
-          <Card key={c.key} className="p-4">
+          <Card padding={0} key={c.key} className="p-4">
             <p className="text-xs text-muted-foreground">{c.label}</p>
             <div className={`cmms-kpi-value ${c.cls}`}>
               {(c.value)}
@@ -263,7 +263,7 @@ export default function CalibrationTrackingPage() {
       </Grid>
 
       {total > 0 && (
-        <Card className="p-4">
+        <Card padding={0} className="p-4">
           <div className="flex items-center justify-between gap-4 pb-2">
             <p className="text-sm font-semibold">ความคืบหน้ารวมของงานสอบเทียบ</p>
             <p className="text-xs text-muted-foreground">
@@ -274,7 +274,7 @@ export default function CalibrationTrackingPage() {
         </Card>
       )}
 
-      <Card>
+      <Card padding={0}>
         <div className="flex flex-wrap items-center gap-2 py-4">
           <div className="relative min-w-[220px] flex-1 sm:max-w-[350px]">
             <Search
@@ -316,7 +316,7 @@ export default function CalibrationTrackingPage() {
         </div>
       </Card>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <Scale className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

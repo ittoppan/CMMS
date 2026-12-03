@@ -233,7 +233,7 @@ export default function ScheduledReportsPage() {
       {isLoading && !data && (
         <div className="space-y-3">
           {Array.from({ length: 3 }).map((_, i) => (
-            <Card key={i}>
+            <Card padding={0} key={i}>
               <div className="p-4">
                 <Skeleton className="h-5 w-56" />
                 <Skeleton className="mt-2 h-4 w-72" />
@@ -244,7 +244,7 @@ export default function ScheduledReportsPage() {
       )}
 
       {data && data.configs.length === 0 && (
-        <Card>
+        <Card padding={0}>
           <div className="flex flex-col items-center gap-3 py-12 text-center">
             <div className="cmms-icon-tile blue h-12 w-12 rounded-xl">
               <BellRing size={22} strokeWidth={1.75} aria-hidden="true" />
@@ -266,7 +266,7 @@ export default function ScheduledReportsPage() {
       {data && data.configs.length > 0 && (
         <div className="space-y-3">
           {data.configs.map((cfg) => (
-            <Card key={cfg.id}>
+            <Card padding={0} key={cfg.id}>
               <div className="flex flex-col gap-4 p-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="min-w-0 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">

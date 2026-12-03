@@ -311,7 +311,7 @@ export default function KnowledgeArticleDetailPage() {
 
       {/* แถบ action ตามสถานะจริง */}
       {(can?.edit || can?.submit || can?.approve || can?.publish || can?.review) && (
-        <Card>
+        <Card padding={0}>
           <div className="flex flex-wrap items-center gap-2 p-4">
             <span className="mr-1 text-xs text-muted-foreground">ดำเนินการ:</span>
 
@@ -386,7 +386,7 @@ export default function KnowledgeArticleDetailPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-5 lg:col-span-2">
           {editing ? (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">แก้ไขบทความ</h2>
                 <p className="text-[var(--cmms-text-secondary)]">
@@ -478,7 +478,7 @@ export default function KnowledgeArticleDetailPage() {
               </div>
             </Card>
           ) : (
-            <Card>
+            <Card padding={0}>
               <div className="space-y-5 p-5">
                 <Section title="อาการที่พบ" icon={<AlertTriangle size={14} />}>
                   <Prose text={article.symptoms} />
@@ -515,7 +515,7 @@ export default function KnowledgeArticleDetailPage() {
           )}
 
           {/* ความเชื่อมโยงไปยังข้อมูลจริงในระบบ */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เชื่อมโยงไปยังข้อมูลในระบบ</h2>
               <p className="text-[var(--cmms-text-secondary)]">
@@ -654,7 +654,7 @@ export default function KnowledgeArticleDetailPage() {
         {/* แถบข้าง */}
         <div className="space-y-4">
           {/* feedback */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">บทความนี้ช่วยได้ไหม?</h2>
               <p className="text-[var(--cmms-text-secondary)]">คำตอบของคุณใช้จัดลำดับงานทบทวน</p>
@@ -698,7 +698,7 @@ export default function KnowledgeArticleDetailPage() {
           </Card>
 
           {/* ข้อมูลบทความ */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลบทความ</h2>
             </div>
@@ -734,7 +734,7 @@ export default function KnowledgeArticleDetailPage() {
           </Card>
 
           {/* สถิติการใช้งานจริง */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">การใช้งานจริง</h2>
               <p className="text-[var(--cmms-text-secondary)]">
@@ -775,7 +775,7 @@ export default function KnowledgeArticleDetailPage() {
           </Card>
 
           {/* ประวัติฉบับ */}
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ประวัติฉบับ ({(article.versions ?? []).length})</h2>
               <p className="text-[var(--cmms-text-secondary)]">ฉบับที่เผยแพร่แล้วแก้ไขไม่ได้</p>
@@ -806,7 +806,7 @@ export default function KnowledgeArticleDetailPage() {
 
           {/* ประวัติการทบทวน */}
           {article.reviews && article.reviews.length > 0 && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="flex items-center gap-1.5 text-base font-semibold text-[var(--cmms-text-primary)]">
                   <History size={15} aria-hidden="true" /> ประวัติการทบทวน ({article.reviews.length})
@@ -835,7 +835,7 @@ export default function KnowledgeArticleDetailPage() {
 
           {/* เก็บถาวร */}
           {(article.status === "superseded" || can?.publish) && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">เก็บถาวร</h2>
                 <p className="text-[var(--cmms-text-secondary)]">ใช้เมื่อบทความไม่จำเป็นต้องใช้ในหน้างานอีกต่อไป</p>

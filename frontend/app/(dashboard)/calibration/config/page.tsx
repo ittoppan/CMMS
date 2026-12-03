@@ -79,7 +79,7 @@ export default function CalibrationConfigPage() {
       {msg.type === "err" && <Alert variant="danger">{msg.text}</Alert>}
 
       {groupNames.map((group) => (
-        <Card key={group}>
+        <Card padding={0} key={group}>
           <div className="border-b p-5">
             <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Settings className="h-5 w-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

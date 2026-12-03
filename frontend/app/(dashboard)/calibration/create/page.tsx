@@ -118,7 +118,7 @@ export default function CalibrationCreatePage() {
       description={t("hero.cal_create_desc")}
       />
       <div className="space-y-6">
-      <Card className="mx-auto w-full max-w-[640px]">
+      <Card padding={0} className="mx-auto w-full max-w-[640px]">
         <div className="space-y-5">
           <FormErrorSummary items={toErrorItems(fieldErrors, fieldOrder)} />
           {error && <Alert variant="danger" aria-live="assertive">{error}</Alert>}

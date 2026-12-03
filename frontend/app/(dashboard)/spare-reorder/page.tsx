@@ -50,7 +50,7 @@ export default function SpareReorderPage() {
       ) : (
         <div className="grid gap-3">
           {items.map((it) => (
-            <Card key={it.spare_part_id} className="p-4 flex items-center justify-between">
+            <Card padding={0} key={it.spare_part_id} className="p-4 flex items-center justify-between">
               <div>
                 <div className="font-semibold">{it.code} — {it.name}</div>
                 <div className="text-sm text-muted-foreground">

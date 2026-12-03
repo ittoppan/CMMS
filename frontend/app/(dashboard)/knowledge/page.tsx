@@ -49,7 +49,7 @@ function Kpi({
   lamp?: "ok" | "warn" | "down" | "idle";
 }) {
   return (
-    <Card className="p-4">
+    <Card padding={0} className="p-4">
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
           <span className="text-sm text-muted-foreground">{label}</span>
@@ -241,7 +241,7 @@ export default function KnowledgePage() {
       {/* เนื้อหาหลัก */}
       <div style={layoutStyle("content")} className="grid gap-4 lg:grid-cols-3">
         {/* หมวดหมู่ */}
-        <Card className="lg:col-span-2">
+        <Card padding={0} className="lg:col-span-2">
           <div className="border-b p-5 flex-row items-center justify-between">
             <div>
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">หมวดหมู่ความรู้</h2>
@@ -308,7 +308,7 @@ export default function KnowledgePage() {
 
         {/* สถานะด้านข้าง */}
         <div className="space-y-4">
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ความครอบคลุมของความรู้</h2>
               <p className="text-[var(--cmms-text-secondary)]">ความเชื่อมโยงไปยังเครื่องและงานจริงในระบบ</p>
@@ -335,7 +335,7 @@ export default function KnowledgePage() {
             </div>
           </Card>
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">สถิติการใช้งานจริง</h2>
               <p className="text-[var(--cmms-text-secondary)]">เกิดจากการค้นหาและการอ่านของผู้ใช้ในระบบ</p>
@@ -378,7 +378,7 @@ export default function KnowledgePage() {
           </Card>
 
           {topGaps.length > 0 && (
-            <Card>
+            <Card padding={0}>
               <div className="border-b p-5">
                 <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ช่องว่างความรู้ (Top gaps)</h2>
                 <p className="text-[var(--cmms-text-secondary)]">คำค้นที่ไม่มีคำตอบ — ควรเขียนบทความ</p>
@@ -395,7 +395,7 @@ export default function KnowledgePage() {
             </Card>
           )}
 
-          <Card>
+          <Card padding={0}>
             <div className="border-b p-5">
               <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทางลัด</h2>
             </div>
@@ -410,7 +410,7 @@ export default function KnowledgePage() {
 
       {/* สถานะการเผยแพร่ */}
       {cat && enabled && Object.keys(cat.status_counts).length > 0 && (
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">บทความตามสถานะ</h2>
             <p className="text-[var(--cmms-text-secondary)]">ฉบับที่เผยแพร่แล้วแก้ไขไม่ได้ ต้องสร้างฉบับใหม่เสมอ</p>

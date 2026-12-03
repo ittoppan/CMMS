@@ -711,7 +711,7 @@ export default function MyTasksPage() {
       />
       <div className="space-y-6">
       {/* Filter: status buttons + outsource segmented control */}
-      <Card className="cmms-fade-up">
+      <Card padding={0} className="cmms-fade-up">
         <div className="flex flex-wrap items-center justify-between gap-3 py-4 p-5">
           <div
             className="inline-flex items-center gap-1 rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-wash)] p-1"
@@ -814,7 +814,7 @@ export default function MyTasksPage() {
           icon={<Wrench className="w-8 h-8 text-muted-foreground" />}
         />
       ) : (
-        <Card className="cmms-fade-up">
+        <Card padding={0} className="cmms-fade-up">
           <div className="flex flex-row items-center justify-between py-3 border-b p-5">
             <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Wrench className="w-5 h-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />

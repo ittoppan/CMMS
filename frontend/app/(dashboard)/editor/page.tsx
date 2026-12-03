@@ -440,7 +440,7 @@ export default function InteractiveStylePageEditor() {
           {/* Right content: live preview */}
           <div className="flex min-w-0 flex-1 flex-col gap-3 rounded-xl border border-border bg-muted/40 p-3">
             {/* Top Viewport Controls Bar */}
-            <Card className="flex flex-wrap items-center justify-between gap-4 p-3">
+            <Card padding={0} className="flex flex-wrap items-center justify-between gap-4 p-3">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="primary">กำลังจำลองสไตล์หน้า: {selectedRoute}</Badge>
                 <div className="flex items-center gap-2">

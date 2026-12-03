@@ -278,7 +278,7 @@ export default function RepairTrackingPage() {
       {error ? (
         <Alert variant="danger" title="เกิดข้อผิดพลาด" description="ไม่สามารถโหลดข้อมูลงานซ่อมได้" />
       ) : (
-        <Card>
+        <Card padding={0}>
           <div className="border-b p-5">
             <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg cmms-icon-tile">

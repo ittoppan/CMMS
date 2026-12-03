@@ -119,7 +119,7 @@ export default function ContractorCreatePage() {
         }
       />
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ข้อมูลบริษัท</h2>
           <p className="text-[var(--cmms-text-secondary)]">ข้อมูลทะเบียนที่ใช้ตรวจสอบความเป็นนิติบุคคล — ชื่อซ้ำ/เลขผู้เสียภาษีซ้ำถูกบล็อกโดยระบบ</p>
@@ -192,7 +192,7 @@ export default function ContractorCreatePage() {
         </div>
       </Card>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">หมวดงานบริการ</h2>
           <p className="text-[var(--cmms-text-secondary)]">เลือกหมวดที่ผู้รับเหมาให้บริการ — ใช้ตรวจใบรับรองพนักงานเมื่อว่าจ้างในหมวดนั้น</p>
@@ -218,7 +218,7 @@ export default function ContractorCreatePage() {
         </div>
       </Card>
 
-      <Card>
+      <Card padding={0}>
         <div className="border-b p-5 flex-row items-center justify-between">
           <div>
             <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ผู้ติดต่อ</h2>

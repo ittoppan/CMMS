@@ -178,7 +178,7 @@ export default function AnalyticsDashboardPage() {
       />
       {/* KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Card className="cmms-kpi-card">
+        <Card padding={0} className="cmms-kpi-card">
           <div className="flex items-center gap-3">
             <div className="cmms-icon-tile h-12 w-12">
               <Wrench size={24} strokeWidth={1.75} aria-hidden="true" />
@@ -194,7 +194,7 @@ export default function AnalyticsDashboardPage() {
           </div>
         </Card>
 
-        <Card className="cmms-kpi-card">
+        <Card padding={0} className="cmms-kpi-card">
           <div className="flex items-center gap-3">
             <div className="cmms-icon-tile red h-12 w-12">
               <TriangleAlert size={24} strokeWidth={1.75} aria-hidden="true" />
@@ -210,7 +210,7 @@ export default function AnalyticsDashboardPage() {
           </div>
         </Card>
 
-        <Card className="cmms-kpi-card">
+        <Card padding={0} className="cmms-kpi-card">
           <div className="flex items-center gap-3">
             <div className="cmms-icon-tile green h-12 w-12">
               <CheckCircle2 size={24} strokeWidth={1.75} aria-hidden="true" />
@@ -226,7 +226,7 @@ export default function AnalyticsDashboardPage() {
           </div>
         </Card>
 
-        <Card className="cmms-kpi-card">
+        <Card padding={0} className="cmms-kpi-card">
           <div className="flex items-center gap-3">
             <div className="cmms-icon-tile amber h-12 w-12">
               <Banknote size={24} strokeWidth={1.75} aria-hidden="true" />
@@ -245,7 +245,7 @@ export default function AnalyticsDashboardPage() {
 
       {/* Second row of KPIs */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Card className="cmms-kpi-card">
+        <Card padding={0} className="cmms-kpi-card">
           <div className="flex items-center gap-3">
             <div className="cmms-icon-tile h-12 w-12">
               <Clock size={24} strokeWidth={1.75} aria-hidden="true" />
@@ -261,7 +261,7 @@ export default function AnalyticsDashboardPage() {
           </div>
         </Card>
 
-        <Card className="cmms-kpi-card">
+        <Card padding={0} className="cmms-kpi-card">
           <div className="flex items-center gap-3">
             <div className="cmms-icon-tile amber h-12 w-12">
               <Clock size={24} strokeWidth={1.75} aria-hidden="true" />
@@ -280,7 +280,7 @@ export default function AnalyticsDashboardPage() {
           </div>
         </Card>
 
-        <Card className="cmms-kpi-card">
+        <Card padding={0} className="cmms-kpi-card">
           <div className="flex items-center gap-3">
             <div className="cmms-icon-tile green h-12 w-12">
               <Wrench size={24} strokeWidth={1.75} aria-hidden="true" />
@@ -296,7 +296,7 @@ export default function AnalyticsDashboardPage() {
           </div>
         </Card>
 
-        <Card className="cmms-kpi-card">
+        <Card padding={0} className="cmms-kpi-card">
           <div className="flex items-center gap-3">
             <div className="cmms-icon-tile h-12 w-12">
               <CheckCircle2 size={24} strokeWidth={1.75} aria-hidden="true" />
@@ -315,7 +315,7 @@ export default function AnalyticsDashboardPage() {
 
       {/* กราฟรายเดือน: บนจอกว้างวางคู่กัน 2 คอลัมน์ — จำนวนงานกับต้นทุนอ่านเทียบกันได้ในแถวเดียว */}
       <div className="grid gap-6 xl:grid-cols-2">
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4">
           <div>
             <h3 className="font-bold">งานซ่อมรายเดือน (ปี {year})</h3>
@@ -359,7 +359,7 @@ export default function AnalyticsDashboardPage() {
       </Card>
 
       {/* Cost bar chart */}
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4">
           <h3 className="font-bold">ค่าใช้จ่ายซ่อมรายเดือน (ปี {year}) — หน่วย: หมื่นบาท</h3>
           <p className="sr-only" role="img" aria-label={`กราฟแท่งค่าใช้จ่ายซ่อมรายเดือน ปี ${year} หน่วยหมื่นบาท`}>{monthlyData.rows.map((m) => `${m.month}: ${m.cost} หมื่นบาท`).join(", ")}</p>
@@ -397,7 +397,7 @@ export default function AnalyticsDashboardPage() {
       </div>
 
       {/* MTBF/MTTR Line comparison (pure CSS) */}
-      <Card>
+      <Card padding={0}>
         <div className="space-y-4">
           <h3 className="font-bold">แนวโน้ม MTBF / MTTR รายเดือน (ปี {year})</h3>
           <p className="sr-only" role="img" aria-label={`กราฟเปรียบเทียบ MTBF และ MTTR รายเดือน ปี ${year}`}>{monthlyData.rows.map((m) => `${m.month}: MTBF ${m.mtbf} ชม., MTTR ${m.mttr} ชม.`).join("; ")}</p>

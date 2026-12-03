@@ -130,7 +130,7 @@ export default function MtbfMttrCreatePage() {
         description="บันทึกชั่วโมงการทำงาน จำนวนครั้งที่เสีย และเวลาหยุดซ่อม — ระบบคำนวณ MTBF/MTTR อัตโนมัติ"
       />
       <div className="space-y-6">
-        <Card>
+        <Card padding={0}>
         <div className="border-b p-5">
           <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">บันทึกข้อมูล</h2>
           <p className="text-[var(--cmms-text-secondary)]">เลือกเครื่องจักรและรอบเวลา แล้วกรอกตัวเลขการใช้งาน</p>

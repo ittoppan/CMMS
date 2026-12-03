@@ -61,7 +61,7 @@ export default function ReportsHubPage() {
       />
 
       <div className="grid gap-6 md:grid-cols-2">
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="cmms-icon-tile h-12 w-12 rounded-xl">
@@ -83,7 +83,7 @@ export default function ReportsHubPage() {
           </div>
         </Card>
 
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="cmms-icon-tile green h-12 w-12 rounded-xl">
@@ -105,7 +105,7 @@ export default function ReportsHubPage() {
           </div>
         </Card>
 
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="cmms-icon-tile warning h-12 w-12 rounded-xl">
@@ -127,7 +127,7 @@ export default function ReportsHubPage() {
           </div>
         </Card>
 
-        <Card>
+        <Card padding={0}>
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="cmms-icon-tile blue h-12 w-12 rounded-xl">

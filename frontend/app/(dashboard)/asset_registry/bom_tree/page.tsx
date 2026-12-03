@@ -289,14 +289,14 @@ export default function BOMTreePage() {
       )}
 
       {loading ? (
-        <Card>
+        <Card padding={0}>
           <div className="flex items-center justify-center gap-3 py-16">
             <Spinner size={20} label="" />
             <span className="text-sm text-muted-foreground">กำลังโหลดข้อมูล…</span>
           </div>
         </Card>
       ) : machines.length === 0 ? (
-        <Card>
+        <Card padding={0}>
           <EmptyState
             title="ยังไม่มีเครื่องจักรในระบบ"
             description="เพิ่มเครื่องจักรที่ทะเบียนเครื่องจักรก่อน แล้วกลับมาสร้าง BOM Tree"
@@ -306,7 +306,7 @@ export default function BOMTreePage() {
       ) : (
         <>
           {/* เลือกเครื่องจักร + ข้อมูลเครื่อง */}
-          <Card>
+          <Card padding={0}>
             <div className="flex flex-wrap items-center gap-6 p-5">
               <div className="flex min-w-0 flex-1 flex-col items-stretch gap-2 sm:min-w-[320px] sm:flex-row sm:items-center sm:gap-3">
                 <p className="whitespace-nowrap text-sm font-medium">เลือกเครื่องจักร:</p>
@@ -366,7 +366,7 @@ export default function BOMTreePage() {
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
             {/* แพนซ้าย: BOM tree */}
             <div className="min-w-0 xl:col-span-2">
-              <Card className="h-full">
+              <Card padding={0} className="h-full">
                 <div className="border-b p-5 flex-row items-center justify-between">
                   <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ชิ้นส่วนประกอบของ {machine?.code || "เครื่องจักร"}</h2>
                   <Badge variant="neutral">{parts.length} ชิ้นส่วน</Badge>
@@ -480,7 +480,7 @@ export default function BOMTreePage() {
 
             {/* แพนขวา: รายละเอียดชิ้นส่วน */}
             <div className="min-w-0">
-              <Card className="h-full">
+              <Card padding={0} className="h-full">
                 <div className="space-y-4 p-5">
                   {selectedPart ? (
                     <>
