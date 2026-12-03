@@ -5,18 +5,12 @@
  *
  * ใช้ใน: public/api/v1/repair.php, public/pages/repair/request.php, public/pages/repair/create.php
  */
+require_once __DIR__ . '/next_no.php';
 
 if (!function_exists('generateWorkOrderNo')) {
     function generateWorkOrderNo(PDO $pdo): string {
-        $yymm = date('ym'); // e.g. 2608
-        $prefix = "EN-" . $yymm . "-";
-
-        // ใช้ค่าสูงสุดเชิงตัวเลขของ suffix (ไม่ใช่ sort แบบ string ซึ่งจะพังเมื่อ seq เกิน 999)
-        $stmt = $pdo->prepare("SELECT MAX(CAST(SUBSTRING_INDEX(work_order_no, '-', -1) AS UNSIGNED)) FROM repair WHERE work_order_no LIKE ?");
-        $stmt->execute([$prefix . '%']);
-        $nextSeq = (int)$stmt->fetchColumn() + 1;
-
-        return $prefix . str_pad((string)$nextSeq, 3, '0', STR_PAD_LEFT);
+        // EN-{YYMM}-{NNN} — ลำดับมาจาก NextNo (MAX เชิงตัวเลข ไม่ใช่ COUNT/sort แบบ string)
+        return NextNo::next($pdo, 'repair', 'work_order_no', 'EN', date('ym'));
     }
 }
 

@@ -1,5 +1,6 @@
 <?php
 /* Split from src/helpers/reliability.php (2026-10-17) - always loaded via reliability.php */
+require_once __DIR__ . '/next_no.php';
 
 /**
  * Observations for a Weibull fit: times between failures plus right-censoring.
@@ -791,14 +792,9 @@ function rel_growth_analysis(PDO $pdo, array $opts = []): array {
 function rel_study_next_code(PDO $pdo): string {
     $base = 'REL-' . date('Ymd') . '-';
     try {
-        // เทียบเฉพาะเลขท้ายแบบตัวเลข — ORDER BY study_code DESC แบบ lexical จะเรียง
-        // '...-999' เกิน '...-1000' ทำให้ออกรหัสซ้ำ (study_code มี UNIQUE)
-        $st = $pdo->prepare('SELECT MAX(CAST(SUBSTRING(study_code, ?) AS UNSIGNED)) FROM reliability_studies WHERE study_code LIKE ?');
-        $st->execute([strlen($base) + 1, $base . '%']);
-        $max = $st->fetchColumn();
-        $seq = ($max === null || $max === false) ? 1 : ((int)$max + 1);
-        return $base . str_pad((string)$seq, 3, '0', STR_PAD_LEFT);
+        return NextNo::next($pdo, 'reliability_studies', 'study_code', 'REL', date('Ymd'));
     } catch (Throwable $e) {
+        // study_code มี UNIQUE — อ่านตารางไม่ได้ให้เริ่มที่รหัสแรกของวันนี้แทนการล้มทั้งงาน
         return $base . '001';
     }
 }

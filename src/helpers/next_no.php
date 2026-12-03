@@ -2,11 +2,12 @@
 /**
  * next_no.php — one seam for the "{PREFIX}-{PERIOD}-{NNN}" codes.
  *
- * Five modules issued these codes, each with its own copy: contractor, work permit,
- * engineering change, controlled document and shutdown. Two of those copies had drifted
- * onto COUNT(*)+1, which re-issues a code once a row is deleted, and which reads the
- * sequence lexically once it passes 999 ('999' sorts above '1000'). Both defects were
- * fixed by hand in the MAX-based copies and remained in the others.
+ * Eight modules issued these codes, each with its own copy: contractor, work permit,
+ * engineering change, controlled document, shutdown, work orders, failure/RCA events and
+ * reliability studies. Two of those copies had drifted onto COUNT(*)+1, which re-issues a
+ * code once a row is deleted, and which reads the sequence lexically once it passes 999
+ * ('999' sorts above '1000'). Both defects were fixed by hand in the MAX-based copies and
+ * remained in the others until every issuer moved onto this seam.
  *
  * The sequence is taken from the numeric maximum of the existing suffix, never from a row
  * count and never by string comparison, so a deleted row cannot free a code that is still

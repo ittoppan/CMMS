@@ -20,6 +20,7 @@
  * ไม่ตรวจสิทธิ์เอง (เหมือน cost.php) รายงาน UPPER_SNAKE ผ่าน audit_log()
  */
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/next_no.php';
 require_once __DIR__ . '/kpi.php';      // kpi_parse_range / kpi_core_metrics / kpi_can_see_cost
 
 /* ═══════════════════════ 1. CONFIG / สิทธิ์ / รหัส ═══════════════════════ */
@@ -63,19 +64,9 @@ function failure_roles_taxonomy(): array { return [1, 2, 6]; }
 
 /** สร้างรหัสเรียงลำดับใหม่ของตาราง (เช่น event_code / rca_code) — prefix + วันที่ + seq 3 หลัก */
 function failure_next_code(PDO $pdo, string $prefix, string $table, string $column): string {
-    $table = preg_replace('/[^a-z_]/i', '', $table);
-    $column = preg_replace('/[^a-z_]/i', '', $column);
-    $date = date('Ymd');
-    $base = $prefix . '-' . $date . '-';
-    // Compare only the NUMERIC suffix. A lexical MAX() would order '999' above
-    // '1000' and any non-numeric suffix (manual code) would poison the sequence,
-    // both of which re-issue an existing code — a UNIQUE violation on insert.
-    $st = $pdo->prepare("SELECT MAX(CAST(SUBSTRING(`$column`, ?) AS UNSIGNED))
-                         FROM `$table` WHERE `$column` LIKE ?");
-    $st->execute([strlen($base) + 1, $base . '%']);
-    $max = $st->fetchColumn();
-    $seq = ($max === null || $max === false) ? 1 : ((int)$max + 1);
-    return $base . str_pad((string)$seq, 3, '0', STR_PAD_LEFT);
+    // {prefix}-{YYYYMMDD}-{NNN} — NextNo เทียบเฉพาะเลขท้ายเชิงตัวเลข (MAX) ให้แล้ว
+    // จึงไม่มีรหัสซ้ำเมื่อ seq เกิน 999 หรือเมื่อมีรหัสที่ต่อท้ายไม่ใช่ตัวเลข
+    return NextNo::next($pdo, $table, $column, $prefix, date('Ymd'));
 }
 
 /** ตรวจ asset ID — คืน [[id, code, name, criticality, department_id],...] สำหรับตัวกรอง */
