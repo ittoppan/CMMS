@@ -6,7 +6,8 @@ import { usePageHero } from "@/lib/i18n";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Grid, PageHeader } from "@/components/layout";
 import { AlertTriangle, Boxes, CircleDollarSign, History, ShoppingCart, Wrench, Database, WifiOff } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { snapshotSave, snapshotLoad } from "@/lib/offline-store";
@@ -259,7 +260,7 @@ export default function SparePartsOverviewPage() {
                 <p className="text-sm text-muted-foreground">ยังไม่มีบันทึกการเบิกอะไหล่</p>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <Table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
                         <th scope="col" className="py-2 pr-2 font-semibold">Item Code</th>
@@ -283,7 +284,7 @@ export default function SparePartsOverviewPage() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </Table>
                 </div>
               )}
             </Card>
@@ -298,7 +299,7 @@ export default function SparePartsOverviewPage() {
                 จากแคชสต็อกล่าสุด (Last known stock) — แสดง 10 อันแรกจากทั้งหมด {fmt(data.low_stock_count + data.out_of_stock_count)} รายการ
               </p>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <Table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border text-left text-xs uppercase text-muted-foreground">
                       <th scope="col" className="py-2 pr-2 font-semibold">รหัส</th>
@@ -325,7 +326,7 @@ export default function SparePartsOverviewPage() {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </Table>
               </div>
             </Card>
           </Grid>

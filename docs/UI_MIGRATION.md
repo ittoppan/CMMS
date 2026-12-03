@@ -94,7 +94,7 @@
 | /(dashboard)/calibration/tracking | list | done | PageShell → PageHeader (2026-11-21) |
 | /(dashboard)/contractors/[id] | detail | done | cmms-page-hero → DetailHeader (2026-11-20) |
 | /(dashboard)/contractors/create | form | done | cmms-page-hero → DetailHeader (2026-11-20) |
-| /(dashboard)/contractors | list | done | cmms-page-hero → DetailHeader (2026-11-20) |
+| /(dashboard)/contractors | list | done | cmms-page-hero → DetailHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/contractors/permits | redirect | skipped | redirect/re-export — ข้าม |
 | /(dashboard)/contractors/work | list | done | cmms-page-hero → DetailHeader (2026-11-20) |
 | /(dashboard)/cost | dashboard | done |  |
@@ -138,7 +138,7 @@
 | /(dashboard)/knowledge/articles/[id] | detail | done | cmms-page-hero → DetailHeader (2026-11-20) |
 | /(dashboard)/knowledge/articles/create | form | done | cmms-page-hero → DetailHeader (2026-11-20) |
 | /(dashboard)/knowledge/articles/edit | redirect | skipped | redirect/re-export — ข้าม |
-| /(dashboard)/knowledge/articles | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20) |
+| /(dashboard)/knowledge/articles | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/knowledge/gaps/[id] | detail | done | cmms-page-hero → DetailHeader (2026-11-20) |
 | /(dashboard)/knowledge/gaps | list | done | cmms-page-hero → PageHeader (layoutStyle คงไว้) (2026-11-20) |
 | /(dashboard)/knowledge | hub | done | cmms-page-hero → DetailHeader (layoutStyle คงไว้) (2026-11-20) |
@@ -249,7 +249,7 @@
 | /(dashboard)/spare_parts/edit | form | done | ย้าย hero → DetailHeader (2026-11-20) |
 | /(dashboard)/spare_parts/issue_center | list | done | ย้าย hero → DetailHeader (2026-11-20) |
 | /(dashboard)/spare_parts/optimization | dashboard | done | ย้าย hero → DetailHeader (2026-11-20) |
-| /(dashboard)/spare_parts/overview | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
+| /(dashboard)/spare_parts/overview | list | done | ย้าย PageShell → PageHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/spare_parts | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
 | /(dashboard)/spare_parts/reservations | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
 | /(dashboard)/spare_parts/returns | list | done | ย้าย PageShell → PageHeader (2026-11-20); Astryx Card + Table (2026-12-03) |

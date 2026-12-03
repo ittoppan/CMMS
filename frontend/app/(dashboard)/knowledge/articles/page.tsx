@@ -11,7 +11,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { usePageHero } from "@/lib/i18n";
 import { usePageLayout } from "@/lib/pageLayout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
 import { Input } from "@/components/ui/input";
@@ -217,17 +218,17 @@ function ArticlesInner() {
       {/* ตาราง */}
       <div style={layoutStyle("content")}>
         <Card>
-          <CardHeader className="flex-row items-center justify-between">
+          <div className="flex flex-row items-center justify-between border-b p-5">
             <div>
-              <CardTitle>ทะเบียนบทความความรู้</CardTitle>
-              <CardDescription>
+              <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">ทะเบียนบทความความรู้</h2>
+              <p className="text-sm text-[var(--cmms-text-secondary)] mt-1">
                 {total} รายการ
                 {!showUnpublished && " — แสดงเฉพาะฉบับที่เผยแพร่ ซึ่งเป็นฉบับที่ผู้ใช้ควรเห็น"}
-              </CardDescription>
+              </p>
             </div>
             <BookMarked size={18} className="text-[var(--cmms-text-secondary)]" aria-hidden="true" />
-          </CardHeader>
-          <CardContent className="p-0">
+          </div>
+          <div className="p-0">
             {loading ? (
               <div className="space-y-2 p-4">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -255,7 +256,7 @@ function ArticlesInner() {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <Table className="w-full text-sm">
                   <thead>
                     <tr className="border-b bg-[var(--cmms-bg-muted)] text-left text-xs font-semibold text-muted-foreground">
                       <th scope="col" className="px-4 py-2.5">บทความ</th>
@@ -348,10 +349,10 @@ function ArticlesInner() {
                       );
                     })}
                   </tbody>
-                </table>
+                </Table>
               </div>
             )}
-          </CardContent>
+          </div>
         </Card>
 
         {total > items.length && (
