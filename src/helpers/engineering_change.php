@@ -22,6 +22,7 @@
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/audit.php';
 require_once __DIR__ . '/document_control.php';
+require_once __DIR__ . '/approval_chain.php';
 require_once __DIR__ . '/next_no.php';
 
 /* ───────────────────────── 1. CONFIG / สถานะ ───────────────────────── */
@@ -327,11 +328,9 @@ function ecr_roles_for_step(PDO $pdo, string $stepKey): array {
 
 function ecr_can_approve_step(PDO $pdo, int $userId, string $stepKey): bool {
     $roleId = (int)($_SESSION['role_id'] ?? 0);
-    if ($roleId === 1) return true;
     if (!function_exists('canPerm')) require_once __DIR__ . '/permissions.php';
     $action = ($stepKey === 'technical_review') ? 'review' : 'approve';
-    return in_array($roleId, ecr_roles_for_step($pdo, $stepKey), true)
-        && canPerm($pdo, 'engineering_change', $action);
+    return ApprovalChain::stepGranted($roleId, ecr_roles_for_step($pdo, $stepKey), fn() => canPerm($pdo, 'engineering_change', $action));
 }
 
 /** เงื่อนไขก่อนเข้าสู่ขั้นอนุมัติ — คืนรายการข้อความที่ยังขาด */
@@ -376,9 +375,7 @@ function ecr_approval_blockers(PDO $pdo, array $ecr): array {
 
 function ecr_ensure_approvals(PDO $pdo, int $ecrId): void {
     $cfg = ecr_config($pdo);
-    $ex = $pdo->prepare('SELECT COUNT(*) FROM engineering_change_approvals WHERE ecr_id = ?');
-    $ex->execute([$ecrId]);
-    if ((int)$ex->fetchColumn() > 0) return;
+    if (ApprovalChain::hasRows($pdo, 'engineering_change_approvals', 'ecr_id', $ecrId)) return;
     $chain = $cfg['approval_chain'] ?: [
         ['step' => 1, 'key' => 'technical_review', 'label' => 'ผู้ตรวจทานด้านเทคนิค', 'due_days' => 3],
         ['step' => 2, 'key' => 'engineering_approval', 'label' => 'หัวหน้าฝ่ายวิศวกรรม', 'due_days' => 5],
@@ -411,19 +408,14 @@ function ecr_request_approval(PDO $pdo, int $id, int $uid): array {
 }
 
 function ecr_current_step(PDO $pdo, int $ecrId): ?array {
-    $st = $pdo->prepare('SELECT * FROM engineering_change_approvals WHERE ecr_id = ? AND decision = \'pending\' ORDER BY step ASC LIMIT 1');
-    $st->execute([$ecrId]);
-    $row = $st->fetch(PDO::FETCH_ASSOC);
-    return $row ?: null;
+    return ApprovalChain::currentStep($pdo, 'engineering_change_approvals', 'ecr_id', $ecrId);
 }
 
 function ecr_approve_step(PDO $pdo, int $userId, int $ecrId, int $step, string $decision, ?string $comment = null): array {
     $ecr = ecr_get($pdo, $ecrId);
     ecr_assert_transition($ecr, 'approve');
     if (!in_array($decision, ['approved', 'rejected'], true)) throw new DomainException('decision ต้องเป็น approved หรือ rejected');
-    $sp = $pdo->prepare('SELECT * FROM engineering_change_approvals WHERE ecr_id = ? AND step = ?');
-    $sp->execute([$ecrId, $step]);
-    $row = $sp->fetch(PDO::FETCH_ASSOC);
+    $row = ApprovalChain::rowAtStep($pdo, 'engineering_change_approvals', 'ecr_id', $ecrId, $step);
     if (!$row) throw new DomainException('ไม่พบขั้นอนุมัติที่ระบุ', 404);
     if ($row['decision'] !== 'pending') throw new DomainException('ขั้นนี้ตัดสินใจไปแล้ว', 409);
     $cur = ecr_current_step($pdo, $ecrId);
@@ -439,8 +431,7 @@ function ecr_approve_step(PDO $pdo, int $userId, int $ecrId, int $step, string $
         throw new DomainException('กรุณาระบุเหตุผลที่ไม่ผ่าน', 409);
     }
 
-    $pdo->prepare('UPDATE engineering_change_approvals SET decision = ?, comment = ?, approver_user_id = ?, decided_by = ?, decided_at = NOW() WHERE id = ?')
-        ->execute([$decision, $comment, $userId, $userId, (int)$row['id']]);
+    ApprovalChain::decided($pdo, 'engineering_change_approvals', (int)$row['id'], $decision, $comment, $userId);
 
     if ($decision === 'rejected') {
         $pdo->prepare('UPDATE engineering_changes SET status = \'rejected\', rejected_at = NOW(), reject_reason = ?, updated_at = NOW() WHERE id = ?')
@@ -454,10 +445,7 @@ function ecr_approve_step(PDO $pdo, int $userId, int $ecrId, int $step, string $
         return ['id' => $ecrId, 'status' => 'rejected', 'step' => $step];
     }
 
-    $tot = $pdo->prepare('SELECT COUNT(*) AS total, SUM(decision = \'approved\') AS ok FROM engineering_change_approvals WHERE ecr_id = ?');
-    $tot->execute([$ecrId]);
-    $t = $tot->fetch(PDO::FETCH_ASSOC);
-    $allApproved = ((int)$t['total'] > 0) && ((int)$t['total'] === (int)$t['ok']);
+    $allApproved = ApprovalChain::allApproved($pdo, 'engineering_change_approvals', 'ecr_id', $ecrId);
 
     if ($allApproved) {
         $pdo->prepare('UPDATE engineering_changes SET status = \'approved\', approved_at = NOW(), approved_by = ?, updated_at = NOW() WHERE id = ?')

@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/next_no.php';
+require_once __DIR__ . '/approval_chain.php';
 /* ───────────────────────── 1. CONFIG / สถานะ / helper ───────────────────────── */
 
 function doc_config(PDO $pdo): array {
@@ -523,9 +524,7 @@ function doc_roles_for_step(PDO $pdo, string $stepKey): array {
 
 function doc_rev_ensure_approvals(PDO $pdo, int $revId): void {
     $cfg = doc_config($pdo);
-    $ex = $pdo->prepare('SELECT COUNT(*) FROM document_approvals WHERE revision_id = ?');
-    $ex->execute([$revId]);
-    if ((int)$ex->fetchColumn() > 0) return;
+    if (ApprovalChain::hasRows($pdo, 'document_approvals', 'revision_id', $revId)) return;
     $chain = $cfg['approval_chain'] ?: [
         ['step' => 1, 'key' => 'technical_review', 'label' => 'ผู้ตรวจทานด้านเทคนิค', 'due_days' => 3],
         ['step' => 2, 'key' => 'approver', 'label' => 'ผู้อนุมัติเอกสาร', 'due_days' => 5],
@@ -547,7 +546,6 @@ function doc_rev_ensure_approvals(PDO $pdo, int $revId): void {
 
 function doc_rev_can_approve_step(PDO $pdo, int $userId, string $stepKey): bool {
     $roleId = (int)($_SESSION['role_id'] ?? 0);
-    if ($roleId === 1) return true;
     if (!function_exists('canPerm')) {
         require_once __DIR__ . '/permissions.php';
     }
@@ -557,8 +555,7 @@ function doc_rev_can_approve_step(PDO $pdo, int $userId, string $stepKey): bool 
         'approver', 'final_approval' => 'publish',
         default => 'review',
     };
-    return in_array($roleId, doc_roles_for_step($pdo, $stepKey), true)
-        && canPerm($pdo, 'document', $action);
+    return ApprovalChain::stepGranted($roleId, doc_roles_for_step($pdo, $stepKey), fn() => canPerm($pdo, 'document', $action));
 }
 
 function doc_rev_approve_step(PDO $pdo, int $userId, int $revId, int $step, string $decision, ?string $comment = null): array {
@@ -569,23 +566,18 @@ function doc_rev_approve_step(PDO $pdo, int $userId, int $revId, int $step, stri
     if (!in_array($rev['status'], ['under_review', 'pending_approval'], true)) {
         throw new DomainException('อนุมัติได้เฉพาะช่วง under_review / pending_approval (สถานะปัจจุบัน: ' . $rev['status'] . ')', 409);
     }
-    $sp = $pdo->prepare('SELECT * FROM document_approvals WHERE revision_id = ? AND step = ?');
-    $sp->execute([$revId, $step]);
-    $row = $sp->fetch(PDO::FETCH_ASSOC);
+    $row = ApprovalChain::rowAtStep($pdo, 'document_approvals', 'revision_id', $revId, $step);
     if (!$row) throw new DomainException('ไม่พบขั้นอนุมัติที่ระบุ', 404);
     if ($row['decision'] !== 'pending') throw new DomainException('ขั้นนี้ตัดสินใจไปแล้ว', 409);
     if (!doc_rev_can_approve_step($pdo, $userId, (string)$row['step_key'])) {
         throw new DomainException('บทบาทของคุณอนุมัติขั้นนี้ไม่ได้', 403);
     }
-    $prev = $pdo->prepare('SELECT COUNT(*) FROM document_approvals WHERE revision_id = ? AND step < ? AND decision <> \'approved\'');
-    $prev->execute([$revId, $step]);
-    if ((int)$prev->fetchColumn() > 0) {
+    if (ApprovalChain::priorPending($pdo, 'document_approvals', 'revision_id', $revId, $step) > 0) {
         throw new DomainException('ยังอนุมัติขั้นก่อนหน้าไม่ครบ — ห้ามข้ามลำดับ', 409);
     }
 
     $doc = doc_get($pdo, (int)$rev['document_id']);
-    $pdo->prepare('UPDATE document_approvals SET decision = ?, comment = ?, approver_user_id = ?, decided_by = ?, decided_at = NOW() WHERE id = ?')
-        ->execute([$decision, $comment, $userId, $userId, (int)$row['id']]);
+    ApprovalChain::decided($pdo, 'document_approvals', (int)$row['id'], $decision, $comment, $userId);
 
     if ($decision === 'rejected') {
         $pdo->prepare('UPDATE document_revisions SET status = \'rejected\', rejected_at = NOW(), reject_reason = ? WHERE id = ?')
@@ -601,10 +593,7 @@ function doc_rev_approve_step(PDO $pdo, int $userId, int $revId, int $step, stri
         return ['id' => $revId, 'status' => 'rejected', 'step' => $step];
     }
 
-    $tot = $pdo->prepare('SELECT COUNT(*) AS total, SUM(decision = \'approved\') AS ok FROM document_approvals WHERE revision_id = ?');
-    $tot->execute([$revId]);
-    $t = $tot->fetch(PDO::FETCH_ASSOC);
-    $allApproved = ((int)$t['total'] > 0) && ((int)$t['total'] === (int)$t['ok']);
+    $allApproved = ApprovalChain::allApproved($pdo, 'document_approvals', 'revision_id', $revId);
 
     $newStatus = $rev['status'];
     if ($allApproved) {
@@ -624,9 +613,7 @@ function doc_rev_approve_step(PDO $pdo, int $userId, int $revId, int $step, stri
         $pdo->prepare('UPDATE document_revisions SET status = \'pending_approval\' WHERE id = ?')->execute([$revId]);
         $newStatus = 'pending_approval';
         doc_activity($pdo, (int)$rev['document_id'], $revId, 'revision_step_approved', 'อนุมัติขั้น ' . $row['step_key'] . ' แล้ว', $rev['status'], $newStatus, $userId);
-        $next = $pdo->prepare('SELECT step, step_key FROM document_approvals WHERE revision_id = ? AND decision = \'pending\' ORDER BY step ASC LIMIT 1');
-        $next->execute([$revId]);
-        $n = $next->fetch(PDO::FETCH_ASSOC);
+        $n = ApprovalChain::currentStep($pdo, 'document_approvals', 'revision_id', $revId);
         if ($n) {
             doc_notify($pdo, 'document', 'approval_required', [
                 'doc_no' => $doc['doc_no'], 'title' => $doc['title'], 'revision_no' => $rev['revision_no'],

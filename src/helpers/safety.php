@@ -21,6 +21,7 @@
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/audit.php';
 require_once __DIR__ . '/idempotency.php';
+require_once __DIR__ . '/approval_chain.php';
 require_once __DIR__ . '/next_no.php';
 
 /* ════════════════ 1. CONFIG / สถานะ / helper ════════════════ */
@@ -349,9 +350,7 @@ function wp_ensure_approval_steps(PDO $pdo, int $permitId): void {
         }
     }
     $flow = $normalized ?: [['step' => 1, 'role_key' => 'supervisor', 'label' => 'หัวหน้างาน'], ['step' => 2, 'role_key' => 'safety', 'label' => 'เจ้าหน้าที่ความปลอดภัย']];
-    $ex = $pdo->prepare('SELECT COUNT(*) FROM permit_approvals WHERE permit_id = ?');
-    $ex->execute([$permitId]);
-    $hasRows = (int)$ex->fetchColumn() > 0;
+    $hasRows = ApprovalChain::hasRows($pdo, 'permit_approvals', 'permit_id', $permitId);
     // high/critical → ผู้มีอำนาจต้องอยู่ใน chain (เพิ่มขั้นหลังได้ ถ้า risk ถูกยกระดับทีหลัง)
     $isHigh = in_array((string)($wp['risk_level'] ?? ''), ['high', 'critical'], true);
     $cfg = wp_config($pdo);
@@ -359,12 +358,8 @@ function wp_ensure_approval_steps(PDO $pdo, int $permitId): void {
     $mgrStep = ['step' => count($flow) + 1, 'role_key' => $mgrKey, 'label' => 'ผู้มีอำนาจ (High/Critical)'];
     if ($hasRows) {
         if ($isHigh) {
-            $mg = $pdo->prepare('SELECT COUNT(*) FROM permit_approvals WHERE permit_id = ? AND step_key = ?');
-            $mg->execute([$permitId, $mgrKey]);
-            if ((int)$mg->fetchColumn() === 0) {
-                $nx = $pdo->prepare('SELECT COALESCE(MAX(step),0)+1 FROM permit_approvals WHERE permit_id = ?');
-                $nx->execute([$permitId]);
-                $mgrStep['step'] = (int)$nx->fetchColumn();
+            if (!ApprovalChain::hasStepKey($pdo, 'permit_approvals', 'permit_id', $permitId, $mgrKey)) {
+                $mgrStep['step'] = ApprovalChain::nextStepNumber($pdo, 'permit_approvals', 'permit_id', $permitId);
                 $pdo->prepare('INSERT INTO permit_approvals (permit_id, step, step_key, step_label, decision) VALUES (?,?,?,?,?)')
                     ->execute([$permitId, $mgrStep['step'], $mgrKey, $mgrStep['label'], 'pending']);
             }
@@ -381,7 +376,6 @@ function wp_ensure_approval_steps(PDO $pdo, int $permitId): void {
 /** ตรวจว่าผู้ใช้ผ่าน step นี้ได้ไหม (backend role check) */
 function wp_can_approve_step(PDO $pdo, int $userId, string $stepKey): bool {
     $roleId = (int)($_SESSION['role_id'] ?? 0);
-    if ($roleId === 1) return true; // Admin อนุมัติได้ทุก step
     $allowedRoles = match ($stepKey) {
         'supervisor' => wp_roles_approve(),
         'safety'     => wp_roles_safety(),
@@ -389,7 +383,7 @@ function wp_can_approve_step(PDO $pdo, int $userId, string $stepKey): bool {
         'manager'    => [1, 2, 6],
         default      => [1, 2, 6],
     };
-    return in_array($roleId, $allowedRoles, true);
+    return ApprovalChain::stepGranted($roleId, $allowedRoles);
 }
 
 /** อนุมัติ/ปฏิเสธ/ขอแก้ไขขั้นเดียว — advance state เมื่อครบ */
@@ -400,39 +394,34 @@ function wp_approve_step(PDO $pdo, int $userId, int $permitId, int $step, string
     if (!in_array($wp['status'], ['requested', 'approved', 'risk_review'], true)) {
         return ['error' => 'BAD_TRANSITION', 'detail' => 'อนุมัติได้เฉพาะช่วง requested/risk_review/approved'];
     }
-    $sp = $pdo->prepare('SELECT * FROM permit_approvals WHERE permit_id = ? AND step = ?');
-    $sp->execute([$permitId, $step]);
-    $row = $sp->fetch();
+    $row = ApprovalChain::rowAtStep($pdo, 'permit_approvals', 'permit_id', $permitId, $step);
     if (!$row) return ['error' => 'STEP_NOT_FOUND'];
     if ($row['decision'] !== 'pending') return ['error' => 'ALREADY_DECIDED'];
     if (!wp_can_approve_step($pdo, $userId, $row['step_key'])) return ['error' => 'FORBIDDEN_STEP'];
     // ห้ามข้ามขั้นก่อนหน้า
-    $prev = $pdo->prepare('SELECT COUNT(*) FROM permit_approvals WHERE permit_id = ? AND step < ? AND decision != ?');
-    $prev->execute([$permitId, $step, 'approved']);
-    if ((int)$prev->fetchColumn() > 0) return ['error' => 'PRIOR_STEP_PENDING'];
+    if (ApprovalChain::priorPending($pdo, 'permit_approvals', 'permit_id', $permitId, $step) > 0) {
+        return ['error' => 'PRIOR_STEP_PENDING'];
+    }
 
     if ($decision === 'rejected') {
-        $pdo->prepare('UPDATE permit_approvals SET decision = ?, comment = ?, approver_user_id = ?, decided_at = NOW() WHERE id = ?')->execute([$decision, $comment, $userId, $row['id']]);
+        ApprovalChain::decided($pdo, 'permit_approvals', (int)$row['id'], $decision, $comment, $userId, false);
         $pdo->prepare('UPDATE work_permits SET status = ?, rejected_reason = ?, updated_at = NOW() WHERE id = ?')->execute(['rejected', $comment, $permitId]);
         wp_activity($pdo, $permitId, $userId, 'rejected', 'ขั้น ' . $row['step_key'] . ' ปฏิเสธ: ' . ($comment ?: ''));
         wp_notify($pdo, $wp, 'rejected', null, $userId, $comment);
         return ['id' => $permitId, 'status' => 'rejected'];
     }
     if ($decision === 'revision_requested') {
-        $pdo->prepare('UPDATE permit_approvals SET decision = ?, comment = ?, approver_user_id = ?, decided_at = NOW() WHERE id = ?')->execute([$decision, $comment, $userId, $row['id']]);
+        ApprovalChain::decided($pdo, 'permit_approvals', (int)$row['id'], $decision, $comment, $userId, false);
         $pdo->prepare('UPDATE work_permits SET status = ?, updated_at = NOW() WHERE id = ?')->execute(['requested', $permitId]);
         wp_activity($pdo, $permitId, $userId, 'revision_requested', 'ขอแก้ไขขั้น ' . $row['step_key'] . ': ' . ($comment ?: ''));
         // reset pending ให้ขั้นก่อนหน้าใหม่ได้
-        $pdo->prepare('UPDATE permit_approvals SET decision = ?, decided_at = NULL WHERE permit_id = ? AND step > ?')->execute(['pending', $permitId, $step]);
+        ApprovalChain::resetPendingAfter($pdo, 'permit_approvals', 'permit_id', $permitId, $step);
         return ['id' => $permitId, 'status' => 'requested'];
     }
     // approved
-    $pdo->prepare('UPDATE permit_approvals SET decision = ?, comment = ?, approver_user_id = ?, decided_at = NOW() WHERE id = ?')->execute(['approved', $comment, $userId, $row['id']]);
+    ApprovalChain::decided($pdo, 'permit_approvals', (int)$row['id'], 'approved', $comment, $userId, false);
     wp_activity($pdo, $permitId, $userId, 'approved', 'ขั้น ' . $row['step_key'] . ' อนุมัติแล้ว');
-    $tot = $pdo->prepare('SELECT COUNT(*), SUM(decision = \'approved\') FROM permit_approvals WHERE permit_id = ?');
-    $tot->execute([$permitId]);
-    [$cntTotal, $cntAppr] = $tot->fetch(PDO::FETCH_NUM);
-    $allApproved = ((int)$cntTotal > 0) && ((int)$cntTotal === (int)$cntAppr);
+    $allApproved = ApprovalChain::allApproved($pdo, 'permit_approvals', 'permit_id', $permitId);
     if ($allApproved) {
         $pdo->prepare('UPDATE work_permits SET status = ?, approved_at = COALESCE(approved_at, NOW()), updated_at = NOW() WHERE id = ?')->execute(['approved', $permitId]);
         wp_activity($pdo, $permitId, $userId, 'approved', 'ใบอนุญาตผ่านการอนุมัติครบทุกขั้น');
