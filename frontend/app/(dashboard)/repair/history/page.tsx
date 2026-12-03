@@ -13,7 +13,7 @@ import { Search, RefreshCw, ClipboardList } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { PageHeader } from "@/components/layout";
 import { DataTable, type UiTableFeatures } from "@/components/ui/table";
@@ -263,7 +263,7 @@ export default function RepairHistoryPage() {
       {/* Stat cards */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-5">
         <Card className="cmms-kpi-card green">
-          <CardContent className="space-y-2">
+          <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status="ok" size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">งานที่เสร็จสิ้น</span>
@@ -272,10 +272,10 @@ export default function RepairHistoryPage() {
               {(stats.total)}
               <span className="cmms-kpi-unit">งาน</span>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card blue">
-          <CardContent className="space-y-2">
+          <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status={stats.partsAvailable ? "ok" : "warn"} size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">{COST_COMPONENT_LABELS.parts}</span>
@@ -285,10 +285,10 @@ export default function RepairHistoryPage() {
               <span className="cmms-kpi-unit">บาท</span>
             </div>
             <div className="text-xs text-[var(--cmms-text-secondary)]">{costAvailabilityLabel(stats.partsAvailable)}</div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card cyan">
-          <CardContent className="space-y-2">
+          <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status={stats.laborAvailable ? "ok" : "warn"} size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">{COST_COMPONENT_LABELS.labor}</span>
@@ -298,10 +298,10 @@ export default function RepairHistoryPage() {
               <span className="cmms-kpi-unit">บาท</span>
             </div>
             <div className="text-xs text-[var(--cmms-text-secondary)]">{costAvailabilityLabel(stats.laborAvailable)}</div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card amber">
-          <CardContent className="space-y-2">
+          <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status={stats.externalAvailable ? "ok" : "warn"} size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">{COST_COMPONENT_LABELS.external}</span>
@@ -311,11 +311,11 @@ export default function RepairHistoryPage() {
               <span className="cmms-kpi-unit">บาท</span>
             </div>
             <div className="text-xs text-[var(--cmms-text-secondary)]">{costAvailabilityLabel(stats.externalAvailable)}</div>
-          </CardContent>
+          </div>
         </Card>
         {stats.downtime > 0 && (
           <Card className="cmms-kpi-card red">
-            <CardContent className="space-y-2">
+            <div className="space-y-2 p-5">
               <div className="flex items-center gap-2">
                 <AndonLamp status="down" size="sm" decorative />
                 <span className="text-sm text-[var(--cmms-text-secondary)]">เวลาหยุดเครื่องรวม</span>
@@ -324,23 +324,23 @@ export default function RepairHistoryPage() {
                 {(stats.downtime)}
                 <span className="cmms-kpi-unit">นาที</span>
               </div>
-            </CardContent>
+            </div>
           </Card>
         )}
       </div>
 
       {/* Filter Toolbar */}
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
+        <div className="border-b p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg cmms-icon-tile">
               <ClipboardList size={16} strokeWidth={1.75} aria-hidden="true" />
             </span>
             ประวัติใบสั่งงาน
             <span className="cmms-count-pill">{filtered.length} รายการ</span>
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
+          </h2>
+        </div>
+        <div className="p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <div className="relative min-w-0 flex-1 sm:max-w-xs">
               <Search
@@ -400,7 +400,7 @@ export default function RepairHistoryPage() {
               ))}
             </div>
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Table */}

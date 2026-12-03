@@ -38,7 +38,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Alert } from "@/components/ui/alert";
 import { SignatureField } from "@/components/ui/signature-field";
@@ -712,7 +712,7 @@ export default function MyTasksPage() {
       <div className="space-y-6">
       {/* Filter: status buttons + outsource segmented control */}
       <Card className="cmms-fade-up">
-        <CardContent className="flex flex-wrap items-center justify-between gap-3 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 py-4 p-5">
           <div
             className="inline-flex items-center gap-1 rounded-[var(--cmms-radius)] border border-[var(--cmms-border)] bg-[var(--cmms-bg-wash)] p-1"
             role="group"
@@ -762,7 +762,7 @@ export default function MyTasksPage() {
               </button>
             ))}
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       {/* Offline banner */}
@@ -815,17 +815,17 @@ export default function MyTasksPage() {
         />
       ) : (
         <Card className="cmms-fade-up">
-          <CardHeader className="flex flex-row items-center justify-between py-3">
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="flex flex-row items-center justify-between py-3 border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <Wrench className="w-5 h-5 text-[var(--cmms-primary-hover)]" strokeWidth={1.75} aria-hidden="true" />
               <span>รายการงานในสถานะนี้</span>
-            </CardTitle>
+            </h2>
             <Badge variant="info">{filteredTasks.length} รายการ</Badge>
-          </CardHeader>
-          <CardContent className="p-0">
+          </div>
+          <div className="p-0">
             <DataTable columns={columns} data={filteredTasks} />
               exportFileName="my-tasks"
-          </CardContent>
+          </div>
         </Card>
       )}
 

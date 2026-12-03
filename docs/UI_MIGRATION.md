@@ -49,7 +49,7 @@
 | /(dashboard)/analytics/tco | list | done |  |
 | /(dashboard)/andon-board | hub | done | special page (no standard header) |
 | /(dashboard)/approval/center | list | done | re-export approval/page (2026-11-20) |
-| /(dashboard)/approval | list | done | PageShell → PageHeader (2026-11-20) |
+| /(dashboard)/approval | list | done | PageShell → PageHeader (2026-11-20); Astryx Card (2026-12-03) |
 | /(dashboard)/asset-reliability/[id] | detail | done | PageShell → PageHeader (2026-11-21) |
 | /(dashboard)/asset-reliability/aging | list | done | PageShell → PageHeader (2026-11-21) |
 | /(dashboard)/asset-reliability/config | form | done | PageShell → PageHeader (2026-11-21) |
@@ -122,7 +122,7 @@
 | /(dashboard)/equipment_borrowing | list | done | PageShell → PageHeader (2026-11-20) |
 | /(dashboard)/facility-layout | hub | done | migrated (PageShell→PageHeader) |
 | /(dashboard)/feedback | hub | done | migrated (PageShell→PageHeader) |
-| /(dashboard)/field | hub | done | ย้าย hero → PageHeader (2026-11-20) |
+| /(dashboard)/field | hub | done | ย้าย hero → PageHeader (2026-11-20); Astryx Card (2026-12-03) |
 | /(dashboard)/field/plan | list | done | ย้าย ui/page-header → PageHeader (2026-11-20) |
 | /(dashboard)/field/work/[id] | detail | done | ย้าย top Card → DetailHeader (2026-11-20) |
 | /(dashboard)/forms/designer | form | done | PageShell → PageHeader (special: เฉพาะ header/spacing) (2026-11-20) |
@@ -197,14 +197,14 @@
 | /(dashboard)/repair/assign | list | done | ย้าย hero → PageHeader (2026-11-20) · 2026-12-02 โชว์รูปช่างในช่องเลือก "หัวหน้าชุด" (ทั้งรายการเลือกและค่าที่เลือกแล้ว) · 2026-12-02 คอลัมน์สถานะ/ผู้รับผิดชอบโชว์ avatar ทีมซ่อมร่วมต่อจากหัวหน้าชุด (คลิกดูรายชื่อ แทนชิป "+N ทีม") |
 | /(dashboard)/repair/create | form | done | ย้าย sr-only eyebrow → PageHeader (2026-11-20) |
 | /(dashboard)/repair/edit | form | done | ย้าย PageShell → PageHeader (2026-11-20) · 2026-11-28 ทำ avatar/สื่อให้ null-safe · แสดงชื่อ/รูปอะไหล่จาก spare_parts + ค่าจ้างภายนอกในสรุปค่าใช้จ่าย · 2026-11-30 ย้ายแกลเลอรีสื่ออ่านอย่างเดียวไปหน้า view เหลือเฉพาะตัวอัปโหลดรูปหลังซ่อม · **repair_attachments (repair_attachment.php) ไม่แสดงบนหน้านี้โดยเจตนา — /repair/view คือ evidence hub หลัก; การเพิ่ม gallery บน edit เป็น feature แยกต่างหาก ไม่ใช่ bug** |
-| /(dashboard)/repair/history | list | done | ย้าย hero → PageHeader (2026-11-20) |
+| /(dashboard)/repair/history | list | done | ย้าย hero → PageHeader (2026-11-20); Astryx Card (2026-12-03) |
 | /(dashboard)/repair/kanban | list | done | ย้าย hero → PageHeader (kanban พิเศษ: เฉพาะ header/spacing) (2026-11-20) |
-| /(dashboard)/repair/my_tasks | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
-| /(dashboard)/repair | list | done | ต้นแบบ (PageShell + Kpi + toolbar) — เสร็จแล้ว · 2026-11-28 ตัดคอลัมน์/แกลเลอรีสื่อซ้ำออก · 2026-11-30 ใช้หลักฐานรวมที่หน้า view · 2026-12-02 แยกคอลัมน์ "รูปก่อนซ่อม" / "รูปหลังซ่อม" ในตาราง (API เติม before_photo_* / after_photo_*) · เพิ่มตัวกรอง "ยังไม่มีรูปหลังซ่อม" เฉพาะงานปิดแล้ว (URL: `?after_photo=missing`) · 2026-12-02 สลับ "เกินกำหนด" ขึ้นก่อน "เสร็จสิ้น" และตารางโปร่งขึ้นบนจอกว้าง · คอลัมน์ผู้รับผิดชอบแสดง avatar ทีมซ่อมร่วม (TeamAvatarStack) · แสดงข้อความเหนือตารางเมื่อเปิดตัวกรอง "ยังไม่มีรูปหลังซ่อม" (เฉพาะงานที่ปิดแล้ว) · เพิ่มชิป KPI "ไม่มีรูปหลังซ่อม" กดเพื่อเปิด/ปิดตัวกรองได้ |
+| /(dashboard)/repair/my_tasks | list | done | ย้าย PageShell → PageHeader (2026-11-20); Astryx Card (2026-12-03) |
+| /(dashboard)/repair | list | done | ต้นแบบ (PageShell + Kpi + toolbar) — เสร็จแล้ว · 2026-11-28 ตัดคอลัมน์/แกลเลอรีสื่อซ้ำออก · 2026-11-30 ใช้หลักฐานรวมที่หน้า view · 2026-12-02 แยกคอลัมน์ "รูปก่อนซ่อม" / "รูปหลังซ่อม" ในตาราง (API เติม before_photo_* / after_photo_*) · เพิ่มตัวกรอง "ยังไม่มีรูปหลังซ่อม" เฉพาะงานปิดแล้ว (URL: `?after_photo=missing`) · 2026-12-02 สลับ "เกินกำหนด" ขึ้นก่อน "เสร็จสิ้น" และตารางโปร่งขึ้นบนจอกว้าง · คอลัมน์ผู้รับผิดชอบแสดง avatar ทีมซ่อมร่วม (TeamAvatarStack) · แสดงข้อความเหนือตารางเมื่อเปิดตัวกรอง "ยังไม่มีรูปหลังซ่อม" (เฉพาะงานที่ปิดแล้ว) · เพิ่มชิป KPI "ไม่มีรูปหลังซ่อม" กดเพื่อเปิด/ปิดตัวกรองได้; Astryx Card (2026-12-03) |
 | /(dashboard)/repair/print | detail | done | ย้าย screen header → PageHeader (print document ไม่แตะ) (2026-11-20) |
-| /(dashboard)/repair/tracking | list | done | ย้าย hero → PageHeader (2026-11-20) · 2026-12-02 คอลัมน์ช่างแสดง avatar ทีมซ่อมร่วม (TeamAvatarStack) |
+| /(dashboard)/repair/tracking | list | done | ย้าย hero → PageHeader (2026-11-20) · 2026-12-02 คอลัมน์ช่างแสดง avatar ทีมซ่อมร่วม (TeamAvatarStack); Astryx Card (2026-12-03) |
 | /(dashboard)/repair/view | detail | done | ย้าย PageShell → DetailHeader (2026-11-20) · 2026-11-30 ใช้ RepairMediaGallery ร่วมแสดงก่อน/หลัง/วิดีโอ/ไฟล์แนบ |
-| /(dashboard)/repair/workload | dashboard | done | ย้าย hero → PageHeader (2026-11-20) |
+| /(dashboard)/repair/workload | dashboard | done | ย้าย hero → PageHeader (2026-11-20); Astryx Card (2026-12-03) |
 | /(dashboard)/reports/assets | dashboard | done | PageHeader/DetailHeader (report-page) (2026-11-20) |
 | /(dashboard)/reports/cost | dashboard | done | PageHeader/DetailHeader (report-page) (2026-11-20) |
 | /(dashboard)/reports/downtime | dashboard | done | PageHeader/DetailHeader (report-page) (2026-11-20) |
@@ -257,9 +257,9 @@
 | /(dashboard)/spare_parts/sage_shipments | list | done | ย้าย PageShell → PageHeader (2026-11-20) |
 | /(dashboard)/spare_parts/sage_sync | list | done | ย้าย hero → DetailHeader (2026-11-20) |
 | /(dashboard)/spare_parts/stock_take | form | done | ย้าย hero → DetailHeader (2026-11-20) |
-| /(dashboard)/supervisor | hub | done | ย้าย ui/page-header → PageHeader (2026-11-20) |
+| /(dashboard)/supervisor | hub | done | ย้าย ui/page-header → PageHeader (2026-11-20); Astryx Card (2026-12-03) |
 | /(dashboard)/supervisor/plan | list | done | ย้าย ui/page-header → PageHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
-| /(dashboard)/supervisor/queue | list | done | ย้าย ui/page-header → PageHeader (2026-11-20) |
+| /(dashboard)/supervisor/queue | list | done | ย้าย ui/page-header → PageHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/supervisor/review | list | done | ย้าย ui/page-header → PageHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/supervisor/verify | list | done | ย้าย ui/page-header → PageHeader (2026-11-20); Astryx Card + Table (2026-12-03) |
 | /(dashboard)/suppliers/create | form | done | PageShell → PageHeader (2026-11-20) |

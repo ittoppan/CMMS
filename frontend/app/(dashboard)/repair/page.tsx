@@ -34,7 +34,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { EmployeeAvatar } from "@/components/ui/employee-avatar";
 import { ProblemPhotoThumb, ProblemPhotoDialog, type ProblemPhotoPreview } from "@/components/repair/ProblemPhoto";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { DataTable, type DataTableProps } from "@/components/ui/table";
 import { useToast } from "@/components/ToastProvider";
 import { cn } from "@/lib/cn";
@@ -1049,7 +1049,7 @@ export default function WorkOrdersPage() {
       <div style={layoutStyle("content")} className="space-y-6">
       {/* Filter Toolbar */}
       <Card>
-        <CardContent className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 p-5">
           <div className="flex items-center gap-2">
             <label className="flex cursor-pointer items-center gap-1.5 whitespace-nowrap text-[13px] text-[var(--cmms-text-secondary)]">
               <Checkbox
@@ -1205,7 +1205,7 @@ export default function WorkOrdersPage() {
               </Button>
             )}
           </div>
-        </CardContent>
+        </div>
       </Card>
 
       <Dialog
@@ -1236,7 +1236,7 @@ export default function WorkOrdersPage() {
 
       {/* Table */}
       <Card>
-        <CardHeader>
+        <div className="border-b p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg cmms-icon-tile">
@@ -1260,8 +1260,8 @@ export default function WorkOrdersPage() {
               </p>
             )}
           </div>
-        </CardHeader>
-        <CardContent>
+        </div>
+        <div className="p-5">
           <DataTable<WorkOrder>
             exportFileName="work-orders"
             key={tableKey}
@@ -1275,7 +1275,7 @@ export default function WorkOrdersPage() {
             emptyTitle="ไม่พบงานซ่อม"
             emptyDescription="ลองเปลี่ยนตัวกรองหรือสร้างใบสั่งงานใหม่"
           />
-        </CardContent>
+        </div>
       </Card>
 
       {/* Photo preview dialog — คลิก thumbnail ในตาราง */}

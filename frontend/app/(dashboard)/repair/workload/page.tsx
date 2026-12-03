@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import {
   Select,
@@ -491,7 +491,7 @@ export default function WorkloadPage() {
       {/* KPI cards */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-6">
         <Card className="cmms-kpi-card blue">
-          <CardContent className="space-y-2">
+          <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status="idle" size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">ช่างที่มีงาน</span>
@@ -500,10 +500,10 @@ export default function WorkloadPage() {
               {summary.technicians}
               <span className="cmms-kpi-unit">คน</span>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card amber">
-          <CardContent className="space-y-2">
+          <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status="warn" size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">งานค้างทั้งหมด</span>
@@ -512,10 +512,10 @@ export default function WorkloadPage() {
               {summary.total_open}
               <span className="cmms-kpi-unit">งาน</span>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card cyan">
-          <CardContent className="space-y-2">
+          <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status="idle" size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">ยังไม่มอบหมายช่าง</span>
@@ -524,10 +524,10 @@ export default function WorkloadPage() {
               {summary.unassigned}
               <span className="cmms-kpi-unit">งาน</span>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card red">
-          <CardContent className="space-y-2">
+          <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status="down" size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">เกินกำหนด</span>
@@ -536,10 +536,10 @@ export default function WorkloadPage() {
               {summary.total_overdue}
               <span className="cmms-kpi-unit">งาน</span>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card red">
-          <CardContent className="space-y-2">
+          <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status="warn" size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">ด่วน / วิกฤต</span>
@@ -548,10 +548,10 @@ export default function WorkloadPage() {
               {summary.total_urgent}
               <span className="cmms-kpi-unit">งาน</span>
             </div>
-          </CardContent>
+          </div>
         </Card>
         <Card className="cmms-kpi-card green">
-          <CardContent className="space-y-2">
+          <div className="space-y-2 p-5">
             <div className="flex items-center gap-2">
               <AndonLamp status="ok" size="sm" decorative />
               <span className="text-sm text-[var(--cmms-text-secondary)]">ปิดงาน 7 วันล่าสุด</span>
@@ -560,13 +560,13 @@ export default function WorkloadPage() {
               {summary.done_7d}
               <span className="cmms-kpi-unit">งาน</span>
             </div>
-          </CardContent>
+          </div>
         </Card>
       </div>
 
       {!loading && techCards.length > 0 && summary.total_open > 0 && (
         <Card className="border-[var(--cmms-border)]">
-          <CardContent className="space-y-3 py-4">
+          <div className="space-y-3 py-4 p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="text-sm font-semibold">สรุปภาระงานสำหรับหัวหน้างาน</h2>
@@ -635,7 +635,7 @@ export default function WorkloadPage() {
                 emptyLabel="ไม่มีงานรออะไหล่"
               />
             </div>
-          </CardContent>
+          </div>
         </Card>
       )}
 
@@ -650,23 +650,23 @@ export default function WorkloadPage() {
 
       {loading ? (
         <Card>
-          <CardContent className="py-10 text-center text-[var(--cmms-text-muted)]">กำลังโหลดข้อมูล…</CardContent>
+          <div className="py-10 text-center text-[var(--cmms-text-muted)]">กำลังโหลดข้อมูล…</div>
         </Card>
       ) : techCards.length === 0 ? (
         <Card>
-          <CardContent className="py-10 text-center text-[var(--cmms-text-muted)]">
+          <div className="py-10 text-center text-[var(--cmms-text-muted)]">
             ยังไม่มีข้อมูลภาระงาน — เมื่อมีงานซ่อมที่มอบหมายให้ช่าง จะแสดงที่นี่
-          </CardContent>
+          </div>
         </Card>
       ) : (
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-2 2xl:grid-cols-3">
           {techCards.map((tech) => (
             <Card key={tech.userId} className="overflow-hidden border-[var(--cmms-border)]">
-              <CardHeader className="border-b border-[var(--cmms-border)]/60 bg-[var(--cmms-bg-subtle)]/40 pb-3">
+              <div className="border-b border-[var(--cmms-border)]/60 bg-[var(--cmms-bg-subtle)]/40 pb-3 p-5">
                 <div className="flex items-start gap-3">
                   <Avatar name={tech.name} src={tech.avatar} size={60} />
                   <div className="min-w-0 flex-1">
-                    <CardTitle className="truncate text-base font-bold">{tech.name}</CardTitle>
+                    <h2 className="truncate text-base font-bold text-[var(--cmms-text-primary)]">{tech.name}</h2>
                     <div className="mt-1 flex flex-wrap gap-1.5 text-xs">
                       <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[var(--cmms-text-secondary)] ring-1 ring-[var(--cmms-border)]">
                         <ClipboardList size={12} aria-hidden="true" /> ค้าง {tech.openCount}
@@ -694,8 +694,8 @@ export default function WorkloadPage() {
                     size="sm"
                   />
                 </div>
-              </CardHeader>
-              <CardContent className="pt-3">
+              </div>
+              <div className="pt-3 p-5">
                 <div className="mb-2 text-xs font-semibold text-[var(--cmms-text-muted)]">
                   งานที่กำลังรับผิดชอบ ({tech.jobs.length})
                 </div>
@@ -771,7 +771,7 @@ export default function WorkloadPage() {
                     })}
                   </ul>
                 )}
-              </CardContent>
+              </div>
             </Card>
           ))}
         </div>

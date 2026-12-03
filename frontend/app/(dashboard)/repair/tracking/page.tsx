@@ -9,7 +9,7 @@ import { type ColumnDef } from "@tanstack/react-table";
 import { Star, Wrench } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Textarea } from "@/components/ui/textarea";
 import { Alert } from "@/components/ui/alert";
 import { EmployeeAvatar } from "@/components/ui/employee-avatar";
@@ -279,16 +279,16 @@ export default function RepairTrackingPage() {
         <Alert variant="danger" title="เกิดข้อผิดพลาด" description="ไม่สามารถโหลดข้อมูลงานซ่อมได้" />
       ) : (
         <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
+          <div className="border-b p-5">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-[var(--cmms-text-primary)]">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg cmms-icon-tile">
                 <Wrench size={16} strokeWidth={1.75} aria-hidden="true" />
               </span>
               รายการงานซ่อมที่แจ้งไว้
               <span className="cmms-count-pill">{data.length} รายการ</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
+            </h2>
+          </div>
+          <div className="p-5">
             <DataTable
               exportFileName="repair-tracking"
               variant="cards"
@@ -298,7 +298,7 @@ export default function RepairTrackingPage() {
               emptyTitle="ไม่พบข้อมูล"
               emptyDescription="ไม่มีรายการงานซ่อมที่คุณได้แจ้งไว้"
             />
-          </CardContent>
+          </div>
         </Card>
       )}
 

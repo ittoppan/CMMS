@@ -10,7 +10,7 @@ import { RefreshCw, ArrowRight, ClipboardList, BadgeCheck, CalendarClock, Users2
 import dynamic from "next/dynamic";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/layout";
@@ -132,12 +132,12 @@ export default function SupervisorDeskPage() {
           description={hero.desc}
         />
         <Card>
-          <CardContent className="flex flex-col items-center gap-3 p-8 text-center">
+          <div className="flex flex-col items-center gap-3 p-8 text-center">
             <ShieldAlert className="h-10 w-10 text-[var(--cmms-text-muted)]" />
             <div className="text-base font-semibold">ไม่มีสิทธิ์เข้าถึง Work Order Control</div>
             <p className="text-sm text-[var(--cmms-text-muted)]">บัญชีของคุณไม่มีสิทธิ์จัดการใบงานซ่อมในระดับ Supervisor</p>
             <Link href="/dashboard"><Button variant="secondary" size="sm">กลับไป Dashboard</Button></Link>
-          </CardContent>
+          </div>
         </Card>
       </div>
     );
@@ -247,7 +247,7 @@ export default function SupervisorDeskPage() {
           {kpiCards.map((cd) => (
             <Link key={cd.label} href={cd.to} className="block">
               <Card className="h-full transition-shadow hover:shadow-md">
-                <CardContent className="p-4">
+                <div className="p-4">
                   {loading ? (
                     <><Skeleton className="mb-2 h-4 w-20" /><Skeleton className="h-8 w-12" /></>
                   ) : (
@@ -259,7 +259,7 @@ export default function SupervisorDeskPage() {
                       </div>
                     </>
                   )}
-                </CardContent>
+                </div>
               </Card>
             </Link>
           ))}
@@ -273,7 +273,7 @@ export default function SupervisorDeskPage() {
           {priorityMeta.map((pm) => (
             <Link key={pm.key} href={`/supervisor/queue?priority=${pm.key === "normal" ? "normal" : pm.key}`} className="block">
               <Card className="h-full transition-shadow hover:shadow-md">
-                <CardContent className="p-4">
+                <div className="p-4">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-semibold" style={{ color: pm.color }}>{pm.label}</span>
                     <span className="rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: pm.bg, color: pm.color }}>
@@ -283,7 +283,7 @@ export default function SupervisorDeskPage() {
                   <div className="mt-2 text-2xl font-bold" style={{ color: pm.color }}>
                     {loading ? <Skeleton className="h-7 w-10" /> : (priorityCounts[pm.key] ?? 0)}
                   </div>
-                </CardContent>
+                </div>
               </Card>
             </Link>
           ))}
@@ -295,39 +295,39 @@ export default function SupervisorDeskPage() {
         <h2 id="attention-center" className="mb-3 text-base font-semibold text-[var(--cmms-text-primary)]">Work Order Attention Center</h2>
         <div className="grid gap-4 lg:grid-cols-2">
           <Card>
-            <CardHeader><CardTitle className="text-base flex items-center gap-2"><AlertTriangle className="h-4 w-4 text-[var(--cmms-danger)]" /> เกินกำหนด (Overdue)</CardTitle></CardHeader>
-            <CardContent>
+            <div className="border-b p-5"><h2 className="text-base font-semibold flex items-center gap-2 text-[var(--cmms-text-primary)]"><AlertTriangle className="h-4 w-4 text-[var(--cmms-danger)]" /> เกินกำหนด (Overdue)</h2></div>
+            <div className="p-5">
               {renderAttentionList(overdueList.map((o) => ({ ...o, code: o.work_order_no, kind: "workorder", ref_id: o.id })), "ไม่มีงานเกินกำหนด", (o) => `/repair/view?id=${o.id}`)}
               {!loading && overdueList.length > 0 && <Link href="/supervisor/queue?g=overdue" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--cmms-primary)]">ดูทั้งหมด <ArrowRight className="h-3 w-3" /></Link>}
-            </CardContent>
+            </div>
           </Card>
           <Card>
-            <CardHeader><CardTitle className="text-base flex items-center gap-2"><ShieldAlert className="h-4 w-4 text-[var(--cmms-warning-dark)]" /> ความสำคัญสูง (High Priority)</CardTitle></CardHeader>
-            <CardContent>
+            <div className="border-b p-5"><h2 className="text-base font-semibold flex items-center gap-2 text-[var(--cmms-text-primary)]"><ShieldAlert className="h-4 w-4 text-[var(--cmms-warning-dark)]" /> ความสำคัญสูง (High Priority)</h2></div>
+            <div className="p-5">
               {renderAttentionList(highPriorityItems, "ไม่มีงานความสำคัญสูง", (o) => `/repair/view?id=${o.ref_id}`)}
               {!loading && highPriorityItems.length > 0 && <Link href="/supervisor/queue?priority=high" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--cmms-primary)]">ดูทั้งหมด <ArrowRight className="h-3 w-3" /></Link>}
-            </CardContent>
+            </div>
           </Card>
           <Card>
-            <CardHeader><CardTitle className="text-base flex items-center gap-2"><Package className="h-4 w-4 text-[var(--cmms-warning-dark)]" /> รออะไหล่ (Waiting for Parts)</CardTitle></CardHeader>
-            <CardContent>
+            <div className="border-b p-5"><h2 className="text-base font-semibold flex items-center gap-2 text-[var(--cmms-text-primary)]"><Package className="h-4 w-4 text-[var(--cmms-warning-dark)]" /> รออะไหล่ (Waiting for Parts)</h2></div>
+            <div className="p-5">
               {renderAttentionList(waitingPartsItems, "ไม่มีงานรออะไหล่", (o) => `/repair/view?id=${o.ref_id}`)}
               {!loading && waitingPartsItems.length > 0 && <Link href="/supervisor/queue?g=waiting" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--cmms-primary)]">ดูทั้งหมด <ArrowRight className="h-3 w-3" /></Link>}
-            </CardContent>
+            </div>
           </Card>
           <Card>
-            <CardHeader><CardTitle className="text-base flex items-center gap-2"><UserPlus className="h-4 w-4 text-[var(--cmms-primary)]" /> รอมอบหมาย (Pending Assignment)</CardTitle></CardHeader>
-            <CardContent>
+            <div className="border-b p-5"><h2 className="text-base font-semibold flex items-center gap-2 text-[var(--cmms-text-primary)]"><UserPlus className="h-4 w-4 text-[var(--cmms-primary)]" /> รอมอบหมาย (Pending Assignment)</h2></div>
+            <div className="p-5">
               {renderAttentionList(pendingAssignmentItems, "ไม่มีงานรอมอบหมาย", (o) => `/repair/view?id=${o.ref_id}`)}
               {!loading && pendingAssignmentItems.length > 0 && <Link href="/supervisor/queue?g=unassigned" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--cmms-primary)]">ดูทั้งหมด <ArrowRight className="h-3 w-3" /></Link>}
-            </CardContent>
+            </div>
           </Card>
           <Card className="lg:col-span-2">
-            <CardHeader><CardTitle className="text-base flex items-center gap-2"><Clock className="h-4 w-4 text-[var(--cmms-warning-dark)]" /> รออนุมัติ (Pending Approval)</CardTitle></CardHeader>
-            <CardContent>
+            <div className="border-b p-5"><h2 className="text-base font-semibold flex items-center gap-2 text-[var(--cmms-text-primary)]"><Clock className="h-4 w-4 text-[var(--cmms-warning-dark)]" /> รออนุมัติ (Pending Approval)</h2></div>
+            <div className="p-5">
               {renderAttentionList(pendingApprovalItems, "ไม่มีงานรออนุมัติ", (o) => `/repair/view?id=${o.ref_id}`)}
               {!loading && pendingApprovalItems.length > 0 && <Link href="/supervisor/queue?g=pending_approval" className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--cmms-primary)]">ดูทั้งหมด <ArrowRight className="h-3 w-3" /></Link>}
-            </CardContent>
+            </div>
           </Card>
         </div>
       </section>
@@ -335,23 +335,23 @@ export default function SupervisorDeskPage() {
       {/* Trend */}
       <section aria-labelledby="trend">
         <Card>
-          <CardHeader>
-            <CardTitle className="text-base">
+          <div className="border-b p-5">
+            <h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">
               Work Order Trend (30 วันล่าสุด){" "}
               <span className="text-xs font-normal text-[var(--cmms-text-muted)]">— KPI ด้านบนเป็นยอดปัจจุบัน ไม่ผูกช่วง 30 วัน</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
+            </h2>
+          </div>
+          <div className="p-5">
             {loading ? <Skeleton className="h-56 w-full" /> : <WorkOrderTrendChart data={trend} />}
-          </CardContent>
+          </div>
         </Card>
       </section>
 
       {/* Recent Work Orders */}
       <section aria-labelledby="recent">
         <Card>
-          <CardHeader><CardTitle className="text-base">Recent Work Orders</CardTitle></CardHeader>
-          <CardContent className="space-y-2">
+          <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Recent Work Orders</h2></div>
+          <div className="space-y-2 p-5">
             {loading ? (
               <div className="space-y-2">{[1,2,3,4].map(i => <Skeleton key={i} className="h-14" />)}</div>
             ) : recentItems.length === 0 ? (
@@ -374,7 +374,7 @@ export default function SupervisorDeskPage() {
             {!loading && recentItems.length > 0 && (
               <Link href="/supervisor/queue" className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--cmms-primary)]">ดูคิวทั้งหมด <ArrowRight className="h-3 w-3" /></Link>
             )}
-          </CardContent>
+          </div>
         </Card>
       </section>
 
@@ -384,14 +384,14 @@ export default function SupervisorDeskPage() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {perfCards.map((k) => (
             <Card key={k.label}>
-              <CardContent className="p-4">
+              <div className="p-4">
                 <div className="text-xs text-[var(--cmms-text-muted)]">{k.label}</div>
                 <div className="mt-1 text-xl font-bold text-[var(--cmms-text-primary)]">
                   {loading || k.value === null ? "—" : (Number(k.value)).toLocaleString("th-TH", { minimumFractionDigits: (Number(k.value) % 1 !== 0 ? 1 : 0), maximumFractionDigits: (Number(k.value) % 1 !== 0 ? 1 : 0) })}
                   {k.value !== null && !loading ? <span className="ml-1 text-xs font-normal text-[var(--cmms-text-muted)]">{k.suffix}</span> : null}
                 </div>
                 <div className="mt-1 text-xs text-[var(--cmms-text-muted)]">{k.hint}</div>
-              </CardContent>
+              </div>
             </Card>
           ))}
         </div>
@@ -407,14 +407,14 @@ export default function SupervisorDeskPage() {
         ].filter((x) => x.enabled).map((x) => (
           <Link key={x.to} href={x.to}>
             <Card className="h-full transition-shadow hover:shadow-md">
-              <CardContent className="flex h-full flex-col gap-2 p-4">
+              <div className="flex h-full flex-col gap-2 p-4">
                 <x.icon className="h-6 w-6 text-[var(--cmms-primary)]" />
                 <div className="font-bold">{x.title}</div>
                 <p className="text-sm text-[var(--cmms-text-muted)]">{x.desc}</p>
                 <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-[var(--cmms-primary)]">
                   เปิดหน้านี้ <ArrowRight className="h-4 w-4" />
                 </span>
-              </CardContent>
+              </div>
             </Card>
           </Link>
         ))}

@@ -15,7 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
 import { Spinner } from "@/components/ui/spinner";
 import { ConnectivityStatus } from "@/components/ConnectivityStatus";
 import { useToast } from "@/components/ToastProvider";
@@ -150,9 +150,9 @@ export default function FieldHomePage() {
           </div>
         ) : myWos.length === 0 ? (
           <Card>
-            <CardContent className="p-4 text-sm text-[var(--cmms-text-secondary)]">
+            <div className="p-4 text-sm text-[var(--cmms-text-secondary)]">
               ยังไม่มีงานที่เปิดอยู่ — สแกน QR เครื่องจักรเพื่อเริ่มงาน
-            </CardContent>
+            </div>
           </Card>
         ) : (
           myWos.map((w) => {
@@ -160,7 +160,7 @@ export default function FieldHomePage() {
             return (
               <Link key={w.id} href={`/field/work/${w.id}`} className="no-underline">
                 <Card className="cmms-side-accent primary">
-                  <CardContent className="flex items-center justify-between gap-3 p-4">
+                  <div className="flex items-center justify-between gap-3 p-4">
                     <div className="min-w-0">
                       <div className="mb-1 flex flex-wrap items-center gap-2">
                         <span className="text-sm font-bold">{w.work_order_no}</span>
@@ -170,7 +170,7 @@ export default function FieldHomePage() {
                       <p className="m-0 truncate text-sm text-[var(--cmms-text-secondary)]">{w.title}</p>
                     </div>
                     <ChevronRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  </CardContent>
+                  </div>
                 </Card>
               </Link>
             );
@@ -183,7 +183,7 @@ export default function FieldHomePage() {
           <h2 className="m-0 text-base font-bold text-[var(--cmms-warning)]">PM เกินกำหนด ({pmDue.length})</h2>
           {pmDue.map((p) => (
             <Card key={p.id} className="cmms-side-accent warning">
-              <CardContent className="flex items-center justify-between gap-3 p-3">
+              <div className="flex items-center justify-between gap-3 p-3">
                 <div className="min-w-0">
                   <p className="m-0 truncate text-sm font-semibold">{p.title}</p>
                   <p className="m-0 text-xs text-[var(--cmms-text-secondary)]">
@@ -193,7 +193,7 @@ export default function FieldHomePage() {
                 <Button size="sm" onClick={() => (window.location.href = `/pm_am/checksheet?plan_id=${p.id}${p.asset_code ? `&asset_code=${encodeURIComponent(p.asset_code)}` : ""}`)}>
                   ทำ
                 </Button>
-              </CardContent>
+              </div>
             </Card>
           ))}
         </section>
@@ -205,11 +205,11 @@ export default function FieldHomePage() {
         </h2>
         {scans.length === 0 ? (
           <Card>
-            <CardContent className="p-4 text-sm text-[var(--cmms-text-secondary)]">ยังไม่มีประวัติการสแกน</CardContent>
+            <div className="p-4 text-sm text-[var(--cmms-text-secondary)]">ยังไม่มีประวัติการสแกน</div>
           </Card>
         ) : (
           <Card>
-            <CardContent className="divide-y p-0" style={{ borderColor: "var(--cmms-border)" }}>
+            <div className="divide-y p-0" style={{ borderColor: "var(--cmms-border)" }}>
               {scans.map((s) => (
                 <div key={s.id} className="flex items-center justify-between gap-3 px-4 py-3">
                   <div className="min-w-0">
@@ -219,7 +219,7 @@ export default function FieldHomePage() {
                   <Badge variant={s.resolved_type === "unknown" ? "danger" : "neutral"}>{s.resolved_type}</Badge>
                 </div>
               ))}
-            </CardContent>
+            </div>
           </Card>
         )}
       </section>

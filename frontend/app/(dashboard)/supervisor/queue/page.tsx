@@ -14,7 +14,8 @@ import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card } from "@/components/ui/card";
+import { Card } from "@astryxdesign/core/Card";
+import { Table } from "@astryxdesign/core/Table";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -405,7 +406,7 @@ export default function SupervisorQueuePage() {
         className="hidden overflow-hidden lg:block"
       >
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <Table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b bg-[var(--cmms-bg-muted)] text-xs uppercase text-[var(--cmms-text-muted)]">
                 {can.plan && (
@@ -483,7 +484,7 @@ export default function SupervisorQueuePage() {
                 ))
               )}
             </tbody>
-          </table>
+          </Table>
         </div>
       </Card>
 
