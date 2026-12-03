@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@astryxdesign/core/Card";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 
 import {
   RelEmpty,
@@ -180,7 +180,7 @@ function TrendInner() {
 
 export default function ReliabilityTrendPage() {
   return (
-    <Suspense fallback={<Skeleton className="h-64 rounded-2xl" />}>
+    <Suspense fallback={<Skeleton height={256} radius={4} />}>
       <TrendInner />
     </Suspense>
   );

@@ -8,7 +8,7 @@ import { Table } from "@astryxdesign/core/Table";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Pagination } from "@/components/ui/pagination";
@@ -164,8 +164,8 @@ export default function RcaEventsPage() {
       </Card>
 
       {loading ? (
-        <div className="space-y-3">
-          {Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-24 rounded-2xl" />)}
+        <div aria-busy="true" className="space-y-3">
+          {Array.from({ length: 8 }).map((_, i) => <Skeleton height={96} radius={4} key={i} />)}
         </div>
       ) : list.length === 0 ? (
         <Card padding={0}>

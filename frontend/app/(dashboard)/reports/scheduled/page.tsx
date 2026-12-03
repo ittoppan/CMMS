@@ -12,7 +12,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { SectionHeading } from "@/components/dashboard/kit";
 import { useApiQuery, apiJson, type ApiError } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
@@ -234,9 +234,9 @@ export default function ScheduledReportsPage() {
         <div className="space-y-3">
           {Array.from({ length: 3 }).map((_, i) => (
             <Card padding={0} key={i}>
-              <div className="p-4">
-                <Skeleton className="h-5 w-56" />
-                <Skeleton className="mt-2 h-4 w-72" />
+              <div aria-busy="true" className="p-4">
+                <Skeleton width={224} height={20} radius={2} />
+                <Skeleton width={288} height={16} radius={2} className="mt-2" />
               </div>
             </Card>
           ))}

@@ -21,7 +21,7 @@ import { useCan } from "@/lib/useCan";
 import { Input } from "@/components/ui/input";
 import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useToast } from "@/components/ToastProvider";
 import { swalConfirm } from "@/lib/swal";
 import {
@@ -280,7 +280,7 @@ export default function EquipmentBorrowingPage() {
             />
           </div>
           {loading && (
-            <Skeleton className="h-6 w-24 rounded-full" />
+            <Skeleton width={96} height={24} radius="rounded" />
           )}
         </div>
       </Card>

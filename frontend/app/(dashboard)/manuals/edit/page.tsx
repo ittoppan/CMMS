@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Alert } from "@/components/ui/alert";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import {
   Select,
   SelectContent,
@@ -139,10 +139,10 @@ function EditManualContent() {
         </div>
         <div>
           {loadingData ? (
-            <div className="max-w-[640px] space-y-4">
-              <Skeleton className="h-10 w-full" />
-              <Skeleton className="h-20 w-full" />
-              <Skeleton className="h-10 w-full" />
+            <div aria-busy="true" className="max-w-[640px] space-y-4">
+              <Skeleton width="100%" height={40} radius={2} />
+              <Skeleton width="100%" height={80} radius={2} />
+              <Skeleton width="100%" height={40} radius={2} />
             </div>
           ) : (
             <div className="max-w-[640px] space-y-5">

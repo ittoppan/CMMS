@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import AndonBadge from "@/components/AndonBadge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
@@ -333,7 +333,7 @@ export default function DocumentsPage() {
 
       {/* KPI */}
       <div style={layoutStyle("kpi")} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {loading && !t ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-28 rounded-2xl" />) : null}
+        {loading && !t ? Array.from({ length: 4 }).map((_, i) => <Skeleton height={112} radius={4} key={i} />) : null}
         {t && (
           <>
             <Kpi label="เอกสารทั้งหมด" value={t.documents} sub={`ใช้งานอยู่ ${t.active} · เลิกใช้ ${t.obsolete}`} lamp={t.documents > 0 ? "ok" : "idle"} />
@@ -453,8 +453,8 @@ export default function DocumentsPage() {
           </div>
           <div className="p-0">
             {loading ? (
-              <div className="space-y-2 p-4">
-                {Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-12 rounded-xl" />)}
+              <div aria-busy="true" className="space-y-2 p-4">
+                {Array.from({ length: 5 }).map((_, i) => <Skeleton height={48} radius={3} key={i} />)}
               </div>
             ) : items.length === 0 ? (
               <div className="p-6">
@@ -690,7 +690,7 @@ function QrLabelPanel() {
     })();
   }, []);
 
-  if (loading) return <Skeleton className="h-24 rounded-xl" />;
+  if (loading) return <Skeleton height={96} radius={3} />;
   if (err) return <Alert variant="danger" title="โหลดฉลาก QR ไม่สำเร็จ" description={err} />;
   if (items.length === 0) {
     return <p className="text-sm text-muted-foreground">ยังไม่มีเอกสาร — สร้างเอกสารแล้วระบบจะออก QR token ให้อัตโนมัติ</p>;

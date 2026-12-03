@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import AndonBadge from "@/components/AndonBadge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
@@ -181,10 +181,10 @@ export default function EngineeringChangeDetailPage() {
 
   if (loading) {
     return (
-      <div className="space-y-4">
-        <Skeleton className="h-36 rounded-2xl" />
-        <Skeleton className="h-24 rounded-2xl" />
-        <Skeleton className="h-64 rounded-2xl" />
+      <div aria-busy="true" className="space-y-4">
+        <Skeleton height={144} radius={4} />
+        <Skeleton height={96} radius={4} />
+        <Skeleton height={256} radius={4} />
       </div>
     );
   }

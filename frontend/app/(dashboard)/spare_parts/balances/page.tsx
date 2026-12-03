@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@astryxdesign/core/Card";
 import { Table } from "@astryxdesign/core/Table";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { StockPill } from "@/components/spare-parts/StockPill";
 import {
   Sheet,
@@ -248,9 +248,9 @@ export default function SpareBalancesPage() {
         </div>
 
         {loading ? (
-          <div className="space-y-2">
-            <Skeleton className="h-12 w-full" />
-            <Skeleton className="h-12 w-full" />
+          <div aria-busy="true" className="space-y-2">
+            <Skeleton width="100%" height={48} radius={2} />
+            <Skeleton width="100%" height={48} radius={2} />
           </div>
         ) : (
           <div className="w-full max-w-full overflow-x-auto">
@@ -360,7 +360,7 @@ export default function SpareBalancesPage() {
               <ScrollArea className="h-[min(65vh,480px)]">
                 <div className="p-4">
                   {txLoading ? (
-                    <Skeleton className="h-32 w-full" />
+                    <Skeleton width="100%" height={128} radius={2} />
                   ) : txs.length === 0 ? (
                     <p className="text-sm text-muted-foreground">
                       ยังไม่มีรายการเบิก-จ่ายของอะไหล่ชิ้นนี้

@@ -12,7 +12,7 @@ import { Grid } from "@/components/layout";
 import { Card } from "@astryxdesign/core/Card";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FileText, LayoutGrid, ExternalLink, SquarePen } from "lucide-react";
 import { useMenuPermission } from "@/lib/useMenuPermission";
@@ -121,10 +121,10 @@ export default function CustomPagesListPage() {
     />
       <div className="space-y-6 pb-24 lg:pb-8">
         {pages === null ? (
-          <div className="space-y-3">
-            <Skeleton className="h-20 w-full" />
-            <Skeleton className="h-28 w-full" />
-            <Skeleton className="h-28 w-full" />
+          <div aria-busy="true" className="space-y-3">
+            <Skeleton width="100%" height={80} radius={2} />
+            <Skeleton width="100%" height={112} radius={2} />
+            <Skeleton width="100%" height={112} radius={2} />
           </div>
         ) : pages.length === 0 ? (
           <Card padding={0}>

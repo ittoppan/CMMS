@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { Dialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Alert } from "@/components/ui/alert";
 
 interface DrilldownModalProps {
@@ -49,7 +49,7 @@ export default function DrilldownModal({ open, onClose, kind, year, month, statu
   return (
     <Dialog open={open} onClose={onClose} title={title} description={`แหล่งข้อมูล: ${(data?.source_tables || []).join(", ")}`} className="max-w-3xl">
       {error && <Alert variant="danger" title="เกิดข้อผิดพลาด" description={error} />}
-      {loading && <Skeleton className="h-32 w-full" />}
+      {loading && <Skeleton width="100%" height={128} radius={2} />}
       {!loading && !error && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--cmms-text-secondary)]">

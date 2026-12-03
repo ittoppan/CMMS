@@ -23,7 +23,7 @@ import { Card } from "@astryxdesign/core/Card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { cn } from "@/lib/cn";
 import { ReportChart } from "@/components/reports/report-chart";
 import type { ReportChart as ReportChartShape } from "@/components/reports/report-lib";
@@ -637,8 +637,8 @@ export function RelLoading({ label = "กำลังโหลดข้อมู
     <Card padding={0}>
       <div className="space-y-3 pt-6" aria-busy="true" aria-live="polite">
         <p className="text-sm text-muted-foreground">{label}</p>
-        <Skeleton className="h-6 w-40" />
-        <Skeleton className="h-32 w-full" />
+        <Skeleton width={160} height={24} radius={2} />
+        <Skeleton width="100%" height={128} radius={2} />
       </div>
     </Card>
   );

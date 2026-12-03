@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -262,7 +262,7 @@ export default function ContractorWorkPage() {
 
       {/* KPI */}
       <div style={layoutStyle("kpi")} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {!dash ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-28 rounded-2xl" />) : (
+        {!dash ? Array.from({ length: 4 }).map((_, i) => <Skeleton height={112} radius={4} key={i} />) : (
           <>
             <KpiCard label="งานที่ยังไม่ปิด" value={dash.active_external_jobs} lamp={dash.active_external_jobs > 0 ? "ok" : "idle"} />
             <KpiCard label="เกิน SLA / กำหนดส่ง" value={dash.overdue_jobs} lamp={dash.overdue_jobs > 0 ? "down" : "ok"} />
@@ -409,7 +409,7 @@ export default function ContractorWorkPage() {
       {/* Board */}
       <div style={layoutStyle("content")}>
         {loading ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-56 rounded-2xl" />)}</div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 6 }).map((_, i) => <Skeleton height={224} radius={4} key={i} />)}</div>
         ) : items.length === 0 ? (
           <Card padding={0}><div className="p-6"><EmptyState title="ไม่พบงานภายนอก" description={search || status ? "ลองปรับเงื่อนไขการกรอง" : "สร้างงานภายนอกแรกเพื่อเริ่มต้น"} icon={<HardHat size={40} />} action={<Button variant="primary" onClick={() => setShowAssign(true)}><Plus size={15} aria-hidden="true" /> มอบหมายงาน</Button>} /></div></Card>
         ) : (

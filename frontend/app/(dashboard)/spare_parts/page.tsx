@@ -28,7 +28,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { cn } from "@/lib/cn";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import {
   PanelRight,
   Database,
@@ -1302,7 +1302,7 @@ export default function SparePartsPage() {
               <Card padding={0}>
                 <div className="space-y-3 p-6">
                   {[0, 1, 2].map((i) => (
-                    <Skeleton key={i} className="h-14 w-full rounded-[10px]" />
+                    <Skeleton width="100%" height={56} radius={2} key={i} />
                   ))}
                 </div>
               </Card>
@@ -1361,10 +1361,10 @@ export default function SparePartsPage() {
               ข้อมูลจาก ledger (<code>spare_part_transactions</code>) ตามที่บันทึกไว้จริง — หากยังไม่รวมจุดตัดสต็อกทุกทาง ประวัติอาจไม่ครบ (ดูข้อจำกัดในเอกสารออกแบบ)
             </p>
             {historyLoading ? (
-              <div className="space-y-2">
-                <Skeleton className="h-10 w-full" />
-                <Skeleton className="h-10 w-full" />
-                <Skeleton className="h-10 w-full" />
+              <div aria-busy="true" className="space-y-2">
+                <Skeleton width="100%" height={40} radius={2} />
+                <Skeleton width="100%" height={40} radius={2} />
+                <Skeleton width="100%" height={40} radius={2} />
               </div>
             ) : historyMeta?.unavailable ? (
               <Alert variant="warning" title="ไม่สามารถอ่านประวัติได้" description="ตารางประวัติอาจยังไม่พร้อมในสภาพแวดล้อมนี้ หรืออ่านข้อมูลไม่สำเร็จ (N/A)" />

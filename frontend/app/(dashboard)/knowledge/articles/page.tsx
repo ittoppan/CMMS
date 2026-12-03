@@ -17,7 +17,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
 import { Input } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Search, RefreshCw, Plus, BookMarked, FileEdit, ShieldAlert, EyeOff, GraduationCap } from "lucide-react";
@@ -232,7 +232,7 @@ function ArticlesInner() {
             {loading ? (
               <div className="space-y-2 p-4">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Skeleton key={i} className="h-12 rounded-xl" />
+                  <Skeleton height={48} radius={3} key={i} />
                 ))}
               </div>
             ) : items.length === 0 ? (
@@ -375,7 +375,7 @@ function ArticlesInner() {
 
 export default function KnowledgeArticlesPage() {
   return (
-    <Suspense fallback={<Skeleton className="h-64 rounded-2xl" />}>
+    <Suspense fallback={<Skeleton height={256} radius={4} />}>
       <ArticlesInner />
     </Suspense>
   );

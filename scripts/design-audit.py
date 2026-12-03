@@ -28,6 +28,9 @@ Checks:
   5. Hex hardcode (WARN) — สี hex 6 หลักในหน้า ควรใช้ token var(--cmms-*)
   6. Andon (WARN) — สถานะควรใช้ `.cmms-status`/`AndonLamp` แทน Badge error/warning/success
   7. KPI (WARN) — การ์ด `.cmms-kpi-card` ควรมี `.cmms-kpi-value` (Barlow)
+  8. Skeleton size class (FAIL) — `<Skeleton className="h-* w-*">` ต้องกินขนาดจาก
+                        width/height/radius props ของ Astryx (เคสนี้หลุดมาแล้วรอบหนึ่ง
+                        เพราะ indent ต่างจาก tag อื่น ทำให้ replace ข้ามไป)
 
 Usage:
   python scripts/design-audit.py                 # เต็มระบบ, FAIL เท่านั้นที่ทำให้ exit 1
@@ -136,6 +139,10 @@ HEX_RE = re.compile(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b")
 EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]")
 ANDON_BADGE_RE = re.compile(r'variant="(error|warning|success)"')
 
+# Skeleton: ขนาด/มุมต้องมาจาก props ของ Astryx ไม่ใช่ Tailwind h-/w-/rounded-
+SKELETON_TAG_RE = re.compile(r"<Skeleton\b[^>]*?/>", re.S)
+SKELETON_CLASS_RE = re.compile(r'className="([^"]*)"')
+
 def list_pages(diff_ref=None):
     """คืนรายการไฟล์ page.tsx ทั้งหมด (หรือเฉพาะที่เปลี่ยนเทียบ diff_ref)."""
     base = os.path.join(ROOT, "frontend", "app")
@@ -239,6 +246,18 @@ def audit_file(rel):
     if "cmms-kpi-card" in text and "cmms-kpi-value" not in text:
         issues.append(("kpi", "WARN", 0, "cmms-kpi-card ไม่มี .cmms-kpi-value (ตัวเลข Barlow)"))
 
+    # 8) Skeleton size class (FAIL) — ขนาดต้องมาจาก props เท่านั้น
+    #    เดิมใช้ className="mt-1 h-7 w-16" แล้วมีเคสหนึ่งรอดการ replace เพราะ indent ต่าง
+    for m in SKELETON_TAG_RE.finditer(text):
+        cm = SKELETON_CLASS_RE.search(m.group(0))
+        if not cm:
+            continue
+        bad = [c for c in cm.group(1).split() if re.fullmatch(r"[hw]-(\d+|full|px|\d+/\d+)", c)]
+        if bad:
+            line_no = text.count("\n", 0, m.start()) + 1
+            issues.append(("skeleton-size", "FAIL", line_no,
+                           "%s → ใช้ width/height props" % " ".join(bad)))
+
     summary = {
         "eyebrow": has_eyebrow,
         "lines": len(lines),
@@ -248,6 +267,7 @@ def audit_file(rel):
         "banned_hex": sum(1 for i in issues if i[0] == "banned-hex"),
         "andon": sum(1 for i in issues if i[0] == "andon"),
         "kpi": sum(1 for i in issues if i[0] == "kpi"),
+        "skeleton_size": sum(1 for i in issues if i[0] == "skeleton-size"),
     }
     return issues, summary
 

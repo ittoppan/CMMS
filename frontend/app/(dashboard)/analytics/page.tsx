@@ -8,7 +8,7 @@ import { usePageHero } from "@/lib/i18n";
 import { Card } from "@astryxdesign/core/Card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert } from "@/components/ui/alert";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Button } from "@/components/ui/button";
 import ProvenanceFooter, { type Provenance } from "@/components/analytics/ProvenanceFooter";
 import DrilldownModal from "@/components/analytics/DrilldownModal";
@@ -186,7 +186,7 @@ export default function AnalyticsDashboardPage() {
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">ใบสั่งงานซ่อมทั้งหมด</p>
               {loading ? (
-                <Skeleton className="mt-1 h-7 w-16" />
+                <Skeleton width={64} height={28} radius={2} className="mt-1" />
               ) : (
                 <p className="cmms-kpi-value">{workOrders} <span className="text-sm font-normal text-[var(--cmms-text-secondary)]">ใบ</span></p>
               )}
@@ -202,7 +202,7 @@ export default function AnalyticsDashboardPage() {
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">งานที่ยังค้างอยู่</p>
               {loading ? (
-                <Skeleton className="mt-1 h-7 w-16" />
+                <Skeleton width={64} height={28} radius={2} className="mt-1" />
               ) : (
                 <p className="cmms-kpi-value">{openOrders} <span className="text-sm font-normal text-[var(--cmms-text-secondary)]">ใบ</span></p>
               )}
@@ -218,7 +218,7 @@ export default function AnalyticsDashboardPage() {
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">งานเสร็จสมบูรณ์</p>
               {loading ? (
-                <Skeleton className="mt-1 h-7 w-16" />
+                <Skeleton width={64} height={28} radius={2} className="mt-1" />
               ) : (
                 <p className="cmms-kpi-value">{completedOrders} <span className="text-sm font-normal text-[var(--cmms-text-secondary)]">ใบ</span></p>
               )}
@@ -234,7 +234,7 @@ export default function AnalyticsDashboardPage() {
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">ค่าใช้จ่ายซ่อมรวม</p>
               {loading ? (
-                <Skeleton className="mt-1 h-7 w-24" />
+                <Skeleton width={96} height={28} radius={2} className="mt-1" />
               ) : (
                 <p className="cmms-kpi-value">{totalCost.toLocaleString("th-TH")} <span className="text-sm font-normal text-[var(--cmms-text-secondary)]">บาท</span></p>
               )}
@@ -253,7 +253,7 @@ export default function AnalyticsDashboardPage() {
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">MTBF เฉลี่ย ({year})</p>
               {loading ? (
-                <Skeleton className="mt-1 h-7 w-20" />
+                <Skeleton width={80} height={28} radius={2} className="mt-1" />
               ) : (
                 <p className="cmms-kpi-value">{mtbf} <span className="text-sm font-normal text-[var(--cmms-text-secondary)]">ชั่วโมง</span></p>
               )}
@@ -269,7 +269,7 @@ export default function AnalyticsDashboardPage() {
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">MTTR เฉลี่ย ({year})</p>
               {loading ? (
-                <Skeleton className="mt-1 h-7 w-20" />
+                <Skeleton width={80} height={28} radius={2} className="mt-1" />
               ) : (
                 <p className="cmms-kpi-value">
                   {mttr.toLocaleString("th-TH", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}{" "}
@@ -288,7 +288,7 @@ export default function AnalyticsDashboardPage() {
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">เครื่องจักรที่ลงทะเบียน</p>
               {loading ? (
-                <Skeleton className="mt-1 h-7 w-16" />
+                <Skeleton width={64} height={28} radius={2} className="mt-1" />
               ) : (
                 <p className="cmms-kpi-value">{assets} <span className="text-sm font-normal text-[var(--cmms-text-secondary)]">เครื่อง</span></p>
               )}
@@ -304,7 +304,7 @@ export default function AnalyticsDashboardPage() {
             <div>
               <p className="text-sm text-[var(--cmms-text-secondary)]">แผนงาน PM/AM</p>
               {loading ? (
-                <Skeleton className="mt-1 h-7 w-16" />
+                <Skeleton width={64} height={28} radius={2} className="mt-1" />
               ) : (
                 <p className="cmms-kpi-value">{pmPlans} <span className="text-sm font-normal text-[var(--cmms-text-secondary)]">แผน</span></p>
               )}

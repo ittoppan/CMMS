@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@astryxdesign/core/Card";
 import { Input } from "@/components/ui/input";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 
 import {
   RelEmpty,
@@ -323,7 +323,7 @@ function PmInner() {
 
 export default function ReliabilityPmEffectivenessPage() {
   return (
-    <Suspense fallback={<Skeleton className="h-64 rounded-2xl" />}>
+    <Suspense fallback={<Skeleton height={256} radius={4} />}>
       <PmInner />
     </Suspense>
   );

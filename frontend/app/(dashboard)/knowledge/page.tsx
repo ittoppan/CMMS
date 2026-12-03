@@ -20,7 +20,7 @@ import { useCan } from "@/lib/useCan";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import AndonLamp from "@/components/AndonLamp";
 import { Search, RefreshCw, Plus, GraduationCap, CircleAlert, ClipboardList, BookMarked, FileWarning, ArrowRight } from "lucide-react";
@@ -206,7 +206,7 @@ export default function KnowledgePage() {
       {/* KPI — นับจากข้อมูลจริงเท่านั้น */}
       <div style={layoutStyle("kpi")} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {loading && !cat
-          ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-28 rounded-2xl" />)
+          ? Array.from({ length: 4 }).map((_, i) => <Skeleton height={112} radius={4} key={i} />)
           : cat && (
             <>
               <Kpi
@@ -259,8 +259,8 @@ export default function KnowledgePage() {
           </div>
           <div className="p-0">
             {loading ? (
-              <div className="space-y-2 p-4">
-                {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-12 rounded-xl" />)}
+              <div aria-busy="true" className="space-y-2 p-4">
+                {Array.from({ length: 4 }).map((_, i) => <Skeleton height={48} radius={3} key={i} />)}
               </div>
             ) : (cat?.by_category?.length ?? 0) === 0 ? (
               <div className="p-6">
@@ -330,7 +330,7 @@ export default function KnowledgePage() {
                   {trace.note && <p className="text-xs text-muted-foreground">{trace.note}</p>}
                 </>
               ) : (
-                <Skeleton className="h-16 rounded-xl" />
+                <Skeleton height={64} radius={3} />
               )}
             </div>
           </Card>
@@ -372,7 +372,7 @@ export default function KnowledgePage() {
                   )}
                 </>
               ) : (
-                <Skeleton className="h-20 rounded-xl" />
+                <Skeleton height={80} radius={3} />
               )}
             </div>
           </Card>

@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Dialog } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -157,7 +157,7 @@ export default function RcaTaxonomyPage() {
               </div>
               <div className="pb-3">
                 {loading ? (
-                  <div className="space-y-2">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-9 rounded-lg" />)}</div>
+                  <div className="space-y-2">{Array.from({ length: 4 }).map((_, i) => <Skeleton height={36} radius={2} key={i} />)}</div>
                 ) : list.length === 0 ? (
                   <EmptyState icon={<meta.icon size={36} />} title="ยังไม่มีรายการ" description="กดเพิ่มเพื่อสร้างรายการแรก" />
                 ) : (

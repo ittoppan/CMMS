@@ -19,7 +19,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
 import { Input } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
   Search,
@@ -372,8 +372,8 @@ function SearchInner() {
       <SearchBox initial={q} />
 
       {loading && (
-        <div className="space-y-3">
-          {Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-44 rounded-2xl" />)}
+        <div aria-busy="true" className="space-y-3">
+          {Array.from({ length: 3 }).map((_, i) => <Skeleton height={176} radius={4} key={i} />)}
         </div>
       )}
 
@@ -491,7 +491,7 @@ function SearchInner() {
 
 export default function KnowledgeSearchPage() {
   return (
-    <Suspense fallback={<Skeleton className="h-64 rounded-2xl" />}>
+    <Suspense fallback={<Skeleton height={256} radius={4} />}>
       <SearchInner />
     </Suspense>
   );

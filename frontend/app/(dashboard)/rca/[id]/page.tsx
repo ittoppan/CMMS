@@ -8,7 +8,7 @@ import { Table } from "@astryxdesign/core/Table";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog } from "@/components/ui/dialog";
@@ -224,7 +224,7 @@ export default function RcaDetailPage() {
     } catch (e: any) { showToast("error", e?.message || "อัปเดตไม่สำเร็จ"); } finally { setBusy(false); }
   };
 
-  if (loading) return <div className="space-y-6">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-28 rounded-2xl" />)}</div>;
+  if (loading) return <div className="space-y-6">{Array.from({ length: 8 }).map((_, i) => <Skeleton height={112} radius={4} key={i} />)}</div>;
   if (error || !rca) return <Alert variant="danger" title="ไม่พบข้อมูล" description={error} />;
 
   const transitions: Record<string, string[]> = {

@@ -11,7 +11,6 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@astryxdesign/core/Card";
 import { Badge } from "@/components/ui/badge";
 import AndonLamp from "@/components/AndonLamp";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
   SelectContent,

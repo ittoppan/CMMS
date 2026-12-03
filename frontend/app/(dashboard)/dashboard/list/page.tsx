@@ -12,7 +12,7 @@ import { Card } from "@astryxdesign/core/Card";
 import { Table } from "@astryxdesign/core/Table";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Grid } from "@/components/layout/primitives";
 import {
   RangePicker,
@@ -219,10 +219,10 @@ export default function DashboardListPage() {
           <SectionHeading title={hero.title} sub="กำลังโหลด" />
           {action === "wo" || action === "pm" ? (
             <Card padding={0} className="p-4">
-              <Skeleton className="h-10 w-full" />
+              <Skeleton width="100%" height={40} radius={2} />
               <div className="mt-4 space-y-3">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Skeleton key={i} className="h-8 w-full" />
+                  <Skeleton width="100%" height={32} radius={2} key={i} />
                 ))}
               </div>
             </Card>

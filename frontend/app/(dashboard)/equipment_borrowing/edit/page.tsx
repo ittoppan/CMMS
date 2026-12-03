@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Alert } from "@/components/ui/alert";
 import { Card } from "@astryxdesign/core/Card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import {
   Select,
   SelectContent,
@@ -161,10 +161,10 @@ function EditBorrowingContent() {
       <Card padding={0} className="mx-auto w-full max-w-[640px]">
         <div className="space-y-5">
           {loadingData ? (
-            <div className="space-y-4">
-              <Skeleton className="h-10 w-full" />
-              <Skeleton className="h-10 w-full" />
-              <Skeleton className="h-10 w-full" />
+            <div aria-busy="true" className="space-y-4">
+              <Skeleton width="100%" height={40} radius={2} />
+              <Skeleton width="100%" height={40} radius={2} />
+              <Skeleton width="100%" height={40} radius={2} />
             </div>
           ) : (
             <>

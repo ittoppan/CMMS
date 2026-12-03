@@ -6,7 +6,7 @@ import { Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@astryxdesign/core/Card";
 import { DetailHeader } from "@/components/layout";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { SectionHeading } from "@/components/dashboard/kit";
 import { useApiQuery } from "@/lib/api";
 import { usePageHero } from "@/lib/i18n";
@@ -128,7 +128,7 @@ export default function ReportCenterPage() {
       )}
       {isLoading && !data && (
         <section className="space-y-2">
-          <Skeleton className="h-6 w-40" />
+          <Skeleton width={160} height={24} radius={2} />
           <ReportKpiGrid kpi={[]} loading />
         </section>
       )}

@@ -21,7 +21,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RefreshCw, ClipboardList, Play, CheckCircle2, Undo2, CalendarClock, ArrowRight, XCircle } from "lucide-react";
@@ -215,7 +215,7 @@ export default function KnowledgeReviewsPage() {
             {loading ? (
               <div className="space-y-2 p-4">
                 {Array.from({ length: 3 }).map((_, i) => (
-                  <Skeleton key={i} className="h-14 rounded-xl" />
+                  <Skeleton height={56} radius={3} key={i} />
                 ))}
               </div>
             ) : reviews.length === 0 ? (

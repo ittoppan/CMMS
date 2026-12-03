@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
@@ -125,7 +125,7 @@ export default function ContractorDetailPage() {
   };
 
   if (loading) {
-    return <div className="space-y-6">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-32 rounded-2xl" />)}</div>;
+    return <div className="space-y-6">{Array.from({ length: 8 }).map((_, i) => <Skeleton height={128} radius={4} key={i} />)}</div>;
   }
   if (!d || !d.contractor) {
     return (

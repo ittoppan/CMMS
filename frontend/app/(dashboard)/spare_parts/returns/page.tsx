@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@astryxdesign/core/Card";
 import { Table } from "@astryxdesign/core/Table";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import {
   Tabs,
   TabsList,
@@ -163,9 +163,9 @@ export default function SpareReturnsPage() {
 
         <TabsContent value="pending">
           {loading ? (
-            <div className="space-y-3">
-              <Skeleton className="h-28 w-full" />
-              <Skeleton className="h-28 w-full" />
+            <div aria-busy="true" className="space-y-3">
+              <Skeleton width="100%" height={112} radius={2} />
+              <Skeleton width="100%" height={112} radius={2} />
             </div>
           ) : pending.length === 0 ? (
             <Card padding={0} className="p-8 text-center text-sm text-muted-foreground">
@@ -191,9 +191,9 @@ export default function SpareReturnsPage() {
 
         <TabsContent value="returned">
           {loading ? (
-            <div className="space-y-2">
-              <Skeleton className="h-10 w-full" />
-              <Skeleton className="h-10 w-full" />
+            <div aria-busy="true" className="space-y-2">
+              <Skeleton width="100%" height={40} radius={2} />
+              <Skeleton width="100%" height={40} radius={2} />
             </div>
           ) : returned.length === 0 ? (
             <Card padding={0} className="p-8 text-center text-sm text-muted-foreground">

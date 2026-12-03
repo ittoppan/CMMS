@@ -16,7 +16,7 @@ import { cn } from "@/lib/cn";
 import { Button } from "./button";
 import { Checkbox } from "./checkbox";
 import { EmptyState } from "./empty-state";
-import { Skeleton } from "./skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Pagination } from "./pagination";
 
 /**
@@ -285,7 +285,7 @@ export function DataTable<TData extends RowData>({
     return (
       <div className={cn("flex w-full flex-col gap-2 p-4", className)} aria-busy="true">
         {Array.from({ length: skeletonRows }).map((_, i) => (
-          <Skeleton key={i} className="h-10 w-full" />
+          <Skeleton width="100%" height={40} radius={2} key={i} />
         ))}
       </div>
     );

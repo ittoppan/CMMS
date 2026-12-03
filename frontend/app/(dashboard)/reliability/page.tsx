@@ -24,7 +24,7 @@ import { PageHeader } from "@/components/layout";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@astryxdesign/core/Card";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 
 import {
   RelBlockedPanel,
@@ -280,7 +280,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 export default function ReliabilityOverviewPage() {
   return (
-    <Suspense fallback={<Skeleton className="h-64 rounded-2xl" />}>
+    <Suspense fallback={<Skeleton height={256} radius={4} />}>
       <OverviewInner />
     </Suspense>
   );

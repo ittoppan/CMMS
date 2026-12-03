@@ -9,7 +9,7 @@ import { AlertTriangle, Boxes, CircleDollarSign, History, ShoppingCart, Wrench, 
 import { Card } from "@astryxdesign/core/Card";
 import { Table } from "@astryxdesign/core/Table";
 import { Badge } from "@/components/ui/badge";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { snapshotSave, snapshotLoad } from "@/lib/offline-store";
 import { serverResponds } from "@/lib/server-check";
 import { formatRelativeTime } from "@/lib/time-utils";
@@ -147,10 +147,10 @@ export default function SparePartsOverviewPage() {
         ]}
       />
       {loading ? (
-        <div className="space-y-2">
-          <Skeleton className="h-14 w-full" />
-          <Skeleton className="h-64 w-full" />
-          <Skeleton className="h-64 w-full" />
+        <div aria-busy="true" className="space-y-2">
+          <Skeleton width="100%" height={56} radius={2} />
+          <Skeleton width="100%" height={256} radius={2} />
+          <Skeleton width="100%" height={256} radius={2} />
         </div>
       ) : (
         <>

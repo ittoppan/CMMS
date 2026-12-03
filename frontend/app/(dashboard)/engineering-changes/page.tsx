@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import AndonBadge from "@/components/AndonBadge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
@@ -157,7 +157,7 @@ export default function EngineeringChangesPage() {
 
       {/* KPI */}
       <div style={layoutStyle("kpi")} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {loading && !summary ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-28 rounded-2xl" />) : null}
+        {loading && !summary ? Array.from({ length: 4 }).map((_, i) => <Skeleton height={112} radius={4} key={i} />) : null}
         {summary && (
           <>
             <Kpi label="ECR ทั้งหมด" value={summary.total} sub={`เปิดอยู่ในรายการนี้ ${openCount}`} lamp={summary.total > 0 ? "ok" : "idle"} />
@@ -232,8 +232,8 @@ export default function EngineeringChangesPage() {
           </div>
           <div className="p-0">
             {loading ? (
-              <div className="space-y-2 p-4">
-                {Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-12 rounded-xl" />)}
+              <div aria-busy="true" className="space-y-2 p-4">
+                {Array.from({ length: 5 }).map((_, i) => <Skeleton height={48} radius={3} key={i} />)}
               </div>
             ) : items.length === 0 ? (
               <div className="p-6">

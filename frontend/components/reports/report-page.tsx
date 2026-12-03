@@ -8,7 +8,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { KpiCard, SectionHeading } from "@/components/dashboard/kit";
 import { useApiQuery } from "@/lib/api";
 import type { DashboardOptions } from "@/lib/dashboard";
@@ -20,9 +20,9 @@ const ReportChart = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="rounded-xl border border-border p-5">
-        <Skeleton className="mb-3 h-4 w-40" />
-        <Skeleton className="h-48 w-full" />
+      <div aria-busy="true" className="rounded-xl border border-border p-5">
+        <Skeleton width={160} height={16} radius={2} className="mb-3" />
+        <Skeleton width="100%" height={192} radius={2} />
       </div>
     ),
   }
@@ -48,8 +48,8 @@ export function ReportKpiGrid({ kpi, loading }: { kpi: ReportKpi[]; loading?: bo
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 xl:grid-cols-6">
         {Array.from({ length: 6 }).map((_, i) => (
           <div key={i} className="rounded-xl border border-border p-4">
-            <Skeleton className="h-3 w-24" />
-            <Skeleton className="mt-3 h-7 w-16" />
+            <Skeleton width={96} height={12} radius={2} />
+            <Skeleton width={64} height={28} radius={2} className="mt-3" />
           </div>
         ))}
       </div>
@@ -83,8 +83,8 @@ export function ReportChartsGrid({ charts, loading }: { charts: ReportPayload["c
       <div className="grid gap-6 lg:grid-cols-2">
         {Array.from({ length: 4 }).map((_, i) => (
           <div key={i} className="rounded-xl border border-border p-5">
-            <Skeleton className="h-4 w-40" />
-            <Skeleton className="mt-4 h-52 w-full" />
+            <Skeleton width={160} height={16} radius={2} />
+            <Skeleton width="100%" height={208} radius={2} className="mt-4" />
           </div>
         ))}
       </div>
@@ -291,7 +291,7 @@ export function ReportPage({
       )}
       {isLoading && !data && (
         <section className="space-y-2">
-          <Skeleton className="h-6 w-40" />
+          <Skeleton width={160} height={24} radius={2} />
           <ReportKpiGrid kpi={[]} loading />
         </section>
       )}

@@ -18,7 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@astryxdesign/core/Card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import {
   Select,
   SelectContent,
@@ -226,9 +226,9 @@ export default function CalibrationPoPage() {
       
 
       {loading ? (
-        <div className="space-y-3">
-          <Skeleton className="h-40 w-full" />
-          <Skeleton className="h-40 w-full" />
+        <div aria-busy="true" className="space-y-3">
+          <Skeleton width="100%" height={160} radius={2} />
+          <Skeleton width="100%" height={160} radius={2} />
         </div>
       ) : filtered.length === 0 ? (
         <Card padding={0} className="p-8 text-center text-sm text-muted-foreground">

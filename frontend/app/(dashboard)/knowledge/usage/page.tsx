@@ -16,7 +16,7 @@ import { Table } from "@astryxdesign/core/Table";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
@@ -167,7 +167,7 @@ export default function KnowledgeUsagePage() {
       {/* KPI */}
       <div style={layoutStyle("kpi")} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {loading && events.length === 0 ? (
-          Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-24 rounded-2xl" />)
+          Array.from({ length: 4 }).map((_, i) => <Skeleton height={96} radius={4} key={i} />)
         ) : (
           <>
             <Stat label="เหตุการณ์ในรายการนี้" value={events.length} />
@@ -228,7 +228,7 @@ export default function KnowledgeUsagePage() {
             {loading ? (
               <div className="space-y-2 p-4">
                 {Array.from({ length: 4 }).map((_, i) => (
-                  <Skeleton key={i} className="h-10 rounded-xl" />
+                  <Skeleton height={40} radius={3} key={i} />
                 ))}
               </div>
             ) : events.length === 0 ? (

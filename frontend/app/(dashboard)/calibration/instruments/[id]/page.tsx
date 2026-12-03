@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import {
   ArrowLeft, CalendarPlus, FlaskConical, Plus, RefreshCw, TriangleAlert,
 } from "lucide-react";
@@ -223,9 +223,9 @@ export default function InstrumentDetailPage() {
       <div className="space-y-6">
       {err && <Alert variant="danger">{err}</Alert>}
       {isLoading ? (
-        <div className="space-y-4">
-          <Skeleton className="h-24 w-full" />
-          <Skeleton className="h-40 w-full" />
+        <div aria-busy="true" className="space-y-4">
+          <Skeleton width="100%" height={96} radius={2} />
+          <Skeleton width="100%" height={160} radius={2} />
         </div>
       ) : !instrument ? (
         <Alert variant="danger">ไม่พบเครื่องมือวัดนี้</Alert>

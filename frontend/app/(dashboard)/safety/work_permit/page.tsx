@@ -9,7 +9,7 @@ import { Table } from "@astryxdesign/core/Table";
 import { Badge } from "@/components/ui/badge";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
@@ -121,8 +121,8 @@ export default function WorkPermitPage() {
       {error && <Alert variant="danger" title="เกิดข้อผิดพลาด" description={error} />}
 
       {loading && !dashboard && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-28 rounded-2xl" />)}
+        <div aria-busy="true" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {Array.from({ length: 8 }).map((_, i) => <Skeleton height={112} radius={4} key={i} />)}
         </div>
       )}
 
@@ -181,7 +181,7 @@ export default function WorkPermitPage() {
           </div>
 
           {loading ? (
-            <div className="space-y-2">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-12 rounded-xl" />)}</div>
+            <div className="space-y-2">{Array.from({ length: 6 }).map((_, i) => <Skeleton height={48} radius={3} key={i} />)}</div>
           ) : permits.length === 0 ? (
             <EmptyState
               title="ยังไม่มีใบอนุญาต"

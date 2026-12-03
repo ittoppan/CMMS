@@ -11,7 +11,7 @@ import { PageHeader } from "@/components/layout";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useToast } from "@/components/ToastProvider";
 import { FormErrorSummary } from "@/components/ui/form-error-summary";
 import { focusFirstInvalid, toErrorItems } from "@/lib/form-errors";
@@ -108,7 +108,7 @@ export default function CreateDocumentPage() {
   }
 
   if (loading) {
-    return <div className="space-y-4"><Skeleton className="h-32 rounded-2xl" /><Skeleton className="h-96 rounded-2xl" /></div>;
+    return <div className="space-y-4"><Skeleton height={128} radius={4} /><Skeleton height={384} radius={4} /></div>;
   }
 
   const types = options?.doc_types ?? cfg?.config?.doc_types ?? [];

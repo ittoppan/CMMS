@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { DetailHeader } from "@/components/layout";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import {
   ArrowLeft,
   Box,
@@ -169,9 +169,9 @@ function EditSparePartContent() {
         <div className="space-y-5 p-6">
           {loading ? (
             <div className="space-y-4" aria-busy="true">
-              <Skeleton className="h-10 w-full" />
-              <Skeleton className="h-10 w-full" />
-              <Skeleton className="h-10 w-2/3" />
+              <Skeleton width="100%" height={40} radius={2} />
+              <Skeleton width="100%" height={40} radius={2} />
+              <Skeleton width="66.6667%" height={40} radius={2} />
             </div>
           ) : (
             <>
@@ -302,8 +302,8 @@ export default function EditSparePartPage() {
   return (
     <Suspense fallback={
       <div className="space-y-4 p-10" aria-busy="true">
-        <Skeleton className="h-8 w-1/3" />
-        <Skeleton className="h-40 w-full" />
+        <Skeleton width="33.3333%" height={32} radius={2} />
+        <Skeleton width="100%" height={160} radius={2} />
       </div>
     }>
       <EditSparePartContent />

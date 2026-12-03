@@ -11,6 +11,7 @@ import dynamic from "next/dynamic";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@astryxdesign/core/Card";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Alert } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
 import { PageHeader } from "@/components/layout";
@@ -23,10 +24,6 @@ const WorkOrderTrendChart = dynamic(() => import("@/components/supervisor/WorkOr
 
 interface TrendPoint { day: string; created: number; completed: number; downtime_hours?: number; }
 
-
-function Skeleton({ className = "" }: { className?: string }) {
-  return <div className={`animate-pulse rounded bg-[var(--cmms-bg-muted)] ${className}`} />;
-}
 
 function fmtTime(d: Date): string {
   const pad = (n: number) => String(n).padStart(2, "0");
@@ -169,7 +166,7 @@ export default function SupervisorDeskPage() {
   ];
 
   const renderAttentionList = (list: any[], emptyMsg: string, linkPrefix: (it: any) => string) => {
-    if (loading) return <div className="space-y-2">{[1,2,3].map(i => <Skeleton key={i} className="h-12" />)}</div>;
+    if (loading) return <div className="space-y-2">{[1,2,3].map(i => <Skeleton height={48} radius={2} key={i} />)}</div>;
     if (list.length === 0) return <div className="py-4 text-center text-sm text-[var(--cmms-text-muted)]">{emptyMsg}</div>;
     return (
       <div className="space-y-2">
@@ -249,7 +246,7 @@ export default function SupervisorDeskPage() {
               <Card padding={0} className="h-full transition-shadow hover:shadow-md">
                 <div className="p-4">
                   {loading ? (
-                    <><Skeleton className="mb-2 h-4 w-20" /><Skeleton className="h-8 w-12" /></>
+                    <><Skeleton width={80} height={16} radius={2} className="mb-2" /><Skeleton width={48} height={32} radius={2} /></>
                   ) : (
                     <>
                       <div className="text-xs text-[var(--cmms-text-muted)]">{cd.label}</div>
@@ -281,7 +278,7 @@ export default function SupervisorDeskPage() {
                     </span>
                   </div>
                   <div className="mt-2 text-2xl font-bold" style={{ color: pm.color }}>
-                    {loading ? <Skeleton className="h-7 w-10" /> : (priorityCounts[pm.key] ?? 0)}
+                    {loading ? <Skeleton width={40} height={28} radius={2} /> : (priorityCounts[pm.key] ?? 0)}
                   </div>
                 </div>
               </Card>
@@ -341,8 +338,8 @@ export default function SupervisorDeskPage() {
               <span className="text-xs font-normal text-[var(--cmms-text-muted)]">— KPI ด้านบนเป็นยอดปัจจุบัน ไม่ผูกช่วง 30 วัน</span>
             </h2>
           </div>
-          <div className="p-5">
-            {loading ? <Skeleton className="h-56 w-full" /> : <WorkOrderTrendChart data={trend} />}
+          <div aria-busy="true" className="p-5">
+            {loading ? <Skeleton width="100%" height={224} radius={2} /> : <WorkOrderTrendChart data={trend} />}
           </div>
         </Card>
       </section>
@@ -353,7 +350,7 @@ export default function SupervisorDeskPage() {
           <div className="border-b p-5"><h2 className="text-base font-semibold text-[var(--cmms-text-primary)]">Recent Work Orders</h2></div>
           <div className="space-y-2 p-5">
             {loading ? (
-              <div className="space-y-2">{[1,2,3,4].map(i => <Skeleton key={i} className="h-14" />)}</div>
+              <div className="space-y-2">{[1,2,3,4].map(i => <Skeleton height={56} radius={2} key={i} />)}</div>
             ) : recentItems.length === 0 ? (
               <div className="py-6 text-center text-sm text-[var(--cmms-text-muted)]">ไม่มีงานในคิว</div>
             ) : (

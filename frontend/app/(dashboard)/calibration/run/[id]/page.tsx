@@ -13,7 +13,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import {
   ArrowLeft, CheckCircle2, CircleStop, FlaskConical, Plus, RefreshCw, Trash2, XCircle,
 } from "lucide-react";
@@ -251,7 +251,7 @@ export default function RunDetailPage() {
       {msg.type === "err" && <Alert variant="danger">{msg.text}</Alert>}
 
       {isLoading ? (
-        <Skeleton className="h-48 w-full" />
+        <Skeleton width="100%" height={192} radius={2} />
       ) : !data ? (
         <Alert variant="danger">ไม่พบรอบสอบเทียบนี้</Alert>
       ) : (

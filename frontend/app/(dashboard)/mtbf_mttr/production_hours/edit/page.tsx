@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert } from "@/components/ui/alert";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import {
   Select,
   SelectContent,
@@ -138,10 +138,10 @@ function EditProductionHoursContent() {
         </div>
         <div>
           {loadingData ? (
-            <div className="max-w-[640px] space-y-4">
-              <Skeleton className="h-10 w-full" />
-              <Skeleton className="h-10 w-full" />
-              <Skeleton className="h-10 w-full" />
+            <div aria-busy="true" className="max-w-[640px] space-y-4">
+              <Skeleton width="100%" height={40} radius={2} />
+              <Skeleton width="100%" height={40} radius={2} />
+              <Skeleton width="100%" height={40} radius={2} />
             </div>
           ) : (
             <div className="max-w-[640px] space-y-5">

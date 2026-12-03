@@ -17,7 +17,7 @@ import { Table } from "@astryxdesign/core/Table";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PageHeader } from "@/components/layout";
 import { Alert } from "@/components/ui/alert";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import AndonLamp from "@/components/AndonLamp";
@@ -159,7 +159,7 @@ export default function KnowledgeGapsPage() {
       {/* KPI จาก search_log จริง */}
       <div style={layoutStyle("kpi")} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {loading && !stats ? (
-          Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-28 rounded-2xl" />)
+          Array.from({ length: 4 }).map((_, i) => <Skeleton height={112} radius={4} key={i} />)
         ) : stats ? (
           <>
             <KpiCard label="ช่องว่างที่ยังค้ง" value={openCount} lamp={openCount > 0 ? "warn" : "ok"} sub={`ทั้งหมด ${total} รายการ`} />
@@ -254,7 +254,7 @@ export default function KnowledgeGapsPage() {
             {loading ? (
               <div className="space-y-2 p-4">
                 {Array.from({ length: 4 }).map((_, i) => (
-                  <Skeleton key={i} className="h-12 rounded-xl" />
+                  <Skeleton height={48} radius={3} key={i} />
                 ))}
               </div>
             ) : gaps.length === 0 ? (

@@ -9,7 +9,7 @@ import { usePageHero } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@astryxdesign/core/Card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 
 import { RelError, RelLoading, RelSection } from "@/components/reliability/shared";
 import { relNavHref, useRelFilters } from "@/lib/useRelFilters";
@@ -226,7 +226,7 @@ function SettingRow({ label, value }: { label: string; value: React.ReactNode })
 
 export default function ReliabilityConfigPage() {
   return (
-    <Suspense fallback={<Skeleton className="h-64 rounded-2xl" />}>
+    <Suspense fallback={<Skeleton height={256} radius={4} />}>
       <ConfigInner />
     </Suspense>
   );

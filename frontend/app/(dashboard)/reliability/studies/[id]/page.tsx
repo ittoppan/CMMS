@@ -15,7 +15,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SimpleDataTable, type SimpleColumn } from "@/components/ui/data-table-adapter";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { Textarea } from "@/components/ui/textarea";
 
 import {
@@ -798,7 +798,7 @@ export default function ReliabilityStudyDetailPage() {
     );
   }
   return (
-    <Suspense fallback={<Skeleton className="h-64 rounded-2xl" />}>
+    <Suspense fallback={<Skeleton height={256} radius={4} />}>
       <StudyInner studyId={id} />
     </Suspense>
   );

@@ -11,7 +11,7 @@ import { PageHeader } from "@/components/layout";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { useToast } from "@/components/ToastProvider";
 import { ArrowLeft, GitPullRequest, ShieldAlert } from "lucide-react";
 import {
@@ -99,7 +99,7 @@ export default function CreateEngineeringChangePage() {
   }
 
   if (loading) {
-    return <div className="space-y-4"><Skeleton className="h-32 rounded-2xl" /><Skeleton className="h-96 rounded-2xl" /></div>;
+    return <div className="space-y-4"><Skeleton height={128} radius={4} /><Skeleton height={384} radius={4} /></div>;
   }
 
   // API คืน change_types ได้ทั้ง string และ { key, label } — render เฉพาะข้อความ (กัน React #31)

@@ -519,3 +519,13 @@ pilot ตัวแรกของ component track (ตามแผน (ฉ) ข�
 - `aria-busy`: `calendar` อยู่ที่ `<div className="space-y-1 py-2">` ที่ห่อ skeleton ทั้งบล็อก; `config` อยู่ที่ container `space-y-6` ของ empty state; `dashboard` ห่อแต่ละ placeholder ด้วย `<div aria-busy="true">` เพราะการ์ด/ลิสต์รอบ ๆ มี label และจำนวนรายการจริงที่ยังต้องอ่านได้
 - `calibration/calendar` เป็นหน้ารูปแบบพิเศษ (calendar) ตามกฎใน AGENTS.md — รอบนี้แตะเฉพาะ skeleton ไม่แตะหัวหน้า/ระยะห่าง/logic
 - คงเหลือ 65 ไฟล์ที่ยัง import `@/components/ui/skeleton`
+
+### Skeleton sweep ครบ 65 ไฟล์ + audit rule ใหม่ (2026-12-03)
+
+- เก็บตกครบทุกไฟล์: 65 ไฟล์ / 136 tag (ทั้งระบบ 153 tag) — ไม่มีไฟล์ไหน import `@/components/ui/skeleton` เหลือแล้ว (0)
+- mapping ที่ใช้: `h-N` → `height={N*4}`, `w-N` → `width={N*4}`, `w-full` → `"100%"`, `w-1/2` → `"50%"` ฯลฯ; `rounded-full` → `radius="rounded"`, `rounded-2xl` → `radius={4}`, `rounded-xl` → `radius={3}`, `rounded-lg` → `radius={2}`, `rounded-md`/`rounded` → `radius={1}`, `rounded-[10px]`/`[var(--cmms-radius-sm)]` → `radius={2}`; `animate-pulse` ตัดออก (Astryx animate เอง); class อื่น เช่น `mt-1` คงไว้เป็น `className`
+- **กับดักสำคัญ**: Astryx Skeleton default `radius = 3` → `--radius-container` (14px) แต่ CMMS component เดิม default `--cmms-radius-sm` (8px) — tag ที่ไม่มีคลาส `rounded-*` จึงต้อง pin `radius={2}` (10px) ไม่งั้นมุมจะใหญ่ขึ้นเงียบ ๆ โดยไม่มีใครสั่ง
+- `aria-busy`: 30 container ที่เนื้อในเป็น skeleton ล้วนถูกใส่ `aria-busy="true"` ให้อัตโนมัติในสวีปนี้; ที่เหลือเป็น wrapper ที่มีเนื้อหาจริงปนอยู่ (form/ลิสต์) ยังไม่ย้าย — ต้องดูทีละหน้า
+- 2 เคสที่สวีปปกติจับไม่ได้ ต้องแก้มือ: `supervisor/page.tsx` มี `function Skeleton` local duplicate (ลบทิ้ง ใช้ของ Astryx), `components/ui/table.tsx` import `./skeleton` แบบ relative path
+- audit rule ใหม่ (**ข้อ 8, FAIL**): `<Skeleton className="h-* w-*">` → ต้องใช้ `width`/`height` props เท่านั้น กันเคสหลุดแบบรอบก่อน (indent ต่างทำให้ replace ข้าม) — ทดสอบด้วย probe page แล้วขึ้น `[FAIL] skeleton-size` จริง และลบ probe ออกแล้ว
+- `components/ui/skeleton.tsx` ตอนนี้ไม่มีผู้ใช้แล้ว (เก็บไว้ก่อน ยังไม่ลบ)

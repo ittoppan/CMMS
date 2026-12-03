@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Alert } from "@/components/ui/alert";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 
 export interface Provenance {
   endpoint?: string;
@@ -48,8 +48,8 @@ export default function ProvenanceFooter({ provenance, loading }: { provenance: 
   const dq = provenance?.data_quality;
   if (loading) {
     return (
-      <div className="rounded-xl border border-border bg-card p-4">
-        <Skeleton className="h-4 w-48" />
+      <div aria-busy="true" className="rounded-xl border border-border bg-card p-4">
+        <Skeleton width={192} height={16} radius={2} />
       </div>
     );
   }
