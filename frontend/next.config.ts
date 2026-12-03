@@ -82,7 +82,7 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.line-scdn.net" +
+              "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.line-scdn.net https://static.cloudflareinsights.com" +
               (isDev ? " 'unsafe-eval'" : "") +
               "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
           },
