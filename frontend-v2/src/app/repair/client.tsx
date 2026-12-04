@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo } from "react";
 import { Alert, Button, Select } from "antd";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ReloadOutlined } from "@ant-design/icons";
 import { useAuth } from "@/lib/auth/auth-context";
@@ -31,49 +31,56 @@ interface RepairRow {
 
 const REPAIR_LIST_DEFAULTS = { q: "", status: "", page: "1" } as const;
 
-const columns = [
-  {
-    title: "เลขที่",
-    dataIndex: "work_order_no",
-    key: "work_order_no",
-    render: (v: string, r: RepairRow) => (
-      <Link href={`/repair/view?id=${r.id}`} style={{ fontWeight: 600 }}>
-        {v || "-"}
-      </Link>
-    ),
-  },
-  {
-    title: "เครื่องจักร",
-    dataIndex: "asset_name",
-    key: "asset_name",
-    render: (v: string) => v || "-",
-  },
-  {
-    title: "สถานะ",
-    dataIndex: "status",
-    key: "status",
-    render: (v: string, r: RepairRow) => (
-      <StatusTag status={v} priority={r.priority} size="small" />
-    ),
-  },
-  {
-    title: "ผู้รับผิดชอบ",
-    dataIndex: "assigned_name",
-    key: "assigned_name",
-    render: (v: string) => v || "ยังไม่มอบหมาย",
-  },
-  {
-    title: "วันที่แจ้ง",
-    dataIndex: "created_at",
-    key: "created_at",
-    render: (v: string) => (v ? v.slice(0, 10) : "-"),
-  },
-];
-
 export default function RepairListClient() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { user, can, loading: authLoading } = useAuth();
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
+
+  const viewHref = (id: number) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("id", String(id));
+    return `/repair/view?${params.toString()}`;
+  };
+
+  const columns = [
+    {
+      title: "เลขที่",
+      dataIndex: "work_order_no",
+      key: "work_order_no",
+      render: (v: string, r: RepairRow) => (
+        <Link href={viewHref(r.id)} style={{ fontWeight: 600 }}>
+          {v || "-"}
+        </Link>
+      ),
+    },
+    {
+      title: "เครื่องจักร",
+      dataIndex: "asset_name",
+      key: "asset_name",
+      render: (v: string) => v || "-",
+    },
+    {
+      title: "สถานะ",
+      dataIndex: "status",
+      key: "status",
+      render: (v: string, r: RepairRow) => (
+        <StatusTag status={v} priority={r.priority} size="small" />
+      ),
+    },
+    {
+      title: "ผู้รับผิดชอบ",
+      dataIndex: "assigned_name",
+      key: "assigned_name",
+      render: (v: string) => v || "ยังไม่มอบหมาย",
+    },
+    {
+      title: "วันที่แจ้ง",
+      dataIndex: "created_at",
+      key: "created_at",
+      render: (v: string) => (v ? v.slice(0, 10) : "-"),
+    },
+  ];
 
   const {
     rows,
