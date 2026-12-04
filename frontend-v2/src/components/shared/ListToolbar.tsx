@@ -25,6 +25,7 @@ export function ListToolbar({
 }: ListToolbarProps) {
   return (
     <div
+      className="list-toolbar"
       style={{
         display: "flex",
         alignItems: "center",
@@ -34,14 +35,14 @@ export function ListToolbar({
         flexWrap: "wrap",
       }}
     >
-      <Space wrap style={{ flex: 1, minWidth: 200 }}>
+      <Space wrap style={{ flex: 1, minWidth: 0 }} className="list-toolbar-search">
         <Input
           allowClear
           prefix={<SearchOutlined />}
           placeholder={searchPlaceholder}
           value={searchValue}
           onChange={(e) => onSearchChange?.(e.target.value)}
-          style={{ minWidth: 160, maxWidth: 360 }}
+          style={{ minWidth: 0, maxWidth: 360, width: "100%" }}
         />
         {filters}
       </Space>

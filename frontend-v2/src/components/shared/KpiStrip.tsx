@@ -23,7 +23,7 @@ export function KpiStrip({ items, max = 4 }: KpiStripProps) {
   return (
     <Row gutter={[12, 12]}>
       {shown.map((item) => (
-        <Col key={item.key} xs={12} sm={12} md={6} lg={6}>
+        <Col key={item.key} xs={24} sm={12} md={6} lg={6}>
           <Card
             hoverable={!!item.onClick}
             onClick={item.onClick}
