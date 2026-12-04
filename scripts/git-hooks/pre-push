@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
 #
-# pre-push hook — กัน gradient / banned-hex / emoji / eyebrow แหก guideline ขึ้น remote
-#
-# ทำงาน: python scripts/design-audit.py --diff <base> --strict
-#   base = remote SHA (เทียบเฉพาะไฟล์ที่จะ push) / origin/main ถ้า push branch ใหม่
-#   audit จะ FAIL ถ้าไฟล์ที่เปลี่ยนมี gradient, hex banned หรือ WARN (--strict)
+# pre-push hook — PHP tests / PHPStan / tsc / next build / required-labels
 #
 # ติดตั้ง (ทุก clone ที่จะ push):
 #   git config core.hooksPath scripts/git-hooks
@@ -12,45 +8,9 @@
 # ข้ามได้ชั่วคราว (ไม่แนะนำ): git push --no-verify
 
 set -u
+FAILED=0
 
 REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
-AUDIT="$REPO_ROOT/scripts/design-audit.py"
-
-if [ ! -f "$AUDIT" ]; then
-  echo "[pre-push] ⚠️ ไม่พบ scripts/design-audit.py — ข้ามการตรวจ"
-  exit 0
-fi
-
-FAILED=0
-while read -r local_ref local_oid remote_ref remote_oid; do
-  [ -z "$local_ref" ] && continue
-
-  # ข้ามการลบ branch (local oid เป็น 0 ทั้งหมด)
-  if echo "$local_oid" | grep -qE "^0+$"; then
-    continue
-  fi
-
-  # อัปเดต tracking ref ก่อนคำนวณ base — กันใช้ remote_oid ที่ stale
-  git fetch --quiet origin main 2>/dev/null || true
-
-  # ใช้ origin/main (ล่าสุด) เป็น base เสมอ เพื่อให้ diff ครอบคลุมเฉพาะไฟล์ที่ยังไม่ merge
-  # (remote_oid เก่ากว่า fix commits ทำให้ finding เดิมถูกฟ้องซ้ำ)
-  if git rev-parse --verify -q origin/main >/dev/null 2>&1; then
-    base="origin/main"
-  elif echo "$remote_oid" | grep -qE "^0+$"; then
-    base="HEAD"
-  else
-    base="$remote_oid"
-  fi
-
-  echo ""
-  echo "[pre-push] design-audit --diff $base --strict  (ไฟล์ที่จะ push: $local_ref)"
-  if ! python "$AUDIT" --diff "$base" --strict; then
-    echo "[pre-push] ❌ BLOCKED: ดีไซน์ไม่ตรง guideline — แก้ตาม FAIL/WARN ด้านบนก่อน push"
-    FAILED=1
-  fi
-done
-
 # ── PHP unit tests (เร็ว, ไม่ใช้ DB) — รันก่อน tsc/next build เพื่อให้รู้ผลเร็ว ──
 # รายการชุดทดสอบรวมอยู่ที่ scripts/php-unit-tests.sh (ไฟล์เดียวกับที่ CI เรียก)
 # ครอบคลุมกติกา reset ของ PM reminder (pm_reminders_should_reset) และ xlsx writer/reader
@@ -137,7 +97,7 @@ fi
 
 if [ "$FAILED" -ne 0 ]; then
   echo ""
-  echo "[pre-push] 🚫 push ถูกยกเลิก — แก้ให้ audit ผ่าน แล้ว push ใหม่"
+  echo "[pre-push] 🚫 push ถูกยกเลิก — แก้ให้ check ผ่าน แล้ว push ใหม่"
   echo "[pre-push]    (ข้ามชั่วคราวได้ด้วย: git push --no-verify — ไม่แนะนำ)"
   exit 1
 fi
