@@ -48,8 +48,7 @@ export function useUrlListState<T extends Record<string, string>>(defaults: T) {
     if (query !== searchParams.toString()) {
       router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state, pathname, router, defaults]);
+  }, [state, pathname, router, defaults, searchParams]);
 
   return [state, setState] as const;
 }
