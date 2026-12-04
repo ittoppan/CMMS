@@ -13,6 +13,8 @@ CMMS-TPT — Design Guideline Audit
 =================================
 ตรวจทุกหน้าใน `frontend/app/**/page.tsx` ว่าตรงกับ
 `docs/EN/DESIGN-GUIDELINE.md` หรือไม่ (eyebrow / emoji / gradient / hex hardcode / Andon)
+และตรวจข้อ 8 (Skeleton size) เพิ่มบน `frontend/components/**/*.tsx` ด้วย เพราะ widget
+ที่ใช้ร่วมกัน (เช่น `components/ui/table.tsx`) หลุดได้โดยไม่มีหน้าไหนเป็นคนรับผิด
 
 ระดับผลลัพธ์:
   FAIL  — ผิด guideline อย่างชัดเจน (exit code 1)
@@ -31,6 +33,7 @@ Checks:
   8. Skeleton size class (FAIL) — `<Skeleton className="h-* w-*">` ต้องกินขนาดจาก
                         width/height/radius props ของ Astryx (เคสนี้หลุดมาแล้วรอบหนึ่ง
                         เพราะ indent ต่างจาก tag อื่น ทำให้ replace ข้ามไป)
+                        สแกนทั้ง page.tsx และ frontend/components/**/*.tsx|jsx
 
 Usage:
   python scripts/design-audit.py                 # เต็มระบบ, FAIL เท่านั้นที่ทำให้ exit 1
@@ -142,6 +145,52 @@ ANDON_BADGE_RE = re.compile(r'variant="(error|warning|success)"')
 # Skeleton: ขนาด/มุมต้องมาจาก props ของ Astryx ไม่ใช่ Tailwind h-/w-/rounded-
 SKELETON_TAG_RE = re.compile(r"<Skeleton\b[^>]*?/>", re.S)
 SKELETON_CLASS_RE = re.compile(r'className="([^"]*)"')
+SKELETON_SIZE_CLASS_RE = re.compile(r"[hw]-(\d+|full|px|\d+/\d+)")
+
+
+def skeleton_size_issues(text):
+    """คืน [(line, detail)] ของ <Skeleton> ที่ยังใช้ Tailwind h-/w- แทน width/height props."""
+    found = []
+    for m in SKELETON_TAG_RE.finditer(text):
+        cm = SKELETON_CLASS_RE.search(m.group(0))
+        if not cm:
+            continue
+        bad = [c for c in cm.group(1).split() if SKELETON_SIZE_CLASS_RE.fullmatch(c)]
+        if bad:
+            found.append((text.count("\n", 0, m.start()) + 1,
+                          "%s → ใช้ width/height props" % " ".join(bad)))
+    return found
+
+
+def list_components(diff_ref=None):
+    """คืนรายการ .tsx/.jsx ใน `frontend/components` (หรือเฉพาะที่เปลี่ยนเทียบ diff_ref)."""
+    base = os.path.join(ROOT, "frontend", "components")
+    all_comp = []
+    for dirpath, _dirs, files in os.walk(base):
+        if "node_modules" in dirpath or ".next" in dirpath:
+            continue
+        for fn in files:
+            if fn.endswith((".tsx", ".jsx")):
+                rel = os.path.relpath(os.path.join(dirpath, fn), ROOT).replace("\\", "/")
+                all_comp.append(rel)
+    if not diff_ref:
+        return sorted(all_comp)
+
+    try:
+        out = subprocess.run(
+            ["git", "diff", "--name-only", diff_ref, "--", "frontend/components"],
+            cwd=ROOT, capture_output=True, text=True, timeout=20,
+        )
+        if out.returncode != 0:
+            raise subprocess.CalledProcessError(out.returncode, out.args)
+        changed = {l.strip().replace("\\", "/") for l in out.stdout.splitlines() if l.strip()}
+    except Exception:
+        out = subprocess.run(
+            ["git", "diff", "--name-only", "HEAD~1", "--", "frontend/components"],
+            cwd=ROOT, capture_output=True, text=True, timeout=20,
+        )
+        changed = {l.strip().replace("\\", "/") for l in out.stdout.splitlines() if l.strip()}
+    return sorted(p for p in all_comp if p in changed)
 
 def list_pages(diff_ref=None):
     """คืนรายการไฟล์ page.tsx ทั้งหมด (หรือเฉพาะที่เปลี่ยนเทียบ diff_ref)."""
@@ -248,15 +297,8 @@ def audit_file(rel):
 
     # 8) Skeleton size class (FAIL) — ขนาดต้องมาจาก props เท่านั้น
     #    เดิมใช้ className="mt-1 h-7 w-16" แล้วมีเคสหนึ่งรอดการ replace เพราะ indent ต่าง
-    for m in SKELETON_TAG_RE.finditer(text):
-        cm = SKELETON_CLASS_RE.search(m.group(0))
-        if not cm:
-            continue
-        bad = [c for c in cm.group(1).split() if re.fullmatch(r"[hw]-(\d+|full|px|\d+/\d+)", c)]
-        if bad:
-            line_no = text.count("\n", 0, m.start()) + 1
-            issues.append(("skeleton-size", "FAIL", line_no,
-                           "%s → ใช้ width/height props" % " ".join(bad)))
+    for line_no, detail in skeleton_size_issues(text):
+        issues.append(("skeleton-size", "FAIL", line_no, detail))
 
     summary = {
         "eyebrow": has_eyebrow,
@@ -379,6 +421,7 @@ def main():
     diff_ref = resolve_diff_ref(args.diff) if args.diff else None
     args.diff = diff_ref
     pages = list_pages(diff_ref)
+    components = list_components(diff_ref)
     all_issues = {}
     summaries = {}
 
@@ -386,6 +429,20 @@ def main():
         issues, summary = audit_file(rel)
         all_issues[rel] = issues
         summaries[rel] = summary
+
+    # Check 8 ต่อ shared widgets (`frontend/components/**`) — กัน component ที่ใช้ร่วมกัน
+    # เช่น components/ui/table.tsx ถอยกลับไปใช้ h-/w- บน Skeleton โดยไม่มีใครเห็น
+    for rel in components:
+        with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+            text = f.read()
+        iss = [("skeleton-size", "FAIL", ln, detail)
+               for (ln, detail) in skeleton_size_issues(text)]
+        if not iss:
+            continue
+        all_issues[rel] = iss
+        summaries[rel] = {"eyebrow": True, "lines": text.count("\n") + 1, "emoji": 0, "hex": 0,
+                          "gradient": 0, "banned_hex": 0, "andon": 0, "kpi": 0,
+                          "skeleton_size": len(iss)}
 
     # Check 8: Thai UI string containing ASCII "..." (regression gate, diff mode only)
     if diff_ref:
@@ -411,6 +468,7 @@ def main():
             "strict": args.strict,
             "diff": args.diff,
             "pages": len(pages),
+            "components": len(components),
             "fail": n_fail,
             "warn": n_warn,
             "files": {k: [{"rule": r, "level": l, "line": i, "detail": t} for (r, l, i, t) in v]
@@ -421,7 +479,8 @@ def main():
     print("=" * 78)
     print("CMMS-TPT Design Guideline Audit  (docs/EN/DESIGN-GUIDELINE.md)")
     print("=" * 78)
-    print("pages scanned: %d%s" % (len(pages), "  (diff vs %s)" % args.diff if args.diff else ""))
+    print("pages scanned: %d    components scanned: %d%s" % (
+        len(pages), len(components), "  (diff vs %s)" % args.diff if args.diff else ""))
     print("FAIL: %d   WARN: %d%s" % (n_fail, n_warn, "   [STRICT: WARN=fail]" if args.strict else ""))
     print("-" * 78)
 

@@ -529,3 +529,12 @@ pilot ตัวแรกของ component track (ตามแผน (ฉ) ข�
 - 2 เคสที่สวีปปกติจับไม่ได้ ต้องแก้มือ: `supervisor/page.tsx` มี `function Skeleton` local duplicate (ลบทิ้ง ใช้ของ Astryx), `components/ui/table.tsx` import `./skeleton` แบบ relative path
 - audit rule ใหม่ (**ข้อ 8, FAIL**): `<Skeleton className="h-* w-*">` → ต้องใช้ `width`/`height` props เท่านั้น กันเคสหลุดแบบรอบก่อน (indent ต่างทำให้ replace ข้าม) — ทดสอบด้วย probe page แล้วขึ้น `[FAIL] skeleton-size` จริง และลบ probe ออกแล้ว
 - `components/ui/skeleton.tsx` ตอนนี้ไม่มีผู้ใช้แล้ว (เก็บไว้ก่อน ยังไม่ลบ)
+
+### Audit ขยายข้อ 8 ไปที่ `frontend/components` (2026-12-04)
+
+- เดิมข้อ 8 (`skeleton-size`) อยู่ใน `audit_file()` ซึ่งวนเฉพาะ `frontend/app/**/page.tsx` → widget ร่วมอย่าง `components/ui/table.tsx` ถอยกลับไป `<Skeleton className="h-4 w-full">` แล้วไม่มีใครจับได้ (ไม่มีหน้าไหนเปลี่ยน)
+- แยกตรรกะเป็น `skeleton_size_issues(text)` ใช้ร่วมทั้งสองทาง + เพิ่ม `list_components()` สแกน `frontend/components/**/*.tsx|jsx` (122 ไฟล์, ข้าม `node_modules`/`.next`) — รันเฉพาะข้อ 8 กับ component เพราะข้อ 4/6/7 (eyebrow/Andon/KPI) เป็นกฎระดับหน้า ไม่ใช่ระดับ widget
+- `--diff REF` ยังใช้ได้เหมือนเดิม: page และ component ถูกกรองตามไฟล์ที่เปลี่ยนใต้ path ของตัวเอง (`frontend/app`, `frontend/components`)
+- ผลรัน: `pages scanned: 264    components scanned: 122` → FAIL 0 / WARN 0, `--strict` PASS; `--json` มี key `components` เพิ่ม
+- ทดสอบว่าไฟล์จริงจับได้: probe `<Skeleton className="h-4 w-8" />` ใน `components/ui/skeleton.tsx` → ทั้ง full mode และ `--diff HEAD` ขึ้น `[FAIL] skeleton-size L25  h-4 w-8 → ใช้ width/height props`; คืนไฟล์แล้ว (`git checkout --`) PASS เหมือนเดิม
+- รอบนี้ไม่แตะ runtime code/หน้า → bundle ไม่เปลี่ยน จึงไม่ deploy
