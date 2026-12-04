@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Alert, Button, Form, Input, Select, Spin } from "antd";
 import { useAuth } from "@/lib/auth/auth-context";
@@ -8,6 +8,7 @@ import { getUserGroup } from "@/config/user-groups";
 import { apiJson } from "@/lib/api";
 import { PageHeader, BottomNav } from "@/components/shared";
 import { useUnsavedChangesGuard } from "@/lib/use-unsaved-changes-guard";
+import { buildBackHref } from "@/lib/use-url-list-state";
 
 interface AssetDetail {
   id: number;
@@ -55,14 +56,7 @@ function AssetFormContent() {
   const id = searchParams.get("id");
   const isEdit = Boolean(id);
 
-  const backHref = useMemo(() => {
-    const params = new URLSearchParams();
-    searchParams.forEach((value, key) => {
-      if (key !== "id") params.set(key, value);
-    });
-    const qs = params.toString();
-    return qs ? `/asset_registry?${qs}` : "/asset_registry";
-  }, [searchParams]);
+  const backHref = buildBackHref("/asset_registry", searchParams);
 
   const { user } = useAuth();
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;

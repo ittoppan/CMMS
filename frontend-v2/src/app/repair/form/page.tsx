@@ -9,6 +9,7 @@ import { getUserGroup } from "@/config/user-groups";
 import { apiJson } from "@/lib/api";
 import { PageHeader, BottomNav } from "@/components/shared";
 import { useUnsavedChangesGuard } from "@/lib/use-unsaved-changes-guard";
+import { buildBackHref } from "@/lib/use-url-list-state";
 
 interface AssetOption {
   id: number;
@@ -58,6 +59,7 @@ function RepairFormContent() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   const isEdit = Boolean(id);
+  const backHref = buildBackHref("/repair", searchParams);
 
   const { user } = useAuth();
   const { allowed } = useModuleGuard("repair");
@@ -190,7 +192,7 @@ function RepairFormContent() {
         title={isEdit ? "แก้ไขงานซ่อม" : "แจ้งซ่อม"}
         subtitle={isEdit ? (id ? `WO-${id}` : undefined) : "เปิดใบแจ้งซ่อมใหม่"}
         showBack
-        backHref="/repair"
+        backHref={backHref}
       />
 
       {successMessage ? (

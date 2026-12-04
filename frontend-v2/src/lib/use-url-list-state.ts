@@ -20,8 +20,8 @@ export function useUrlListState<T extends Record<string, string>>(defaults: T) {
   // Sync URL changes back to state (browser back/forward).
   useEffect(() => {
     setState((prev) => {
-      let changed = false;
       const next = { ...prev };
+      let changed = false;
       for (const key of Object.keys(defaults)) {
         const value = searchParams.get(key) ?? defaults[key as keyof T];
         if (value !== prev[key as keyof T]) {
@@ -31,8 +31,7 @@ export function useUrlListState<T extends Record<string, string>>(defaults: T) {
       }
       return changed ? next : prev;
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  }, [searchParams, defaults]);
 
   // Write state changes to URL.
   useEffect(() => {
@@ -50,7 +49,7 @@ export function useUrlListState<T extends Record<string, string>>(defaults: T) {
       router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state, pathname, router]);
+  }, [state, pathname, router, defaults]);
 
   return [state, setState] as const;
 }
@@ -74,4 +73,21 @@ export function useListPageState<T extends Record<string, string>>(defaults: T) 
   };
 
   return { state, search, page, setSearch, setFilter, setPage };
+}
+
+/**
+ * Build a back-navigation href that preserves list state (search, filters, page)
+ * from the current URL search params. Strips excluded keys (default: "id").
+ */
+export function buildBackHref(
+  basePath: string,
+  searchParams: URLSearchParams,
+  exclude: string[] = ["id"]
+): string {
+  const params = new URLSearchParams();
+  searchParams.forEach((value, key) => {
+    if (!exclude.includes(key)) params.set(key, value);
+  });
+  const qs = params.toString();
+  return qs ? `${basePath}?${qs}` : basePath;
 }

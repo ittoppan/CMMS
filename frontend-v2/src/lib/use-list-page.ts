@@ -37,8 +37,7 @@ export function useListPage<T>(options: UseListPageOptions<T>) {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     return rows.filter((r) => filterFn(r, q, listState));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rows, search, listState]);
+  }, [rows, search, listState, filterFn]);
 
   const pagination = {
     current: page,
