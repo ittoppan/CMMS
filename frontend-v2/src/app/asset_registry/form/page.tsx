@@ -61,7 +61,9 @@ function AssetFormContent() {
 
   const { message } = App.useApp();
   const { user } = useAuth();
-  const allowed = usePermission("asset_registry", isEdit ? "edit" : "create");
+  // The API authorises both POST (create) and PUT (update) with
+  // asset_registry:edit, so the screen uses the same action for both modes.
+  const allowed = usePermission("asset_registry", "edit");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
 
   const [form] = Form.useForm();
@@ -166,13 +168,7 @@ function AssetFormContent() {
 
   if (!allowed) {
     return (
-      <ForbiddenState
-        message={
-          isEdit
-            ? "คุณไม่มีสิทธิ์แก้ไขเครื่องจักร กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม"
-            : "คุณไม่มีสิทธิ์เพิ่มเครื่องจักร กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม"
-        }
-      />
+      <ForbiddenState message="คุณไม่มีสิทธิ์เพิ่มหรือแก้ไขเครื่องจักร กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม" />
     );
   }
 

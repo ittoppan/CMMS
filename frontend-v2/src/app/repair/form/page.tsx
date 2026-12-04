@@ -117,7 +117,9 @@ function RepairFormContent() {
 
   const { message } = App.useApp();
   const { user } = useAuth();
-  const allowed = usePermission("repair", isEdit ? "edit" : "create");
+  // Technicians carry complete/start/pause but never edit, and this form is the
+  // only way they close a job out, so "complete" also authorises the edit screen.
+  const allowed = usePermission("repair", isEdit ? ["edit", "complete"] : "create");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
 
   const [form] = Form.useForm();

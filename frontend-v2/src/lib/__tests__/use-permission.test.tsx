@@ -38,6 +38,23 @@ describe("usePermission", () => {
     expect(can).toHaveBeenCalledWith("repair", "edit");
   });
 
+  it("accepts any action from a list", () => {
+    const can = jest.fn((_m: string, a: string) => a === "complete");
+    mockAuthState = { user: USER, loading: false, can };
+    const { result } = renderHook(() =>
+      usePermission("repair", ["edit", "complete"])
+    );
+    expect(result.current).toBe(true);
+  });
+
+  it("is false when no listed action is allowed", () => {
+    mockAuthState = { user: USER, loading: false, can: () => false };
+    const { result } = renderHook(() =>
+      usePermission("repair", ["edit", "complete"])
+    );
+    expect(result.current).toBe(false);
+  });
+
   it("is false when the module action is missing", () => {
     mockAuthState = { user: USER, loading: false, can: () => false };
     const { result } = renderHook(() => usePermission("asset_registry", "view"));

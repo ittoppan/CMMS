@@ -226,7 +226,7 @@ export default function AssetRegistryListClient() {
             <Button icon={<ReloadOutlined />} onClick={fetchRows} loading={loading}>
               รีเฟรช
             </Button>
-            {can("asset_registry", "create") && (
+            {can("asset_registry", "edit") && (
               <Button type="primary" onClick={() => router.push("/asset_registry/form")}>
                 เพิ่มเครื่องจักร
               </Button>
