@@ -117,7 +117,7 @@ function RepairFormContent() {
 
   const { message } = App.useApp();
   const { user } = useAuth();
-  const access = usePermission("repair", isEdit ? "edit" : "create");
+  const allowed = usePermission("repair", isEdit ? "edit" : "create");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
 
   const [form] = Form.useForm();
@@ -137,7 +137,7 @@ function RepairFormContent() {
   useUnsavedChangesGuard(form, submitting);
 
   useEffect(() => {
-    if (access !== "granted") return;
+    if (!allowed) return;
     let active = true;
     (async () => {
       setLoading(true);
@@ -199,7 +199,7 @@ function RepairFormContent() {
     return () => {
       active = false;
     };
-  }, [id, form, message, access]);
+  }, [id, form, message, allowed]);
 
   const needsSignature = isClosing && initialStatus !== "completed" && !signature;
 
@@ -278,11 +278,7 @@ function RepairFormContent() {
     }
   };
 
-  if (access === "pending") {
-    return null;
-  }
-
-  if (access === "denied") {
+  if (!allowed) {
     return (
       <ForbiddenState
         message={

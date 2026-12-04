@@ -113,7 +113,7 @@ function RepairViewContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, can } = useAuth();
-  const access = usePermission("repair", "view");
+  const allowed = usePermission("repair", "view");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
   const id = searchParams.get("id");
   const backHref = useMemo(
@@ -129,7 +129,7 @@ function RepairViewContent() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!id || access !== "granted") return;
+    if (!id || !allowed) return;
     let active = true;
     (async () => {
       setLoading(true);
@@ -160,13 +160,9 @@ function RepairViewContent() {
     return () => {
       active = false;
     };
-  }, [id, access]);
+  }, [id, allowed]);
 
-  if (access === "pending") {
-    return null;
-  }
-
-  if (access === "denied") {
+  if (!allowed) {
     return (
       <ForbiddenState message="คุณไม่มีสิทธิ์ดูรายละเอียดงานซ่อม กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม" />
     );

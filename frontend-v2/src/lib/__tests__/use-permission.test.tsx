@@ -19,28 +19,28 @@ beforeEach(() => {
 });
 
 describe("usePermission", () => {
-  it("is pending while the session is loading", () => {
+  it("is false while the session is loading", () => {
     const { result } = renderHook(() => usePermission("repair", "edit"));
-    expect(result.current).toBe("pending");
+    expect(result.current).toBe(false);
   });
 
-  it("stays pending for a signed-out visitor", () => {
+  it("is false for a signed-out visitor", () => {
     mockAuthState = { user: null, loading: false, can: () => true };
     const { result } = renderHook(() => usePermission("repair", "edit"));
-    expect(result.current).toBe("pending");
+    expect(result.current).toBe(false);
   });
 
-  it("is granted when the module action is allowed", () => {
+  it("is true when the module action is allowed", () => {
     const can = jest.fn(() => true);
     mockAuthState = { user: USER, loading: false, can };
     const { result } = renderHook(() => usePermission("repair", "edit"));
-    expect(result.current).toBe("granted");
+    expect(result.current).toBe(true);
     expect(can).toHaveBeenCalledWith("repair", "edit");
   });
 
-  it("is denied when the module action is missing", () => {
+  it("is false when the module action is missing", () => {
     mockAuthState = { user: USER, loading: false, can: () => false };
     const { result } = renderHook(() => usePermission("asset_registry", "view"));
-    expect(result.current).toBe("denied");
+    expect(result.current).toBe(false);
   });
 });

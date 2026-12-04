@@ -61,7 +61,7 @@ function AssetFormContent() {
 
   const { message } = App.useApp();
   const { user } = useAuth();
-  const access = usePermission("asset_registry", isEdit ? "edit" : "create");
+  const allowed = usePermission("asset_registry", isEdit ? "edit" : "create");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
 
   const [form] = Form.useForm();
@@ -70,7 +70,7 @@ function AssetFormContent() {
   useUnsavedChangesGuard(form, submitting);
 
   useEffect(() => {
-    if (access !== "granted") return;
+    if (!allowed) return;
     let active = true;
     (async () => {
       setLoading(true);
@@ -111,7 +111,7 @@ function AssetFormContent() {
     return () => {
       active = false;
     };
-  }, [id, form, message, access]);
+  }, [id, form, message, allowed]);
 
   const onFinish = async (values: Record<string, unknown>) => {
     setSubmitting(true);
@@ -164,11 +164,7 @@ function AssetFormContent() {
     }
   };
 
-  if (access === "pending") {
-    return null;
-  }
-
-  if (access === "denied") {
+  if (!allowed) {
     return (
       <ForbiddenState
         message={

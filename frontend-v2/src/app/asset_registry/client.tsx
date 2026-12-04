@@ -64,7 +64,7 @@ export default function AssetRegistryListClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, can } = useAuth();
-  const access = usePermission("asset_registry", "view");
+  const allowed = usePermission("asset_registry", "view");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
 
   const viewHref = (id: number) => {
@@ -209,14 +209,10 @@ export default function AssetRegistryListClient() {
   ];
 
   useEffect(() => {
-    if (access === "granted") fetchRows();
-  }, [access, fetchRows]);
+    if (allowed) fetchRows();
+  }, [allowed, fetchRows]);
 
-  if (access === "pending") {
-    return null;
-  }
-
-  if (access === "denied") {
+  if (!allowed) {
     return <ForbiddenState message="คุณไม่มีสิทธิ์ดูรายการเครื่องจักร กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม" />;
   }
 

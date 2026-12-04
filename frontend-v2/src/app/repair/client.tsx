@@ -46,7 +46,7 @@ export default function RepairListClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user, can } = useAuth();
-  const access = usePermission("repair", "view");
+  const allowed = usePermission("repair", "view");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
 
   const viewHref = (id: number) => {
@@ -124,14 +124,10 @@ export default function RepairListClient() {
   }, [rows]);
 
   useEffect(() => {
-    if (access === "granted") fetchRows();
-  }, [access, fetchRows]);
+    if (allowed) fetchRows();
+  }, [allowed, fetchRows]);
 
-  if (access === "pending") {
-    return null;
-  }
-
-  if (access === "denied") {
+  if (!allowed) {
     return <ForbiddenState message="คุณไม่มีสิทธิ์ดูรายการงานซ่อม กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม" />;
   }
 

@@ -3,17 +3,13 @@
 import { useAuth } from "@/lib/auth/auth-context";
 
 /**
- * Resolves a single module permission for the current session.
+ * Whether the signed-in user may perform `action` on `module`.
  *
- * "pending" covers both the initial auth load and the moment before
- * AuthGuard redirects a signed-out visitor, so pages can render nothing
- * instead of flashing an access-denied screen.
+ * Pages only mount inside AuthGuard, which already blocks on the session
+ * load, so this stays a plain boolean instead of a third "pending" state
+ * every page would have to branch on.
  */
-export type PermissionState = "pending" | "granted" | "denied";
-
-export function usePermission(module: string, action: string): PermissionState {
+export function usePermission(module: string, action: string): boolean {
   const { user, loading, can } = useAuth();
-
-  if (loading || !user) return "pending";
-  return can(module, action) ? "granted" : "denied";
+  return !loading && !!user && can(module, action);
 }
