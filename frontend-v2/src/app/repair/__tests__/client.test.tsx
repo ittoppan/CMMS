@@ -109,3 +109,91 @@ describe("RepairListClient", () => {
     });
   });
 });
+
+describe("RepairListClient URL state", () => {
+  function setUrl(search: string) {
+    mockSearch = search;
+    cachedSearch = "__init__";
+    cachedParams = null;
+  }
+
+  function lastReplaceUrl() {
+    const calls = replaceMock.mock.calls;
+    return calls.length ? (calls[calls.length - 1][0] as string) : undefined;
+  }
+
+  it("restores the search term and status filter from the URL", async () => {
+    setUrl("q=Machine&status=done");
+    render(<RepairListClient />);
+
+    await waitFor(() => {
+      expect(screen.getAllByText("WO-002").length).toBeGreaterThan(0);
+    });
+
+    expect(screen.getByPlaceholderText(/ค้นหา/)).toHaveValue("Machine");
+    expect(screen.queryAllByText("WO-001")).toHaveLength(0);
+    expect(replaceMock).not.toHaveBeenCalled();
+  });
+
+  it("writes the search term to the URL while typing", async () => {
+    const user = userEvent.setup();
+    render(<RepairListClient />);
+
+    await waitFor(() => {
+      expect(screen.getAllByText("WO-001").length).toBeGreaterThan(0);
+    });
+
+    await user.type(screen.getByPlaceholderText(/ค้นหา/), "WO-001");
+
+    await waitFor(() => {
+      expect(lastReplaceUrl()).toBe("/repair?q=WO-001");
+    });
+    expect(screen.queryAllByText("WO-002")).toHaveLength(0);
+  });
+
+  it("pages through rows and writes the page to the URL", async () => {
+    const user = userEvent.setup();
+    apiJsonMock.mockResolvedValue(
+      Array.from({ length: 12 }, (_, i) => ({
+        ...SAMPLE_ROWS[0],
+        id: i + 1,
+        work_order_no: `WO-${String(i + 1).padStart(3, "0")}`,
+        asset_name: `Machine ${i + 1}`,
+      }))
+    );
+    render(<RepairListClient />);
+
+    await waitFor(() => {
+      expect(screen.getAllByText("WO-001").length).toBeGreaterThan(0);
+    });
+    expect(screen.queryAllByText("WO-011")).toHaveLength(0);
+
+    const page2 = document.querySelectorAll(".ant-pagination-item-2");
+    expect(page2.length).toBeGreaterThan(0);
+    await user.click(page2[0].querySelector("a") as HTMLElement);
+
+    await waitFor(() => {
+      expect(lastReplaceUrl()).toBe("/repair?page=2");
+    });
+    expect(screen.getAllByText("WO-011").length).toBeGreaterThan(0);
+  });
+
+  it("restores search and filter on browser back/forward", async () => {
+    setUrl("q=Machine A");
+    const { rerender } = render(<RepairListClient />);
+
+    await waitFor(() => {
+      expect(screen.getByPlaceholderText(/ค้นหา/)).toHaveValue("Machine A");
+    });
+    expect(screen.queryAllByText("WO-002")).toHaveLength(0);
+
+    setUrl("status=done");
+    rerender(<RepairListClient />);
+
+    await waitFor(() => {
+      expect(screen.getByPlaceholderText(/ค้นหา/)).toHaveValue("");
+    });
+    expect(screen.getAllByText("WO-002").length).toBeGreaterThan(0);
+    expect(screen.queryAllByText("WO-001")).toHaveLength(0);
+  });
+});

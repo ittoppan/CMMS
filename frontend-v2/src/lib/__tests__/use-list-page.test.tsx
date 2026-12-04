@@ -220,3 +220,130 @@ describe("buildBackHref", () => {
     expect(buildBackHref("/repair", new URLSearchParams())).toBe("/repair");
   });
 });
+
+describe("useListPage URL state", () => {
+  const DEFAULTS = { q: "", status: "", page: "1" };
+
+  interface Row { id: number; name: string; status: string }
+
+  const ROWS: Row[] = [
+    { id: 1, name: "Alpha pump", status: "open" },
+    { id: 2, name: "Beta valve", status: "closed" },
+    { id: 3, name: "Alpha motor", status: "closed" },
+  ];
+
+  const filterFn = (r: Row, q: string, state: Record<string, string>) => {
+    const matchSearch = !q || r.name.toLowerCase().includes(q);
+    const matchStatus = !state.status || r.status === state.status;
+    return matchSearch && matchStatus;
+  };
+
+  function setUrl(search: string) {
+    mockSearch = search;
+    cachedSearch = "__init__";
+    cachedParams = null;
+  }
+
+  it("restores search, filter and page from the URL on a refresh", async () => {
+    setUrl("q=alpha&status=closed&page=2");
+    apiJsonMock.mockResolvedValue(ROWS);
+    const { result } = renderHook(() =>
+      useListPage<Row>({
+        apiPath: "/api/test.php",
+        defaults: DEFAULTS,
+        filterFn,
+      })
+    );
+
+    await act(async () => {
+      await result.current.fetchRows();
+    });
+
+    expect(result.current.search).toBe("alpha");
+    expect(result.current.listState.status).toBe("closed");
+    expect(result.current.pagination.current).toBe(2);
+    expect(result.current.filtered.map((r) => r.id)).toEqual([3]);
+  });
+
+  it("resets to page 1 and writes the filter to the URL", async () => {
+    setUrl("q=alpha&page=3");
+    apiJsonMock.mockResolvedValue(ROWS);
+    const { result } = renderHook(() =>
+      useListPage<Row>({
+        apiPath: "/api/test.php",
+        defaults: DEFAULTS,
+        filterFn,
+      })
+    );
+
+    await act(async () => {
+      await result.current.fetchRows();
+    });
+
+    act(() => {
+      result.current.setFilter("status", "open");
+    });
+
+    const calls = replaceMock.mock.calls;
+    const url = calls.length ? (calls[calls.length - 1][0] as string) : "";
+    expect(url).toBe("/?q=alpha&status=open");
+    expect(result.current.pagination.current).toBe(1);
+    expect(result.current.filtered.map((r) => r.id)).toEqual([1]);
+  });
+
+  it("counts only filtered rows in pagination.total", async () => {
+    apiJsonMock.mockResolvedValue(ROWS);
+    const { result } = renderHook(() =>
+      useListPage<Row>({
+        apiPath: "/api/test.php",
+        defaults: DEFAULTS,
+        filterFn,
+      })
+    );
+
+    await act(async () => {
+      await result.current.fetchRows();
+    });
+
+    expect(result.current.pagination.total).toBe(3);
+
+    act(() => {
+      result.current.setSearch("alpha");
+    });
+
+    expect(result.current.pagination.total).toBe(2);
+  });
+
+  it("re-applies URL search and filter on browser back/forward", async () => {
+    setUrl("q=alpha");
+    apiJsonMock.mockResolvedValue(ROWS);
+    const { result, rerender } = renderHook(() =>
+      useListPage<Row>({
+        apiPath: "/api/test.php",
+        defaults: DEFAULTS,
+        filterFn,
+      })
+    );
+
+    await act(async () => {
+      await result.current.fetchRows();
+    });
+    expect(result.current.filtered.map((r) => r.id)).toEqual([1, 3]);
+
+    setUrl("q=&status=closed&page=2");
+    rerender();
+
+    expect(result.current.search).toBe("");
+    expect(result.current.listState.status).toBe("closed");
+    expect(result.current.pagination.current).toBe(2);
+    expect(result.current.filtered.map((r) => r.id)).toEqual([2, 3]);
+
+    setUrl("q=alpha");
+    rerender();
+
+    expect(result.current.search).toBe("alpha");
+    expect(result.current.listState.status).toBe("");
+    expect(result.current.pagination.current).toBe(1);
+    expect(result.current.filtered.map((r) => r.id)).toEqual([1, 3]);
+  });
+});

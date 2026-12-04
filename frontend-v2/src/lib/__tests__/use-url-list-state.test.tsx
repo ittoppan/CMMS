@@ -277,4 +277,107 @@ describe("useListPageState", () => {
     expect(result.current.page).toBe(1);
     expect(lastReplaceUrl()).toBe("/?status=active");
   });
+
+  it("falls back to page 1 for a non-numeric page param", () => {
+    setUrl("page=abc");
+    const defaults = { q: "", page: "1" };
+    const { result } = renderHook(() => useListPageState(defaults));
+    expect(result.current.page).toBe(1);
+  });
+
+  it("keeps the search term when a filter changes", () => {
+    setUrl("q=pump&status=open&page=3");
+    const defaults = { q: "", page: "1", status: "" };
+    const { result } = renderHook(() => useListPageState(defaults));
+
+    act(() => {
+      result.current.setFilter("status", "done");
+    });
+
+    expect(result.current.search).toBe("pump");
+    expect(result.current.page).toBe(1);
+    expect(lastReplaceUrl()).toBe("/?q=pump&status=done");
+  });
+
+  it("drops the filter param when it returns to its default", () => {
+    setUrl("q=pump&status=done&page=2");
+    const defaults = { q: "", page: "1", status: "" };
+    const { result } = renderHook(() => useListPageState(defaults));
+
+    act(() => {
+      result.current.setFilter("status", "");
+    });
+
+    expect(result.current.state.status).toBe("");
+    expect(result.current.page).toBe(1);
+    expect(lastReplaceUrl()).toBe("/?q=pump");
+  });
+
+  it("preserves unrelated params when a filter changes", () => {
+    setUrl("tab=history&q=pump");
+    const defaults = { q: "", page: "1", status: "" };
+    const { result } = renderHook(() => useListPageState(defaults));
+
+    act(() => {
+      result.current.setFilter("status", "waiting");
+    });
+
+    expect(lastReplaceUrl()).toBe("/?tab=history&q=pump&status=waiting");
+  });
+});
+
+describe("useUrlListState history", () => {
+  it("follows a sequence of back and forward navigations", () => {
+    const defaults = { q: "", status: "", page: "1" };
+    setUrl("q=a&page=1");
+    const { result, rerender } = renderHook(() => useUrlListState(defaults));
+    expect(result.current[0]).toEqual({ q: "a", status: "", page: "1" });
+
+    setUrl("q=b&page=3");
+    rerender();
+    expect(result.current[0]).toEqual({ q: "b", status: "", page: "3" });
+
+    setUrl("q=c&status=open");
+    rerender();
+    expect(result.current[0]).toEqual({ q: "c", status: "open", page: "1" });
+
+    // Back to the second entry, then back to the first.
+    setUrl("q=b&page=3");
+    rerender();
+    expect(result.current[0]).toEqual({ q: "b", status: "", page: "3" });
+
+    setUrl("q=a&page=1");
+    rerender();
+    expect(result.current[0]).toEqual({ q: "a", status: "", page: "1" });
+
+    // Forward again into the filtered entry.
+    setUrl("q=c&status=open");
+    rerender();
+    expect(result.current[0]).toEqual({ q: "c", status: "open", page: "1" });
+  });
+
+  it("does not write the URL when only the pathname changes", () => {
+    setUrl("q=foo&page=2");
+    const defaults = { q: "", page: "1" };
+    const { result, rerender } = renderHook(() => useUrlListState(defaults));
+    replaceMock.mockClear();
+
+    mockPathname = "/asset_registry";
+    rerender();
+
+    expect(result.current[0]).toEqual({ q: "foo", page: "2" });
+    expect(replaceMock).not.toHaveBeenCalled();
+  });
+
+  it("keeps unrelated params untouched across back/forward", () => {
+    setUrl("tab=history&q=first");
+    const defaults = { q: "", page: "1" };
+    const { result, rerender } = renderHook(() => useUrlListState(defaults));
+
+    setUrl("tab=history&q=second&page=2");
+    rerender();
+
+    expect(result.current[0]).toEqual({ q: "second", page: "2" });
+    expect(getSearchParams().get("tab")).toBe("history");
+  });
 });
