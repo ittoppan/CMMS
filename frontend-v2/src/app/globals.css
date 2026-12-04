@@ -11,32 +11,3 @@
     font-family: "Sarabun", "Noto Sans Thai", "Leelawadee UI", "Tahoma", sans-serif;
   }
 }
-
-/* Responsive visibility helpers */
-.desktop-only {
-  display: block;
-}
-
-.mobile-only {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  .desktop-only {
-    display: none !important;
-  }
-
-  .mobile-only {
-    display: block !important;
-  }
-
-  .list-toolbar {
-    flex-direction: column !important;
-    align-items: stretch !important;
-  }
-
-  .list-toolbar-search {
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-}

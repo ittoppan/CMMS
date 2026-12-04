@@ -7,12 +7,6 @@ const nextConfig: NextConfig = {
   output: "standalone",
   turbopack: {
     root: __dirname,
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
   },
   async rewrites() {
     return [

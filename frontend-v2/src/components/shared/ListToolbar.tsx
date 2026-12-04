@@ -24,18 +24,8 @@ export function ListToolbar({
   extra,
 }: ListToolbarProps) {
   return (
-    <div
-      className="list-toolbar"
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 12,
-        marginBottom: 12,
-        flexWrap: "wrap",
-      }}
-    >
-      <Space wrap style={{ flex: 1, minWidth: 0 }} className="list-toolbar-search">
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-3 max-md:flex-col max-md:items-stretch">
+      <Space wrap style={{ flex: 1, minWidth: 0 }} className="max-md:w-full">
         <Input
           allowClear
           prefix={<SearchOutlined />}

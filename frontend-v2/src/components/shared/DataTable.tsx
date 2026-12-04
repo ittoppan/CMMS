@@ -16,26 +16,22 @@ export interface DataTableProps<T extends object> {
   dataSource: T[];
   loading?: boolean;
   rowKey: string | ((record: T) => string);
-  pagination?: DataTablePagination;
+  pagination: DataTablePagination;
   emptyText?: string;
 }
 
-function getRowKey<T extends object>(
-  record: T,
-  rowKey: DataTableProps<T>["rowKey"],
-  index: number
-): React.Key {
-  if (typeof rowKey === "function") return rowKey(record);
-  const value = (record as Record<string, unknown>)[rowKey];
-  return (value as React.Key) ?? index;
+type Column<T> = ColumnsType<T>[number];
+
+function getRowKey<T extends object>(record: T, rowKey: DataTableProps<T>["rowKey"]) {
+  return typeof rowKey === "function"
+    ? rowKey(record)
+    : String((record as Record<string, unknown>)[rowKey]);
 }
 
-function getCellValue<T extends object>(record: T, col: ColumnsType<T>[number]): unknown {
+function renderCell<T extends object>(col: Column<T>, record: T, index: number): ReactNode {
   const dataIndex = (col as { dataIndex?: string }).dataIndex;
-  if (typeof dataIndex === "string") {
-    return (record as Record<string, unknown>)[dataIndex];
-  }
-  return undefined;
+  const value = dataIndex ? (record as Record<string, unknown>)[dataIndex] : undefined;
+  return col.render ? (col.render(value, record, index) as ReactNode) : (value as ReactNode);
 }
 
 function MobileCardList<T extends object>({
@@ -49,14 +45,12 @@ function MobileCardList<T extends object>({
   dataSource: T[];
   columns: ColumnsType<T>;
   rowKey: DataTableProps<T>["rowKey"];
-  pagination?: DataTablePagination;
+  pagination: DataTablePagination;
   emptyText: string;
   loading?: boolean;
 }) {
-  const currentPage = pagination?.current ?? 1;
-  const pageSize = pagination?.pageSize ?? dataSource.length;
-  const start = (currentPage - 1) * pageSize;
-  const pageData = pagination ? dataSource.slice(start, start + pageSize) : dataSource;
+  const start = (pagination.current - 1) * pagination.pageSize;
+  const pageData = dataSource.slice(start, start + pagination.pageSize);
 
   if (loading) {
     return (
@@ -70,53 +64,38 @@ function MobileCardList<T extends object>({
     return <Typography.Text type="secondary">{emptyText}</Typography.Text>;
   }
 
+  const [titleCol, ...detailCols] = columns;
+
   return (
     <>
       {pageData.map((record, index) => {
-        const titleCol = columns[0];
-        const titleValue = titleCol
-          ? titleCol.render
-            ? titleCol.render(getCellValue(record, titleCol), record, index)
-            : getCellValue(record, titleCol)
-          : getRowKey(record, rowKey, index);
-
+        const key = getRowKey(record, rowKey);
         return (
-          <Card key={String(getRowKey(record, rowKey, index))} size="small" style={{ marginBottom: 8 }}>
-            <div style={{ fontWeight: 600, marginBottom: 6 }}>{titleValue as ReactNode}</div>
-            {columns.slice(1).map((col, colIndex) => {
-              const raw = getCellValue(record, col);
-              const rendered = col.render ? col.render(raw, record, index) : raw;
-              if (col.title == null) return null;
-              return (
-                <div
-                  key={String(col.key ?? (col as { dataIndex?: unknown }).dataIndex ?? colIndex)}
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    gap: 8,
-                    fontSize: 13,
-                    padding: "2px 0",
-                  }}
-                >
-                  <span style={{ color: "#8c8c8c" }}>{col.title as ReactNode}</span>
-                  <span style={{ textAlign: "right" }}>{rendered as ReactNode}</span>
-                </div>
-              );
-            })}
+          <Card key={key} size="small" style={{ marginBottom: 8 }}>
+            <div style={{ fontWeight: 600, marginBottom: 6 }}>
+              {titleCol ? renderCell(titleCol, record, index) : key}
+            </div>
+            {detailCols.map((col, colIndex) => (
+              <div
+                key={String(col.key ?? colIndex)}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  gap: 8,
+                  fontSize: 13,
+                  padding: "2px 0",
+                }}
+              >
+                <span style={{ color: "#8c8c8c" }}>{col.title as ReactNode}</span>
+                <span style={{ textAlign: "right" }}>{renderCell(col, record, index)}</span>
+              </div>
+            ))}
           </Card>
         );
       })}
-      {pagination && (
-        <div style={{ marginTop: 12, textAlign: "center" }}>
-          <Pagination
-            current={pagination.current}
-            pageSize={pagination.pageSize}
-            total={pagination.total}
-            onChange={pagination.onChange}
-            size="small"
-          />
-        </div>
-      )}
+      <div style={{ marginTop: 12, textAlign: "center" }}>
+        <Pagination {...pagination} size="small" />
+      </div>
     </>
   );
 }
@@ -129,30 +108,21 @@ export function DataTable<T extends object>({
   pagination,
   emptyText = "ไม่มีข้อมูล",
 }: DataTableProps<T>) {
-  const antdPagination = pagination
-    ? {
-        current: pagination.current,
-        pageSize: pagination.pageSize,
-        total: pagination.total,
-        onChange: pagination.onChange,
-      }
-    : false;
-
   return (
-    <div>
-      <div className="desktop-only">
+    <>
+      <div className="hidden md:block">
         <Table<T>
           columns={columns}
           dataSource={dataSource}
           loading={loading}
           rowKey={rowKey}
-          pagination={antdPagination}
+          pagination={pagination}
           locale={{ emptyText }}
           size="middle"
         />
       </div>
 
-      <div className="mobile-only">
+      <div className="md:hidden">
         <MobileCardList
           dataSource={dataSource}
           columns={columns}
@@ -162,6 +132,6 @@ export function DataTable<T extends object>({
           loading={loading}
         />
       </div>
-    </div>
+    </>
   );
 }

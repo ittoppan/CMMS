@@ -67,7 +67,7 @@ export function BottomNav({ group }: BottomNavProps) {
         justifyContent: "space-around",
         padding: "4px 0",
       }}
-      className="mobile-only"
+      className="md:hidden"
     >
       {navItems.map((item) => {
         const active = item.key === currentKey;
