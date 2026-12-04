@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/auth/auth-context";
 import { getUserGroup } from "@/config/user-groups";
 import { apiJson } from "@/lib/api";
 import { useListPage } from "@/lib/use-list-page";
+import { usePermission } from "@/lib/use-permission";
 import {
   BottomNav,
   ConfirmModal,
@@ -62,7 +63,8 @@ const ASSET_LIST_DEFAULTS = {
 export default function AssetRegistryListClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, can, loading: authLoading } = useAuth();
+  const { user, can } = useAuth();
+  const access = usePermission("asset_registry", "view");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
 
   const viewHref = (id: number) => {
@@ -207,14 +209,14 @@ export default function AssetRegistryListClient() {
   ];
 
   useEffect(() => {
-    if (!authLoading && user && can("asset_registry", "view")) fetchRows();
-  }, [authLoading, user, can, fetchRows]);
+    if (access === "granted") fetchRows();
+  }, [access, fetchRows]);
 
-  if (authLoading || !user) {
+  if (access === "pending") {
     return null;
   }
 
-  if (!can("asset_registry", "view")) {
+  if (access === "denied") {
     return <ForbiddenState message="คุณไม่มีสิทธิ์ดูรายการเครื่องจักร กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม" />;
   }
 

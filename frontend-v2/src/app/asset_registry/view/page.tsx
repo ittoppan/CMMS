@@ -7,7 +7,8 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth/auth-context";
 import { getUserGroup } from "@/config/user-groups";
 import { apiJson } from "@/lib/api";
-import { PageHeader, BottomNav } from "@/components/shared";
+import { usePermission } from "@/lib/use-permission";
+import { PageHeader, BottomNav, ForbiddenState } from "@/components/shared";
 
 interface AssetDetail {
   id: number;
@@ -42,6 +43,7 @@ const CRITICALITY_COLOR: Record<string, string> = {
 
 function AssetViewContent() {
   const { user, can } = useAuth();
+  const access = usePermission("asset_registry", "view");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -61,11 +63,7 @@ function AssetViewContent() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!id) {
-      setError("ไม่พบหมายเลขเครื่องจักร");
-      setLoading(false);
-      return;
-    }
+    if (!id || access !== "granted") return;
     let active = true;
     (async () => {
       setLoading(true);
@@ -84,7 +82,21 @@ function AssetViewContent() {
     return () => {
       active = false;
     };
-  }, [id]);
+  }, [id, access]);
+
+  if (access === "pending") {
+    return null;
+  }
+
+  if (access === "denied") {
+    return (
+      <ForbiddenState message="คุณไม่มีสิทธิ์ดูรายละเอียดเครื่องจักร กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม" />
+    );
+  }
+
+  if (!id) {
+    return <Alert type="error" title="ไม่พบหมายเลขเครื่องจักร" showIcon />;
+  }
 
   if (loading) {
     return (

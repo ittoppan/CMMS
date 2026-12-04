@@ -6,6 +6,7 @@ import { App, Button, Form, Input, Select, Spin } from "antd";
 import { useAuth } from "@/lib/auth/auth-context";
 import { getUserGroup } from "@/config/user-groups";
 import { apiJson } from "@/lib/api";
+import { usePermission } from "@/lib/use-permission";
 import { PageHeader, BottomNav, ForbiddenState } from "@/components/shared";
 import { useUnsavedChangesGuard } from "@/lib/use-unsaved-changes-guard";
 import { buildBackHref } from "@/lib/use-url-list-state";
@@ -59,9 +60,9 @@ function AssetFormContent() {
   const backHref = buildBackHref("/asset_registry", searchParams);
 
   const { message } = App.useApp();
-  const { user, can, loading: authLoading } = useAuth();
+  const { user } = useAuth();
+  const access = usePermission("asset_registry", isEdit ? "edit" : "create");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
-  const allowed = can("asset_registry", isEdit ? "edit" : "create");
 
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(true);
@@ -69,7 +70,7 @@ function AssetFormContent() {
   useUnsavedChangesGuard(form, submitting);
 
   useEffect(() => {
-    if (authLoading || !user || !allowed) return;
+    if (access !== "granted") return;
     let active = true;
     (async () => {
       setLoading(true);
@@ -110,7 +111,7 @@ function AssetFormContent() {
     return () => {
       active = false;
     };
-  }, [id, form, message, authLoading, user, allowed]);
+  }, [id, form, message, access]);
 
   const onFinish = async (values: Record<string, unknown>) => {
     setSubmitting(true);
@@ -163,11 +164,11 @@ function AssetFormContent() {
     }
   };
 
-  if (authLoading || !user) {
+  if (access === "pending") {
     return null;
   }
 
-  if (!allowed) {
+  if (access === "denied") {
     return (
       <ForbiddenState
         message={

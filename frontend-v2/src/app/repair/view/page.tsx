@@ -16,6 +16,7 @@ import { useAuth } from "@/lib/auth/auth-context";
 import { getUserGroup } from "@/config/user-groups";
 import { apiJson } from "@/lib/api";
 import { buildBackHref } from "@/lib/use-url-list-state";
+import { usePermission } from "@/lib/use-permission";
 import {
   PageHeader,
   BottomNav,
@@ -111,7 +112,8 @@ const text = (value: string | number | null | undefined) =>
 function RepairViewContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, can, loading: authLoading } = useAuth();
+  const { user, can } = useAuth();
+  const access = usePermission("repair", "view");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
   const id = searchParams.get("id");
   const backHref = useMemo(
@@ -127,7 +129,7 @@ function RepairViewContent() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!id || authLoading || !user || !can("repair", "view")) return;
+    if (!id || access !== "granted") return;
     let active = true;
     (async () => {
       setLoading(true);
@@ -158,13 +160,13 @@ function RepairViewContent() {
     return () => {
       active = false;
     };
-  }, [id, authLoading, user, can]);
+  }, [id, access]);
 
-  if (authLoading || !user) {
+  if (access === "pending") {
     return null;
   }
 
-  if (!can("repair", "view")) {
+  if (access === "denied") {
     return (
       <ForbiddenState message="คุณไม่มีสิทธิ์ดูรายละเอียดงานซ่อม กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม" />
     );

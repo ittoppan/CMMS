@@ -24,6 +24,7 @@ import {
   SignaturePad,
 } from "@/components/shared";
 import { useUnsavedChangesGuard } from "@/lib/use-unsaved-changes-guard";
+import { usePermission } from "@/lib/use-permission";
 import { buildBackHref } from "@/lib/use-url-list-state";
 import {
   CONTAMINATE_OPTIONS,
@@ -115,9 +116,9 @@ function RepairFormContent() {
   const backHref = buildBackHref("/repair", searchParams);
 
   const { message } = App.useApp();
-  const { user, can, loading: authLoading } = useAuth();
+  const { user } = useAuth();
+  const access = usePermission("repair", isEdit ? "edit" : "create");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
-  const permitted = can("repair", isEdit ? "edit" : "create");
 
   const [form] = Form.useForm();
   const currentStatus = Form.useWatch("status", form) as string | undefined;
@@ -136,7 +137,7 @@ function RepairFormContent() {
   useUnsavedChangesGuard(form, submitting);
 
   useEffect(() => {
-    if (authLoading || !user || !permitted) return;
+    if (access !== "granted") return;
     let active = true;
     (async () => {
       setLoading(true);
@@ -198,7 +199,7 @@ function RepairFormContent() {
     return () => {
       active = false;
     };
-  }, [id, form, message, authLoading, user, permitted]);
+  }, [id, form, message, access]);
 
   const needsSignature = isClosing && initialStatus !== "completed" && !signature;
 
@@ -277,11 +278,11 @@ function RepairFormContent() {
     }
   };
 
-  if (authLoading || !user) {
+  if (access === "pending") {
     return null;
   }
 
-  if (!permitted) {
+  if (access === "denied") {
     return (
       <ForbiddenState
         message={

@@ -8,6 +8,7 @@ import { ReloadOutlined } from "@ant-design/icons";
 import { useAuth } from "@/lib/auth/auth-context";
 import { getUserGroup } from "@/config/user-groups";
 import { useListPage } from "@/lib/use-list-page";
+import { usePermission } from "@/lib/use-permission";
 import { STATUS_GROUPS, getStatusGroup } from "@/lib/status/status-map";
 import {
   BottomNav,
@@ -44,7 +45,8 @@ function filterRepairRow(r: RepairRow, q: string, state: Record<string, string>)
 export default function RepairListClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, can, loading: authLoading } = useAuth();
+  const { user, can } = useAuth();
+  const access = usePermission("repair", "view");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
 
   const viewHref = (id: number) => {
@@ -122,14 +124,14 @@ export default function RepairListClient() {
   }, [rows]);
 
   useEffect(() => {
-    if (!authLoading && user && can("repair", "view")) fetchRows();
-  }, [authLoading, user, can, fetchRows]);
+    if (access === "granted") fetchRows();
+  }, [access, fetchRows]);
 
-  if (authLoading || !user) {
+  if (access === "pending") {
     return null;
   }
 
-  if (!can("repair", "view")) {
+  if (access === "denied") {
     return <ForbiddenState message="คุณไม่มีสิทธิ์ดูรายการงานซ่อม กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม" />;
   }
 
