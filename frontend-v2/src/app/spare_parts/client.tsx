@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Alert, Button, Select, Typography } from "antd";
-import { ReloadOutlined } from "@ant-design/icons";
+import { PlusOutlined, ReloadOutlined } from "@ant-design/icons";
 import { useAuth } from "@/lib/auth/auth-context";
 import { getUserGroup } from "@/config/user-groups";
 import { useListPage } from "@/lib/use-list-page";
@@ -33,37 +35,59 @@ const SPARE_LIST_DEFAULTS = {
   page: "1",
 } as const;
 
-const columns = [
-  { title: "รหัส", dataIndex: "code", key: "code", render: (v: string) => <Typography.Text strong>{v || "-"}</Typography.Text> },
-  { title: "ชื่ออะไหล่", dataIndex: "name", key: "name" },
-  { title: "หมวด", dataIndex: "category", key: "category" },
-  { title: "หน่วย", dataIndex: "unit", key: "unit" },
-  {
-    title: "สต็อก",
-    dataIndex: "stock_qty",
-    key: "stock_qty",
-    render: (v: number, r: SpareRow) => {
-      const low = Number(v) <= Number(r.min_stock);
-      return (
-        <Typography.Text type={low ? "danger" : undefined} strong={low}>
-          {v}
-        </Typography.Text>
-      );
-    },
-  },
-  { title: "จอง", dataIndex: "reserved_qty", key: "reserved_qty" },
-  { title: "ขั้นต่ำ", dataIndex: "min_stock", key: "min_stock" },
-  {
-    title: "ราคา/หน่วย",
-    dataIndex: "unit_price",
-    key: "unit_price",
-    render: (v: number | null) => (v != null ? Number(v).toLocaleString() : "-"),
-  },
-];
-
 export default function SparePartsListClient() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const { user, can, loading: authLoading } = useAuth();
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
+
+  const viewHref = (id: number) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("id", String(id));
+    return `/spare_parts/view?${params.toString()}`;
+  };
+
+  const createHref = () => {
+    const qs = searchParams.toString();
+    return qs ? `/spare_parts/form?${qs}` : "/spare_parts/form";
+  };
+
+  const columns = [
+    {
+      title: "รหัส",
+      dataIndex: "code",
+      key: "code",
+      render: (v: string, r: SpareRow) => (
+        <Link href={viewHref(r.id)} style={{ fontWeight: 600 }}>
+          {v || "-"}
+        </Link>
+      ),
+    },
+    { title: "ชื่ออะไหล่", dataIndex: "name", key: "name" },
+    { title: "หมวด", dataIndex: "category", key: "category" },
+    { title: "หน่วย", dataIndex: "unit", key: "unit" },
+    {
+      title: "สต็อก",
+      dataIndex: "stock_qty",
+      key: "stock_qty",
+      render: (v: number, r: SpareRow) => {
+        const low = Number(v) <= Number(r.min_stock);
+        return (
+          <Typography.Text type={low ? "danger" : undefined} strong={low}>
+            {v}
+          </Typography.Text>
+        );
+      },
+    },
+    { title: "จอง", dataIndex: "reserved_qty", key: "reserved_qty" },
+    { title: "ขั้นต่ำ", dataIndex: "min_stock", key: "min_stock" },
+    {
+      title: "ราคา/หน่วย",
+      dataIndex: "unit_price",
+      key: "unit_price",
+      render: (v: number | null) => (v != null ? Number(v).toLocaleString() : "-"),
+    },
+  ];
 
   const {
     rows,
@@ -125,9 +149,20 @@ export default function SparePartsListClient() {
         title="อะไหล่"
         subtitle="รายการอะไหล่และสต็อก"
         actions={
-          <Button icon={<ReloadOutlined />} onClick={fetchRows} loading={loading}>
-            รีเฟรช
-          </Button>
+          <>
+            {can("spare_parts", "edit") ? (
+              <Button
+                type="primary"
+                icon={<PlusOutlined />}
+                onClick={() => router.push(createHref())}
+              >
+                เพิ่มอะไหล่
+              </Button>
+            ) : null}
+            <Button icon={<ReloadOutlined />} onClick={fetchRows} loading={loading}>
+              รีเฟรช
+            </Button>
+          </>
         }
       />
 
