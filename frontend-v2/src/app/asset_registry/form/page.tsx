@@ -6,7 +6,7 @@ import { App, Button, Form, Input, Select, Spin } from "antd";
 import { useAuth } from "@/lib/auth/auth-context";
 import { getUserGroup } from "@/config/user-groups";
 import { apiJson } from "@/lib/api";
-import { PageHeader, BottomNav } from "@/components/shared";
+import { PageHeader, BottomNav, ForbiddenState } from "@/components/shared";
 import { useUnsavedChangesGuard } from "@/lib/use-unsaved-changes-guard";
 import { buildBackHref } from "@/lib/use-url-list-state";
 
@@ -59,8 +59,9 @@ function AssetFormContent() {
   const backHref = buildBackHref("/asset_registry", searchParams);
 
   const { message } = App.useApp();
-  const { user } = useAuth();
+  const { user, can, loading: authLoading } = useAuth();
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
+  const allowed = can("asset_registry", isEdit ? "edit" : "create");
 
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(true);
@@ -68,6 +69,7 @@ function AssetFormContent() {
   useUnsavedChangesGuard(form, submitting);
 
   useEffect(() => {
+    if (authLoading || !user || !allowed) return;
     let active = true;
     (async () => {
       setLoading(true);
@@ -108,7 +110,7 @@ function AssetFormContent() {
     return () => {
       active = false;
     };
-  }, [id, form, message]);
+  }, [id, form, message, authLoading, user, allowed]);
 
   const onFinish = async (values: Record<string, unknown>) => {
     setSubmitting(true);
@@ -160,6 +162,22 @@ function AssetFormContent() {
       setSubmitting(false);
     }
   };
+
+  if (authLoading || !user) {
+    return null;
+  }
+
+  if (!allowed) {
+    return (
+      <ForbiddenState
+        message={
+          isEdit
+            ? "คุณไม่มีสิทธิ์แก้ไขเครื่องจักร กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม"
+            : "คุณไม่มีสิทธิ์เพิ่มเครื่องจักร กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม"
+        }
+      />
+    );
+  }
 
   if (loading) {
     return (
