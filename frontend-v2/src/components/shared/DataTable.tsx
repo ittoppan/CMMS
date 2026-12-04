@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, Pagination, Table, Typography } from "antd";
+import { Card, Pagination, Spin, Table, Typography } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import type { ReactNode } from "react";
 
@@ -60,8 +60,8 @@ function MobileCardList<T extends object>({
 
   if (loading) {
     return (
-      <div style={{ display: "flex", justifyContent: "center", padding: 24 }}>
-        <Typography.Text type="secondary">กำลังโหลด...</Typography.Text>
+      <div style={{ display: "flex", justifyContent: "center", padding: 48 }}>
+        <Spin size="large" />
       </div>
     );
   }
