@@ -6,3 +6,4 @@ export * from "./DataTable";
 export * from "./ConfirmModal";
 export * from "./BottomNav";
 export * from "./ForbiddenState";
+export * from "./SignaturePad";
