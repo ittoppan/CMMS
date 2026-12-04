@@ -48,7 +48,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Button
             type="text"
             icon={<MenuOutlined />}
-            className="mobile-only"
+            className="md:hidden"
             onClick={() => setDrawerOpen(true)}
             aria-label="เปิดเมนู"
           />
@@ -75,7 +75,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           breakpoint="md"
           collapsedWidth={0}
           style={{ background: "#fff" }}
-          className="desktop-only"
         >
           <Menu
             mode="inline"

@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Alert, Button, Form, Input, Select, Spin } from "antd";
 import { useAuth } from "@/lib/auth/auth-context";
@@ -54,6 +54,15 @@ function AssetFormContent() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   const isEdit = Boolean(id);
+
+  const backHref = useMemo(() => {
+    const params = new URLSearchParams();
+    searchParams.forEach((value, key) => {
+      if (key !== "id") params.set(key, value);
+    });
+    const qs = params.toString();
+    return qs ? `/asset_registry?${qs}` : "/asset_registry";
+  }, [searchParams]);
 
   const { user } = useAuth();
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
@@ -178,7 +187,7 @@ function AssetFormContent() {
         title={isEdit ? "แก้ไขเครื่องจักร" : "เพิ่มเครื่องจักร"}
         subtitle={isEdit ? (id ? `ID-${id}` : undefined) : "ลงทะเบียนเครื่องจักรใหม่"}
         showBack
-        backHref="/asset_registry"
+        backHref={backHref}
       />
 
       {created ? (

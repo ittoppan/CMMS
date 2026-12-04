@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, Col, Row, Statistic, Typography } from "antd";
+import { Card, Col, Row, Statistic } from "antd";
 import type { ReactNode } from "react";
 
 export interface KpiItem {
@@ -29,20 +29,15 @@ export function KpiStrip({ items, max = 4 }: KpiStripProps) {
             onClick={item.onClick}
             style={{
               cursor: item.onClick ? "pointer" : "default",
-              minHeight: 88,
             }}
             styles={{ body: { padding: 12 } }}
           >
-            <Typography.Text type="secondary" style={{ fontSize: 13 }}>
-              {item.label}
-            </Typography.Text>
-            <div style={{ display: "flex", alignItems: "baseline", gap: 4, marginTop: 4 }}>
-              <Statistic
-                value={item.value}
-                suffix={item.suffix}
-                styles={{ content: { fontSize: 22, lineHeight: 1.2 } }}
-              />
-            </div>
+            <Statistic
+              title={item.label}
+              value={item.value}
+              suffix={item.suffix}
+              styles={{ content: { fontSize: 22, lineHeight: 1.2 } }}
+            />
             {item.trend ? (
               <div style={{ marginTop: 4, fontSize: 12 }}>{item.trend}</div>
             ) : null}

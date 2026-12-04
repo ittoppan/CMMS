@@ -31,7 +31,8 @@ export function useUrlListState<T extends Record<string, string>>(defaults: T) {
       }
       return changed ? next : prev;
     });
-  }, [searchParams, defaults]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   // Write state changes to URL.
   useEffect(() => {
@@ -48,7 +49,8 @@ export function useUrlListState<T extends Record<string, string>>(defaults: T) {
     if (query !== searchParams.toString()) {
       router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
     }
-  }, [state, defaults, pathname, router, searchParams]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state, pathname, router]);
 
   return [state, setState] as const;
 }

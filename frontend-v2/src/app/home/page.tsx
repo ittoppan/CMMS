@@ -4,6 +4,7 @@ import { Typography, Card, Tag } from "antd";
 import { useAuth } from "@/lib/auth/auth-context";
 import { getUserGroup, groupLabel } from "@/config/user-groups";
 import { MENU } from "@/config/menu";
+import { PageHeader, StatusTag, KpiStrip } from "@/components/shared";
 
 export default function HomePage() {
   const { user, modulePerms, can } = useAuth();
@@ -21,10 +22,16 @@ export default function HomePage() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <PageHeader title="หน้าแรก (ชั่วคราว)" statusTag={<StatusTag status="active" />} />
+      <KpiStrip
+        items={[
+          { key: "total", label: "ทั้งหมด", value: 42 },
+          { key: "open", label: "เปิด", value: 12, trend: <StatusTag status="open" size="small" /> },
+          { key: "in_progress", label: "กำลังซ่อม", value: 8, trend: <StatusTag status="in_progress" size="small" /> },
+          { key: "done", label: "เสร็จ", value: 22, trend: <StatusTag status="completed" size="small" /> },
+        ]}
+      />
       <Card>
-        <Typography.Title level={3} style={{ marginBottom: 8 }}>
-          หน้าแรก (ชั่วคราว)
-        </Typography.Title>
         <Typography.Paragraph style={{ marginBottom: 4 }}>
           ชื่อ: {user.full_name || user.username}
         </Typography.Paragraph>

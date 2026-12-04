@@ -1,6 +1,6 @@
 "use client";
 
-import { Space, Tag } from "antd";
+import { Tag } from "antd";
 import {
   ClockCircleOutlined,
   SyncOutlined,
@@ -58,16 +58,16 @@ export function StatusTag({
   size = "default",
 }: StatusTagProps) {
   const groupKey = statusGroup ?? getStatusGroup(status);
-  const group = STATUS_GROUPS[groupKey];
+  const group = STATUS_GROUPS[groupKey] ?? STATUS_GROUPS.new;
   const text = label ?? (status ? getStatusLabel(status) : group.label);
 
   const pc = priority != null ? getPriorityConfig(priority) : null;
 
   return (
-    <Space size={4} wrap>
+    <span style={{ display: "inline-flex", gap: 4, flexWrap: "wrap" }}>
       <Tag
         color={group.color}
-        icon={STATUS_ICON[groupKey]}
+        icon={STATUS_ICON[groupKey] ?? undefined}
         style={{ margin: 0, fontSize: size === "small" ? 12 : undefined }}
       >
         {text || group.label}
@@ -75,13 +75,13 @@ export function StatusTag({
       {showPriority && pc ? (
         <Tag
           color={pc.color}
-          icon={PRIORITY_ICON[pc.key]}
+          icon={PRIORITY_ICON[pc.key] ?? undefined}
           style={{ margin: 0, fontSize: size === "small" ? 12 : undefined }}
         >
           {pc.label}
         </Tag>
       ) : null}
-    </Space>
+    </span>
   );
 }
 

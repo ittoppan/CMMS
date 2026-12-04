@@ -1,14 +1,13 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Alert, Button, Card, Descriptions, Spin } from "antd";
+import { Alert, Button, Card, Descriptions } from "antd";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth/auth-context";
-import { useModuleGuard } from "@/lib/use-module-guard";
 import { getUserGroup } from "@/config/user-groups";
 import { apiJson } from "@/lib/api";
-import { PageHeader, BottomNav, StatusTag } from "@/components/shared";
+import { PageHeader, BottomNav, StatusTag, ForbiddenState } from "@/components/shared";
 import { getStatusLabel, getPriorityConfig } from "@/lib/status/status-map";
 
 interface PmDetail {
@@ -35,18 +34,27 @@ interface PmDetail {
 }
 
 function PmViewContent() {
-  const { user } = useAuth();
-  const { allowed } = useModuleGuard("pm_am");
-  const group = user ? getUserGroup(user.role_id, user.role_name) : null;
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { user, can, loading: authLoading } = useAuth();
+  const group = user ? getUserGroup(user.role_id, user.role_name) : null;
   const id = searchParams.get("id");
+
+  const backHref = useMemo(() => {
+    const params = new URLSearchParams();
+    searchParams.forEach((value, key) => {
+      if (key !== "id") params.set(key, value);
+    });
+    const qs = params.toString();
+    return qs ? `/pm_am?${qs}` : "/pm_am";
+  }, [searchParams]);
 
   const [data, setData] = useState<PmDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (authLoading || !user || !can("pm_am", "view")) return;
     if (!id) {
       setError("ไม่พบหมายเลขแผน PM");
       setLoading(false);
@@ -70,14 +78,18 @@ function PmViewContent() {
     return () => {
       active = false;
     };
-  }, [id]);
+  }, [id, authLoading, user, can]);
 
-  if (!allowed || loading) {
-    return (
-      <div style={{ display: "flex", justifyContent: "center", padding: 48 }}>
-        <Spin />
-      </div>
-    );
+  if (authLoading || !user) {
+    return null;
+  }
+
+  if (!can("pm_am", "view")) {
+    return <ForbiddenState message="คุณไม่มีสิทธิ์ดูรายละเอียดแผน PM กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม" />;
+  }
+
+  if (loading) {
+    return null;
   }
 
   if (error || !data) {
@@ -90,13 +102,13 @@ function PmViewContent() {
         title={data.title || `PM-${data.id}`}
         subtitle={data.asset_name || (data.asset_id != null ? `เครื่อง #${data.asset_id}` : undefined)}
         statusTag={<StatusTag status={data.status || ""} priority={data.priority || "normal"} />}
-        actions={
-          <Button type="primary" onClick={() => router.push(`/pm_am/form?id=${data.id}`)}>
-            แก้ไข
-          </Button>
-        }
+        actions={can("pm_am", "edit") && <Button type="primary" onClick={() => {
+          const params = new URLSearchParams(searchParams.toString());
+          params.set("id", String(data.id));
+          router.push(`/pm_am/form?${params.toString()}`);
+        }}>แก้ไข</Button>}
         showBack
-        backHref="/pm_am"
+        backHref={backHref}
       />
 
       <Card style={{ marginBottom: 12 }}>
@@ -132,13 +144,7 @@ function PmViewContent() {
 
 export default function PmAmViewPage() {
   return (
-    <Suspense
-      fallback={
-        <div style={{ display: "flex", justifyContent: "center", padding: 48 }}>
-          <Spin />
-        </div>
-      }
-    >
+    <Suspense fallback={null}>
       <PmViewContent />
     </Suspense>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Form, Input, Button, Alert, Card, Typography } from "antd";
 import { resetCsrfToken } from "@/lib/api";
 import { LockOutlined, UserOutlined } from "@ant-design/icons";
@@ -17,14 +17,13 @@ function friendlyAuthError(raw: string): string {
   if (lower.includes("rate_limited") || lower.includes("account_locked") || lower.includes("account_delayed")) {
     return "พยายามเข้าสู่ระบบหลายครั้งเกินกำหนด กรุณารอสักครู่แล้วลองใหม่";
   }
-  if (/system error|failed|unable|expired|error/.test(lower)) {
+  if (lower.includes("system error") || lower.includes("failed") || lower.includes("unable")) {
     return "ระบบขัดข้อง กรุณาลองใหม่อีกครั้ง";
   }
   return s || "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";
 }
 
 export default function LoginPage() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");

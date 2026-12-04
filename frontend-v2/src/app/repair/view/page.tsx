@@ -2,13 +2,12 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Alert, Button, Card, Descriptions, Spin } from "antd";
+import { Alert, Button, Card, Descriptions } from "antd";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth/auth-context";
-import { useModuleGuard } from "@/lib/use-module-guard";
 import { getUserGroup } from "@/config/user-groups";
 import { apiJson } from "@/lib/api";
-import { PageHeader, BottomNav, StatusTag } from "@/components/shared";
+import { PageHeader, BottomNav, StatusTag, ForbiddenState } from "@/components/shared";
 
 interface RepairDetail {
   id: number;
@@ -29,11 +28,10 @@ interface RepairDetail {
 }
 
 function RepairViewContent() {
-  const { user, can } = useAuth();
-  const { allowed } = useModuleGuard("repair");
-  const group = user ? getUserGroup(user.role_id, user.role_name) : null;
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { user, can, loading: authLoading } = useAuth();
+  const group = user ? getUserGroup(user.role_id, user.role_name) : null;
   const id = searchParams.get("id");
 
   const [data, setData] = useState<RepairDetail | null>(null);
@@ -41,6 +39,7 @@ function RepairViewContent() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (authLoading || !user || !can("repair", "view")) return;
     if (!id) {
       setError("ไม่พบเลขที่งาน");
       setLoading(false);
@@ -65,14 +64,18 @@ function RepairViewContent() {
     return () => {
       active = false;
     };
-  }, [id]);
+  }, [id, authLoading, user, can]);
 
-  if (!allowed || loading) {
-    return (
-      <div style={{ display: "flex", justifyContent: "center", padding: 48 }}>
-        <Spin />
-      </div>
-    );
+  if (authLoading || !user) {
+    return null;
+  }
+
+  if (!can("repair", "view")) {
+    return <ForbiddenState message="คุณไม่มีสิทธิ์ดูรายละเอียดงานซ่อม กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม" />;
+  }
+
+  if (loading) {
+    return null;
   }
 
   if (error || !data) {
@@ -112,13 +115,7 @@ function RepairViewContent() {
 
 export default function RepairViewPage() {
   return (
-    <Suspense
-      fallback={
-        <div style={{ display: "flex", justifyContent: "center", padding: 48 }}>
-          <Spin />
-        </div>
-      }
-    >
+    <Suspense fallback={null}>
       <RepairViewContent />
     </Suspense>
   );

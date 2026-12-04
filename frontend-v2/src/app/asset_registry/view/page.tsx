@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Alert, Button, Card, Descriptions, Spin, Tag } from "antd";
 import { useRouter } from "next/navigation";
@@ -46,6 +46,15 @@ function AssetViewContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
+
+  const backHref = useMemo(() => {
+    const params = new URLSearchParams();
+    searchParams.forEach((value, key) => {
+      if (key !== "id") params.set(key, value);
+    });
+    const qs = params.toString();
+    return qs ? `/asset_registry?${qs}` : "/asset_registry";
+  }, [searchParams]);
 
   const [data, setData] = useState<AssetDetail | null>(null);
   const [loading, setLoading] = useState(true);
@@ -96,13 +105,17 @@ function AssetViewContent() {
         subtitle={data.name}
         actions={
           can("asset_registry", "edit") ? (
-            <Button type="primary" onClick={() => router.push(`/asset_registry/form?id=${data.id}`)}>
+            <Button type="primary" onClick={() => {
+              const params = new URLSearchParams(searchParams.toString());
+              params.set("id", String(data.id));
+              router.push(`/asset_registry/form?${params.toString()}`);
+            }}>
               แก้ไข
             </Button>
           ) : null
         }
         showBack
-        backHref="/asset_registry"
+        backHref={backHref}
       />
 
       <Card style={{ marginBottom: 12 }}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Alert, Button, Form, Input, Select, Spin, Switch } from "antd";
 import { useAuth } from "@/lib/auth/auth-context";
@@ -66,6 +66,15 @@ function PmFormContent() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   const isEdit = Boolean(id);
+
+  const backHref = useMemo(() => {
+    const params = new URLSearchParams();
+    searchParams.forEach((value, key) => {
+      if (key !== "id") params.set(key, value);
+    });
+    const qs = params.toString();
+    return qs ? `/pm_am?${qs}` : "/pm_am";
+  }, [searchParams]);
 
   const { user } = useAuth();
   const { allowed } = useModuleGuard("pm_am");
@@ -206,7 +215,7 @@ function PmFormContent() {
         title={isEdit ? "แก้ไขแผน PM" : "สร้างแผน PM"}
         subtitle={isEdit ? (id ? `PM-${id}` : undefined) : "ลงทะเบียนแผนบำรุงรักษา"}
         showBack
-        backHref="/pm_am"
+        backHref={backHref}
       />
 
       {successMessage ? (
@@ -231,7 +240,8 @@ function PmFormContent() {
           rules={[{ required: true, message: "กรุณาเลือกเครื่องจักร" }]}
         >
           <Select
-            showSearch={{ optionFilterProp: "label" }}
+            showSearch
+            optionFilterProp="label"
             placeholder="เลือกเครื่องจักร"
             options={assets.map((a) => ({ value: a.id, label: `${a.code} - ${a.name}` }))}
           />
@@ -243,7 +253,8 @@ function PmFormContent() {
           rules={[{ required: true, message: "กรุณาเลือกผู้รับผิดชอบ" }]}
         >
           <Select
-            showSearch={{ optionFilterProp: "label" }}
+            showSearch
+            optionFilterProp="label"
             placeholder="เลือกผู้รับผิดชอบ"
             options={users.map((u) => ({
               value: u.id,

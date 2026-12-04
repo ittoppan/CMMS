@@ -215,7 +215,8 @@ function RepairFormContent() {
           rules={[{ required: !isEdit, message: "กรุณาเลือกเครื่องจักร" }]}
         >
           <Select
-            showSearch={{ optionFilterProp: "label" }}
+                         showSearch
+             optionFilterProp="label"
             placeholder="เลือกเครื่องจักร"
             disabled={isEdit}
             options={assets.map((a) => ({
@@ -231,7 +232,8 @@ function RepairFormContent() {
           rules={[{ required: !isEdit, message: "กรุณาเลือกแผนก" }]}
         >
           <Select
-            showSearch={{ optionFilterProp: "label" }}
+                         showSearch
+             optionFilterProp="label"
             placeholder="เลือกแผนก"
             disabled={isEdit}
             options={departments.map((d) => ({

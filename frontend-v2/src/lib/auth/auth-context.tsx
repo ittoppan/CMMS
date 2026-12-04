@@ -26,8 +26,6 @@ interface AuthContextValue {
   user: AuthUser | null;
   loading: boolean;
   modulePerms: Record<string, Record<string, boolean>>;
-  menuPermission: Record<string, number> | null;
-  bottomNav: string[];
   can: (module: string | null, action: string) => boolean;
   refresh: () => Promise<void>;
   logout: () => Promise<void>;
@@ -41,11 +39,6 @@ export function useAuth(): AuthContextValue {
   return ctx;
 }
 
-export function useCan(module: string | null, action: string): boolean {
-  const { can } = useAuth();
-  return can(module, action);
-}
-
 export function AuthProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [user, setUser] = useState<AuthUser | null>(null);
@@ -53,11 +46,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [modulePerms, setModulePerms] = useState<
     Record<string, Record<string, boolean>>
   >({});
-  const [menuPermission, setMenuPermission] = useState<Record<
-    string,
-    number
-  > | null>(null);
-  const [bottomNav, setBottomNav] = useState<string[]>([]);
 
   const fetchMe = useCallback(async () => {
     setLoading(true);
@@ -68,20 +56,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       let menuData: any = null;
       try {
-        // `user=1` is a sentinel: backend resolves the real identity from the
-        // session cookie (see menu_permissions.php `wantsUser` handling), so the
-        // value itself is not a user id.
         menuData = await apiJson("/api/v1/menu_permissions.php?user=1");
       } catch {
         menuData = null;
       }
 
-      // profile.php คืน role เป็นชื่อ role (string) ไม่ใช่ role_id
-      // จึงใช้ role_id/role_name จาก menu_permissions.php ที่ resolve ตาม session
       const roleId = Number(menuData?.user?.role_id ?? 0);
       const roleName = String(menuData?.user?.role_name ?? "");
 
-      // fetch module permissions for menu modules
       const perms: Record<string, Record<string, boolean>> = {};
       await Promise.all(
         MENU_MODULES.map(async (m) => {
@@ -105,13 +87,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         group: getUserGroup(roleId, roleName),
       });
       setModulePerms(perms);
-      setMenuPermission(menuData?.permission ?? null);
-      setBottomNav(Array.isArray(menuData?.bottom_nav) ? menuData.bottom_nav : []);
     } catch (e) {
       setUser(null);
       setModulePerms({});
-      setMenuPermission(null);
-      setBottomNav([]);
     } finally {
       setLoading(false);
     }
@@ -141,8 +119,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     setUser(null);
     setModulePerms({});
-    setMenuPermission(null);
-    setBottomNav([]);
     router.replace("/login");
   }, [router]);
 
@@ -150,8 +126,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user,
     loading,
     modulePerms,
-    menuPermission,
-    bottomNav,
     can,
     refresh: fetchMe,
     logout,

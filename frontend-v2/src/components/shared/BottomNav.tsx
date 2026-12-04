@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "antd";
 import {
   HomeOutlined,
   PlusOutlined,
@@ -13,18 +12,12 @@ import {
   AppstoreOutlined,
   CheckCircleOutlined,
 } from "@ant-design/icons";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import type { UserGroup } from "@/config/user-groups";
 
-export interface BottomNavItem {
-  key: string;
-  label: string;
-  href: string;
-  icon: ReactNode;
-}
-
-const DEFAULT_ITEMS: Partial<Record<UserGroup, BottomNavItem[]>> = {
+const NAV_ITEMS: Partial<Record<UserGroup, { key: string; label: string; href: string; icon: ReactNode }[]>> = {
   G1: [
     { key: "home", label: "หน้าแรก", href: "/home", icon: <HomeOutlined /> },
     { key: "repair-request", label: "แจ้งซ่อม", href: "/repair/request", icon: <PlusOutlined /> },
@@ -50,20 +43,14 @@ const DEFAULT_ITEMS: Partial<Record<UserGroup, BottomNavItem[]>> = {
 
 export interface BottomNavProps {
   group: UserGroup;
-  items?: BottomNavItem[];
-  activeKey?: string;
 }
 
-export function BottomNav({ group, items, activeKey }: BottomNavProps) {
-  const router = useRouter();
+export function BottomNav({ group }: BottomNavProps) {
   const pathname = usePathname();
-
-  const navItems = items ?? DEFAULT_ITEMS[group];
+  const navItems = NAV_ITEMS[group];
   if (!navItems) return null;
 
-  const currentKey =
-    activeKey ??
-    navItems.find((item) => pathname?.startsWith(item.href.split("?")[0]))?.key;
+  const currentKey = navItems.find((item) => pathname?.startsWith(item.href.split("?")[0]))?.key;
 
   return (
     <nav
@@ -85,10 +72,10 @@ export function BottomNav({ group, items, activeKey }: BottomNavProps) {
       {navItems.map((item) => {
         const active = item.key === currentKey;
         return (
-          <Button
+          <Link
             key={item.key}
-            type="text"
-            onClick={() => router.push(item.href)}
+            href={item.href}
+            aria-current={active ? "page" : undefined}
             style={{
               display: "flex",
               flexDirection: "column",
@@ -98,12 +85,12 @@ export function BottomNav({ group, items, activeKey }: BottomNavProps) {
               minWidth: 44,
               padding: "4px 6px",
               color: active ? "#1677ff" : "#595959",
+              textDecoration: "none",
             }}
-            aria-current={active ? "page" : undefined}
           >
             <span style={{ fontSize: 18, lineHeight: 1 }}>{item.icon}</span>
             <span style={{ fontSize: 11, marginTop: 2 }}>{item.label}</span>
-          </Button>
+          </Link>
         );
       })}
     </nav>

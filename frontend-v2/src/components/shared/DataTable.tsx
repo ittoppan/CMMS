@@ -1,16 +1,8 @@
 "use client";
 
-import { Button, Card, Pagination, Table, Typography } from "antd";
-import type {
-  ColumnsType,
-} from "antd/es/table";
+import { Card, Pagination, Table, Typography } from "antd";
+import type { ColumnsType } from "antd/es/table";
 import type { ReactNode } from "react";
-
-export interface BulkAction {
-  label: string;
-  onClick: () => void;
-  danger?: boolean;
-}
 
 export interface DataTablePagination {
   current: number;
@@ -25,14 +17,7 @@ export interface DataTableProps<T extends object> {
   loading?: boolean;
   rowKey: string | ((record: T) => string);
   pagination?: DataTablePagination;
-  rowSelection?: {
-    selectedRowKeys: React.Key[];
-    onChange: (keys: React.Key[]) => void;
-    bulkActions?: BulkAction[];
-  };
-  mobileCardRender?: (record: T, index: number) => ReactNode;
   emptyText?: string;
-  scrollX?: number;
 }
 
 function getRowKey<T extends object>(
@@ -46,13 +31,7 @@ function getRowKey<T extends object>(
 }
 
 function getCellValue<T extends object>(record: T, col: ColumnsType<T>[number]): unknown {
-  const dataIndex = (col as { dataIndex?: unknown }).dataIndex;
-  if (Array.isArray(dataIndex)) {
-    return dataIndex.reduce<unknown>((acc, key) => {
-      if (acc && typeof acc === "object") return (acc as Record<string, unknown>)[String(key)];
-      return undefined;
-    }, record);
-  }
+  const dataIndex = (col as { dataIndex?: string }).dataIndex;
   if (typeof dataIndex === "string") {
     return (record as Record<string, unknown>)[dataIndex];
   }
@@ -64,30 +43,36 @@ function MobileCardList<T extends object>({
   columns,
   rowKey,
   pagination,
-  mobileCardRender,
+  emptyText,
+  loading,
 }: {
   dataSource: T[];
   columns: ColumnsType<T>;
   rowKey: DataTableProps<T>["rowKey"];
   pagination?: DataTablePagination;
-  mobileCardRender?: (record: T, index: number) => ReactNode;
+  emptyText: string;
+  loading?: boolean;
 }) {
   const currentPage = pagination?.current ?? 1;
   const pageSize = pagination?.pageSize ?? dataSource.length;
   const start = (currentPage - 1) * pageSize;
   const pageData = pagination ? dataSource.slice(start, start + pageSize) : dataSource;
 
+  if (loading) {
+    return (
+      <div style={{ display: "flex", justifyContent: "center", padding: 24 }}>
+        <Typography.Text type="secondary">กำลังโหลด...</Typography.Text>
+      </div>
+    );
+  }
+
+  if (pageData.length === 0) {
+    return <Typography.Text type="secondary">{emptyText}</Typography.Text>;
+  }
+
   return (
     <>
       {pageData.map((record, index) => {
-        if (mobileCardRender) {
-          return (
-            <div key={String(getRowKey(record, rowKey, index))} style={{ marginBottom: 8 }}>
-              {mobileCardRender(record, index)}
-            </div>
-          );
-        }
-
         const titleCol = columns[0];
         const titleValue = titleCol
           ? titleCol.render
@@ -142,13 +127,8 @@ export function DataTable<T extends object>({
   loading,
   rowKey,
   pagination,
-  rowSelection,
-  mobileCardRender,
   emptyText = "ไม่มีข้อมูล",
-  scrollX,
 }: DataTableProps<T>) {
-  const selectedKeys = rowSelection?.selectedRowKeys ?? [];
-
   const antdPagination = pagination
     ? {
         current: pagination.current,
@@ -158,39 +138,8 @@ export function DataTable<T extends object>({
       }
     : false;
 
-  const antdRowSelection = rowSelection
-    ? {
-        selectedRowKeys: selectedKeys,
-        onChange: (keys: React.Key[]) => rowSelection.onChange(keys),
-      }
-    : undefined;
-
   return (
     <div>
-      {rowSelection && selectedKeys.length > 0 ? (
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            marginBottom: 8,
-            flexWrap: "wrap",
-          }}
-        >
-          <Typography.Text>เลือก {selectedKeys.length} รายการ</Typography.Text>
-          {(rowSelection.bulkActions ?? []).map((action) => (
-            <Button
-              key={action.label}
-              size="small"
-              danger={action.danger}
-              onClick={action.onClick}
-            >
-              {action.label}
-            </Button>
-          ))}
-        </div>
-      ) : null}
-
       <div className="desktop-only">
         <Table<T>
           columns={columns}
@@ -198,25 +147,20 @@ export function DataTable<T extends object>({
           loading={loading}
           rowKey={rowKey}
           pagination={antdPagination}
-          rowSelection={antdRowSelection}
           locale={{ emptyText }}
-          scroll={scrollX ? { x: scrollX } : undefined}
           size="middle"
         />
       </div>
 
       <div className="mobile-only">
-        {dataSource.length === 0 ? (
-          <Typography.Text type="secondary">{emptyText}</Typography.Text>
-        ) : (
-          <MobileCardList
-            dataSource={dataSource}
-            columns={columns}
-            rowKey={rowKey}
-            pagination={pagination}
-            mobileCardRender={mobileCardRender}
-          />
-        )}
+        <MobileCardList
+          dataSource={dataSource}
+          columns={columns}
+          rowKey={rowKey}
+          pagination={pagination}
+          emptyText={emptyText}
+          loading={loading}
+        />
       </div>
     </div>
   );

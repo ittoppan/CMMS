@@ -22,8 +22,10 @@ export function PageHeader({
   actions,
   backHref,
   onBack,
-  showBack = false,
+  showBack,
 }: PageHeaderProps) {
+  const shouldShowBack =
+    showBack !== undefined ? showBack : Boolean(backHref) || Boolean(onBack);
   const router = useRouter();
 
   const handleBack = () => {
@@ -50,7 +52,7 @@ export function PageHeader({
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-        {showBack ? (
+        {shouldShowBack ? (
           <Button
             type="text"
             icon={<ArrowLeftOutlined />}

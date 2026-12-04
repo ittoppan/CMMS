@@ -10,7 +10,6 @@ export interface StatusGroup {
   color: "default" | "processing" | "warning" | "success" | "error";
   // สี hex สำหรับใช้ในจุดที่ไม่ใช้ antd Tag (เช่น chart)
   hex: string;
-  icon: string; // ชื่อ icon (Ant Design) ที่แนะนำ
 }
 
 export const STATUS_GROUPS: Record<StatusGroupKey, StatusGroup> = {
@@ -19,35 +18,30 @@ export const STATUS_GROUPS: Record<StatusGroupKey, StatusGroup> = {
     label: "ใหม่/รอ",
     color: "default",
     hex: "#8c8c8c",
-    icon: "ClockCircleOutlined",
   },
   in_progress: {
     key: "in_progress",
     label: "กำลังดำเนินการ",
     color: "processing",
     hex: "#1677ff",
-    icon: "SyncOutlined",
   },
   waiting: {
     key: "waiting",
     label: "รอ (อะไหล่/อนุมัติ/ตรวจรับ)",
     color: "warning",
     hex: "#faad14",
-    icon: "PauseCircleOutlined",
   },
   done: {
     key: "done",
     label: "เสร็จ/ปิด",
     color: "success",
     hex: "#52c41a",
-    icon: "CheckCircleOutlined",
   },
   critical: {
     key: "critical",
     label: "ยกเลิก/เลยกำหนด/วิกฤต",
     color: "error",
     hex: "#ff4d4f",
-    icon: "CloseCircleOutlined",
   },
 };
 
@@ -68,7 +62,8 @@ const STATUS_TO_GROUP: Record<string, StatusGroupKey> = {
   accepted: "in_progress",
   in_progress: "in_progress",
   active: "in_progress",
-  resolved: "in_progress",
+  under_repair: "in_progress",
+  superseded_partially: "in_progress",
   partial: "in_progress",
   // รอ (อะไหล่/อนุมัติ/ตรวจรับ)
   paused: "waiting",
@@ -77,6 +72,7 @@ const STATUS_TO_GROUP: Record<string, StatusGroupKey> = {
   waiting_external: "waiting",
   waiting_approval: "waiting",
   pending_verification: "waiting",
+  under_review: "waiting",
   waiting: "waiting",
   verification: "waiting",
   // เสร็จ/ปิด
@@ -85,16 +81,21 @@ const STATUS_TO_GROUP: Record<string, StatusGroupKey> = {
   closed: "done",
   done: "done",
   skipped: "done",
-  superseded_partially: "done",
+  resolved: "done",
+  effective: "done",
+  superseded: "done",
   obsolete: "done",
   archived: "done",
+  disposed: "done",
+  retired: "done",
   // ยกเลิก/เลยกำหนด/วิกฤต
   cancelled: "critical",
   rejected: "critical",
   overdue: "critical",
   expired: "critical",
+  inactive: "critical",
+  out_of_service: "critical",
   // scan statuses
-  superseded: "done",
 };
 
 // ป้ายกำกับภาษาไทย (ถ้าไม่มีจะแปลง underscore -> space + capitalize)
@@ -112,6 +113,11 @@ const STATUS_LABELS: Record<string, string> = {
   accepted: "รับงานแล้ว",
   in_progress: "กำลังดำเนินการ",
   active: "ใช้งาน",
+  under_repair: "กำลังซ่อม",
+  inactive: "ไม่ใช้งาน",
+  disposed: "จำหน่ายแล้ว",
+  out_of_service: "หยุดให้บริการ",
+  retired: "ปลดระวาง",
   resolved: "แก้ไขแล้ว",
   partial: "บางส่วน",
   paused: "หยุดชั่วคราว",
@@ -120,6 +126,7 @@ const STATUS_LABELS: Record<string, string> = {
   waiting_external: "รอภายนอก",
   waiting_approval: "รอการอนุมัติ",
   pending_verification: "รอตรวจรับ",
+  under_review: "อยู่ระหว่างตรวจทาน",
   waiting: "รอ",
   verification: "รอตรวจรับ",
   completed: "เสร็จ",
@@ -127,13 +134,18 @@ const STATUS_LABELS: Record<string, string> = {
   closed: "ปิด",
   done: "เสร็จ",
   skipped: "ข้าม",
+  effective: "มีผลบังคับใช้",
+  superseded: "ถูกแทนที่",
+  superseded_partially: "บางส่วนถูกแทนที่",
+  obsolete: "เลิกใช้",
+  archived: "เก็บถาวร",
   cancelled: "ยกเลิก",
   rejected: "ปฏิเสธ",
   overdue: "เลยกำหนด",
   expired: "หมดอายุ",
 };
 
-export function normalizeStatus(status?: string | null): string {
+function normalizeStatus(status?: string | null): string {
   return String(status ?? "")
     .trim()
     .toLowerCase();
@@ -142,10 +154,6 @@ export function normalizeStatus(status?: string | null): string {
 export function getStatusGroup(status?: string | null): StatusGroupKey {
   const key = normalizeStatus(status);
   return STATUS_TO_GROUP[key] ?? "new";
-}
-
-export function getStatusGroupInfo(status?: string | null): StatusGroup {
-  return STATUS_GROUPS[getStatusGroup(status)];
 }
 
 export function getStatusLabel(status?: string | null): string {
@@ -163,16 +171,15 @@ export interface PriorityConfig {
   label: string;
   color: "default" | "processing" | "warning" | "error";
   hex: string;
-  icon: string; // Ant Design icon name
 }
 
 export const PRIORITY_CONFIG: Record<PriorityKey, PriorityConfig> = {
-  low: { key: "low", label: "ต่ำ", color: "default", hex: "#8c8c8c", icon: "ArrowDownOutlined" },
-  normal: { key: "normal", label: "ปกติ", color: "default", hex: "#595959", icon: "MinusOutlined" },
-  medium: { key: "medium", label: "ปานกลาง", color: "processing", hex: "#1677ff", icon: "ArrowRightOutlined" },
-  high: { key: "high", label: "สูง", color: "warning", hex: "#fa8c16", icon: "ExclamationCircleOutlined" },
-  critical: { key: "critical", label: "วิกฤต", color: "error", hex: "#ff4d4f", icon: "FireOutlined" },
-  urgent: { key: "urgent", label: "เร่งด่วน", color: "error", hex: "#cf1322", icon: "WarningFilled" },
+  low: { key: "low", label: "ต่ำ", color: "default", hex: "#8c8c8c" },
+  normal: { key: "normal", label: "ปกติ", color: "default", hex: "#595959" },
+  medium: { key: "medium", label: "ปานกลาง", color: "processing", hex: "#1677ff" },
+  high: { key: "high", label: "สูง", color: "warning", hex: "#fa8c16" },
+  critical: { key: "critical", label: "วิกฤต", color: "error", hex: "#ff4d4f" },
+  urgent: { key: "urgent", label: "เร่งด่วน", color: "error", hex: "#cf1322" },
 };
 
 const PRIORITY_ALIASES: Record<string, PriorityKey> = {
@@ -189,7 +196,7 @@ const PRIORITY_ALIASES: Record<string, PriorityKey> = {
   "4": "critical",
 };
 
-export function normalizePriority(priority?: string | number | null): PriorityKey {
+function normalizePriority(priority?: string | number | null): PriorityKey {
   const key = String(priority ?? "")
     .trim()
     .toLowerCase();

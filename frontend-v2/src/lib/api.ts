@@ -33,9 +33,7 @@ export function resetCsrfToken(): void {
 
 const MUTATION_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
-type ApiFetchInit = RequestInit;
-
-export async function apiFetch(url: string, init?: ApiFetchInit): Promise<Response> {
+export async function apiFetch(url: string, init?: RequestInit): Promise<Response> {
   const method = (init?.method || "GET").toUpperCase();
   const headers = new Headers(init?.headers);
 
@@ -62,7 +60,7 @@ export async function apiFetch(url: string, init?: ApiFetchInit): Promise<Respon
   return res;
 }
 
-export async function apiJson<T = unknown>(url: string, init?: ApiFetchInit): Promise<T> {
+export async function apiJson<T = unknown>(url: string, init?: RequestInit): Promise<T> {
   const res = await apiFetch(url, init);
   const text = await res.text();
   let data: any = null;

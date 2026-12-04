@@ -41,7 +41,7 @@ export function ListToolbar({
           placeholder={searchPlaceholder}
           value={searchValue}
           onChange={(e) => onSearchChange?.(e.target.value)}
-          style={{ minWidth: 220, maxWidth: 360 }}
+          style={{ minWidth: 160, maxWidth: 360 }}
         />
         {filters}
       </Space>
