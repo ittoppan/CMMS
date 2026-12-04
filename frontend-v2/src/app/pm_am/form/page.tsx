@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Alert, Button, Form, Input, Select, Spin, Switch } from "antd";
+import { App, Button, Form, Input, Select, Spin, Switch } from "antd";
 import { useAuth } from "@/lib/auth/auth-context";
 import { useModuleGuard } from "@/lib/use-module-guard";
 import { getUserGroup } from "@/config/user-groups";
@@ -70,6 +70,7 @@ function PmFormContent() {
 
   const backHref = buildBackHref("/pm_am", searchParams);
 
+  const { message } = App.useApp();
   const { user } = useAuth();
   const { allowed } = useModuleGuard("pm_am");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
@@ -82,14 +83,11 @@ function PmFormContent() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   useUnsavedChangesGuard(form, submitting);
-  const [error, setError] = useState<string | null>(null);
-  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
     (async () => {
       setLoading(true);
-      setError(null);
       try {
         const [assetData, userData] = await Promise.all([
           apiJson<AssetOption[]>("/api/v1/asset_registry.php"),
@@ -129,7 +127,7 @@ function PmFormContent() {
           });
         }
       } catch (e) {
-        if (active) setError(e instanceof Error ? e.message : "โหลดข้อมูลไม่สำเร็จ");
+        if (active) message.error(e instanceof Error ? e.message : "โหลดข้อมูลไม่สำเร็จ");
       } finally {
         if (active) setLoading(false);
       }
@@ -137,12 +135,10 @@ function PmFormContent() {
     return () => {
       active = false;
     };
-  }, [id, form]);
+  }, [id, form, message]);
 
   const onFinish = async (values: Record<string, unknown>) => {
     setSubmitting(true);
-    setError(null);
-    setSuccessMessage(null);
     try {
       const payload: Record<string, unknown> = {
         title: values.title,
@@ -171,7 +167,7 @@ function PmFormContent() {
           body: JSON.stringify(payload),
         });
         if (data?.success === false) throw new Error(data?.error || "บันทึกไม่สำเร็จ");
-        setSuccessMessage("บันทึกสำเร็จ");
+        message.success("บันทึกสำเร็จ");
       } else {
         const data = await apiJson<{ success?: boolean; id?: number; error?: string }>("/api/v1/pm_am.php", {
           method: "POST",
@@ -179,7 +175,7 @@ function PmFormContent() {
           body: JSON.stringify({ ...payload, status: "pending" }),
         });
         if (data?.success === false) throw new Error(data?.error || "บันทึกไม่สำเร็จ");
-        setSuccessMessage(data?.id ? `บันทึกสำเร็จ: PM-${data.id}` : "บันทึกสำเร็จ");
+        message.success(data?.id ? `บันทึกสำเร็จ: PM-${data.id}` : "บันทึกสำเร็จ");
         form.resetFields();
         form.setFieldsValue({
           status: "pending",
@@ -189,7 +185,7 @@ function PmFormContent() {
         });
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "บันทึกไม่สำเร็จ");
+      message.error(e instanceof Error ? e.message : "บันทึกไม่สำเร็จ");
     } finally {
       setSubmitting(false);
     }
@@ -211,13 +207,6 @@ function PmFormContent() {
         showBack
         backHref={backHref}
       />
-
-      {successMessage ? (
-        <Alert type="success" title="บันทึกสำเร็จ" description={successMessage} showIcon style={{ marginBottom: 12 }} />
-      ) : null}
-      {error ? (
-        <Alert type="error" title="ผิดพลาด" description={error} showIcon style={{ marginBottom: 12 }} />
-      ) : null}
 
       <Form form={form} layout="vertical" onFinish={onFinish}>
         <Form.Item

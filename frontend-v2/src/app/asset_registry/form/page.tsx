@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Alert, Button, Form, Input, Select, Spin } from "antd";
+import { App, Button, Form, Input, Select, Spin } from "antd";
 import { useAuth } from "@/lib/auth/auth-context";
 import { getUserGroup } from "@/config/user-groups";
 import { apiJson } from "@/lib/api";
@@ -58,6 +58,7 @@ function AssetFormContent() {
 
   const backHref = buildBackHref("/asset_registry", searchParams);
 
+  const { message } = App.useApp();
   const { user } = useAuth();
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
 
@@ -65,15 +66,11 @@ function AssetFormContent() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   useUnsavedChangesGuard(form, submitting);
-  const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
-  const [created, setCreated] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
     (async () => {
       setLoading(true);
-      setError(null);
       try {
         if (id) {
           const res = await apiJson<AssetDetail>(`/api/v1/asset_registry.php?id=${id}`);
@@ -103,7 +100,7 @@ function AssetFormContent() {
           });
         }
       } catch (e) {
-        if (active) setError(e instanceof Error ? e.message : "โหลดข้อมูลไม่สำเร็จ");
+        if (active) message.error(e instanceof Error ? e.message : "โหลดข้อมูลไม่สำเร็จ");
       } finally {
         if (active) setLoading(false);
       }
@@ -111,13 +108,10 @@ function AssetFormContent() {
     return () => {
       active = false;
     };
-  }, [id, form]);
+  }, [id, form, message]);
 
   const onFinish = async (values: Record<string, unknown>) => {
     setSubmitting(true);
-    setError(null);
-    setSuccess(false);
-    setCreated(null);
     try {
       const payload = {
         code: values.code,
@@ -145,7 +139,7 @@ function AssetFormContent() {
           }
         );
         if (data?.success === false) throw new Error(data?.error || "บันทึกไม่สำเร็จ");
-        setSuccess(true);
+        message.success("บันทึกสำเร็จ");
       } else {
         const data = await apiJson<{ success?: boolean; id?: number; error?: string }>(
           "/api/v1/asset_registry.php",
@@ -156,12 +150,12 @@ function AssetFormContent() {
           }
         );
         if (data?.success === false) throw new Error(data?.error || "บันทึกไม่สำเร็จ");
-        setCreated(data?.id ? `ID-${data.id}` : "สำเร็จ");
+        message.success(data?.id ? `บันทึกสำเร็จ: ID-${data.id}` : "บันทึกสำเร็จ");
         form.resetFields();
         form.setFieldsValue({ category: "Machine", criticality: "B", status: "active" });
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "บันทึกไม่สำเร็จ");
+      message.error(e instanceof Error ? e.message : "บันทึกไม่สำเร็จ");
     } finally {
       setSubmitting(false);
     }
@@ -183,16 +177,6 @@ function AssetFormContent() {
         showBack
         backHref={backHref}
       />
-
-      {created ? (
-        <Alert type="success" title="บันทึกสำเร็จ" description={`เครื่องจักร: ${created}`} showIcon style={{ marginBottom: 12 }} />
-      ) : null}
-      {success ? (
-        <Alert type="success" title="บันทึกสำเร็จ" showIcon style={{ marginBottom: 12 }} />
-      ) : null}
-      {error ? (
-        <Alert type="error" title="ผิดพลาด" description={error} showIcon style={{ marginBottom: 12 }} />
-      ) : null}
 
       <Form form={form} layout="vertical" onFinish={onFinish}>
         <Form.Item name="code" label="รหัสเครื่องจักร" rules={[{ required: true, message: "กรุณากรอกรหัส" }]}>
