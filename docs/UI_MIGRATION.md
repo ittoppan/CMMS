@@ -538,3 +538,11 @@ pilot ตัวแรกของ component track (ตามแผน (ฉ) ข�
 - ผลรัน: `pages scanned: 264    components scanned: 122` → FAIL 0 / WARN 0, `--strict` PASS; `--json` มี key `components` เพิ่ม
 - ทดสอบว่าไฟล์จริงจับได้: probe `<Skeleton className="h-4 w-8" />` ใน `components/ui/skeleton.tsx` → ทั้ง full mode และ `--diff HEAD` ขึ้น `[FAIL] skeleton-size L25  h-4 w-8 → ใช้ width/height props`; คืนไฟล์แล้ว (`git checkout --`) PASS เหมือนเดิม
 - รอบนี้ไม่แตะ runtime code/หน้า → bundle ไม่เปลี่ยน จึงไม่ deploy
+
+### ทดลอง theme Astryx บนหน้าจริง (2026-12-04) — ตอบคำถาม "theme หรือ layout"
+
+- ฉีด token set จริงของ `@astryxdesign/theme-stone` / `theme-neutral` (`resolveThemeTokens`) ทับ `[data-astryx-theme]` แบบ unlayered บน 3 หน้าจริง (`/workforce`, `/analytics/kpi`, `/spare_parts`) แล้ววัด pixel diff 1440×900
+- ผล: เปลี่ยน **0.20–1.54% ของพิกเซลทั้งจอ** (Stone 0.28/0.32/0.43%, Neutral 0.20/0.88/1.54%) และเปลี่ยนเฉพาะบริเวณที่ใช้สี accent — ดู `docs/theme-experiment/README.md` + ภาพ `*-current.png` / `*-stone.png` / `*-neutral.png` / `spare-parts--diff.png`
+- เหตุ: DOM ของหน้าเหล่านี้เป็น Astryx component แค่ 6–10 element จาก 545–935 ส่วนที่เหลือคือ `.cmms-*` (46–71 element) + Tailwind utility (214–318 element) และทั้งแอปใช้ Astryx แค่ `Card` 219 / `Skeleton` 69 / `Table` 44 / `Button` 3 ไฟล์
+- บทเรียนเสริม: theme ที่ build เป็น `theme.css` ตามปกติ (`@layer reset, astryx-base, astryx-theme`) จะ **ไม่ชนะ** CSS เดิมของเราที่ไม่ครอบ layer — ถ้าจะ adopt theme ต้องแก้ `globals.css` ให้อยู่ใน layer หรือตั้ง token ที่ `:root` ตรง ๆ
+- ข้อสรุป: theme ไม่ใช่ตัวชี้ขาดของ "ความสวย" ในสถานะปัจจุบัน — ต้องย้าย layout/typography (sidebar, topbar, KPI card, ปุ่ม, badge, ระยะห่าง) ก่อน; ไม่แตะโค้ดแอปในการทดลองนี้

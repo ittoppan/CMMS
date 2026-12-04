@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "workforce",
+    "variant": "stone",
+    "width": 1440,
+    "height": 900,
+    "pixels": 1296000,
+    "diffPixels": 3618,
+    "diffPct": 0.28
+  },
+  {
+    "slug": "workforce",
+    "variant": "neutral",
+    "width": 1440,
+    "height": 900,
+    "pixels": 1296000,
+    "diffPixels": 2645,
+    "diffPct": 0.2
+  },
+  {
+    "slug": "analytics-kpi",
+    "variant": "stone",
+    "width": 1440,
+    "height": 900,
+    "pixels": 1296000,
+    "diffPixels": 4175,
+    "diffPct": 0.32
+  },
+  {
+    "slug": "analytics-kpi",
+    "variant": "neutral",
+    "width": 1440,
+    "height": 900,
+    "pixels": 1296000,
+    "diffPixels": 11459,
+    "diffPct": 0.88
+  },
+  {
+    "slug": "spare-parts",
+    "variant": "stone",
+    "width": 1440,
+    "height": 900,
+    "pixels": 1296000,
+    "diffPixels": 5632,
+    "diffPct": 0.43
+  },
+  {
+    "slug": "spare-parts",
+    "variant": "neutral",
+    "width": 1440,
+    "height": 900,
+    "pixels": 1296000,
+    "diffPixels": 19997,
+    "diffPct": 1.54
+  }
+]
