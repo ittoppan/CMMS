@@ -1,13 +1,12 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Alert, Button, Form, Input, Select, Spin } from "antd";
 import { useAuth } from "@/lib/auth/auth-context";
-import { useModuleGuard } from "@/lib/use-module-guard";
 import { getUserGroup } from "@/config/user-groups";
 import { apiJson } from "@/lib/api";
-import { PageHeader, BottomNav } from "@/components/shared";
+import { PageHeader, BottomNav, ForbiddenState } from "@/components/shared";
 import { useUnsavedChangesGuard } from "@/lib/use-unsaved-changes-guard";
 import { buildBackHref } from "@/lib/use-url-list-state";
 
@@ -28,7 +27,6 @@ interface RepairDetail {
   description: string;
   status: string;
   priority: string;
-  asset_name: string;
   asset_id: number | null;
   department_id: number | null;
   root_cause: string;
@@ -55,14 +53,15 @@ const STATUS_OPTIONS = [
   { value: "cancelled", label: "ยกเลิก" },
 ];
 
+const NEW_REPAIR_DEFAULTS = { priority: "medium", status: "open" };
+
 function RepairFormContent() {
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
   const isEdit = Boolean(id);
   const backHref = buildBackHref("/repair", searchParams);
 
-  const { user } = useAuth();
-  const { allowed } = useModuleGuard("repair");
+  const { user, can, loading: authLoading } = useAuth();
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
 
   const [form] = Form.useForm();
@@ -75,7 +74,7 @@ function RepairFormContent() {
   useUnsavedChangesGuard(form, submitting);
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+  const updatedAt = useRef<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -96,12 +95,12 @@ function RepairFormContent() {
           const detail = Array.isArray(res) ? res[0] : res;
           if (!active) return;
           if (!detail) throw new Error("ไม่พบข้อมูลงาน");
-          setUpdatedAt(detail.updated_at || null);
+          updatedAt.current = detail.updated_at || null;
           form.setFieldsValue({
             title: detail.title || "",
             description: detail.description || "",
-            priority: detail.priority || "medium",
-            status: detail.status || "open",
+            priority: detail.priority || NEW_REPAIR_DEFAULTS.priority,
+            status: detail.status || NEW_REPAIR_DEFAULTS.status,
             asset_id: detail.asset_id ?? undefined,
             department_id: detail.department_id ?? undefined,
             root_cause: detail.root_cause || "",
@@ -110,8 +109,6 @@ function RepairFormContent() {
             outsource_by: detail.outsource_by || "",
             downtime_minutes: detail.downtime_minutes || 0,
           });
-        } else {
-          form.setFieldsValue({ priority: "medium", status: "open" });
         }
       } catch (e) {
         if (active) setError(e instanceof Error ? e.message : "โหลดข้อมูลไม่สำเร็จ");
@@ -139,7 +136,7 @@ function RepairFormContent() {
           outsource_by: String(values.outsource_by || "").trim(),
           downtime_minutes: Number(values.downtime_minutes) || null,
         };
-        if (updatedAt) payload.base_updated_at = updatedAt;
+        if (updatedAt.current) payload.base_updated_at = updatedAt.current;
         const data = await apiJson<{ success?: boolean; error?: string; updated_at?: string }>(
           `/api/v1/repair.php?id=${id}`,
           {
@@ -150,7 +147,7 @@ function RepairFormContent() {
         );
         if (data?.success === false) throw new Error(data?.error || "บันทึกไม่สำเร็จ");
         setSuccessMessage("บันทึกสำเร็จ");
-        if (data?.updated_at) setUpdatedAt(data.updated_at);
+        if (data?.updated_at) updatedAt.current = data.updated_at;
       } else {
         const data = await apiJson<{ id?: number; work_order_no?: string; success?: boolean }>(
           "/api/v1/repair.php",
@@ -161,15 +158,16 @@ function RepairFormContent() {
               title: values.title,
               description: values.description || "",
               priority: values.priority,
-              status: "open",
+              status: NEW_REPAIR_DEFAULTS.status,
               asset_id: values.asset_id,
               department_id: values.department_id,
             }),
           }
         );
-        setSuccessMessage(`ส่งแจ้งซ่อมสำเร็จ: ${data?.work_order_no || (data?.id ? `WO-${data.id}` : "สำเร็จ")}`);
+        setSuccessMessage(
+          `ส่งแจ้งซ่อมสำเร็จ: ${data?.work_order_no || (data?.id ? `WO-${data.id}` : "สำเร็จ")}`
+        );
         form.resetFields();
-        form.setFieldsValue({ priority: "medium", status: "open" });
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : "บันทึกไม่สำเร็จ");
@@ -178,7 +176,23 @@ function RepairFormContent() {
     }
   };
 
-  if (!allowed || loading) {
+  if (authLoading || !user) {
+    return null;
+  }
+
+  if (!can("repair", isEdit ? "edit" : "create")) {
+    return (
+      <ForbiddenState
+        message={
+          isEdit
+            ? "คุณไม่มีสิทธิ์แก้ไขงานซ่อม กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม"
+            : "คุณไม่มีสิทธิ์แจ้งซ่อม กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม"
+        }
+      />
+    );
+  }
+
+  if (loading) {
     return (
       <div style={{ display: "flex", justifyContent: "center", padding: 48 }}>
         <Spin />
@@ -186,11 +200,14 @@ function RepairFormContent() {
     );
   }
 
+  const requiredWhenCompleted = (message: string) =>
+    currentStatus === "completed" ? [{ required: true, message }] : [];
+
   return (
     <div style={{ paddingBottom: group ? 72 : 16 }}>
       <PageHeader
         title={isEdit ? "แก้ไขงานซ่อม" : "แจ้งซ่อม"}
-        subtitle={isEdit ? (id ? `WO-${id}` : undefined) : "เปิดใบแจ้งซ่อมใหม่"}
+        subtitle={isEdit ? undefined : "เปิดใบแจ้งซ่อมใหม่"}
         showBack
         backHref={backHref}
       />
@@ -202,7 +219,7 @@ function RepairFormContent() {
         <Alert type="error" title="ผิดพลาด" description={error} showIcon style={{ marginBottom: 12 }} />
       ) : null}
 
-      <Form form={form} layout="vertical" onFinish={onFinish}>
+      <Form form={form} layout="vertical" onFinish={onFinish} initialValues={NEW_REPAIR_DEFAULTS}>
         <Form.Item
           name="title"
           label="หัวข้อ/ชื่องาน"
@@ -217,8 +234,8 @@ function RepairFormContent() {
           rules={[{ required: !isEdit, message: "กรุณาเลือกเครื่องจักร" }]}
         >
           <Select
-                         showSearch
-             optionFilterProp="label"
+            showSearch
+            optionFilterProp="label"
             placeholder="เลือกเครื่องจักร"
             disabled={isEdit}
             options={assets.map((a) => ({
@@ -234,8 +251,8 @@ function RepairFormContent() {
           rules={[{ required: !isEdit, message: "กรุณาเลือกแผนก" }]}
         >
           <Select
-                         showSearch
-             optionFilterProp="label"
+            showSearch
+            optionFilterProp="label"
             placeholder="เลือกแผนก"
             disabled={isEdit}
             options={departments.map((d) => ({
@@ -270,11 +287,7 @@ function RepairFormContent() {
             <Form.Item
               name="root_cause"
               label="Root Cause (สาเหตุ)"
-              rules={
-                currentStatus === "completed"
-                  ? [{ required: true, message: "กรุณาระบุสาเหตุของปัญหา (Root Cause)" }]
-                  : []
-              }
+              rules={requiredWhenCompleted("กรุณาระบุสาเหตุของปัญหา (Root Cause)")}
             >
               <Input.TextArea rows={3} />
             </Form.Item>
@@ -282,11 +295,7 @@ function RepairFormContent() {
             <Form.Item
               name="solution"
               label="Solution (รายละเอียดการซ่อม)"
-              rules={
-                currentStatus === "completed"
-                  ? [{ required: true, message: "กรุณาระบุรายละเอียดการซ่อม" }]
-                  : []
-              }
+              rules={requiredWhenCompleted("กรุณาระบุรายละเอียดการซ่อม")}
             >
               <Input.TextArea rows={3} />
             </Form.Item>

@@ -32,7 +32,7 @@ jest.mock("next/navigation", () => ({
 // ---- Mock apiJson ----
 const apiJsonMock = jest.fn();
 jest.mock("@/lib/api", () => ({
-  apiJson: (...args: any[]) => apiJsonMock(...args),
+  apiJson: (...args: unknown[]) => apiJsonMock(...args),
 }));
 
 // ---- Mock useAuth ----

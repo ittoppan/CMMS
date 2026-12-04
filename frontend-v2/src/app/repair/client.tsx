@@ -31,6 +31,16 @@ interface RepairRow {
 
 const REPAIR_LIST_DEFAULTS = { q: "", status: "", page: "1" } as const;
 
+function filterRepairRow(r: RepairRow, q: string, state: Record<string, string>) {
+  const matchSearch =
+    !q ||
+    (r.work_order_no || "").toLowerCase().includes(q) ||
+    (r.asset_name || "").toLowerCase().includes(q) ||
+    (r.assigned_name || "").toLowerCase().includes(q);
+  const matchStatus = !state.status || getStatusGroup(r.status) === state.status;
+  return matchSearch && matchStatus;
+}
+
 export default function RepairListClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -96,15 +106,7 @@ export default function RepairListClient() {
   } = useListPage<RepairRow>({
     apiPath: "/api/v1/repair.php",
     defaults: REPAIR_LIST_DEFAULTS,
-    filterFn: (r, q, state) => {
-      const matchSearch =
-        !q ||
-        (r.work_order_no || "").toLowerCase().includes(q) ||
-        (r.asset_name || "").toLowerCase().includes(q) ||
-        (r.assigned_name || "").toLowerCase().includes(q);
-      const matchStatus = !state.status || getStatusGroup(r.status) === state.status;
-      return matchSearch && matchStatus;
-    },
+    filterFn: filterRepairRow,
   });
 
   const stats = useMemo(() => {
