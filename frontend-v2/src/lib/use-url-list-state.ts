@@ -91,23 +91,18 @@ export function buildBackHref(
 export function buildListHref(
   basePath: string,
   searchParams: URLSearchParams,
-  extra?: Record<string, string | number | null | undefined>
+  extra?: Record<string, string | number>
 ): string {
   const params = new URLSearchParams(searchParams.toString());
   if (extra) {
     for (const [key, value] of Object.entries(extra)) {
-      if (value === null || value === undefined) {
-        params.delete(key);
-      } else {
-        params.set(key, String(value));
-      }
+      params.set(key, String(value));
     }
   }
   const qs = params.toString();
   return qs ? `${basePath}?${qs}` : basePath;
 }
 
-// Convenience aliases so callers can use whichever name reads best.
+// Alias kept for callers that prefer the shorter name.
 export const listHref = buildListHref;
-export const buildHref = buildListHref;
 

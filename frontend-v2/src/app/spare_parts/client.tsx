@@ -111,7 +111,7 @@ export default function SparePartsListClient() {
   });
 
   const categories = useMemo(
-    () => Array.from(new Set(rows.map((r) => r.category).filter(Boolean))),
+    () => [...new Set(rows.map((r) => r.category).filter(Boolean))],
     [rows]
   );
 
