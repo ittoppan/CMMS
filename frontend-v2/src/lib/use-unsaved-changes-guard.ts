@@ -8,6 +8,9 @@ import { useEffect } from "react";
 // before performing an in-app route change.
 const guards = new Set<() => boolean>();
 
+export const UNSAVED_CHANGES_MESSAGE =
+  "คุณมีการเปลี่ยนแปลงที่ยังไม่บันทึก ต้องการออกจากหน้านี้หรือไม่?";
+
 export function hasUnsavedChanges(): boolean {
   for (const check of guards) {
     if (check()) return true;
@@ -27,7 +30,7 @@ export function useUnsavedChangesGuard(form: FormInstance, submitting = false) {
     };
 
     const clickHandler = (event: MouseEvent) => {
-      if (!check()) return;
+      if (!hasUnsavedChanges()) return;
       const target = event.target as Element | null;
       const anchor = target?.closest?.("a");
       if (!anchor) return;
@@ -54,7 +57,7 @@ export function useUnsavedChangesGuard(form: FormInstance, submitting = false) {
         }
       }
 
-      if (!window.confirm("คุณมีการเปลี่ยนแปลงที่ยังไม่บันทึก ต้องการออกจากหน้านี้หรือไม่?")) {
+      if (!window.confirm(UNSAVED_CHANGES_MESSAGE)) {
         event.preventDefault();
         event.stopPropagation();
       }
