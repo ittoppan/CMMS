@@ -205,74 +205,81 @@ function RepairFormContent() {
 
   const needsSignature = isClosing && initialStatus !== "completed" && !signature;
 
-  const onFinish = async (values: Record<string, unknown>) => {
+  const handleUpdate = async (values: Record<string, unknown>) => {
     if (needsSignature) {
       message.error("กรุณาให้ผู้แจ้งเซ็นรับงานก่อนปิดงาน");
       return;
     }
     setSubmitting(true);
     try {
-      if (isEdit && id) {
-        const payload: Record<string, unknown> = {
-          status: values.status,
-          priority: values.priority,
-          root_cause: values.root_cause || "",
-          solution: values.solution || "",
-          notes: values.notes || "",
-          outsource_by: String(values.outsource_by || "").trim(),
-          contaminate_checking: values.contaminate_checking,
-          downtime_minutes: values.downtime_minutes ?? null,
-          cost_labor: values.cost_labor ?? null,
-          cost_outsource: values.cost_outsource ?? null,
-          failure_code_id: values.failure_code_id ?? null,
-          repair_code_id: values.repair_code_id ?? null,
-          receiver_name: values.receiver_name || "",
-        };
-        if (signature) payload.receiver_signature_path = signature;
-        if (updatedAt.current) payload.base_updated_at = updatedAt.current;
+      const payload: Record<string, unknown> = {
+        status: values.status,
+        priority: values.priority,
+        root_cause: values.root_cause || "",
+        solution: values.solution || "",
+        notes: values.notes || "",
+        outsource_by: String(values.outsource_by || "").trim(),
+        contaminate_checking: values.contaminate_checking,
+        downtime_minutes: values.downtime_minutes ?? null,
+        cost_labor: values.cost_labor ?? null,
+        cost_outsource: values.cost_outsource ?? null,
+        failure_code_id: values.failure_code_id ?? null,
+        repair_code_id: values.repair_code_id ?? null,
+        receiver_name: values.receiver_name || "",
+      };
+      if (signature) payload.receiver_signature_path = signature;
+      if (updatedAt.current) payload.base_updated_at = updatedAt.current;
 
-        const data = await apiJson<{
-          success?: boolean;
-          error?: string;
-          updated_at?: string;
-        }>(`/api/v1/repair.php?id=${id}`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        if (data?.success === false) throw new Error(data?.error || "บันทึกไม่สำเร็จ");
-        message.success("บันทึกสำเร็จ");
-        if (data?.updated_at) updatedAt.current = data.updated_at;
-        setInitialStatus(String(values.status || initialStatus));
-      } else {
-        const data = await apiJson<{
-          id?: number;
-          work_order_no?: string;
-          success?: boolean;
-        }>("/api/v1/repair.php", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            title: values.title,
-            description: values.description || "",
-            failure_report: values.failure_report || "",
-            priority: values.priority,
-            status: NEW_REPAIR_DEFAULTS.status,
-            asset_id: values.asset_id ?? null,
-            department_id: values.department_id ?? null,
-            machine_status: values.machine_status || "",
-            product_lot_no: values.product_lot_no || "",
-            safety_related: values.safety_related ? 1 : 0,
-          }),
-        });
-        message.success(
-          `ส่งแจ้งซ่อมสำเร็จ: ${
-            data?.work_order_no || (data?.id ? `WO-${data.id}` : "สำเร็จ")
-          }`
-        );
-        form.resetFields();
-        form.setFieldsValue(NEW_REPAIR_DEFAULTS);
-      }
+      const data = await apiJson<{
+        success?: boolean;
+        error?: string;
+        updated_at?: string;
+      }>(`/api/v1/repair.php?id=${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (data?.success === false) throw new Error(data?.error || "บันทึกไม่สำเร็จ");
+      message.success("บันทึกสำเร็จ");
+      if (data?.updated_at) updatedAt.current = data.updated_at;
+      setInitialStatus(String(values.status || initialStatus));
+    } catch (e) {
+      message.error(e instanceof Error ? e.message : "บันทึกไม่สำเร็จ");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleCreate = async (values: Record<string, unknown>) => {
+    setSubmitting(true);
+    try {
+      const data = await apiJson<{
+        id?: number;
+        work_order_no?: string;
+        success?: boolean;
+      }>("/api/v1/repair.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: values.title,
+          description: values.description || "",
+          failure_report: values.failure_report || "",
+          priority: values.priority,
+          status: NEW_REPAIR_DEFAULTS.status,
+          asset_id: values.asset_id ?? null,
+          department_id: values.department_id ?? null,
+          machine_status: values.machine_status || "",
+          product_lot_no: values.product_lot_no || "",
+          safety_related: values.safety_related ? 1 : 0,
+        }),
+      });
+      message.success(
+        `ส่งแจ้งซ่อมสำเร็จ: ${
+          data?.work_order_no || (data?.id ? `WO-${data.id}` : "สำเร็จ")
+        }`
+      );
+      form.resetFields();
+      form.setFieldsValue(NEW_REPAIR_DEFAULTS);
     } catch (e) {
       message.error(e instanceof Error ? e.message : "บันทึกไม่สำเร็จ");
     } finally {
@@ -344,7 +351,7 @@ function RepairFormContent() {
       <Form
         form={form}
         layout="vertical"
-        onFinish={onFinish}
+        onFinish={isEdit ? handleUpdate : handleCreate}
         initialValues={NEW_REPAIR_DEFAULTS}
       >
         {isEdit ? (
