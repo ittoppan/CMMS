@@ -37,6 +37,16 @@ const SPARE_LIST_DEFAULTS = {
   page: "1",
 } as const;
 
+function filterSpareRow(row: SpareRow, q: string, state: Record<string, string>) {
+  const matchSearch =
+    !q ||
+    (row.code || "").toLowerCase().includes(q) ||
+    (row.name || "").toLowerCase().includes(q) ||
+    (row.category || "").toLowerCase().includes(q);
+  const matchCategory = !state.category || row.category === state.category;
+  return matchSearch && matchCategory;
+}
+
 export default function SparePartsListClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -45,16 +55,16 @@ export default function SparePartsListClient() {
   const allowed = usePermission("spare_parts", "view");
   const canEdit = usePermission("spare_parts", "edit");
 
-  const viewHref = (id: number) => buildListHref("/spare_parts/view", searchParams, { id });
-  const createHref = () => buildListHref("/spare_parts/form", searchParams);
-
   const columns = [
     {
       title: "รหัส",
       dataIndex: "code",
       key: "code",
       render: (v: string, r: SpareRow) => (
-        <Link href={viewHref(r.id)} style={{ fontWeight: 600 }}>
+        <Link
+          href={buildListHref("/spare_parts/view", searchParams, { id: r.id })}
+          style={{ fontWeight: 600 }}
+        >
           {v || "-"}
         </Link>
       ),
@@ -99,15 +109,7 @@ export default function SparePartsListClient() {
   } = useListPage<SpareRow>({
     apiPath: "/api/v1/spare_parts.php",
     defaults: SPARE_LIST_DEFAULTS,
-    filterFn: (r, q, state) => {
-      const matchSearch =
-        !q ||
-        (r.code || "").toLowerCase().includes(q) ||
-        (r.name || "").toLowerCase().includes(q) ||
-        (r.category || "").toLowerCase().includes(q);
-      const matchCategory = !state.category || r.category === state.category;
-      return matchSearch && matchCategory;
-    },
+    filterFn: filterSpareRow,
   });
 
   const categories = useMemo(
@@ -146,7 +148,9 @@ export default function SparePartsListClient() {
               <Button
                 type="primary"
                 icon={<PlusOutlined />}
-                onClick={() => router.push(createHref())}
+                onClick={() =>
+                  router.push(buildListHref("/spare_parts/form", searchParams))
+                }
               >
                 เพิ่มอะไหล่
               </Button>

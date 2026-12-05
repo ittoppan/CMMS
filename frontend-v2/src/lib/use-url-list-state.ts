@@ -35,6 +35,11 @@ export function useUrlListState(defaults: ListState) {
 
   // Write state changes to URL.
   useEffect(() => {
+    if (selfUpdateRef.current) {
+      selfUpdateRef.current = false;
+      return;
+    }
+
     const params = new URLSearchParams(searchParams.toString());
     for (const key of Object.keys(defaults)) {
       if (state[key] === defaults[key]) {
@@ -47,8 +52,6 @@ export function useUrlListState(defaults: ListState) {
     if (query !== searchParams.toString()) {
       selfUpdateRef.current = true;
       router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-    } else if (selfUpdateRef.current) {
-      selfUpdateRef.current = false;
     }
   }, [state, pathname, router, defaults, searchParams]);
 
