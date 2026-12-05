@@ -4,6 +4,7 @@ import { Button, Space, Typography } from "antd";
 import { ArrowLeftOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
+import { hasUnsavedChanges, UNSAVED_CHANGES_MESSAGE } from "@/lib/use-unsaved-changes-guard";
 
 export interface PageHeaderProps {
   title: string;
@@ -29,6 +30,9 @@ export function PageHeader({
   const router = useRouter();
 
   const handleBack = () => {
+    if (hasUnsavedChanges() && !window.confirm(UNSAVED_CHANGES_MESSAGE)) {
+      return;
+    }
     if (onBack) {
       onBack();
       return;
