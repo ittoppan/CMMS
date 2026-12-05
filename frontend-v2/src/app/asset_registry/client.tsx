@@ -64,10 +64,10 @@ const ASSET_LIST_DEFAULTS = {
 export default function AssetRegistryListClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user } = useAuth();
+  const { user, can } = useAuth();
   const allowed = usePermission("asset_registry", "view");
-  const canEdit = usePermission("asset_registry", "edit");
-  const canDelete = usePermission("asset_registry", "delete");
+  const canEdit = can("asset_registry", "edit");
+  const canDelete = can("asset_registry", "delete");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
 
   const viewHref = (id: number) => buildListHref("/asset_registry/view", searchParams, { id });

@@ -36,10 +36,10 @@ const PM_LIST_DEFAULTS = { q: "", status: "", page: "1" } as const;
 export default function PmListClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user } = useAuth();
+  const { user, can } = useAuth();
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
   const allowed = usePermission("pm_am", "view");
-  const canEdit = usePermission("pm_am", "edit");
+  const canEdit = can("pm_am", "edit");
   const canCreate = usePermission("pm_am", "create");
 
   const viewHref = (id: number) => buildListHref("/pm_am/view", searchParams, { id });
