@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type ListState = Record<string, string>;
 
@@ -29,6 +29,10 @@ export function useUrlListState(defaults: ListState) {
     setState(readState(defaults, searchParams));
   }
 
+  // Tracks whether the next searchParams update comes from our own router.replace,
+  // so the state-to-URL effect can skip its redundant second execution.
+  const selfUpdateRef = useRef(false);
+
   // Write state changes to URL.
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());
@@ -41,7 +45,10 @@ export function useUrlListState(defaults: ListState) {
     }
     const query = params.toString();
     if (query !== searchParams.toString()) {
+      selfUpdateRef.current = true;
       router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    } else if (selfUpdateRef.current) {
+      selfUpdateRef.current = false;
     }
   }, [state, pathname, router, defaults, searchParams]);
 
