@@ -8,6 +8,8 @@ import { PlusOutlined, ReloadOutlined } from "@ant-design/icons";
 import { useAuth } from "@/lib/auth/auth-context";
 import { getUserGroup } from "@/config/user-groups";
 import { useListPage } from "@/lib/use-list-page";
+import { usePermission } from "@/lib/use-permission";
+import { buildListHref } from "@/lib/use-url-list-state";
 import {
   BottomNav,
   DataTable,
@@ -38,19 +40,13 @@ const SPARE_LIST_DEFAULTS = {
 export default function SparePartsListClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, can, loading: authLoading } = useAuth();
+  const { user } = useAuth();
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
+  const allowed = usePermission("spare_parts", "view");
+  const canEdit = usePermission("spare_parts", "edit");
 
-  const viewHref = (id: number) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("id", String(id));
-    return `/spare_parts/view?${params.toString()}`;
-  };
-
-  const createHref = () => {
-    const qs = searchParams.toString();
-    return qs ? `/spare_parts/form?${qs}` : "/spare_parts/form";
-  };
+  const viewHref = (id: number) => buildListHref("/spare_parts/view", searchParams, { id });
+  const createHref = () => buildListHref("/spare_parts/form", searchParams);
 
   const columns = [
     {
@@ -132,14 +128,10 @@ export default function SparePartsListClient() {
   }, [rows]);
 
   useEffect(() => {
-    if (!authLoading && user && can("spare_parts", "view")) fetchRows();
-  }, [authLoading, user, can, fetchRows]);
+    if (allowed) fetchRows();
+  }, [allowed, fetchRows]);
 
-  if (authLoading || !user) {
-    return null;
-  }
-
-  if (!can("spare_parts", "view")) {
+  if (!allowed) {
     return <ForbiddenState message="คุณไม่มีสิทธิ์ดูรายการอะไหล่ กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม" />;
   }
 
@@ -150,7 +142,7 @@ export default function SparePartsListClient() {
         subtitle="รายการอะไหล่และสต็อก"
         actions={
           <>
-            {can("spare_parts", "edit") ? (
+            {canEdit ? (
               <Button
                 type="primary"
                 icon={<PlusOutlined />}

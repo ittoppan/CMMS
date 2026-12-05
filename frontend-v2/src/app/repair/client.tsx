@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/auth/auth-context";
 import { getUserGroup } from "@/config/user-groups";
 import { useListPage } from "@/lib/use-list-page";
 import { usePermission } from "@/lib/use-permission";
+import { buildListHref } from "@/lib/use-url-list-state";
 import { STATUS_GROUPS, getStatusGroup } from "@/lib/status/status-map";
 import {
   BottomNav,
@@ -45,15 +46,12 @@ function filterRepairRow(r: RepairRow, q: string, state: Record<string, string>)
 export default function RepairListClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, can } = useAuth();
+  const { user } = useAuth();
   const allowed = usePermission("repair", "view");
+  const canCreate = usePermission("repair", "create");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
 
-  const viewHref = (id: number) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("id", String(id));
-    return `/repair/view?${params.toString()}`;
-  };
+  const viewHref = (id: number) => buildListHref("/repair/view", searchParams, { id });
 
   const columns = [
     {
@@ -141,7 +139,7 @@ export default function RepairListClient() {
             <Button icon={<ReloadOutlined />} onClick={fetchRows} loading={loading}>
               รีเฟรช
             </Button>
-            {can("repair", "create") && (
+            {canCreate && (
               <Button type="primary" onClick={() => router.push("/repair/form")}>
                 สร้างงานซ่อม
               </Button>

@@ -10,6 +10,7 @@ import { getUserGroup } from "@/config/user-groups";
 import { apiJson } from "@/lib/api";
 import { useListPage } from "@/lib/use-list-page";
 import { usePermission } from "@/lib/use-permission";
+import { buildListHref } from "@/lib/use-url-list-state";
 import {
   BottomNav,
   ConfirmModal,
@@ -63,21 +64,14 @@ const ASSET_LIST_DEFAULTS = {
 export default function AssetRegistryListClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, can } = useAuth();
+  const { user } = useAuth();
   const allowed = usePermission("asset_registry", "view");
+  const canEdit = usePermission("asset_registry", "edit");
+  const canDelete = usePermission("asset_registry", "delete");
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
 
-  const viewHref = (id: number) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("id", String(id));
-    return `/asset_registry/view?${params.toString()}`;
-  };
-
-  const formHref = (id: number) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("id", String(id));
-    return `/asset_registry/form?${params.toString()}`;
-  };
+  const viewHref = (id: number) => buildListHref("/asset_registry/view", searchParams, { id });
+  const formHref = (id: number) => buildListHref("/asset_registry/form", searchParams, { id });
 
   const [deleteTarget, setDeleteTarget] = useState<AssetRow | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -188,14 +182,14 @@ export default function AssetRegistryListClient() {
             icon={<EyeOutlined />}
             onClick={() => router.push(viewHref(r.id))}
           />
-          {can("asset_registry", "edit") && (
+          {canEdit && (
             <Button
               size="small"
               icon={<EditOutlined />}
               onClick={() => router.push(formHref(r.id))}
             />
           )}
-          {can("asset_registry", "delete") && (
+          {canDelete && (
             <Button
               size="small"
               danger
@@ -226,7 +220,7 @@ export default function AssetRegistryListClient() {
             <Button icon={<ReloadOutlined />} onClick={fetchRows} loading={loading}>
               รีเฟรช
             </Button>
-            {can("asset_registry", "edit") && (
+            {canEdit && (
               <Button type="primary" onClick={() => router.push("/asset_registry/form")}>
                 เพิ่มเครื่องจักร
               </Button>

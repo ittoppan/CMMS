@@ -8,6 +8,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/lib/auth/auth-context";
 import { getUserGroup } from "@/config/user-groups";
 import { useListPage } from "@/lib/use-list-page";
+import { usePermission } from "@/lib/use-permission";
+import { buildListHref } from "@/lib/use-url-list-state";
 import { STATUS_GROUPS, getStatusGroup } from "@/lib/status/status-map";
 import {
   BottomNav,
@@ -34,20 +36,14 @@ const PM_LIST_DEFAULTS = { q: "", status: "", page: "1" } as const;
 export default function PmListClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, can, loading: authLoading } = useAuth();
+  const { user } = useAuth();
   const group = user ? getUserGroup(user.role_id, user.role_name) : null;
+  const allowed = usePermission("pm_am", "view");
+  const canEdit = usePermission("pm_am", "edit");
+  const canCreate = usePermission("pm_am", "create");
 
-  const viewHref = (id: number) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("id", String(id));
-    return `/pm_am/view?${params.toString()}`;
-  };
-
-  const formHref = (id: number) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("id", String(id));
-    return `/pm_am/form?${params.toString()}`;
-  };
+  const viewHref = (id: number) => buildListHref("/pm_am/view", searchParams, { id });
+  const formHref = (id: number) => buildListHref("/pm_am/form", searchParams, { id });
 
   const {
     rows,
@@ -91,7 +87,7 @@ export default function PmListClient() {
       render: (_: unknown, r: PmRow) => (
         <span style={{ display: "flex", gap: 4 }}>
           <Button size="small" icon={<EyeOutlined />} onClick={() => router.push(viewHref(r.id))} />
-          {can("pm_am", "edit") && (
+          {canEdit && (
             <Button size="small" icon={<EditOutlined />} onClick={() => router.push(formHref(r.id))} />
           )}
         </span>
@@ -138,14 +134,10 @@ export default function PmListClient() {
   }, [rows]);
 
   useEffect(() => {
-    if (!authLoading && user && can("pm_am", "view")) fetchRows();
-  }, [authLoading, user, can, fetchRows]);
+    if (allowed) fetchRows();
+  }, [allowed, fetchRows]);
 
-  if (authLoading || !user) {
-    return null;
-  }
-
-  if (!can("pm_am", "view")) {
+  if (!allowed) {
     return <ForbiddenState message="คุณไม่มีสิทธิ์ดูรายการงาน PM กรุณาติดต่อผู้ดูแลระบบหากต้องการสิทธิ์เพิ่มเติม" />;
   }
 
@@ -159,7 +151,7 @@ export default function PmListClient() {
             <Button icon={<ReloadOutlined />} onClick={fetchRows} loading={loading}>
               รีเฟรช
             </Button>
-            {can("pm_am", "create") && (
+            {canCreate && (
               <Button type="primary" onClick={() => router.push("/pm_am/form")}>
                 สร้างแผน PM
               </Button>

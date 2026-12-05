@@ -3,45 +3,40 @@
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
-export function useUrlListState<T extends Record<string, string>>(defaults: T) {
+export type ListState = Record<string, string>;
+
+function readState(defaults: ListState, params: URLSearchParams): ListState {
+  const next = { ...defaults };
+  for (const key of Object.keys(defaults)) {
+    const value = params.get(key);
+    if (value !== null) next[key] = value;
+  }
+  return next;
+}
+
+export function useUrlListState(defaults: ListState) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const [state, setState] = useState<T>(() => {
-    const next = { ...defaults };
-    for (const key of Object.keys(defaults)) {
-      const value = searchParams.get(key);
-      if (value !== null) next[key as keyof T] = value as T[keyof T];
-    }
-    return next;
-  });
+  const [state, setState] = useState<ListState>(() => readState(defaults, searchParams));
 
-  // Sync URL changes back to state (browser back/forward).
-  useEffect(() => {
-    setState((prev) => {
-      const next = { ...prev };
-      let changed = false;
-      for (const key of Object.keys(defaults)) {
-        const value = searchParams.get(key) ?? defaults[key as keyof T];
-        if (value !== prev[key as keyof T]) {
-          next[key as keyof T] = value as T[keyof T];
-          changed = true;
-        }
-      }
-      return changed ? next : prev;
-    });
-  }, [searchParams, defaults]);
+  // Sync URL changes back to state (browser back/forward) during render:
+  // an effect would re-render a second time for the same navigation.
+  const [syncedParams, setSyncedParams] = useState(searchParams);
+  if (syncedParams !== searchParams) {
+    setSyncedParams(searchParams);
+    setState(readState(defaults, searchParams));
+  }
 
   // Write state changes to URL.
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());
     for (const key of Object.keys(defaults)) {
-      const value = state[key as keyof T];
-      if (value !== defaults[key as keyof T]) {
-        params.set(key, String(value));
-      } else {
+      if (state[key] === defaults[key]) {
         params.delete(key);
+      } else {
+        params.set(key, state[key]);
       }
     }
     const query = params.toString();
@@ -53,25 +48,20 @@ export function useUrlListState<T extends Record<string, string>>(defaults: T) {
   return [state, setState] as const;
 }
 
-export function useListPageState<T extends Record<string, string>>(defaults: T) {
+export function useListPageState(defaults: ListState) {
   const [state, setState] = useUrlListState(defaults);
 
-  const search = state.q;
-  const page = Number(state.page) || 1;
+  const update = (patch: ListState) =>
+    setState((prev) => ({ ...prev, ...patch }));
 
-  const setSearch = (value: string) => {
-    setState((prev) => ({ ...prev, q: value, page: "1" }));
+  return {
+    state,
+    search: state.q ?? "",
+    page: Number(state.page) || 1,
+    setSearch: (value: string) => update({ q: value, page: "1" }),
+    setFilter: (key: string, value: string) => update({ [key]: value, page: "1" }),
+    setPage: (value: number) => update({ page: String(value) }),
   };
-
-  const setPage = (value: number) => {
-    setState((prev) => ({ ...prev, page: String(value) }));
-  };
-
-  const setFilter = (key: keyof T, value: string) => {
-    setState((prev) => ({ ...prev, [key]: value, page: "1" }));
-  };
-
-  return { state, search, page, setSearch, setFilter, setPage };
 }
 
 /**
@@ -90,3 +80,34 @@ export function buildBackHref(
   const qs = params.toString();
   return qs ? `${basePath}?${qs}` : basePath;
 }
+
+/**
+ * Build a list-page navigation href (view/form/create) that preserves the
+ * current list state (search, filters, page) from the URL search params, while
+ * applying any extra params (e.g. an entity `id`).
+ *
+ * Returns `basePath` (no query string) when there is nothing to preserve.
+ */
+export function buildListHref(
+  basePath: string,
+  searchParams: URLSearchParams,
+  extra?: Record<string, string | number | null | undefined>
+): string {
+  const params = new URLSearchParams(searchParams.toString());
+  if (extra) {
+    for (const [key, value] of Object.entries(extra)) {
+      if (value === null || value === undefined) {
+        params.delete(key);
+      } else {
+        params.set(key, String(value));
+      }
+    }
+  }
+  const qs = params.toString();
+  return qs ? `${basePath}?${qs}` : basePath;
+}
+
+// Convenience aliases so callers can use whichever name reads best.
+export const listHref = buildListHref;
+export const buildHref = buildListHref;
+
