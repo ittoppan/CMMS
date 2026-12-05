@@ -5,6 +5,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { Layout, Menu, Drawer, Button, Typography } from "antd";
 import { MenuOutlined } from "@ant-design/icons";
 import { useAuth } from "@/lib/auth/auth-context";
+import { hasUnsavedChanges } from "@/lib/use-unsaved-changes-guard";
 import { MENU } from "@/config/menu";
 import { getUserGroup } from "@/config/user-groups";
 
@@ -26,6 +27,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }));
 
   const handleMenuClick = ({ key }: { key: string }) => {
+    if (hasUnsavedChanges() && !window.confirm("คุณมีการเปลี่ยนแปลงที่ยังไม่บันทึก ต้องการออกจากหน้านี้หรือไม่?")) {
+      return;
+    }
     router.push(key);
     setDrawerOpen(false);
   };
